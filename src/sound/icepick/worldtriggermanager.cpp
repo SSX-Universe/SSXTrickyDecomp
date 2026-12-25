@@ -657,9 +657,8 @@ int cWorldTriggerManager::HandleCollision(int Inst, int AudioTrigger, const cBoa
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__20cWorldTriggerManageriRiT2i);
 #ifdef SKIP_ASM
-// Gives the bank and patch a trigger plays: bank 6 for a swap trigger, 3 for a crowd one (the patch is the crowd
-// sound), else bank 2 and the patch from the table; viewport is not used. SSX 3's takes a check argument instead
-// and reads the settings file.
+// Gives the bank and the patch a trigger plays: swap triggers and crowd sounds have a bank of their own, the others
+// play a patch of the track's bank. viewport is not used.
 bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, int viewport)
 {
     if (SwapTrigger(trigger)) {
@@ -725,9 +724,7 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, in
     case 55: patch = 19; break;
     case 56: patch = 71; break;
     case 57: patch = 36; break;
-    case 0x3A:
-        patch = 0;
-        break;
+    case 58: patch = 0; break;
     case 59: patch = 43; break;
     case 60: patch = 33; break;
     case 61: patch = 35; break;

@@ -32,7 +32,7 @@ public:
     float GetTimeToNextBeat(); // the time left in the current beat
     int GetCurrentBeat(); // the current beat number
     void FadeOut(float seconds);
-    void SetVolume(signed char value) { mVolume = value; }
+    void SetVolume(signed char volume) { mVolume = volume; }
     // Descriptive name: Pauses the song.
     void Pause();
     // Descriptive name: Resumes the song.
@@ -198,7 +198,7 @@ public:
     // Descriptive name: the course's section the beats are picked for.
     int getPhraseSection() { return PhraseSection; }
     // Descriptive name: sets the course's section the beats are picked for.
-    void setPhraseSection(int value) { PhraseSection = value; }
+    void setPhraseSection(int section) { PhraseSection = section; }
     // Whether a song is playing (SSX 3's name).
     int IsSongPlaying() { return mSongPlaying; }
     // Descriptive name: the part of the front end's song that plays.

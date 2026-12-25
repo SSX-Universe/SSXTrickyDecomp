@@ -18,6 +18,36 @@ enum tSpeechRider {
     kSpeechRider_None = 0x2000,
 };
 
+// The rider in the riders' own lines, as the one who speaks or the one spoken to. Not the same bits as the narrator's.
+enum tSpeechCharacter {
+    kSpeechCharacter_Mac = 0x1,
+    kSpeechCharacter_Moby = 0x2,
+    kSpeechCharacter_Elise = 0x4,
+    kSpeechCharacter_Zoe = 0x8,
+    kSpeechCharacter_Kaori = 0x10,
+    kSpeechCharacter_Luther = 0x20,
+    kSpeechCharacter_Eddie = 0x40,
+    kSpeechCharacter_Brodi = 0x80,
+    kSpeechCharacter_Psymon = 0x100,
+    kSpeechCharacter_Marisol = 0x200,
+    kSpeechCharacter_JP = 0x400,
+    kSpeechCharacter_Seeiah = 0x800,
+};
+
+// The place a rider moves to, and some of the places they come from.
+enum tSpeechRanking {
+    kSpeechRanking_First = 0x1,
+    kSpeechRanking_Second = 0x2,
+    kSpeechRanking_Third = 0x4,
+    kSpeechRanking_Fourth = 0x8,
+    kSpeechRanking_FirstToSecond = 0x20,
+    kSpeechRanking_FirstToLast = 0x80,
+    kSpeechRanking_LastToFirst = 0x100,
+    kSpeechRanking_Fifth = 0x2000,
+    kSpeechRanking_Last = 0x4010, // two bits that always go together
+    kSpeechRanking_TopThree = 0x400000,
+};
+
 // The course.
 enum tSpeechTrack {
     kSpeechTrack_MerquryCity = 0x1,
@@ -417,7 +447,7 @@ int addSpeedBoostEvent(const int& choice);
 // Descriptive name: queues the line for a trick boost. Lines: Boost_Icon.
 int addTrickBoostEvent(const int& choice);
 // Descriptive name: queues a change of the ranking. Lines: PlayerID, Position.
-int addRankingEvent(const int& player, const int& ranking, const int& size);
+int addRankingEvent(const int& player, const int& ranking, const int& rank);
 // Descriptive name: queues the introduction of an event. Lines: VenueIntro.
 int addEventIntroEvent(const int& eventKind, const int& track, const int& kind);
 // Named after its lines: Checkpoint_TimeAttack. No caller found.
@@ -507,12 +537,13 @@ int addTransitionStagingAreaEvent(int line, const int& language);
 // Descriptive name: queues whom a rider likes or dislikes. Lines: Staging_Area_01.
 int addRelationsEvent(const int& track, const int& others, const int& speaker, const int& language);
 // Descriptive name: queues the place in a race. Lines: End_Race_Placement_01.
-int addRaceResultEvent(const int& position, const int& beatenRecord, const int& language, const int& record,
+int addRaceResultEvent(const int& position, const int& beatenRecord, const int& language, const int& resultBits,
     const int& choice5);
 // Named after its lines: End_Race_Repeat_Win_01. No caller found.
 int addRepeatWinEvent(const int& choice1, const int& choice2, const int& choice3);
 // Descriptive name: queues the medal of a race. Lines: End_Race_WC_01.
-int addRaceMedalEvent(const int& medal, const int& choice2, const int& language, const int& record, const int& choice5);
+int addRaceMedalEvent(const int& medal, const int& choice2, const int& language, const int& resultBits,
+                      const int& choice5);
 // Descriptive name: queues the rider who attacked the player most in the race. Lines: Tolerance_level_01.
 int addTopAttackerEvent(const int& rider, const int& language);
 // Descriptive name: queues a new record. Lines: Track_Record_01.
@@ -533,7 +564,7 @@ int addGameFinishEvent(const int& choice);
 // Named after its lines: Final_Showdown_01. No caller found.
 int addFinalShowdownEvent(const int& choice);
 // Descriptive name: queues the result of a showoff. Lines: End_Race_SO_01.
-int addShowoffResultEvent(const int& medal, const int& choice2, const int& language, const int& record,
+int addShowoffResultEvent(const int& medal, const int& choice2, const int& language, const int& resultBits,
     const int& choice5, const int& choice6);
 // Named after its lines: End_Race_Followup_01. No caller found.
 int addRaceFollowupEvent(const int& choice1, const int& choice2);

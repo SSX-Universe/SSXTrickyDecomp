@@ -28,12 +28,12 @@ float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tInte
 float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst);
 // Descriptive name: whether a test hits the terrain or a solid object.
 bool hitsSolid(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info);
-// Descriptive name: puts a light among the three brightest if it is brighter than one of them. values, colours and
-// directions are in rising order of brightness.
-void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
-                         const tBoarderRenderVector* colour);
+// Descriptive name: puts a light among the three brightest if it is brighter than one of them. The three arrays are in rising
+// order of brightness.
+void keepBrightestLights(float* brightnesses, tBoarderRenderVector* colours, t4Vector* directions,
+                         const t4Vector* direction, const tBoarderRenderVector* colour);
 // Descriptive name: puts a light's brightness in place of the lowest of four if it is higher. Returns its index, or -1.
-int replaceDimmestLight(float* values, const tBoarderRenderVector* colour);
+int replaceDimmestLight(float* brightnesses, const tBoarderRenderVector* colour);
 
 // Descriptive name: works out the ambient colour at a point, and the colours and directions of the three brightest lights.
 void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient, tBoarderRenderVector* colours,

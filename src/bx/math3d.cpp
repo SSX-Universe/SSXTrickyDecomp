@@ -20,6 +20,7 @@ INCLUDE_ASM("bx/math3d", toMatrix__C5tPose);
 // The rotation as a matrix, moved to the position.
 t4Matrix tPose::toMatrix() const return m
 {
+    // x2, y2 and z2 are twice the component; xx is x * x2, and so on.
     float x2 = Q.X + Q.X;
     float y2 = Q.Y + Q.Y;
     float z2 = Q.Z + Q.Z;
@@ -199,11 +200,11 @@ void fSinCos(float angle, float* sine, float* cosine)
         "cvt.s.w %0, %0"
         : "+f"(turns), "=r"(quadrant));
     angle -= turns * (EA::Math::kPi / 2.0f);
-    float x2 = angle * angle;
-    float s = x2 * (1.0f / 362880.0f);
-    s = (s + -1.0f / 5040.0f) * x2;
-    s = (s + 1.0f / 120.0f) * x2;
-    s = (s + -1.0f / 6.0f) * x2;
+    float angleSq = angle * angle;
+    float s = angleSq * (1.0f / 362880.0f);
+    s = (s + -1.0f / 5040.0f) * angleSq;
+    s = (s + 1.0f / 120.0f) * angleSq;
+    s = (s + -1.0f / 6.0f) * angleSq;
     s = (s + 1.0f) * angle;
     float c = EA::Math::fSqrt(1.0f - s * s);
     switch (quadrant & 3) {
@@ -246,19 +247,19 @@ float fSin(float x)
         "cvt.s.w %0, %0"
         : "+f"(turns), "=r"(quadrant));
     x -= turns * (EA::Math::kPi / 2.0f);
-    float x2 = x * x;
+    float xSq = x * x;
     float result;
     if (quadrant & 1) {
-        result = x2 * (1.0f / 40320.0f);
-        result = (result + -1.0f / 720.0f) * x2;
-        result = (result + 1.0f / 24.0f) * x2;
-        result = (result + -0.5f) * x2;
+        result = xSq * (1.0f / 40320.0f);
+        result = (result + -1.0f / 720.0f) * xSq;
+        result = (result + 1.0f / 24.0f) * xSq;
+        result = (result + -0.5f) * xSq;
         result += 1.0f;
     } else {
-        result = x2 * (1.0f / 362880.0f);
-        result = (result + -1.0f / 5040.0f) * x2;
-        result = (result + 1.0f / 120.0f) * x2;
-        result = (result + -1.0f / 6.0f) * x2;
+        result = xSq * (1.0f / 362880.0f);
+        result = (result + -1.0f / 5040.0f) * xSq;
+        result = (result + 1.0f / 120.0f) * xSq;
+        result = (result + -1.0f / 6.0f) * xSq;
         result = result * x + x;
     }
     if (quadrant & 2) {
@@ -285,19 +286,19 @@ float fCos(float x)
         "cvt.s.w %0, %0"
         : "+f"(turns), "=r"(quadrant));
     x -= turns * (EA::Math::kPi / 2.0f);
-    float x2 = x * x;
+    float xSq = x * x;
     float result;
     if (quadrant & 1) {
-        result = x2 * (1.0f / 362880.0f);
-        result = (result + -1.0f / 5040.0f) * x2;
-        result = (result + 1.0f / 120.0f) * x2;
-        result = (result + -1.0f / 6.0f) * x2;
+        result = xSq * (1.0f / 362880.0f);
+        result = (result + -1.0f / 5040.0f) * xSq;
+        result = (result + 1.0f / 120.0f) * xSq;
+        result = (result + -1.0f / 6.0f) * xSq;
         result = result * x + x;
     } else {
-        result = x2 * (1.0f / 40320.0f);
-        result = (result + -1.0f / 720.0f) * x2;
-        result = (result + 1.0f / 24.0f) * x2;
-        result = (result + -0.5f) * x2;
+        result = xSq * (1.0f / 40320.0f);
+        result = (result + -1.0f / 720.0f) * xSq;
+        result = (result + 1.0f / 24.0f) * xSq;
+        result = (result + -0.5f) * xSq;
         result += 1.0f;
     }
     if ((quadrant + 1) & 2) {
@@ -367,8 +368,8 @@ float EA::Math::fATan(float x)
     float c1 = kASinCoeff[1];
     float c2 = kASinCoeff[2];
     float c3 = kASinCoeff[3];
-    float x2 = x * x;
-    float t = x2 / (x2 + 1.0f);
+    float xSq = x * x;
+    float t = xSq / (xSq + 1.0f);
     float root = fSqrt(t);
     float result = root * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     if (x < 0.0f) {

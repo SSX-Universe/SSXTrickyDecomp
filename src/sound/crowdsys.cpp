@@ -39,9 +39,9 @@ INCLUDE_ASM("sound/crowdsys", Load__14tCrowdFileListPCci);
 bool tCrowdFileList::Load(const char* name, int memFlags)
 {
     if (mNumEventData < kCROWDSYS_MAXVARIATIONS_PER_CATEGORY) {
-        char* data = static_cast<char*>(FILE_loadz(name, memFlags));
-        mpData[mNumEventData] = data;
-        if (data) {
+        char* midiData = static_cast<char*>(FILE_loadz(name, memFlags));
+        mpData[mNumEventData] = midiData;
+        if (midiData) {
             mNumEventData++;
             return true;
         }
@@ -134,6 +134,8 @@ void tCrowdInstance::Update()
     }
     tCrowdSlot* slot;
     tCrowdEntry* entry;
+    // The place and the volume of the whole crowd, and of each ambience, start at the first object. Every other one
+    // pulls the place towards itself by its volume; the loudest counts in full and the others by a quarter.
     do {
         slot = &mCrowdObjectsInfo[next];
         entry = slot->pInfo;
@@ -179,6 +181,7 @@ void tCrowdInstance::Update()
         }
     }
     loudest += rest;
+    // The ambience sounds: started if they aren't playing, else only moved and set to the volume.
     if (mNumCrowdAmbience == 1) {
         if (entry->handle >= 0) {
             entry->mPosition = mean;
@@ -221,6 +224,7 @@ void tCrowdInstance::Update()
             }
         }
     }
+    // The cheer: starts when the rider is about to land a trick, and then gets the crowd's volume.
     int pitch = SOUND_PITCH_NORMAL;
     int volume = 0x1000; // 1.0
     if (mState != CROWD_ANTICIPATE_OFF) {
@@ -230,9 +234,9 @@ void tCrowdInstance::Update()
         }
         if (mState == CROWD_ANTICIPATE_WAITING && level != keCrowdIntensity_Num) {
             StopSwell();
-            char* data = gpCrowdSys->CrowdData[level].mAnticipate.GetRandom();
-            if (data) {
-                gpCrowdSys->MIDI_Open(mBank, data);
+            char* midiData = gpCrowdSys->CrowdData[level].mAnticipate.GetRandom();
+            if (midiData) {
+                gpCrowdSys->MIDI_Open(mBank, midiData);
                 gpCrowdSys->OPTS_Position(&mPosition);
                 gpCrowdSys->OPTS_Vol(loudest * volume >> 12);
                 gpCrowdSys->OPTS_VolControl(mVolControl);
@@ -394,9 +398,9 @@ void tCrowdInstance::PlayTrick(int intensity)
         mAmbientCheerIntensity = intensity;
         tCrowdLevelData* data = &gpCrowdSys->CrowdData[intensity];
         mSwellTime = data->mAttack + data->mDecay;
-        char* name = data->mTrick.GetRandom();
-        if (name) {
-            gpCrowdSys->MIDI_Open(mBank, name);
+        char* midiData = data->mTrick.GetRandom();
+        if (midiData) {
+            gpCrowdSys->MIDI_Open(mBank, midiData);
             gpCrowdSys->OPTS_Position(&mPosition);
             gpCrowdSys->OPTS_Vol(mVolume);
             gpCrowdSys->OPTS_VolControl(mVolControl);
@@ -418,9 +422,9 @@ void tCrowdInstance::PlayFall(int intensity)
         mAmbientCheerIntensity = intensity;
         tCrowdLevelData* data = &gpCrowdSys->CrowdData[intensity];
         mSwellTime = data->mAttack + data->mDecay;
-        char* name = data->mFall.GetRandom();
-        if (name) {
-            gpCrowdSys->MIDI_Open(mBank, name);
+        char* midiData = data->mFall.GetRandom();
+        if (midiData) {
+            gpCrowdSys->MIDI_Open(mBank, midiData);
             gpCrowdSys->OPTS_Position(&mPosition);
             gpCrowdSys->OPTS_Vol(mVolume);
             gpCrowdSys->OPTS_VolControl(mVolControl);

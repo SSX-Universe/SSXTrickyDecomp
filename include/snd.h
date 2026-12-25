@@ -86,11 +86,11 @@ int SNDSTRM_queuefile(int stream, int holdtime, const char* name, int offset);
 int SNDSTRM_purge(int stream);
 int SNDSTRM_status(int stream, SNDSTREAMSTATUS* status);
 int SNDSTRM_requeststatus(int request, SNDREQUESTSTATUS* status);
-int SNDSTRM_modifyhold(int request, int hold);
+int SNDSTRM_modifyhold(int request, int holdtime);
 int SNDSTRM_vol(int stream, int volume);
 int SNDSTRM_setazimuth(int stream, int azimuth, int elevation);
 int SNDSTRM_pitchmult(int stream, int pitch);
-int SNDSTRM_setgreedylevel(int stream, int value);
+int SNDSTRM_setgreedylevel(int stream, int level);
 // Queues a request that the file stream already has.
 int SNDSTRM_queuerequestid(int stream, int holdtime, int id);
 // Creates a stream that takes its data from a file stream's tap.

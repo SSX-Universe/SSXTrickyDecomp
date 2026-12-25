@@ -207,7 +207,7 @@ public:
     void start(tCamTarget* targets);
     // Descriptive name: the position between two cameras of the path.
     t3Vector getPosition(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
-                           float amount, float* first, float* last);
+                           float amount, float* fromScale, float* toScale);
     // Descriptive name: the shot between two cameras of the path: position, angles and field of view.
     tCamShot getShot(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
                            float amount);
@@ -258,7 +258,7 @@ public:
 // Descriptive name: how far one angle is from another, less than half a turn (camera/bxcamera).
 float angleDifference(float angle, float centre);
 // Descriptive name: the position and the angle of one of the course's stage areas in the world (camera/bxcamera).
-int stageAreaToWorld(int which, t4Vector* position, float* angle);
+int stageAreaToWorld(int area, t4Vector* position, float* angle);
 // Descriptive name: moves a camera off the ground or wall it is too near to (camera/camdata).
 int pushOffGround(t3Vector* position, const t3Vector* target, float size);
 // Descriptive name: the value between two others with a slope at each end (camera/campath).

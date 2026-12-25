@@ -15,9 +15,9 @@
 // A save's icon.sys file (libmc's format). Size 0x3C4.
 struct tMemCardIconSys {
     /* 0x000 */ char Head[4];
-    /* 0x004 */ unsigned short Unknown04;
+    /* 0x004 */ unsigned short Unknown004;
     /* 0x006 */ unsigned short LineFeed;
-    /* 0x008 */ unsigned int Unknown08;
+    /* 0x008 */ unsigned int Unknown008;
     /* 0x00C */ unsigned int Transparency;
     /* 0x010 */ int Background[4][4];
     /* 0x050 */ float LightDirection[3][4];
@@ -682,6 +682,7 @@ bool cPS2MemCard::IsBusy()
 
 INCLUDE_ASM("util/bxps2memcard", DidFormatFail__11cPS2MemCard);
 #ifdef SKIP_ASM
+// The numbers without a name here and below are results of the memory card library whose meaning the game doesn't show.
 bool cPS2MemCard::DidFormatFail()
 {
     switch (Devices[Device].Result) {
@@ -700,6 +701,7 @@ bool cPS2MemCard::DidFormatFail()
 
 INCLUDE_ASM("util/bxps2memcard", GetResult__11cPS2MemCardi);
 #ifdef SKIP_ASM
+// What the library last answered for a card, with kMCResult_SystemError for everything the game doesn't tell apart.
 int cPS2MemCard::GetResult(int device)
 {
     switch (Devices[device].Result) {
@@ -907,6 +909,7 @@ void cPS2MemCard::Update()
         NumDirEntries = 0;
         MEM_fill(Files, 0, sizeof(Files));
     }
+    // The answer about the card itself.
     if (InfoPending) {
         gLastMcSyncResult = 0;
         if (sceMcSync(1, 0, &gLastMcSyncResult) == 0) {
@@ -915,6 +918,7 @@ void cPS2MemCard::Update()
         if (gLastMcSyncResult == sceMcResChangedCard) {
             Devices[Device].Changed = 1;
         }
+        // The library's errors of the card's hardware.
         if ((gLastMcSyncResult >= -19 && gLastMcSyncResult <= -11) ||
             (gLastMcSyncResult >= -49 && gLastMcSyncResult <= -40) ||
             (gLastMcSyncResult >= -59 && gLastMcSyncResult <= -50) ||
@@ -934,6 +938,7 @@ void cPS2MemCard::Update()
         Devices[Device].FreeSpace = gMcInfoFree;
         Devices[Device].Formatted = gMcInfoFormat;
     }
+    // The states that wait for a call. An error ends the work, but a save that can't be read only counts as broken.
     switch (State) {
     case kMC_CloseAfterError:
     case kMC_WaitForDir:
@@ -991,6 +996,7 @@ void cPS2MemCard::Update()
         SetState(kMC_CloseWrite);
         return;
     }
+    // Go on to the next state. What breaks out of the switch is done and becomes kMC_Idle.
     switch (State) {
     case kMC_Idle:
     case kMC_Error:
@@ -1025,6 +1031,7 @@ void cPS2MemCard::Update()
             NumDirEntries = MaxFiles;
         }
         MEM_fill(Files, 0, sizeof(Files));
+        // A save's name ends in the number of its place.
         for (int i = 0; i < MaxFiles; i++) {
             unsigned char digit = i + '1';
             for (int j = 0; j < NumDirEntries; j++) {
@@ -1054,6 +1061,7 @@ void cPS2MemCard::Update()
             SetBrokenFile(FileSlot);
             SetState(kMC_NextFile);
         }
+        // Also for a broken save: nothing returns above.
         SetState(kMC_FindListIcon);
         return;
     case kMC_FindListIcon:
@@ -1222,6 +1230,7 @@ void cPS2MemCard::GetTitleString(int slot, unsigned short* title)
 
 INCLUDE_ASM("util/bxps2memcard", DisableFullSlots__11cPS2MemCard);
 #ifdef SKIP_ASM
+// Marks the empty places that the card has no room for.
 void cPS2MemCard::DisableFullSlots()
 {
     int freeSpace = GetFreeSpace();
@@ -1340,9 +1349,10 @@ int cPS2MemCard::GetTotalSpace()
 
 INCLUDE_ASM("util/bxps2memcard", SpaceRequired__11cPS2MemCardi);
 #ifdef SKIP_ASM
+// In KB: the save's data, rounded up, and 131 for the rest of its folder (the icon alone takes 126).
 int cPS2MemCard::SpaceRequired(int size)
 {
-    return (size + 0x3FF) / 1024 + 0x83;
+    return (size + 1023) / 1024 + 131;
 }
 #endif
 

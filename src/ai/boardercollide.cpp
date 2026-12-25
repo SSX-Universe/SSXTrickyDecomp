@@ -327,14 +327,14 @@ void cBoarder::checkObjectCollisions()
                 if (hit.Vel < 0.0f) {
                     // Push the roller away with 0.3 of the speed given back.
                     float closing = hit.Vel * 1.3f;
-                    t4Vector r = position - roller->Pose.P;
+                    t4Vector arm = position - roller->Pose.P;
                     float inverse = 1.0f;
                     float impulse = closing /
                                     (hit.Reflect *
-                                     t4Vector(roller->InvMOI * t3Vector(asVector3(r % hit.Reflect)) % asVector3(r), 0.0f)
+                                     t4Vector(roller->InvMOI * t3Vector(asVector3(arm % hit.Reflect)) % asVector3(arm), 0.0f)
                                          + roller->getInvM() + inverse / getMass());
                     t4Vector force = impulse * hit.Reflect;
-                    roller->applyImpulse(r, force);
+                    roller->applyImpulse(arm, force);
                     roller->startRolling(this);
                 }
             }

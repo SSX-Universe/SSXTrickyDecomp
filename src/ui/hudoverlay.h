@@ -238,10 +238,10 @@ public:
     virtual void renderFront();
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
-    // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
-    // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    // Descriptive name: Sets the overlay up when it's shown in a view, or in all with -1.
+    virtual void onShow(int view);
+    // Descriptive name: Cleans up when the overlay is hidden in a view, or in all with -1.
+    virtual void onHide(int view);
 
     // Descriptive name: Finds the markers of the track.
     void findTrackMarkers();

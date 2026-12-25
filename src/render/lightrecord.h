@@ -3,7 +3,7 @@
 
 #include "math/vector.h"
 
-// The kinds of light (SSX 3's).
+// The kinds of light.
 enum eNEWLightType {
     eNEWLight_Directional = 0,
     eNEWLight_Spot = 1,
@@ -21,7 +21,7 @@ enum tLightFlags {
     LIGHT_NOT_TINTED = 0x200,
 };
 
-// A light of the course data (SSX 3's name, as the members with an m; the others are descriptive). Size 0x5C.
+// A light of the course data (the names of the members without an m are descriptive).
 struct tLightRecord {
     /* 0x00 */ eNEWLightType m_eLightType;
     /* 0x04 */ unsigned int m_iFlags;

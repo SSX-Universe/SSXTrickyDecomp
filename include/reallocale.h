@@ -38,11 +38,11 @@ extern "C" {
 #define LOCALESTATE_STRINGCOUNT 2   // the current language's
 #define LOCALESTATE_HASINDEX 3
 
-int LOCALE_getstate(const void* data, unsigned int state);
+int LOCALE_getstate(const void* file, unsigned int state);
 // Sets the current language id, unless skip is set.
-void LOCALE_setstate(LOCALE_HEADER* header, int skip, unsigned int value);
+void LOCALE_setstate(LOCALE_HEADER* header, int skip, unsigned int languageid);
 // The string of an id in the current language, 0 when it is out of range.
-const unsigned short* LOCALE_getstr(const void* data, int id);
+const unsigned short* LOCALE_getstr(const void* file, int id);
 int compare(const unsigned short* key, const unsigned char* bytes);
 int getstringidbyindex(unsigned short key, const LOCALE_INDEX* index);
 }

@@ -6,17 +6,17 @@
 
 INCLUDE_ASM("snd/cmn/smidplay", SNDMIDI_play);
 #ifdef SKIP_ASM
-// Starts a MIDI sequence in a free slot; returns its handle, or SNDERR_NONEFREE when every slot is busy. The data may
+// Starts a MIDI sequence in a free slot; returns its handle, or SNDERR_NONEFREE when every slot is busy. The song may
 // start with an 8-byte "MD" header or a 4-byte "MIDx" one.
-int SNDMIDI_play(SNDPLAYOPTS* opts, const char* data, int bank, int drumbank)
+int SNDMIDI_play(SNDPLAYOPTS* opts, const char* song, int bank, int drumbank)
 {
     int result = SNDERR_NONEFREE;
     int i;
 
-    if (*reinterpret_cast<const short*>(data) == 0x444D) { // "MD"
-        data += 8;
-    } else if (*reinterpret_cast<const int*>(data) == 0x7844494D) { // "MIDx"
-        data += 4;
+    if (*reinterpret_cast<const short*>(song) == 0x444D) { // "MD"
+        song += 8;
+    } else if (*reinterpret_cast<const int*>(song) == 0x7844494D) { // "MIDx"
+        song += 4;
     }
     sndms.lasthandle += 32; // the low 5 bits are the slot
     if (sndms.lasthandle < 0) {
@@ -29,7 +29,7 @@ int SNDMIDI_play(SNDPLAYOPTS* opts, const char* data, int bank, int drumbank)
             seq->servertick = 0;
             seq->tempo = (opts->tempomult * 100) >> 12;
             seq->seqhandle = sndms.lasthandle | i;
-            seq->psongpos = reinterpret_cast<unsigned char*>(const_cast<char*>(data));
+            seq->psongpos = reinterpret_cast<unsigned char*>(const_cast<char*>(song));
             seq->bhandle = bank;
             seq->drumbhandle = drumbank;
             seq->numrepeats = 255;
@@ -40,7 +40,7 @@ int SNDMIDI_play(SNDPLAYOPTS* opts, const char* data, int bank, int drumbank)
             seq->status = SEQSTATUS_PLAYING;
             seq->azimuth = opts->azimuth;
             seq->pitchmult = opts->pitchmult;
-            for (int j = 0; j < MIDI_NUMSEQS; j++) {
+            for (int j = 0; j < MIDI_NUMCHANNELS; j++) {
                 SNDMIDICHAN* smc = &seq->smc[j];
                 smc->azimuth10 = 0;
                 smc->vol = 127;

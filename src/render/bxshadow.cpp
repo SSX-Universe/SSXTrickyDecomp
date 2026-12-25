@@ -85,19 +85,19 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     float maxX = -FLOAT_MAX;
     float maxY = -FLOAT_MAX;
     float maxZ = -FLOAT_MAX;
-    t4Vector p;
+    t4Vector point;
     int i;
     for (i = 0; i < 6; i++) {
-        p = transform(mProjMat, skelMatrices[kShadowBones[i]].getOffset());
-        EXTEND_BOUNDS(minX, maxX, p.x());
-        EXTEND_BOUNDS(minY, maxY, p.y());
-        EXTEND_BOUNDS(minZ, maxZ, p.z());
+        point = transform(mProjMat, skelMatrices[kShadowBones[i]].getOffset());
+        EXTEND_BOUNDS(minX, maxX, point.x());
+        EXTEND_BOUNDS(minY, maxY, point.y());
+        EXTEND_BOUNDS(minZ, maxZ, point.z());
     }
     for (i = 0; i < 4; i++) {
-        p = transform(mProjMat, boardCorners[kShadowBoardCorners[i]]);
-        EXTEND_BOUNDS(minX, maxX, p.x());
-        EXTEND_BOUNDS(minY, maxY, p.y());
-        EXTEND_BOUNDS(minZ, maxZ, p.z());
+        point = transform(mProjMat, boardCorners[kShadowBoardCorners[i]]);
+        EXTEND_BOUNDS(minX, maxX, point.x());
+        EXTEND_BOUNDS(minY, maxY, point.y());
+        EXTEND_BOUNDS(minZ, maxZ, point.z());
     }
     mDXL = minX - 20.0f;
     mDXR = maxX + 20.0f;
@@ -105,24 +105,24 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     mDYU = maxY + 20.0f;
 
     // The depths go from -100 to 3000.
-    t4Matrix m;
-    SET_VECTOR(m.Rows[0], 2.0f / (mDXR - mDXL), 0.0f, 0.0f, -(mDXR + mDXL) / (mDXR - mDXL));
-    SET_VECTOR(m.Rows[1], 0.0f, 2.0f / (mDYU - mDYD), 0.0f, -(mDYU + mDYD) / (mDYU - mDYD));
-    SET_VECTOR(m.Rows[2], 0.0f, 0.0f, 2.0f / 3100.0f, -2900.0f / 3100.0f);
-    SET_VECTOR(m.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
-    mCProjMat = m * mProjMat;
+    t4Matrix projection;
+    SET_VECTOR(projection.Rows[0], 2.0f / (mDXR - mDXL), 0.0f, 0.0f, -(mDXR + mDXL) / (mDXR - mDXL));
+    SET_VECTOR(projection.Rows[1], 0.0f, 2.0f / (mDYU - mDYD), 0.0f, -(mDYU + mDYD) / (mDYU - mDYD));
+    SET_VECTOR(projection.Rows[2], 0.0f, 0.0f, 2.0f / 3100.0f, -2900.0f / 3100.0f);
+    SET_VECTOR(projection.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
+    mCProjMat = projection * mProjMat;
 
-    SET_VECTOR(m.Rows[0], 1.0f / (mDXR - mDXL), 0.0f, 0.0f, -mDXL / (mDXR - mDXL));
-    SET_VECTOR(m.Rows[1], 0.0f, -1.0f / (mDYU - mDYD), 0.0f, mDYD / (mDYU - mDYD) + 1.0f);
-    SET_VECTOR(m.Rows[2], 0.0f, 0.0f, 0.0f, 1.0f);
-    SET_VECTOR(m.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
-    mUVProjMat = m * mProjMat;
+    SET_VECTOR(projection.Rows[0], 1.0f / (mDXR - mDXL), 0.0f, 0.0f, -mDXL / (mDXR - mDXL));
+    SET_VECTOR(projection.Rows[1], 0.0f, -1.0f / (mDYU - mDYD), 0.0f, mDYD / (mDYU - mDYD) + 1.0f);
+    SET_VECTOR(projection.Rows[2], 0.0f, 0.0f, 0.0f, 1.0f);
+    SET_VECTOR(projection.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
+    mUVProjMat = projection * mProjMat;
 
-    SET_VECTOR(m.Rows[0], 2.0f / (mDXR - mDXL), 0.0f, 0.0f, -(mDXR + mDXL) / (mDXR - mDXL));
-    SET_VECTOR(m.Rows[1], 0.0f, -2.0f / (mDYU - mDYD), 0.0f, (mDYU + mDYD) / (mDYU - mDYD));
-    SET_VECTOR(m.Rows[2], 0.0f, 0.0f, 0.0f, 1.0f);
-    SET_VECTOR(m.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
-    mTUVProjMat = m * mProjMat;
+    SET_VECTOR(projection.Rows[0], 2.0f / (mDXR - mDXL), 0.0f, 0.0f, -(mDXR + mDXL) / (mDXR - mDXL));
+    SET_VECTOR(projection.Rows[1], 0.0f, -2.0f / (mDYU - mDYD), 0.0f, (mDYU + mDYD) / (mDYU - mDYD));
+    SET_VECTOR(projection.Rows[2], 0.0f, 0.0f, 0.0f, 1.0f);
+    SET_VECTOR(projection.Rows[3], 0.0f, 0.0f, 0.0f, 1.0f);
+    mTUVProjMat = projection * mProjMat;
 
     SET_VECTOR(mTUVScale, mShadowTexWidth * 0.5f, mShadowTexHeight * 0.5f, 0.0f, 0.0f);
     SET_VECTOR(mTUVTrans, 2048.0f, 2048.0f, 0.0f, 0.0f);

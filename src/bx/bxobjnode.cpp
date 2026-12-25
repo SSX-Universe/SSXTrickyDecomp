@@ -303,12 +303,12 @@ INCLUDE_ASM("bx/bxobjnode", first__10cBucketMani);
 // The first node of a bucket, or 0 if it's empty.
 cBxObjNode* cBucketMan::first(int bucket)
 {
-    cBxObjNode* n = Buckets[bucket].Head.Next;
+    cBxObjNode* node = Buckets[bucket].Head.Next;
 
-    if (n == &Buckets[bucket].Tail) {
+    if (node == &Buckets[bucket].Tail) {
         return 0;
     }
-    return n;
+    return node;
 }
 #endif
 
@@ -316,8 +316,8 @@ INCLUDE_ASM("bx/bxobjnode", last__10cBucketMani);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::last(int bucket)
 {
-    cBxObjNode* n = Buckets[bucket].Tail.Prev;
-    return n == &Buckets[bucket].Head ? 0 : n;
+    cBxObjNode* node = Buckets[bucket].Tail.Prev;
+    return node == &Buckets[bucket].Head ? 0 : node;
 }
 #endif
 
@@ -325,8 +325,8 @@ INCLUDE_ASM("bx/bxobjnode", next__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::next(cBxObjNode* node, const int bucket)
 {
-    cBxObjNode* n = node->Next;
-    return n == &Buckets[bucket].Tail ? 0 : n;
+    cBxObjNode* following = node->Next;
+    return following == &Buckets[bucket].Tail ? 0 : following;
 }
 #endif
 
@@ -334,8 +334,8 @@ INCLUDE_ASM("bx/bxobjnode", prev__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::prev(cBxObjNode* node, const int bucket)
 {
-    cBxObjNode* n = node->Prev;
-    return n == &Buckets[bucket].Head ? 0 : n;
+    cBxObjNode* preceding = node->Prev;
+    return preceding == &Buckets[bucket].Head ? 0 : preceding;
 }
 #endif
 
@@ -343,11 +343,11 @@ INCLUDE_ASM("bx/bxobjnode", addfirst__10cBucketMani);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::addfirst(int bucket)
 {
-    cBxObjNode* n = Buckets[bucket].AddHead.Next;
-    if (n == &Buckets[bucket].AddTail) {
+    cBxObjNode* node = Buckets[bucket].AddHead.Next;
+    if (node == &Buckets[bucket].AddTail) {
         return 0;
     }
-    return n;
+    return node;
 }
 #endif
 
@@ -355,8 +355,8 @@ INCLUDE_ASM("bx/bxobjnode", addnext__10cBucketManP10cBxObjNodei);
 #ifdef SKIP_ASM
 cBxObjNode* cBucketMan::addnext(cBxObjNode* node, const int bucket)
 {
-    cBxObjNode* n = node->Next;
-    return n == &Buckets[bucket].AddTail ? 0 : n;
+    cBxObjNode* following = node->Next;
+    return following == &Buckets[bucket].AddTail ? 0 : following;
 }
 #endif
 

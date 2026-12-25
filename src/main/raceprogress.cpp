@@ -36,9 +36,9 @@ struct tRivalChoice {
 // Descriptive name: Which riders can still be chosen as rivals.
 extern tRivalChoice gRivalChoices[RIDER_COUNT];
 
-// Descriptive name: the points of each tMedal.
 // Descriptive name: how many courses the circuit has, for the races and for the showoffs alike.
 enum { kNumCircuitCourses = 8 };
+// Descriptive name: the points of each tMedal.
 
 const int kMedalPoints[4] = { 15, 10, 5, 0 };
 
@@ -113,6 +113,7 @@ INCLUDE_ASM("main/raceprogress", getShowoffMedal__Fii);
 #ifdef SKIP_ASM
 int getShowoffMedal(int score, int course)
 {
+    // Pipedream isn't one of the circuit's courses, so that kShowoffCourseOrder has no limits for it.
     if (course == kVenuePipedream) {
         if (score >= 800000) {
             return kMedalGold;
@@ -261,6 +262,7 @@ void cWorldCircuit::endRace()
         (Roster->Mode == kGameModeCircuitRace && Heat != kHeat_Final)) {
         givePrizes(0, 0, kMedalNone);
     } else {
+        // The medal of this race and the one the player had. A better one gives the points between the two.
         int oldMedal;
         int medal = kMedalNone;
         if (Roster->Mode == kGameModeCircuitShowoff) {
@@ -366,7 +368,7 @@ void keepRelations(cWorldCircuit* circuit, int count, tRosterEntry* entries)
             player = i;
         }
     }
-    gGameData.findSlot(entries[player].SlotId);
+    gGameData.findSlot(entries[player].SlotId); // the original doesn't use the result
     for (i = 0; i < count; i++) {
         if (i != player) {
             circuit->RivalAnger[entries[i].Rider] = cAppMan::TheAppMan->Game->AI->Boarders[i]->Slots[player].Anger;
@@ -435,7 +437,7 @@ void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
         ADD_PRIZE(Slot->Id, PRIZE_KIND_MEDAL, medal);
     }
     // Each of the trick book's first five pages opens an outfit, and the whole book a board. First these prizes are listed.
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < kNumPlayerSlots; i++) {
         if (gGameData.isSlotUsed(i)) {
             int completePages = 0;
             tRiderProgress* progress = gGameData.getProgress(gGameData.getSlotId(i));
@@ -458,7 +460,7 @@ void cWorldCircuit::addPrizes(int oldPoints, int newPoints, int medal)
         }
     }
     // Then what they stand for is opened.
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < kNumPlayerSlots; i++) {
         if (gGameData.isSlotUsed(i)) {
             int completePages = 0;
             tRiderProgress* progress = gGameData.getProgress(gGameData.getSlotId(i));
@@ -616,7 +618,7 @@ INCLUDE_ASM("main/raceprogress", checkQualified__13cWorldCircuit);
 #ifdef SKIP_ASM
 bool cWorldCircuit::checkQualified()
 {
-    bool result = Heat != kHeat_Final;
+    bool qualified = Heat != kHeat_Final;
     for (int i = 0; i < Roster->Count; i++) {
         int rider = Roster->Entries[Results->Order[i]].Rider;
         if (rider == Slot->Info->Rider) {
@@ -628,7 +630,7 @@ bool cWorldCircuit::checkQualified()
             } else if (i == 2) {
                 StartBoost = kBoostLevelMedium / 2.0f;
             } else {
-                result = false;
+                qualified = false;
             }
         }
         if (i >= 3) {
@@ -638,7 +640,7 @@ bool cWorldCircuit::checkQualified()
     if (Heat == kHeat_Final && !gRivalChoices[Slot->Info->Rider].InRace) {
         saveRelations();
     }
-    return result;
+    return qualified;
 }
 #endif
 
@@ -646,9 +648,9 @@ INCLUDE_ASM("main/raceprogress", addRivalPoints__13cWorldCircuiti);
 #ifdef SKIP_ASM
 void cWorldCircuit::addRivalPoints(int amount)
 {
-    tRiderProgress* extra = Slot->Progress;
+    tRiderProgress* progress = Slot->Progress;
     for (int i = 0; i < RIDER_COUNT; i++) {
-        extra->Rivals[i].PointsWon += amount;
+        progress->Rivals[i].PointsWon += amount;
     }
 }
 #endif
@@ -676,7 +678,7 @@ void cWorldCircuit::setupRace()
 {
     int index;
     findRaceOrder(Roster->Course, &index);
-    Roster->Count = 6;
+    Roster->Count = kMaxRiders;
     Roster->HeatAndCourse = Heat + (index << 16);
     // Before the first heat: the riders that a heat's opening asks for can't be picked at random, there or in an earlier heat.
     if (Heat == kHeat_QuarterFinal) {
@@ -695,7 +697,7 @@ void cWorldCircuit::setupRace()
                 if (gRiderRecords[i].Rider == Slot->Info->Rider) {
                     gRivalChoices[i].InHeats[j] = RIVAL_NO;
                 } else {
-                    for (int k = 0; k < 5; k++) {
+                    for (int k = 0; k < kNumRaceRivals; k++) {
                         if (gRiderRecords[i].Rider == heatRivals[j].Riders[k]) {
                             gRivalChoices[i].InHeats[j] = RIVAL_NO;
                             for (int l = 0; l < j; l++) {
@@ -708,11 +710,12 @@ void cWorldCircuit::setupRace()
             }
         }
     }
+    // The rivals that this heat's opening asks for.
     gRaceOpening.reset();
     gRaceOpening.chooseForRace(Slot->Info->Rider, Roster->Course, Roster->Mode, Heat);
     tRaceRivals* rivals = gRaceOpening.getRivals();
-    tRiderId riders[6];
-    for (int i = 0; i < 6; i++) {
+    tRiderId riders[kMaxRiders];
+    for (int i = 0; i < kMaxRiders; i++) {
         riders[i] = RIDER_COUNT;
     }
     // The player starts between the first two rivals, and never third or fourth on Alaska.
@@ -731,11 +734,12 @@ void cWorldCircuit::setupRace()
         gRivalChoices[rivals->Riders[1]].InRace = RIVAL_NO;
         gRivalChoices[rivals->Riders[1]].InHeats[Heat] = RIVAL_NO;
     }
-    for (int i = 0; i < 5; i++) {
+    // The other rivals take the first places that are free.
+    for (int i = 0; i < kNumRaceRivals; i++) {
         if (i != 0 && i != 1) {
             tRiderId rival = rivals->Riders[i];
             if (rival != RIDER_COUNT) {
-                for (int j = 0; j < 6; j++) {
+                for (int j = 0; j < kMaxRiders; j++) {
                     if (riders[j] == RIDER_COUNT) {
                         riders[j] = rival;
                         gRivalChoices[rival].InRace = RIVAL_NO;
@@ -756,7 +760,7 @@ void cWorldCircuit::setupRace()
         }
     }
     int used = 0;
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < kMaxRiders; i++) {
         if (riders[i] != RIDER_COUNT) {
             used |= 1 << riders[i];
         } else {
@@ -768,6 +772,7 @@ void cWorldCircuit::setupRace()
                     rider = static_cast<tRiderId>(j);
                 }
             }
+            // With nobody left to draw from: the first rider who isn't in this race yet.
             if (rider == RIDER_COUNT) {
                 for (int j = 0; j < RIDER_COUNT; j++) {
                     if ((used >> j) & 1) {
@@ -782,7 +787,7 @@ void cWorldCircuit::setupRace()
             used |= 1 << rider;
         }
     }
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < kMaxRiders; i++) {
         setupEntry(i, riders[i]);
     }
     setupRelations(Roster->Count, Roster->Entries, Slot);

@@ -39,7 +39,7 @@ public:
     void Pause();
     void Resume();
     void SetStream(cStreamInstance* stream, const char* name, int offset);
-    void SetMIDI(char* data, int bank);
+    void SetMIDI(char* midiData, int bank);
     void PitchUpdate(int Pitch);
     void Fade(float Duration, int Level, bool ResetMonitor);
     // Descriptive name: Sets the pitch bend of the sound.
@@ -104,7 +104,6 @@ public:
     /* 0x60 */ float* mVolControl;
     /* 0x64 */ int mBaseVol;
     /* 0x68 */ const t4vect* mPosition;
-    /* 0x6C */ char Unknown6C[0x4];
     /* 0x70 */ t4vect mConstPos;
     /* 0x80 */ void* mPtr; // the user pointer the play options gave (OPTS_Ptr)
     /* 0x84 */ int mViewport;

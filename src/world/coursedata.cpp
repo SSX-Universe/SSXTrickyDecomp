@@ -58,7 +58,7 @@ struct tSpecularMap {
 };
 
 #ifdef SKIP_ASM
-// Descriptive name: two reflection textures for each course.
+// Descriptive name: two reflection textures for each course, a specular map and an environment map.
 extern tSpecularMap kSpecularMaps[24];
 
 // The head of a packed collision mesh; its faces, vertices and normals follow (descriptive name).
@@ -166,7 +166,7 @@ void loadCourse(cCourseData* obj, int course)
     }
 
     int numSlots = 40; // patches in the forward difference cache
-    if (course == -1) {
+    if (course == COURSE_FRONT_END) {
         numSlots = 1;
     } else {
         switch (gGameData.Roster.Course) {
@@ -188,8 +188,9 @@ void loadCourse(cCourseData* obj, int course)
 
     markLoadStep("InitMap1");
     cPS2GraphicsMan* graphicsMan = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
+    // The course's two reflection textures: a specular map and an environment map. The effects' own stand in for a missing one.
     int map;
-    switch (course == -1 ? kVenueFe : gGameData.Roster.Course) {
+    switch (course == COURSE_FRONT_END ? kVenueFe : gGameData.Roster.Course) {
     case kVenueGaribaldi:
         map = 0;
         break;
@@ -249,8 +250,9 @@ void loadCourse(cCourseData* obj, int course)
     graphicsMan->EnvMapTexture2 = environment;
     graphicsMan->EnvMapTexture = specular;
 
+    // The names of the course's files.
     const char* name = "ssxfe";
-    if (course != -1) {
+    if (course != COURSE_FRONT_END) {
         name = getModelEntryName(&cAppMan::TheAppMan->ModelNames, course);
     }
     markLoadStep("InitMap2");
@@ -277,6 +279,7 @@ void loadCourse(cCourseData* obj, int course)
     sprintf(lightmapFile, "|data/models/%s%s", lightmapName, ".ssh");
 
     markLoadStep("InitMap4");
+    // Load the files and turn the offsets in them into pointers.
     obj->FwdDiffCache.Init(numSlots);
     markLoadStep("InitMap5");
     tPS2TGroupData* groups = static_cast<tPS2TGroupData*>(FILE_loadpack(groupFile, 0));
@@ -294,14 +297,14 @@ void loadCourse(cCourseData* obj, int course)
     loadLightmaps(&obj->Resolver.RefMan, lightmapFile);
     markLoadStep("InitMap11");
     gCourseResolver.init();
-    if (course != -1) {
+    if (course != COURSE_FRONT_END) {
         gCourseResolver.loadCourse(gGameData.Roster.Course);
     }
     markLoadStep("InitMap12");
     cLightMan::TheLightMan->Init(file->NumLights);
     cLightMan::TheLightMan->CreateLights(file->Lights, file->NumLights, 0);
 
-    if (course != -1) {
+    if (course != COURSE_FRONT_END) {
         gPaths.loadPaths(pathFile);
         obj->WorldSound = new ("cWorldSound", 0) cWorldSound(false);
         obj->WorldSound->InitWorldAudioFile(audioFile);
@@ -309,7 +312,7 @@ void loadCourse(cCourseData* obj, int course)
         // Every instance of the front end's scene is drawn with its group, which is active.
         for (int i = 0; i < gCourseData.Resolver.RefMan.Table->NumTGroups; i++) {
             tPS2TGroup* group;
-            if (i == 0xFFFF) {
+            if (i == GROUP_NONE) {
                 group = 0;
             } else {
                 group = gCourseData.Resolver.RefMan.Table->TGroups[i].Group;
@@ -407,12 +410,14 @@ void loadCourseScripts(cCourseData* obj, const char* name)
         return;
     }
     obj->Scripts = static_cast<tCourseScripts*>(FILE_loadpack(name, 0));
+    // Not a file of this course and this version of the format.
     if (obj->Scripts->Version != 0x1500 || obj->Scripts->NumInstances != obj->Resolver.RefMan.Header->NumInstances) {
         delete[] reinterpret_cast<char*>(obj->Scripts);
         obj->Scripts = 0;
         return;
     }
 
+    // Turn the offsets in the file into pointers.
     obj->Scripts->NamedScriptsOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->NamedScriptsOffset;
     obj->Scripts->IndicesOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->IndicesOffset;
     obj->Scripts->SphereTreeListsOffset = reinterpret_cast<int>(obj->Scripts) + obj->Scripts->SphereTreeListsOffset;
@@ -432,6 +437,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
         script->CommandsOffset = commands + script->CommandsOffset;
     }
 
+    // Give each instance its scripts and flags, and each rail its surface and flags.
     int* index = obj->Scripts->InstanceIndices;
     for (i = 0; i < numInstances; i++) {
         inst = obj->Resolver.RefMan.getInstance(i);
@@ -441,6 +447,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
         if ((inst->m_iFlags >> INST_START_SHIFT) & INST_SPLIT_CHAIN) {
             inst->m_Model->Flags |= MODEL_SPLIT_CHAIN;
         }
+        // The original has this twice.
         if ((inst->m_iFlags >> INST_START_SHIFT) & INST_SPLIT_CHAIN) {
             inst->m_Model->Flags |= MODEL_SPLIT_CHAIN;
         }
@@ -454,6 +461,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
         rail->m_iFlags = (script.Flags & RAIL_START_FLAGS) | (script.Flags >> RAIL_START_SHIFT);
     }
 
+    // Load the sphere trees: one array for all of them, and for each list the part of it that is its own.
     int numLists = obj->Scripts->NumSphereTreeLists;
     if (numLists > 0) {
         obj->SphereTrees = new ("SphereTrees", 0) tSphereTreeList[numLists];
@@ -480,6 +488,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
         }
     }
 
+    // The collision meshes in the same way. A mesh points into the file.
     int numModels = obj->Scripts->NumPolyModelLists;
     if (numModels > 0) {
         obj->PolyModelMeshes = new ("Poly Models", 0) tPolyModelMeshList[numModels];
@@ -553,12 +562,12 @@ void freeCourseScripts(cCourseData* obj)
 
 INCLUDE_ASM("world/coursedata", getWScriptHeaderId__FP11cCourseDataP15tInstanceRecordi);
 #ifdef SKIP_ASM
-int getWScriptHeaderId(cCourseData* table, tInstanceRecord* inst, int index)
+int getWScriptHeaderId(cCourseData* course, tInstanceRecord* inst, int index)
 {
     if (!inst->Scripts) {
         return -1;
     }
-    tCourseScripts* scripts = table->Scripts;
+    tCourseScripts* scripts = course->Scripts;
     int row = inst->Scripts->Index;
     if (!scripts || row < 0) {
         return -1;
@@ -569,9 +578,9 @@ int getWScriptHeaderId(cCourseData* table, tInstanceRecord* inst, int index)
 
 INCLUDE_ASM("world/coursedata", getWScriptScript__FP11cCourseDatai);
 #ifdef SKIP_ASM
-tScriptData* getWScriptScript(cCourseData* table, int script)
+tScriptData* getWScriptScript(cCourseData* course, int script)
 {
-    tCourseScripts* scripts = table->Scripts;
+    tCourseScripts* scripts = course->Scripts;
     return &scripts->Scripts[script];
 }
 #endif
@@ -674,7 +683,8 @@ inline int clampCell(int value, int low, int high)
     return value < low ? low : high < value ? high : value;
 }
 
-void listGroupsNear(cCourseData* obj, const cRenderView* view, int count)
+// Lists the groups that are at most distance groups away from the view's, along both axes.
+void listGroupsNear(cCourseData* obj, const cRenderView* view, int distance)
 {
     int minX = 0x7FFFFFFF;
     int minY = 0x7FFFFFFF;
@@ -686,13 +696,13 @@ void listGroupsNear(cCourseData* obj, const cRenderView* view, int count)
     float viewY = view->Position.Vector.Y;
     int x = EA::Math::floatToInt((viewX - table->BBoxMin[0] + table->TGroupSize) / table->TGroupSize) - 1;
     int y = EA::Math::floatToInt((viewY - table->BBoxMin[1] + table->TGroupSize) / table->TGroupSize) - 1;
-    int lowX = x - count;
+    int lowX = x - distance;
     if (lowX >= minX) {
         lowX = minX;
     }
-    minY = minY <? y - count;
-    maxX = maxX >? x + count;
-    maxY = maxY >? y + count;
+    minY = minY <? y - distance;
+    maxX = maxX >? x + distance;
+    maxY = maxY >? y + distance;
     minX = lowX >? 0;
     minY = minY >? 0;
     maxX = maxX <? table->TGroupWidth - 1;
@@ -715,8 +725,8 @@ void listGroupsNear(cCourseData* obj, const cRenderView* view, int count)
 
 INCLUDE_ASM("world/coursedata", clipGroups__FP11cCourseDataPC11cRenderViewf);
 #ifdef SKIP_ASM
-// Clips the listed groups, and the nodes of a group that is partly in view, against the view.
-void clipGroups(cCourseData* obj, const cRenderView* view, float value)
+// Clips the listed groups, and the nodes of a group that is partly in view, against the view. farZ isn't used.
+void clipGroups(cCourseData* obj, const cRenderView* view, float farZ)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     tPS2TGroup* group;
@@ -787,6 +797,7 @@ void loadCourseTextures(cCourseRefMan* man, const char* name)
     for (int n = 0; n < patches; n++) {
         tPatchRecord* patch = man->getPatch(n);
         for (int m = 0; m < 4; m++) {
+            // The flags have three bits for each texture that say what it is.
             if (patch->m_sTextures[m] >= 0 && ((patch->m_iFlags >> (m * 3)) & 7) == PATCH_TEXTURE_BASE) {
                 patch->m_sTextures[m] = textures[patch->m_sTextures[m]];
             }
@@ -856,7 +867,7 @@ int loadShapeTextures(cCourseRefMan* man, const char* name, int** textures)
         SHAPE_name(file, i, shapeName);
         SHAPE* shape = static_cast<SHAPE*>(SHAPE_pointer(file, i));
         if (shape) {
-            ids[i] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "wrld", static_cast<eGMTexLockType>(0));
+            ids[i] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "wrld", GM_TEXTYPE_DYNAMIC);
         }
     }
     REAL__MEM_free(file);
@@ -914,7 +925,7 @@ INCLUDE_ASM("world/coursedata", getGroupPatch__FP13cCourseRefManiii);
 // 83.1%, see doc/problematic_functions.md
 tPatchRecord* getGroupPatch(cCourseRefMan* man, int group, int node, int patch)
 {
-    if (group == 0xFFFF) {
+    if (group == GROUP_NONE) {
         return 0;
     }
     tPS2TGroup* entry = man->Table->TGroups[group].Group;
@@ -947,11 +958,11 @@ tPS2INode* cCourseData::getINodeInGroup(const tPS2TGroup* group, float x, float 
 
 INCLUDE_ASM("world/coursedata", findNamedScript__FP11cCourseDataPCc);
 #ifdef SKIP_ASM
-int findNamedScript(cCourseData* table, const char* name)
+int findNamedScript(cCourseData* course, const char* name)
 {
-    if (table->Scripts) {
-        for (int i = 0; i < table->Scripts->NumNamedScripts; i++) {
-            if (stricmp_(name, table->Scripts->NamedScripts[i].Name) == 0) {
+    if (course->Scripts) {
+        for (int i = 0; i < course->Scripts->NumNamedScripts; i++) {
+            if (stricmp_(name, course->Scripts->NamedScripts[i].Name) == 0) {
                 return i;
             }
         }
@@ -962,10 +973,10 @@ int findNamedScript(cCourseData* table, const char* name)
 
 INCLUDE_ASM("world/coursedata", getNamedScript__FP11cCourseDatai);
 #ifdef SKIP_ASM
-tScriptData* getNamedScript(cCourseData* table, int script)
+tScriptData* getNamedScript(cCourseData* course, int script)
 {
-    if (table->Scripts && script >= 0) {
-        return &table->Scripts->NamedScripts[script].Script;
+    if (course->Scripts && script >= 0) {
+        return &course->Scripts->NamedScripts[script].Script;
     }
     return 0;
 }

@@ -43,10 +43,10 @@ void cNaturalAirControl::update(const tControlCmd& cmd)
             if (AirPredictor.getTotalAirTime() > 0.35f) {
                 playJumpAnim();
             }
-            cSpinControl& spin = *Handler;
-            spin.SpinSpeed = 0.0f;
-            spin.FlipSpeed = 0.0f;
-            spin.IsLateSpin = false;
+            cSpinControl& control = *Handler;
+            control.SpinSpeed = 0.0f;
+            control.FlipSpeed = 0.0f;
+            control.IsLateSpin = false;
             setControlState(CS_Spin);
         }
     } else if (isPressed) {
@@ -270,10 +270,10 @@ void cSpinControl::update(const tControlCmd& cmd)
         float angle = SpinAngle + OutOfSpinAngle;
         float spinLeft = minradian(angle);
         // The 120 degrees are written out: deg2rad doesn't match here.
-        float off = EA::Math::fAbs(minradian(angle - AirAdjTargetLR * (120.0f * (EA::Math::kPi / 180.0f))));
-        if (off < deg2rad(40.0f)) {
+        float difference = EA::Math::fAbs(minradian(angle - AirAdjTargetLR * (120.0f * (EA::Math::kPi / 180.0f))));
+        if (difference < deg2rad(40.0f)) {
             spinLeft = -spinLeft;
-        } else if (off > deg2rad(140.0f)) {
+        } else if (difference > deg2rad(140.0f)) {
             spinLeft = -minradian(spinLeft - EA::Math::kPi);
         } else if (MaxSpinSpeed > 0.0f) {
             if (spinLeft < 0.0f) {
@@ -302,7 +302,7 @@ void cSpinControl::update(const tControlCmd& cmd)
             FlipStepLimit = EA::Math::fAbs(flipLeft);
         }
         float flipStep = bracket(-FlipStepLimit, flipLeft, FlipStepLimit);
-        float rate = (Entry->Stats[kAbility_Spin] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f) * 150.53665f;
+        float rate = scaleAbility(Entry->Stats[kAbility_Spin], 0.6741781f, 0.5449139f) * 150.53665f;
         SpinSpeed = rate * spinStep * time;
         FlipSpeed = rate * flipStep * time;
     } else {
@@ -313,7 +313,7 @@ void cSpinControl::update(const tControlCmd& cmd)
     }
 
     // The speeds that the spin can have shrink with time; the ability makes them shrink less.
-    float damping = Entry->Stats[kAbility_Spin] * 0.002014339f * (1.0f / 255.0f) + 0.9930117f;
+    float damping = scaleAbility(Entry->Stats[kAbility_Spin], 0.002014339f, 0.9930117f);
     MinSpinSpeed *= damping;
     MaxSpinSpeed *= damping;
     MaxFlipSpeed *= damping;
@@ -358,8 +358,8 @@ void cSpinControl::update(const tControlCmd& cmd)
                     t4Vector ahead = AirPredictor.GuessLandVelocity;
                     t4Vector up = AirPredictor.GuessLandNormal;
                     t4Vector forward = RiderMatrix.getYAxis();
-                    t4Vector flat = !(forward - forward * up * up);
-                    if (flat * ahead < 0.0f && forward * Velocity < kph2cps(10.0f)) {
+                    t4Vector flatForward = !(forward - forward * up * up);
+                    if (flatForward * ahead < 0.0f && forward * Velocity < kph2cps(10.0f)) {
                         float spinSine;
                         float spinCosine;
                         float flipSine;
@@ -408,22 +408,22 @@ void cSpinControl::update(const tControlCmd& cmd)
         float adjustSpin = cmd.SpinCmd.getAirTurn();
         float adjustFlip = cmd.SpinCmd.getAirTilt();
         if (IsAirAdjusting) {
-            float step = (Entry->Stats[kAbility_AirAdjust] * 0.6545031f * (1.0f / 255.0f) + 0.54741764f) *
+            float step = scaleAbility(Entry->Stats[kAbility_AirAdjust], 0.6545031f, 0.54741764f) *
                          1.3750083f * time;
             if (adjustSpin != 0.0f) {
                 float previous = AirAdjTargetLR;
-                float value = rateslide(previous, adjustSpin, step);
-                AirAdjTargetLR = value;
-                SpinAngle += (value - previous) * deg2rad(120.0f);
+                float adjusted = rateslide(previous, adjustSpin, step);
+                AirAdjTargetLR = adjusted;
+                SpinAngle += (adjusted - previous) * deg2rad(120.0f);
             }
             if (adjustFlip != 0.0f) {
                 if (IsAirAdjFlipped) {
                     adjustFlip = -adjustFlip;
                 }
                 float previous = AirAdjTargetFB;
-                float value = rateslide(previous, -adjustFlip, step);
-                AirAdjTargetFB = value;
-                FlipAngle += (value - previous) * deg2rad(120.0f);
+                float adjusted = rateslide(previous, -adjustFlip, step);
+                AirAdjTargetFB = adjusted;
+                FlipAngle += (adjusted - previous) * deg2rad(120.0f);
             }
             playLandBobble();
         } else if (adjustSpin != 0.0f || adjustFlip != 0.0f) {
@@ -470,17 +470,17 @@ int cSpinControl::startGrabSpin(const tControlCmd& cmd)
         flip = -cmd.SpinCmd.getLateFlip();
     }
     if (spin != 0.0f || flip != 0.0f) {
-        float slope = EA::Math::fATan2(EA::Math::fAbs(flip), EA::Math::fAbs(spin));
+        float axisAngle = EA::Math::fATan2(EA::Math::fAbs(flip), EA::Math::fAbs(spin));
         // Within about ten degrees of one of the axes only that one counts.
-        if (slope > 1.3962256f) {
+        if (axisAngle > 1.3962256f) {
             spin = 0.0f;
-        } else if (slope < 0.17457072f) {
+        } else if (axisAngle < 0.17457072f) {
             flip = 0.0f;
         }
         if (IsRidingFakie) {
             flip = -flip;
         }
-        float rate = Entry->Stats[kAbility_Spin] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
+        float rate = scaleAbility(Entry->Stats[kAbility_Spin], 0.6741781f, 0.5449139f);
         float spinRate = rate * spin * 5.2530804f;
         float flipRate = rate * flip * 5.2530804f;
         if (IsRidingFakie) {
@@ -527,7 +527,7 @@ INCLUDE_ASM("ai/control/spincontrol", playOutOfSpinAnim__12cSpinControl);
 void cSpinControl::playOutOfSpinAnim()
 {
     cBoarderAnim* animation = &RiderAnim;
-    animation->FrameRateFactor = Entry->Stats[kAbility_Spin] * 0.6741781f * (1.0f / 255.0f) + 0.5449139f;
+    animation->FrameRateFactor = scaleAbility(Entry->Stats[kAbility_Spin], 0.6741781f, 0.5449139f);
     switch (animation->getCurrentAnimID(kSEQR_Body)) {
     case kAID_A_INTOFLIPFWD: RiderAnim.play(kAID_A_OUTOFFLIPFWD, 0, PLAY_FROM_START); break;
     case kAID_A_INTOFLIPBWD: RiderAnim.play(kAID_A_OUTOFFLIPBWD, 0, PLAY_FROM_START); break;

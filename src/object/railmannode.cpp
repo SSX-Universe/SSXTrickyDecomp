@@ -123,10 +123,10 @@ void cRollerNode::Collision(const tCollideInfo* info, const tIntersectInfo* inte
 
 INCLUDE_ASM("object/railmannode", __11cRollerNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cRollerNode::cRollerNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cRollerNode::cRollerNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cRollerNodeState*>(this)), sizeof(cRollerNodeState));
-    cRigidBody::readFromReplayFrame(data);
+    frame->read(reinterpret_cast<char*>(static_cast<cRollerNodeState*>(this)), sizeof(cRollerNodeState));
+    cRigidBody::readFromReplayFrame(frame);
     SphTree = *gCourseData.getSphereTreeInfo(Instance)->Trees;
     SphTree.TransformAbs(getBodyPose().toMatrix());
     BoxMin = SphTree.transCenter
@@ -340,18 +340,18 @@ void cRollerNode::collideRoller(cRollerNode* other)
     t4Vector point;
     if (SphTree.IsTreeCollision(other->SphTree, away, point)) {
         t4Vector normal = !away;
-        t4Vector v = pointVelocity(point);
-        t4Vector otherV = other->pointVelocity(point);
-        float vn = (v - otherV) * normal;
-        if (vn < 0.0f) {
-            t4Vector r = point - Pose.P;
-            t4Vector otherR = point - other->Pose.P;
+        t4Vector velocity = pointVelocity(point);
+        t4Vector otherVelocity = other->pointVelocity(point);
+        float normalSpeed = (velocity - otherVelocity) * normal;
+        if (normalSpeed < 0.0f) {
+            t4Vector arm = point - Pose.P;
+            t4Vector otherArm = point - other->Pose.P;
             float elastic = (ContactElastic + other->ContactElastic) * 0.5f;
-            float turn = normal * ((getInvMOI() * (r % normal)) % r);
-            float otherTurn = normal * ((other->getInvMOI() * (otherR % normal)) % otherR);
-            t4Vector force = -(elastic + 1.0f) * vn / (getInvM() + other->getInvM() + turn + otherTurn) * normal;
-            applyImpulse(r, force);
-            other->applyImpulse(otherR, -1.0f * force);
+            float turn = normal * ((getInvMOI() * (arm % normal)) % arm);
+            float otherTurn = normal * ((other->getInvMOI() * (otherArm % normal)) % otherArm);
+            t4Vector force = -(elastic + 1.0f) * normalSpeed / (getInvM() + other->getInvM() + turn + otherTurn) * normal;
+            applyImpulse(arm, force);
+            other->applyImpulse(otherArm, -1.0f * force);
             other->startRolling(0);
         }
     }
@@ -385,14 +385,14 @@ void cRollerNode::render()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__11cRollerNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRollerNode::writeToReplayFrame(cBxReplayFrame* data)
+void cRollerNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cRollerNodeState* state = this;
     state->StateSize = sizeof(cRollerNodeState);
     state->StateMarker = kStateMarker_RollerNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cRollerNodeState));
-    cRigidBody::writeToReplayFrame(data);
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cRollerNodeState));
+    cRigidBody::writeToReplayFrame(frame);
 }
 #endif
 
@@ -407,9 +407,9 @@ cDebounceNode::cDebounceNode(const int bucket, tInstanceRecord* inst, const tMak
 
 INCLUDE_ASM("object/railmannode", __13cDebounceNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cDebounceNode::cDebounceNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cDebounceNode::cDebounceNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(&Life), 4);
+    frame->read(reinterpret_cast<char*>(&Life), 4);
 }
 #endif
 
@@ -449,10 +449,10 @@ void cDebounceNode::expire(const bool runscript)
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cDebounceNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cDebounceNode::writeToReplayFrame(cBxReplayFrame* data)
+void cDebounceNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
-    data->write(reinterpret_cast<const char*>(&Life), 4);
+    cControllerNode::writeToReplayFrame(frame);
+    frame->write(reinterpret_cast<const char*>(&Life), 4);
 }
 #endif
 
@@ -468,9 +468,9 @@ cTimerNode::cTimerNode(const int bucket, tInstanceRecord* inst, tMakeTimerData* 
 
 INCLUDE_ASM("object/railmannode", __10cTimerNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cTimerNode::cTimerNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cTimerNode::cTimerNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cTimerNodeState*>(this)), sizeof(cTimerNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cTimerNodeState*>(this)), sizeof(cTimerNodeState));
 }
 #endif
 
@@ -532,13 +532,13 @@ void cTimerNode::signal(int signal, float arg)
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__10cTimerNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cTimerNode::writeToReplayFrame(cBxReplayFrame* data)
+void cTimerNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cTimerNodeState* state = this;
     state->StateSize = sizeof(cTimerNodeState);
     state->StateMarker = kStateMarker_TimerNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cTimerNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cTimerNodeState));
 }
 #endif
 
@@ -565,9 +565,9 @@ cRailNode::cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* dat
 
 INCLUDE_ASM("object/railmannode", __9cRailNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cRailNode::cRailNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cRailNode::cRailNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cRailNodeState*>(this)), sizeof(cRailNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cRailNodeState*>(this)), sizeof(cRailNodeState));
     if (StateEnable) {
         enableRail();
     } else {
@@ -661,13 +661,13 @@ void cRailNode::disableRail()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__9cRailNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRailNode::writeToReplayFrame(cBxReplayFrame* data)
+void cRailNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cRailNodeState* state = this;
     state->StateSize = sizeof(cRailNodeState);
     state->StateMarker = kStateMarker_RailNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cRailNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cRailNodeState));
 }
 #endif
 
@@ -690,9 +690,9 @@ cBoostNode::cBoostNode(const int bucket, const int type, tInstanceRecord* inst, 
 
 INCLUDE_ASM("object/railmannode", __10cBoostNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cBoostNode::cBoostNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cBoostNode::cBoostNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cBoostNodeState*>(this)), sizeof(cBoostNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cBoostNodeState*>(this)), sizeof(cBoostNodeState));
     OverlapBox.setOwner(this);
     OverlapBox.setBounds(&Instance->m_fvMin, &Instance->m_fvMax);
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&OverlapBox);
@@ -779,13 +779,13 @@ void cBoostNode::signal(int signal, float arg)
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__10cBoostNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cBoostNode::writeToReplayFrame(cBxReplayFrame* data)
+void cBoostNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cBoostNodeState* state = this;
     state->StateSize = sizeof(cBoostNodeState);
     state->StateMarker = kStateMarker_BoostNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cBoostNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cBoostNodeState));
 }
 #endif
 
@@ -809,9 +809,9 @@ cLapBoostNode::cLapBoostNode(const int bucket, tInstanceRecord* inst, tMakeLapBo
 
 INCLUDE_ASM("object/railmannode", __13cLapBoostNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cLapBoostNode::cLapBoostNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cLapBoostNode::cLapBoostNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cLapBoostNodeState*>(this)), sizeof(cLapBoostNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cLapBoostNodeState*>(this)), sizeof(cLapBoostNodeState));
     OverlapBox.setOwner(this);
     OverlapBox.setBounds(&Instance->m_fvMin, &Instance->m_fvMax);
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&OverlapBox);
@@ -932,13 +932,13 @@ void cLapBoostNode::expire(const bool runscript)
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cLapBoostNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cLapBoostNode::writeToReplayFrame(cBxReplayFrame* data)
+void cLapBoostNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cLapBoostNodeState* state = this;
     state->StateSize = sizeof(cLapBoostNodeState);
     state->StateMarker = kStateMarker_LapBoostNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cLapBoostNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cLapBoostNodeState));
 }
 #endif
 
@@ -960,9 +960,9 @@ cRandomBoostNode::cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMak
 
 INCLUDE_ASM("object/railmannode", __16cRandomBoostNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cRandomBoostNode::cRandomBoostNode(const int bucket, cBxReplayFrame* data) : cBoostNode(bucket, data)
+cRandomBoostNode::cRandomBoostNode(const int bucket, cBxReplayFrame* frame) : cBoostNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cRandomBoostNodeState*>(this)), sizeof(cRandomBoostNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cRandomBoostNodeState*>(this)), sizeof(cRandomBoostNodeState));
 }
 #endif
 
@@ -1023,13 +1023,13 @@ void cRandomBoostNode::boostEnd()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__16cRandomBoostNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRandomBoostNode::writeToReplayFrame(cBxReplayFrame* data)
+void cRandomBoostNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBoostNode::writeToReplayFrame(data);
+    cBoostNode::writeToReplayFrame(frame);
     cRandomBoostNodeState* state = this;
     state->StateSize = sizeof(cRandomBoostNodeState);
     state->StateMarker = kStateMarker_RandomBoostNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cRandomBoostNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cRandomBoostNodeState));
 }
 #endif
 
@@ -1053,10 +1053,10 @@ cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tM
 
 INCLUDE_ASM("object/railmannode", __17cTubeEndBoostNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, cBxReplayFrame* data) : cBoostNode(bucket, data)
+cTubeEndBoostNode::cTubeEndBoostNode(const int bucket, cBxReplayFrame* frame) : cBoostNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cTubeEndBoostNodeState*>(this)), sizeof(cTubeEndBoostNodeState));
-    data->read(reinterpret_cast<char*>(gTubeEnds), sizeof(gTubeEnds));
+    frame->read(reinterpret_cast<char*>(static_cast<cTubeEndBoostNodeState*>(this)), sizeof(cTubeEndBoostNodeState));
+    frame->read(reinterpret_cast<char*>(gTubeEnds), sizeof(gTubeEnds));
 }
 #endif
 
@@ -1104,14 +1104,14 @@ void cTubeEndBoostNode::boostEnd()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__17cTubeEndBoostNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cTubeEndBoostNode::writeToReplayFrame(cBxReplayFrame* data)
+void cTubeEndBoostNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBoostNode::writeToReplayFrame(data);
+    cBoostNode::writeToReplayFrame(frame);
     cTubeEndBoostNodeState* state = this;
     state->StateSize = sizeof(cTubeEndBoostNodeState);
     state->StateMarker = kStateMarker_TubeEndBoostNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cTubeEndBoostNodeState));
-    data->write(reinterpret_cast<char*>(gTubeEnds), sizeof(gTubeEnds));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cTubeEndBoostNodeState));
+    frame->write(reinterpret_cast<char*>(gTubeEnds), sizeof(gTubeEnds));
 }
 #endif
 
@@ -1134,9 +1134,9 @@ cZBoostNode::cZBoostNode(const int bucket, tInstanceRecord* inst, tMakeZBoostDat
 
 INCLUDE_ASM("object/railmannode", __11cZBoostNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cZBoostNode::cZBoostNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cZBoostNode::cZBoostNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cZBoostNodeState*>(this)), sizeof(cZBoostNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cZBoostNodeState*>(this)), sizeof(cZBoostNodeState));
     OverlapBox.setOwner(this);
     OverlapBox.setBounds(&Instance->m_fvMin, &Instance->m_fvMax);
     cAppMan::TheAppMan->Game->OverlapMan->addBox(&OverlapBox);
@@ -1207,13 +1207,13 @@ void cZBoostNode::update()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__11cZBoostNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cZBoostNode::writeToReplayFrame(cBxReplayFrame* data)
+void cZBoostNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cZBoostNodeState* state = this;
     state->StateSize = sizeof(cZBoostNodeState);
     state->StateMarker = kStateMarker_ZBoostNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cZBoostNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cZBoostNodeState));
 }
 #endif
 
@@ -1241,10 +1241,10 @@ cUVScrollNode::cUVScrollNode(const int bucket, const int type, tInstanceRecord* 
 
 INCLUDE_ASM("object/railmannode", __13cUVScrollNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cUVScrollNode::cUVScrollNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cUVScrollNode::cUVScrollNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cUVScrollNodeState*>(this)), sizeof(cUVScrollNodeState));
-    ScrollData = reinterpret_cast<tMakeUVScrollData*>(readReplayNodeData(data, data));
+    frame->read(reinterpret_cast<char*>(static_cast<cUVScrollNodeState*>(this)), sizeof(cUVScrollNodeState));
+    ScrollData = reinterpret_cast<tMakeUVScrollData*>(readReplayNodeData(frame, frame));
     readScrollData();
     findModelSlot();
 }
@@ -1415,7 +1415,7 @@ void cUVScrollNode::render()
 INCLUDE_ASM("object/railmannode", renderTexFlip__13cUVScrollNodeP27tTexFlipMaterialBlockRecordi);
 #ifdef SKIP_ASM
 // The same with a texture flip's materials, and only when the instance is in view.
-void cUVScrollNode::renderTexFlip(tTexFlipMaterialBlockRecord* materials, int flag)
+void cUVScrollNode::renderTexFlip(tTexFlipMaterialBlockRecord* materials, int unused)
 {
     const tModelRecord* model = Instance->m_Model;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -1478,14 +1478,14 @@ void cUVScrollNode::signal(int signal, float arg)
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cUVScrollNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cUVScrollNode::writeToReplayFrame(cBxReplayFrame* data)
+void cUVScrollNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cUVScrollNodeState* state = this;
     state->StateSize = sizeof(cUVScrollNodeState);
     state->StateMarker = kStateMarker_UVScrollNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cUVScrollNodeState));
-    writeReplayNodeData(data, reinterpret_cast<char*>(ScrollData), data);
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cUVScrollNodeState));
+    writeReplayNodeData(frame, reinterpret_cast<char*>(ScrollData), frame);
 }
 #endif
 
@@ -1613,9 +1613,9 @@ cTexFlipNode::cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlip
 
 INCLUDE_ASM("object/railmannode", __12cTexFlipNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cTexFlipNode::cTexFlipNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cTexFlipNode::cTexFlipNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cTexFlipNodeState*>(this)), sizeof(cTexFlipNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cTexFlipNodeState*>(this)), sizeof(cTexFlipNodeState));
     TexFlip.init(Instance, TexIndex);
 }
 #endif
@@ -1736,13 +1736,13 @@ void cTexFlipNode::signal(int signal, float arg)
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cTexFlipNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
+void cTexFlipNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cTexFlipNodeState* state = this;
     state->StateSize = sizeof(cTexFlipNodeState);
     state->StateMarker = kStateMarker_TexFlipNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cTexFlipNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cTexFlipNodeState));
 }
 #endif
 
@@ -1800,12 +1800,12 @@ cFenceNode::~cFenceNode()
 
 INCLUDE_ASM("object/railmannode", __10cFenceNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cFenceNode::cFenceNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cFenceNode::cFenceNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
     cFenceNodeState* state = this;
-    FenceData = reinterpret_cast<tMakeFenceData*>(readReplayNodeData(data, data));
+    FenceData = reinterpret_cast<tMakeFenceData*>(readReplayNodeData(frame, frame));
     setupFence();
-    data->read(reinterpret_cast<char*>(state), sizeof(cFenceNodeState));
+    frame->read(reinterpret_cast<char*>(state), sizeof(cFenceNodeState));
 }
 #endif
 
@@ -2034,14 +2034,14 @@ void cFenceNode::render()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__10cFenceNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cFenceNode::writeToReplayFrame(cBxReplayFrame* data)
+void cFenceNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
-    writeReplayNodeData(data, reinterpret_cast<char*>(FenceData), data);
+    cControllerNode::writeToReplayFrame(frame);
+    writeReplayNodeData(frame, reinterpret_cast<char*>(FenceData), frame);
     cFenceNodeState* state = this;
     state->StateSize = sizeof(cFenceNodeState);
     state->StateMarker = kStateMarker_FenceNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cFenceNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cFenceNodeState));
 }
 #endif
 
@@ -2056,11 +2056,11 @@ cFlagNode::cFlagNode(const int bucket, tInstanceRecord* inst, tMakeFlagData* dat
 
 INCLUDE_ASM("object/railmannode", __9cFlagNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cFlagNode::cFlagNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cFlagNode::cFlagNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    FlagData = reinterpret_cast<tMakeFlagData*>(readReplayNodeData(data, data));
+    FlagData = reinterpret_cast<tMakeFlagData*>(readReplayNodeData(frame, frame));
     setupFlag();
-    data->read(reinterpret_cast<char*>(static_cast<cFlagNodeState*>(this)), sizeof(cFlagNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cFlagNodeState*>(this)), sizeof(cFlagNodeState));
 }
 #endif
 
@@ -2198,14 +2198,14 @@ void cFlagNode::render()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__9cFlagNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cFlagNode::writeToReplayFrame(cBxReplayFrame* data)
+void cFlagNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
-    writeReplayNodeData(data, reinterpret_cast<char*>(FlagData), data);
+    cControllerNode::writeToReplayFrame(frame);
+    writeReplayNodeData(frame, reinterpret_cast<char*>(FlagData), frame);
     cFlagNodeState* state = this;
     state->StateSize = sizeof(cFlagNodeState);
     state->StateMarker = kStateMarker_FlagNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cFlagNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cFlagNodeState));
 }
 #endif
 
@@ -2226,9 +2226,9 @@ cCrackedNode::cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCracked
 
 INCLUDE_ASM("object/railmannode", __12cCrackedNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cCrackedNode::cCrackedNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cCrackedNode::cCrackedNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cCrackedNodeState*>(this)), sizeof(cCrackedNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cCrackedNodeState*>(this)), sizeof(cCrackedNodeState));
     TexFlip.init(Instance, -1);
 }
 #endif
@@ -2331,13 +2331,13 @@ void cCrackedNode::applyHit(const tCollideInfo* collide)
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cCrackedNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cCrackedNode::writeToReplayFrame(cBxReplayFrame* data)
+void cCrackedNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cCrackedNodeState* state = this;
     state->StateSize = sizeof(cCrackedNodeState);
     state->StateMarker = kStateMarker_CrackedNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cCrackedNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cCrackedNodeState));
 }
 #endif
 
@@ -2410,9 +2410,9 @@ cCrowdBoxNode::cCrowdBoxNode(const int bucket, tInstanceRecord* inst, tMakeCrowd
 
 INCLUDE_ASM("object/railmannode", __13cCrowdBoxNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cCrowdBoxNode::cCrowdBoxNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cCrowdBoxNode::cCrowdBoxNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cCrowdBoxNodeState*>(this)), sizeof(cCrowdBoxNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cCrowdBoxNodeState*>(this)), sizeof(cCrowdBoxNodeState));
     initMaterials();
 }
 #endif
@@ -2504,13 +2504,13 @@ void cCrowdBoxNode::render()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cCrowdBoxNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cCrowdBoxNode::writeToReplayFrame(cBxReplayFrame* data)
+void cCrowdBoxNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cCrowdBoxNodeState* state = this;
     state->StateSize = sizeof(cCrowdBoxNodeState);
     state->StateMarker = kStateMarker_CrowdBoxNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cCrowdBoxNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cCrowdBoxNodeState));
 }
 #endif
 
@@ -2540,9 +2540,9 @@ cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, tInstanceRecord* in
 
 INCLUDE_ASM("object/railmannode", __20cUVScrollTexFlipNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* data) : cUVScrollNode(bucket, data)
+cUVScrollTexFlipNode::cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* frame) : cUVScrollNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cUVScrollTexFlipNodeState*>(this)),
+    frame->read(reinterpret_cast<char*>(static_cast<cUVScrollTexFlipNodeState*>(this)),
                sizeof(cUVScrollTexFlipNodeState));
     TexFlip.init(Instance, TexIndex);
 }
@@ -2635,13 +2635,13 @@ void cUVScrollTexFlipNode::signal(int signal, float arg)
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__20cUVScrollTexFlipNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cUVScrollTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
+void cUVScrollTexFlipNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cUVScrollNode::writeToReplayFrame(data);
+    cUVScrollNode::writeToReplayFrame(frame);
     cUVScrollTexFlipNodeState* state = this;
     state->StateSize = sizeof(cUVScrollTexFlipNodeState);
     state->StateMarker = kStateMarker_UVScrollTexFlipNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cUVScrollTexFlipNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cUVScrollTexFlipNodeState));
 }
 #endif
 
@@ -2721,10 +2721,10 @@ cMeshAnimNode::cMeshAnimNode(const int bucket, tInstanceRecord* inst, tMakeMeshA
 
 INCLUDE_ASM("object/railmannode", __13cMeshAnimNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cMeshAnimNode::cMeshAnimNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cMeshAnimNode::cMeshAnimNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
     cMeshAnimNodeState* state = this;
-    data->read(reinterpret_cast<char*>(state), sizeof(cMeshAnimNodeState));
+    frame->read(reinterpret_cast<char*>(state), sizeof(cMeshAnimNodeState));
     MeshActive = 0;
     LightPlace = 0;
 }
@@ -2858,13 +2858,13 @@ void cMeshAnimNode::render()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cMeshAnimNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cMeshAnimNode::writeToReplayFrame(cBxReplayFrame* data)
+void cMeshAnimNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cMeshAnimNodeState* state = this;
     state->StateSize = sizeof(cMeshAnimNodeState);
     state->StateMarker = kStateMarker_MeshAnimNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cMeshAnimNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cMeshAnimNodeState));
 }
 #endif
 
@@ -2888,9 +2888,9 @@ cTrickTriggerNode::cTrickTriggerNode(const int bucket, tInstanceRecord* inst, tM
 
 INCLUDE_ASM("object/railmannode", __17cTrickTriggerNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cTrickTriggerNode::cTrickTriggerNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cTrickTriggerNode::cTrickTriggerNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cTrickTriggerNodeState*>(this)), sizeof(cTrickTriggerNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cTrickTriggerNodeState*>(this)), sizeof(cTrickTriggerNodeState));
     Rider = cAppMan::TheAppMan->Game->getRider(RiderIndex);
     OverlapBox.setOwner(this);
     OverlapBox.setBounds(&Instance->m_fvMin, &Instance->m_fvMax);
@@ -2945,13 +2945,13 @@ void cTrickTriggerNode::update()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__17cTrickTriggerNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cTrickTriggerNode::writeToReplayFrame(cBxReplayFrame* data)
+void cTrickTriggerNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cTrickTriggerNodeState* state = this;
     state->StateSize = sizeof(cTrickTriggerNodeState);
     state->StateMarker = kStateMarker_TrickTriggerNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cTrickTriggerNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cTrickTriggerNodeState));
 }
 #endif
 
@@ -2968,11 +2968,11 @@ cEmitterNode::cEmitterNode(const int bucket, tInstanceRecord* inst, tMakeParticl
 
 INCLUDE_ASM("object/railmannode", __12cEmitterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cEmitterNode::cEmitterNode(const int bucket, cBxReplayFrame* data) : cBxTypeObjNode(bucket, data)
+cEmitterNode::cEmitterNode(const int bucket, cBxReplayFrame* frame) : cBxTypeObjNode(bucket, frame)
 {
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
-    ParticleData = reinterpret_cast<tMakeParticleData*>(readReplayEmitterData(data, data));
-    Effect.readFromReplayFrame(data);
+    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, frame));
+    ParticleData = reinterpret_cast<tMakeParticleData*>(readReplayEmitterData(frame, frame));
+    Effect.readFromReplayFrame(frame);
     Effect.init(Instance->m_fmTransform, ParticleData);
 }
 #endif
@@ -3012,12 +3012,12 @@ void cEmitterNode::render()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cEmitterNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
+void cEmitterNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBxTypeObjNode::writeToReplayFrame(data);
-    writeReplayInstance(data, Instance, data);
-    writeReplayEmitterData(data, reinterpret_cast<char*>(ParticleData), data);
-    Effect.writeToReplayFrame(data);
+    cBxTypeObjNode::writeToReplayFrame(frame);
+    writeReplayInstance(frame, Instance, frame);
+    writeReplayEmitterData(frame, reinterpret_cast<char*>(ParticleData), frame);
+    Effect.writeToReplayFrame(frame);
 }
 #endif
 
@@ -3036,10 +3036,10 @@ cParticleNode::cParticleNode(const int bucket, tInstanceRecord* inst, tMakeParti
 
 INCLUDE_ASM("object/railmannode", __13cParticleNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cParticleNode::cParticleNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cParticleNode::cParticleNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    ParticleData = reinterpret_cast<tMakeParticleData*>(readReplayNodeData(data, data));
-    Effect.readFromReplayFrame(data);
+    ParticleData = reinterpret_cast<tMakeParticleData*>(readReplayNodeData(frame, frame));
+    Effect.readFromReplayFrame(frame);
     Effect.init(Instance->m_fmTransform, ParticleData);
 }
 #endif
@@ -3089,11 +3089,11 @@ void cParticleNode::render()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__13cParticleNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cParticleNode::writeToReplayFrame(cBxReplayFrame* data)
+void cParticleNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
-    writeReplayNodeData(data, reinterpret_cast<char*>(ParticleData), data);
-    Effect.writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
+    writeReplayNodeData(frame, reinterpret_cast<char*>(ParticleData), frame);
+    Effect.writeToReplayFrame(frame);
 }
 #endif
 
@@ -3201,13 +3201,13 @@ cCollideEmitterNode::cCollideEmitterNode(const int bucket, tInstanceRecord* inst
 
 INCLUDE_ASM("object/railmannode", __19cCollideEmitterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cCollideEmitterNode::cCollideEmitterNode(const int bucket, cBxReplayFrame* data) : cBxTypeObjNode(bucket, data)
+cCollideEmitterNode::cCollideEmitterNode(const int bucket, cBxReplayFrame* frame) : cBxTypeObjNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cCollideEmitterNodeState*>(this)),
+    frame->read(reinterpret_cast<char*>(static_cast<cCollideEmitterNodeState*>(this)),
                sizeof(cCollideEmitterNodeState));
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
-    ParticleData = reinterpret_cast<tMakeParticleData*>(readReplayEmitterData(data, data));
-    Effect.readFromReplayFrame(data);
+    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, frame));
+    ParticleData = reinterpret_cast<tMakeParticleData*>(readReplayEmitterData(frame, frame));
+    Effect.readFromReplayFrame(frame);
     setupEffect();
     gNumCollideEmitters[RiderIndex]++;
 }
@@ -3273,16 +3273,16 @@ void cCollideEmitterNode::render()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__19cCollideEmitterNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* data)
+void cCollideEmitterNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBxTypeObjNode::writeToReplayFrame(data);
+    cBxTypeObjNode::writeToReplayFrame(frame);
     cCollideEmitterNodeState* state = this;
     state->StateSize = sizeof(cCollideEmitterNodeState);
     state->StateMarker = kStateMarker_CollideEmitterNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cCollideEmitterNodeState));
-    writeReplayInstance(data, Instance, data);
-    writeReplayEmitterData(data, reinterpret_cast<char*>(ParticleData), data);
-    Effect.writeToReplayFrame(data);
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cCollideEmitterNodeState));
+    writeReplayInstance(frame, Instance, frame);
+    writeReplayEmitterData(frame, reinterpret_cast<char*>(ParticleData), frame);
+    Effect.writeToReplayFrame(frame);
 }
 #endif
 
@@ -3298,7 +3298,7 @@ cMovieNode::cMovieNode(const int bucket, tInstanceRecord* inst, tMakeNodeData* d
 
 INCLUDE_ASM("object/railmannode", __10cMovieNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cMovieNode::cMovieNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cMovieNode::cMovieNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
     openMovie();
     Instance->m_iFlags = (Instance->m_iFlags & ~INST_DRAWN_BY_COURSE) | INST_DRAWN_BY_NODE;
@@ -3387,9 +3387,9 @@ void cMovieNode::render()
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__10cMovieNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cMovieNode::writeToReplayFrame(cBxReplayFrame* data)
+void cMovieNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
 }
 #endif
 
@@ -3408,10 +3408,10 @@ cRailManNode::cRailManNode(const int bucket) : cBxSortObjNode(bucket, ATYPE_RAIL
 INCLUDE_ASM("object/railmannode", __12cRailManNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // Restores the tracked rails from the replay and applies each one's state again.
-cRailManNode::cRailManNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNode(bucket, data)
+cRailManNode::cRailManNode(const int bucket, cBxReplayFrame* frame) : cBxSortObjNode(bucket, frame)
 {
     ActiveNode = this;
-    data->read(reinterpret_cast<char*>(RailInfo), sizeof(RailInfo));
+    frame->read(reinterpret_cast<char*>(RailInfo), sizeof(RailInfo));
     for (int i = 0; i < MAX_SWITCHED_RAILS; i++) {
         if (RailInfo[i].Rail != -1) {
             applyRailState(i);
@@ -3480,10 +3480,10 @@ void cRailManNode::addRail(int id, int enable)
 
 INCLUDE_ASM("object/railmannode", writeToReplayFrame__12cRailManNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRailManNode::writeToReplayFrame(cBxReplayFrame* data)
+void cRailManNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBxSortObjNode::writeToReplayFrame(data);
-    data->write(reinterpret_cast<const char*>(RailInfo), sizeof(RailInfo));
+    cBxSortObjNode::writeToReplayFrame(frame);
+    frame->write(reinterpret_cast<const char*>(RailInfo), sizeof(RailInfo));
 }
 #endif
 

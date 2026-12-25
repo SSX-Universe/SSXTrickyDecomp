@@ -120,9 +120,9 @@ INCLUDE_ASM("shape/cmn/unpackf", S3_decompress);
 #ifdef SKIP_ASM
 // Unpacks DXT data with a pack header: its type, the size in 3 bytes, a byte and the width. Writes nothing when unpack is
 // 0. Returns the unpacked size.
-int S3_decompress(const void* data, void* dest, int unpack)
+int S3_decompress(const void* packed, void* dest, int unpack)
 {
-    const unsigned char* src = static_cast<const unsigned char*>(data);
+    const unsigned char* src = static_cast<const unsigned char*>(packed);
     int size = getm(src + 2, 3);
     int width = getm(src + 6, 2);
     if (unpack) {

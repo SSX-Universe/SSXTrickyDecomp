@@ -17,22 +17,22 @@ INCLUDE_ASM("lib/spch/spchrand", iSPCH_EACrandom);
 unsigned int iSPCH_EACrandom(void)
 {
     unsigned int x = seedX[5] + seedX[4];
-    unsigned int c = 0;
+    unsigned int carry = 0;
 
     if (x < seedX[5] || x < seedX[4]) {
-        c = 1;
+        carry = 1;
     }
     seedX[4] = x;
-    x = x + seedX[3] + c;
-    c = x < seedX[3];
+    x = x + seedX[3] + carry;
+    carry = x < seedX[3];
     seedX[3] = x;
-    x = x + seedX[2] + c;
-    c = x < seedX[2];
+    x = x + seedX[2] + carry;
+    carry = x < seedX[2];
     seedX[2] = x;
-    x = x + seedX[1] + c;
-    c = x < seedX[1];
+    x = x + seedX[1] + carry;
+    carry = x < seedX[1];
     seedX[1] = x;
-    x = x + seedX[0] + c;
+    x = x + seedX[0] + carry;
     seedX[0] = x;
     if (++seedX[5] == 0 && ++seedX[4] == 0 && ++seedX[3] == 0 && ++seedX[2] == 0 &&
         ++seedX[1] == 0) {
@@ -131,34 +131,34 @@ INCLUDE_ASM("lib/spch/spchrand", iSPCH_Rand);
 // number it tried last instead of the best one.
 int iSPCH_Rand(int range, int tag)
 {
-    int lim = range / 2;
+    int depth = range / 2;
     int tries = 0;
     int stop = 0;
     int best;
-    int bestDist = -1;
-    int v;
+    int bestAge = -1;
+    int number;
 
-    if (lim > 10) {
-        lim = 10;
+    if (depth > 10) {
+        depth = 10;
     }
     best = (iSPCH_EACrandom() >> 16) * range >> 16;
     do {
         int found;
-        v = (iSPCH_EACrandom() >> 16) * range >> 16;
-        found = iSPCH_FindRecentRand(v, lim, tag);
+        number = (iSPCH_EACrandom() >> 16) * range >> 16;
+        found = iSPCH_FindRecentRand(number, depth, tag);
         if (found == -1) {
-            best = v;
+            best = number;
             stop = 1;
-        } else if (bestDist < found) {
-            bestDist = found;
-            best = v;
+        } else if (bestAge < found) {
+            bestAge = found;
+            best = number;
         }
         if (++tries >= 32) {
             stop = 1;
         }
     } while (!stop);
     iSPCH_AddRecentRand(best, tag);
-    return v;
+    return number;
 }
 #endif
 

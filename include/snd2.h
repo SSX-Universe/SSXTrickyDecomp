@@ -21,7 +21,7 @@ int SNDBANK_play(int bank, int patch, struct SNDPLAYOPTS* opts); // plays a bank
 // SND stream calls.
 int SNDbankinuse(int bank); // whether the bank is in use
 void* _MEM_allocz(const char* name, int size, int flags); // allocates a named block
-int SNDbankadd(int* handle, void* data); // adds a bank: one of these two, or -6 without the memory for it
+int SNDbankadd(int* handle, void* bankfile); // adds a bank: one of these two, or -6 without the memory for it
 // Our names: what of the bank's data has to stay in main memory, its header or all of it.
 #define SNDBANKADD_KEEPHEADER 7
 #define SNDBANKADD_KEEPALL 8
@@ -36,7 +36,7 @@ int SNDtimeremaining(int handle); // in 100ths of a second
 int SNDbankremove(int bank); // unloads a bank, or all of them for -1
 int SNDSTRM_create(struct SNDPLAYOPTS* opts, int requests, int packets, void* buffer, int size);
 int SNDBANK_patchinfo(int bank, int patch, void* format, void* info, unsigned int* samples); // a patch's sample info
-int SNDMIDI_play(struct SNDPLAYOPTS* opts, const char* data, int bank, int drumbank); // plays a MIDI file
+int SNDMIDI_play(struct SNDPLAYOPTS* opts, const char* song, int bank, int drumbank); // plays a MIDI file
 
 // The game's side of PathFinder (sound/musicsys): queues a file on a player, or plays a bank sound on it.
 int pathxSND_play(int index, int priority, const char* name, unsigned int key, signed char volume, signed char patch,

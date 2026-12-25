@@ -39,8 +39,8 @@ void bxInit();
 // Sets up the engine and creates the execution manager.
 cExecutionMan* bxInitExecution();
 
-// The interrupt handler that calls its argument with the FPU registers saved.
-int callWithFpuSaved(int cause, void* arg, void* addr);
+// The interrupt handler that calls the function it was installed with, with the FPU registers saved.
+int callWithFpuSaved(int cause, void* function, void* addr);
 
 // The PS2 execution manager. It runs a timer thread, signalled from an interrupt handler on every vblank.  Size 0x4030.
 class cPS2ExecutionMan : public cExecutionMan {
@@ -54,18 +54,16 @@ public:
     // The interrupt handler's callback: signals the timer thread.
     static void _timerFunction();
     // The timer thread: runs the application's end-of-vblank work once per signal.
-    static void _timerThreadFunc(void* arg);
+    static void _timerThreadFunc(void* executionMan);
 
     /* 0x0004 */ int MainThreadId;
     /* 0x0008 */ int MainThreadPriority;
     /* 0x000C */ int HaltSema;
     /* 0x0010 */ int Waiting; // the main thread sleeps in wait()
-    /* 0x0014 */ char Unknown14[0xC];
-    /* 0x0020 */ char TimerStack[0x4000];
+    /* 0x0020 */ char TimerStack[0x4000] __attribute__((aligned(16)));
     /* 0x4020 */ int TimerThreadId;
     /* 0x4024 */ int TimerSema;
     /* 0x4028 */ int IntcHandlerId;
-    /* 0x402C */ char Unknown402C[4];
 };
 
 #endif /* BX_PS2MAIN_H */

@@ -99,21 +99,21 @@ cAnimObjectNode::cAnimObjectNode(int bucket, int type, tInstanceRecord* instance
 
 INCLUDE_ASM("object/animobject", __15cAnimObjectNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAnimObjectNode::cAnimObjectNode(int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cAnimObjectNode::cAnimObjectNode(int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cAnimObjectNodeState*>(this)), sizeof(cAnimObjectNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cAnimObjectNodeState*>(this)), sizeof(cAnimObjectNodeState));
     Bounds = 0;
     int hasBounds;
-    data->read(reinterpret_cast<char*>(&hasBounds), sizeof(hasBounds));
+    frame->read(reinterpret_cast<char*>(&hasBounds), sizeof(hasBounds));
     if (hasBounds) {
         cAnimObjectNode::makeBounds();
-        data->read(reinterpret_cast<char*>(&Bounds->Center), sizeof(t4Vector));
-        data->read(reinterpret_cast<char*>(&Bounds->Rotation), sizeof(t3Vector));
+        frame->read(reinterpret_cast<char*>(&Bounds->Center), sizeof(t4Vector));
+        frame->read(reinterpret_cast<char*>(&Bounds->Rotation), sizeof(t3Vector));
     }
     createFrames();
     if (FrameCount) {
         for (int i = 0; i < FrameCount; i++) {
-            Frames[i].readFromReplayFrame(data);
+            Frames[i].readFromReplayFrame(frame);
         }
     }
     cAnimObjectNode::cacheFrame();
@@ -226,8 +226,8 @@ INCLUDE_ASM("object/animobject", loseFocus__15cAnimObjectNode);
 #ifdef SKIP_ASM
 void cAnimObjectNode::loseFocus()
 {
-    int flags = Instance->m_iFlags & INST_START_FLAGS;
-    Instance->m_iFlags = flags | (flags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
+    int startFlags = Instance->m_iFlags & INST_START_FLAGS;
+    Instance->m_iFlags = startFlags | (startFlags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
     delete this;
 }
 #endif
@@ -337,22 +337,22 @@ t4Matrix* cAnimObjectNode::getFrameMatrix(int index)
 
 INCLUDE_ASM("object/animobject", writeToReplayFrame__15cAnimObjectNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* data)
+void cAnimObjectNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cAnimObjectNodeState* state = this;
     state->StateSize = sizeof(cAnimObjectNodeState);
     state->StateMarker = kStateMarker_AnimObjectNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cAnimObjectNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cAnimObjectNodeState));
     int hasBounds = Bounds != 0;
-    data->write(reinterpret_cast<const char*>(&hasBounds), sizeof(hasBounds));
+    frame->write(reinterpret_cast<const char*>(&hasBounds), sizeof(hasBounds));
     if (hasBounds) {
-        data->write(reinterpret_cast<const char*>(&Bounds->Center), sizeof(t4Vector));
-        data->write(reinterpret_cast<const char*>(&Bounds->Rotation), sizeof(t3Vector));
+        frame->write(reinterpret_cast<const char*>(&Bounds->Center), sizeof(t4Vector));
+        frame->write(reinterpret_cast<const char*>(&Bounds->Rotation), sizeof(t3Vector));
     }
     if (FrameCount > 0) {
         for (int i = 0; i < FrameCount; i++) {
-            Frames[i].writeToReplayFrame(data);
+            Frames[i].writeToReplayFrame(frame);
         }
     }
 }
@@ -430,9 +430,9 @@ cAnimDeltaNode::cAnimDeltaNode(int bucket, tInstanceRecord* instance, tAnimObjec
 
 INCLUDE_ASM("object/animobject", __14cAnimDeltaNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAnimDeltaNode::cAnimDeltaNode(int bucket, cBxReplayFrame* data) : cAnimObjectNode(bucket, data)
+cAnimDeltaNode::cAnimDeltaNode(int bucket, cBxReplayFrame* frame) : cAnimObjectNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(&Delta), sizeof(Delta));
+    frame->read(reinterpret_cast<char*>(&Delta), sizeof(Delta));
 }
 #endif
 
@@ -483,10 +483,10 @@ void cAnimDeltaNode::signal(int signal, float arg)
 
 INCLUDE_ASM("object/animobject", writeToReplayFrame__14cAnimDeltaNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAnimDeltaNode::writeToReplayFrame(cBxReplayFrame* data)
+void cAnimDeltaNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cAnimObjectNode::writeToReplayFrame(data);
-    data->write(reinterpret_cast<const char*>(&Delta), sizeof(Delta));
+    cAnimObjectNode::writeToReplayFrame(frame);
+    frame->write(reinterpret_cast<const char*>(&Delta), sizeof(Delta));
 }
 #endif
 
@@ -514,11 +514,11 @@ cAnimComboNode::cAnimComboNode(int bucket, tInstanceRecord* instance, tAnimObjec
 
 INCLUDE_ASM("object/animobject", __14cAnimComboNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAnimComboNode::cAnimComboNode(int bucket, cBxReplayFrame* data) : cAnimObjectNode(bucket, data)
+cAnimComboNode::cAnimComboNode(int bucket, cBxReplayFrame* frame) : cAnimObjectNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cAnimComboNodeState*>(this)), sizeof(cAnimComboNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cAnimComboNodeState*>(this)), sizeof(cAnimComboNodeState));
     ComboXform = new ("ComboXform", MEMF_POOL) t4Matrix[FrameCount];
-    data->read(reinterpret_cast<char*>(ComboXform), FrameCount * sizeof(t4Matrix));
+    frame->read(reinterpret_cast<char*>(ComboXform), FrameCount * sizeof(t4Matrix));
 }
 #endif
 
@@ -590,8 +590,8 @@ void cAnimComboNode::loseFocus()
     if (AnimComplete2) {
         goIdle();
     } else {
-        int flags = Instance->m_iFlags & INST_START_FLAGS;
-        Instance->m_iFlags = flags | (flags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
+        int startFlags = Instance->m_iFlags & INST_START_FLAGS;
+        Instance->m_iFlags = startFlags | (startFlags >> INST_START_SHIFT) | INST_DRAWN_BY_COURSE;
         delete this;
     }
 }
@@ -599,14 +599,14 @@ void cAnimComboNode::loseFocus()
 
 INCLUDE_ASM("object/animobject", writeToReplayFrame__14cAnimComboNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAnimComboNode::writeToReplayFrame(cBxReplayFrame* data)
+void cAnimComboNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cAnimObjectNode::writeToReplayFrame(data);
+    cAnimObjectNode::writeToReplayFrame(frame);
     cAnimComboNodeState* state = this;
     state->StateSize = sizeof(cAnimComboNodeState);
     state->StateMarker = kStateMarker_AnimComboNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cAnimComboNodeState));
-    data->write(reinterpret_cast<const char*>(ComboXform), FrameCount * sizeof(t4Matrix));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cAnimComboNodeState));
+    frame->write(reinterpret_cast<const char*>(ComboXform), FrameCount * sizeof(t4Matrix));
 }
 #endif
 
@@ -661,9 +661,9 @@ cAnimTexFlipNode::cAnimTexFlipNode(int bucket, tInstanceRecord* instance, tAnimO
 
 INCLUDE_ASM("object/animobject", __16cAnimTexFlipNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAnimTexFlipNode::cAnimTexFlipNode(int bucket, cBxReplayFrame* data) : cAnimObjectNode(bucket, data)
+cAnimTexFlipNode::cAnimTexFlipNode(int bucket, cBxReplayFrame* frame) : cAnimObjectNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cAnimTexFlipNodeState*>(this)), sizeof(cAnimTexFlipNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cAnimTexFlipNodeState*>(this)), sizeof(cAnimTexFlipNodeState));
     Flip.init(Instance, Texture);
 }
 #endif
@@ -713,13 +713,13 @@ void cAnimTexFlipNode::drawInstance(const t4Matrix* transform, int clip)
 
 INCLUDE_ASM("object/animobject", writeToReplayFrame__16cAnimTexFlipNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAnimTexFlipNode::writeToReplayFrame(cBxReplayFrame* data)
+void cAnimTexFlipNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cAnimObjectNode::writeToReplayFrame(data);
+    cAnimObjectNode::writeToReplayFrame(frame);
     cAnimTexFlipNodeState* state = this;
     state->StateSize = sizeof(cAnimTexFlipNodeState);
     state->StateMarker = kStateMarker_AnimTexFlipNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cAnimTexFlipNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cAnimTexFlipNodeState));
 }
 #endif
 

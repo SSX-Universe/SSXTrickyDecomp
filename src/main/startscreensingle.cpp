@@ -41,6 +41,7 @@ INCLUDE_ASM("main/startscreensingle", update__18cStartScreenSingle);
 #ifdef SKIP_ASM
 void cStartScreenSingle::update()
 {
+    // The warning's alpha goes up and down between 0.2 and 1.
     WarningAlpha += WarningAlphaStep;
     if (WarningAlphaStep < 0.0f) {
         if (WarningAlpha < 0.2f) {
@@ -167,6 +168,7 @@ void cStartScreenSingle::update()
                     setState(kStart_SettingsCorrupt);
                     break;
                 }
+                // The settings are good: takes them over, starts the sound again if its mode needs that, and sets the picture.
                 cGameData* gameData = &gGameData;
                 MEM_copy(&gameData->Options, &Options, sizeof(Options));
                 int mode = Options.Settings.SoundMode;
@@ -344,7 +346,7 @@ INCLUDE_ASM("main/startscreensingle", setState__18cStartScreenSinglei);
 #ifdef SKIP_ASM
 void cStartScreenSingle::setState(int state)
 {
-    char dir[64];
+    char pattern[64];
     char type[16];
     char settingsProduct[16];
     char replayProduct[16];
@@ -374,9 +376,9 @@ void cStartScreenSingle::setState(int state)
     case kStart_FindSettings:
         getProductCode(settingsProduct, 16);
         copySettingsFileName(type, 8);
-        sprintf(dir, "%s-%s*", settingsProduct, type);
+        sprintf(pattern, "%s-%s*", settingsProduct, type);
         MemCard->SetDataSize(sizeof(tGameOptions));
-        MemCard->GetDir(dir);
+        MemCard->GetDir(pattern);
         break;
     case kStart_OpenSettings:
         MEM_fill(&Options, 0, sizeof(Options));
@@ -388,9 +390,9 @@ void cStartScreenSingle::setState(int state)
     case kStart_FindReplays:
         getProductCode(replayProduct, 16);
         copyReplayFileName(type, 8);
-        sprintf(dir, "%s-%s*", replayProduct, type);
+        sprintf(pattern, "%s-%s*", replayProduct, type);
         MemCard->SetDataSize(kReplayFileSize);
-        MemCard->GetDir(dir);
+        MemCard->GetDir(pattern);
         StateTimer = 75;
         break;
     case kStart_CheckCard:
@@ -448,6 +450,7 @@ void cStartScreenSingle::renderMessage()
         if (MessageTimer > 0) {
             break;
         }
+        // Otherwise as the states below.
     case kStart_Begin:
     case kStart_FindSettings:
     case 4: // not set by anything

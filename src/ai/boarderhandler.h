@@ -162,7 +162,6 @@ public:
     float getSnowForce(const tSurfData* surface, float depth, float depthSpeed);
     // Descriptive name: looks for the ground under the body and keeps its surface, normal and height.
     bool findGround();
-    /* 0x64 */ char Unknown64[0xC];
     // Descriptive name: The rigid body that tumbles in the rider's place.
     /* 0x70 */ cRigidBody Body;
 };
@@ -451,15 +450,15 @@ public:
     // Descriptive name: draws what goes with the rider: the trails, the displays above the rider and the shadow.
     void renderEffects();
     // Descriptive name: hands a trail to the rider's sprays.
-    void addTrail(const t4Vector& position, const t4Vector& a, const t4Vector& b);
+    void addTrail(const t4Vector& position, const t4Vector& velocity, const t4Vector& normal);
     // Descriptive name: hands a landing to the rider's sprays.
     void addLanding(float speed);
 };
 
 // The rider's members that need the whole of cBoarderHandler.
-inline void cBoarder::setMotionState(int arg)
+inline void cBoarder::setMotionState(int state)
 {
-    Handler->_setMotionState(arg);
+    Handler->_setMotionState(state);
 }
 
 inline void cBoarder::setControlState(eControlState state)

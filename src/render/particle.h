@@ -133,8 +133,8 @@ public:
     void update();
     // Descriptive name: Draws the emitter's particles if its box is in view.
     void render();
-    void writeToReplayFrame(cBxReplayFrame* data);
-    void readFromReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
 
     /* 0x000 */ float Duration; // the seconds left, negative plays forever
     /* 0x004 */ int TextureId;

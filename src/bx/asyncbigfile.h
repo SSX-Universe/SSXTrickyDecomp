@@ -11,7 +11,7 @@ class cBigFile {
 public:
     cBigFile();
     ~cBigFile();
-    bool open(const char* path, int flags); // mounts it
+    bool open(const char* path, int memFlags); // mounts it
     bool close();
 
     // Descriptive name: clears every member.

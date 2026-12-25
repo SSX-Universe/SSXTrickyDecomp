@@ -65,9 +65,9 @@ SHAPE* unpackMipmaps(SHAPE* shape) // descriptive name
 INCLUDE_ASM("shape/cmn/unpackstream", UnpackStreamingShape);
 #ifdef SKIP_ASM
 // Returns a shape as 16 or 32-bit pixels in a new block if it is packed or DXT, otherwise the shape itself.
-void* UnpackStreamingShape(void* data)
+void* UnpackStreamingShape(void* streamedShape)
 {
-    SHAPE* unpacked = static_cast<SHAPE*>(data);
+    SHAPE* unpacked = static_cast<SHAPE*>(streamedShape);
     SHAPE* shape = unpacked;
 
     if (shape->type & SHAPETYPE_PACKED) {

@@ -10,11 +10,13 @@ extern "C" {
 // The pool the game's own allocator hands blocks out of (gBlockMan, a cBlockMan: bx/blockman.h).
 struct tMemPool;
 
-// Allocates from the pool. Returns 0 when it has no block left that is big enough. Descriptive name.
-void* MemPool_Alloc(struct tMemPool* pool, int size, int flags, const char* name, int arg5, int arg6);
+// Allocates from the pool. Returns 0 when it has no block left that is big enough. Descriptive name. Every caller gives
+// 0 for the file and the line, which are named after SSX 3's PSP version.
+void* MemPool_Alloc(struct tMemPool* pool, int size, int flags, const char* name, const char* file,
+                    int line);
 
 // Returns a block to the pool. Descriptive name.
-void MemPool_Free(struct tMemPool* pool, void* block);
+void MemPool_Free(struct tMemPool* pool, void* memory);
 
 #ifdef __cplusplus
 }

@@ -107,7 +107,6 @@ public:
     /* 0x68 */ t3Vector mBoxMax;
     /* 0x74 */ float mLength;
     /* 0x78 */ float mDistance; // the distance along the spline where the segment starts
-    /* 0x7C */ char Unknown7C[4];
 };
 
 // Descriptive name: An entry of a sorted table of hashes and values.

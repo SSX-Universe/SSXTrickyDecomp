@@ -7,14 +7,14 @@
 INCLUDE_ASM("snd/cmn/sfxlevel", SNDfxlevel);
 #ifdef SKIP_ASM
 // Sets the level a playing sound sends to an fx bus, on each of its channels.
-int SNDfxlevel(int handle, int bus, int value)
+int SNDfxlevel(int handle, int bus, int level)
 {
     int voice = SNDVOICEI_get(handle);
 
     if (voice >= 0) {
         int key = -1;
         while (iSNDpatchkey(voice, &key)) {
-            sndgs.chan[key].progfxlevel[bus] = value;
+            sndgs.chan[key].progfxlevel[bus] = level;
             SNDI_calcfxlevel(bus, key);
             SNDPLATFORM_setfxlevel(key, bus);
         }

@@ -66,7 +66,7 @@ void cMemCard::DeleteInstance(cMemCard* pMemCard)
 INCLUDE_ASM("util/bxmemcard", asciiToShiftJIS__FUc);
 #ifdef SKIP_ASM
 // The full-width Shift-JIS form of a printable ASCII character, with the lead byte first in memory, or 0 for any
-// other character.
+// other character. offset - 1 is how many digits and letters come before a punctuation mark; the table leaves them out.
 short asciiToShiftJIS(unsigned char ascii)
 {
     int offset = 0;
