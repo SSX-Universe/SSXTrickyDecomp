@@ -136,7 +136,7 @@ void cPS2TexMan::Purge()
     MipAddresses[MIP_8BIT_HIGH] = 0;
     MipAddresses[MIP_8BIT] = 0;
     MipAddresses[MIP_32BIT] = 0;
-    if (Slots) {
+    if (Slots) { // the original tests it first, here and below, though it only sets it to 0
         Slots = 0;
     }
     if (Textures) {

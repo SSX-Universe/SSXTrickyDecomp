@@ -177,21 +177,14 @@ void cFE3DStateOptions::showSoundOptions()
 {
     cList* items = &Pages[kOptionsPage_Sound].Menu->List;
     cFE3DSoundBase* sound = cAppMan::TheAppMan->FE3D->Sound;
-    static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Speaker))->Widget)->setSelectedByIndex(
-        sound->getAudioMode());
-    static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Preset))->Widget)->setSelectedByIndex(
-        sound->getPreset());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Master))->Widget)->setValue(
-        sound->getMasterVolume());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_MCSpeech))->Widget)->setValue(
-        sound->getAnnouncerVolume());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_CharacterSpeech))->Widget)->setValue(
-        sound->getCharSpeechVolume());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_Music))->Widget)->setValue(
-        sound->getMusicVolume());
-    static_cast<cFE3DProgressBar*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_SFX))->Widget)->setValue(
-        sound->getSFXVolume());
-    cFE3DMenu* menu = static_cast<cFE3DMenu*>(static_cast<cFE3DWEntry*>(items->getByID(kSoundOption_ArcadeSFX))->Widget);
+    static_cast<cFE3DMenu*>(getItem(items, kSoundOption_Speaker))->setSelectedByIndex(sound->getAudioMode());
+    static_cast<cFE3DMenu*>(getItem(items, kSoundOption_Preset))->setSelectedByIndex(sound->getPreset());
+    static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_Master))->setValue(sound->getMasterVolume());
+    static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_MCSpeech))->setValue(sound->getAnnouncerVolume());
+    static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_CharacterSpeech))->setValue(sound->getCharSpeechVolume());
+    static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_Music))->setValue(sound->getMusicVolume());
+    static_cast<cFE3DProgressBar*>(getItem(items, kSoundOption_SFX))->setValue(sound->getSFXVolume());
+    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getItem(items, kSoundOption_ArcadeSFX));
     if (sound->getArcadeSFX()) {
         menu->setSelectedByIndex(0);
     } else {

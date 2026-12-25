@@ -34,6 +34,7 @@ int signalSemaphore(int sema);
 
 // EA realcore threads (names from SSX 3, whose THREAD is smaller). Size 0x1C.
 struct THREAD {
+    // The Unknown ones are only set to 0.
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int stackSize;
     /* 0x08 */ int priority;

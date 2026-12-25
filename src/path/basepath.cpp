@@ -242,7 +242,7 @@ float cPath::getProximity(const t4vect& position) const
     } else if (position.Vector.X > MaxBound.Vector.X) {
         dx = position.Vector.X - MaxBound.Vector.X;
     }
-    const t3Vector& lo = MinBound;
+    const t3Vector& lo = MinBound; // a second name for MinBound, for the match
     if (position.Vector.Y < lo.Vector.Y) {
         dy = lo.Vector.Y - position.Vector.Y;
     } else if (position.Vector.Y > MaxBound.Vector.Y) {

@@ -188,7 +188,7 @@ public:
     /* 0x78 */ cFE3DIcon* RiderPicture;
     /* 0x7C */ cFE3DIcon* MenuPicture;
     /* 0x80 */ cFE3DWidget* PulsingPictures[4];
-    /* 0x90 */ int Unknown90;
+    /* 0x90 */ int Unknown90; // only set to 0
     /* 0x94 */ cFE3DWidget* MovingEntry; // a step's entries start to move one after the other: the last one that did
     /* 0x98 */ cFE3DIcon* JukeboxArrow; // in front of the chosen song
     /* 0x9C */ cFE3DIcon* PlayingIcon; // in front of the song that plays

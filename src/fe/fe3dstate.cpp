@@ -196,7 +196,7 @@ void cFE3DState::createButtons(int commands, cFE3DWidget* parent)
         Buttons->Spacing = 2.0f;
         Buttons->format();
         t4Vector size;
-        Buttons->getSize(&size);
+        Buttons->getSize(&size); // the size isn't used
         Buttons->setPosition(595.0f, 37.0f, 0.0f, 1.0f);
     }
 }

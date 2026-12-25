@@ -254,7 +254,7 @@ struct MIXCONFIG {
     /* 0x0 */ int outputrate;
     /* 0x4 */ unsigned char numvoices;
     /* 0x5 */ unsigned char numoutputs;
-    /* 0x6 */ unsigned char Unknown6;
+    /* 0x6 */ unsigned char Unknown6; // the driver sets it to 0
     /* 0x8 */ void (*voicestopped)(int voice); // told each voice that has ended
 };
 

@@ -241,13 +241,18 @@ void cBankMonitorInstance::PitchUpdate(int Pitch)
 }
 #endif
 
-// Descriptive name: scales a volume by the multiplier, if there is one, and keeps it from 0 to 127.
-#define SCALE_VOLUME(volume, multiplier) \
-    if (multiplier >= 0.0f) { \
-        volume = static_cast<int>(multiplier * volume); \
+// Descriptive name: scales a volume by the monitor's multiplier, if there is one, and keeps it from 0 to 127. Returns from the
+// function if it is within 4 of the last volume that was sent, else it becomes that one.
+#define SCALE_VOLUME_OR_RETURN(volume) \
+    if (mVolMultiplier >= 0.0f) { \
+        volume = static_cast<int>(mVolMultiplier * volume); \
     } \
     volume = volume < 128 ? volume : 127; \
-    volume = volume > -1 ? volume : 0;
+    volume = volume > -1 ? volume : 0; \
+    if (mLastVolume >= 0 && static_cast<unsigned int>(volume - mLastVolume + 4) <= 8) { \
+        return; \
+    } \
+    mLastVolume = volume;
 
 INCLUDE_ASM("sound/bankmonitor", VolUpdate__20cBankMonitorInstancei);
 #ifdef SKIP_ASM
@@ -258,11 +263,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
     int requested = Vol;
     switch (mMonitorType) {
     case MONITOR_BANK:
-        SCALE_VOLUME(Vol, mVolMultiplier)
-        if (mLastVolume >= 0 && static_cast<unsigned int>(Vol - mLastVolume + 4) <= 8) {
-            return;
-        }
-        mLastVolume = Vol;
+        SCALE_VOLUME_OR_RETURN(Vol)
         SNDSYS_entercritical();
         if (requested == -1) {
             SNDstop(mHandle);
@@ -272,11 +273,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         SNDSYS_leavecritical();
         return;
     case MONITOR_MIDI:
-        SCALE_VOLUME(Vol, mVolMultiplier)
-        if (mLastVolume >= 0 && static_cast<unsigned int>(Vol - mLastVolume + 4) <= 8) {
-            return;
-        }
-        mLastVolume = Vol;
+        SCALE_VOLUME_OR_RETURN(Vol)
         SNDSYS_entercritical();
         if (requested == -1) {
             SNDseqstop(mHandle);
@@ -286,11 +283,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         SNDSYS_leavecritical();
         return;
     case MONITOR_STREAM:
-        SCALE_VOLUME(Vol, mVolMultiplier)
-        if (mLastVolume >= 0 && static_cast<unsigned int>(Vol - mLastVolume + 4) <= 8) {
-            return;
-        }
-        mLastVolume = Vol;
+        SCALE_VOLUME_OR_RETURN(Vol)
         if (requested == -1) {
             mStream->Purge();
         } else {

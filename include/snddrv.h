@@ -139,7 +139,7 @@ struct SNDPLATFORMSTATE {
         int Unknown0;
         void* pbuf; // TRANSFERSIZE bytes of IOP heap that a transfer to the SPU goes through
         int Unknown8;
-        int UnknownC;
+        int UnknownC; // set to 0 with the buffer
     } staging[1];
     /* 0x338 */ SNDDRVVOICE voice[96];
     /* 0xAB8 */ unsigned short numsegments;

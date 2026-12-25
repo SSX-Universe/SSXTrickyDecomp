@@ -1034,7 +1034,7 @@ void c1PTrackLoad::renderPictures()
                 switch (i) {
                 case 0:
                     drawPanel(Slots, picture->Texture, 23.0f, 100.0f, Texts[kText_Mode],
-                              Timeline.getValue(kTiming_ModePanel), 208.0f, 7);
+                              Timeline.getValue(kTiming_ModePanel), 208.0f, LOAD_LAYER_PANEL);
                     break;
                 case 1:
                     drawPanel(Slots, picture->Texture, 23.0f, 199.0f, 0, Timeline.getValue(kTiming_TrackPanel), 162.0f,

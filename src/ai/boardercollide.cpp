@@ -102,7 +102,7 @@ void cBoarder::checkOpponentCollisions()
                     } else if (otherFell && fell) {
                         other->flagEventBoostPowerUp(other->RiderMetrix.evWipeout(0));
                         flagEventBoostPowerUp(RiderMetrix.evWipeout(0));
-                        _AIrand();
+                        _AIrand(); // nothing uses the number, but the ones after it depend on the call
                     }
                 }
             }

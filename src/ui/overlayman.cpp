@@ -1290,7 +1290,7 @@ void cBackdropOverlay::drawPromptMessage()
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     int layer = graphics->GetDrawLayer();
-    graphics->SetDrawLayer(0x12);
+    graphics->SetDrawLayer(0x12); // nothing is drawn in it: drawBackdrop sets its own
     float left = 320.0f - MessageWidth * 0.5f;
     float top = 240.0f - MessageHeight * 0.5f;
     drawBackdrop(165.0f, PROMPT_LAYER_PANEL);
@@ -3951,7 +3951,7 @@ void cNextRaceOverlay::setupNextShowoff()
         Goal = appText(kOVWCShowoffDesc);
     }
     // The points for the three medals. Pipedream needs more than any other course.
-    tRaceRoster* roster2 = gGameData.getRoster();
+    tRaceRoster* roster2 = gGameData.getRoster(); // the same one again, as in the original
     int course = roster2->Course;
     const unsigned short* format = appText(kOVMedalPoints);
     if (roster2->Mode == kGameModePracticeShowoff && roster2->Course == kVenuePipedream) {
@@ -5010,7 +5010,7 @@ void cSaveOverlay::drawSaveScreen()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float y = 480.0f * 0.18f;
     float step = 36.0f; // from one line to the next
-    graphics->SetDrawLayer(0xB);
+    graphics->SetDrawLayer(0xB); // nothing is drawn in it: SAVE_LAYER_CARD follows
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetTexture(-1, 0);
@@ -5100,7 +5100,7 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
 {
     drawBackdrop(300.0f, MESSAGE_LAYER_PANEL);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(0x12);
+    graphics->SetDrawLayer(0x12); // nothing is drawn in it: DRAW_LAYER_TOP follows
     cFont* font = cAppMan::TheAppMan->MenuFont;
     cTextBlock text;
     text.setFont(font);
@@ -5818,7 +5818,7 @@ void cSelectNextVenueOverlay::renderFront()
         drawManager();
         return;
     }
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10); // nothing is drawn in it: drawBackdrop sets its own
     drawBackdrop(460.0f, MENU_LAYER_PANEL);
     float top = getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f;
     gShapeRenderer.setColour(COLOUR_WHITE);
@@ -6087,7 +6087,7 @@ void cSelectNextEventOverlay::renderFront()
         drawManager();
         return;
     }
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10); // nothing is drawn in it: drawBackdrop sets its own
     drawBackdrop(300.0f, MENU_LAYER_PANEL);
     float top = getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 90.0f;
     gShapeRenderer.setColour(COLOUR_WHITE);
