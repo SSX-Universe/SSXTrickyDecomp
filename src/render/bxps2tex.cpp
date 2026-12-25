@@ -94,7 +94,7 @@ void cPS2TexMan::Init()
 INCLUDE_ASM("render/bxps2tex", UpdateLodSettings__10cPS2TexMan);
 #ifdef SKIP_ASM
 // The course has a pair of settings for one player and another for more: a distance, and the shift L. TEX1's K is -log2 of the
-// distance, shifted by L, with four fraction bits. The match needs the bias in a variable.
+// distance, shifted by L, with four fraction bits.
 void cPS2TexMan::UpdateLodSettings()
 {
     cGame* game = cAppMan::TheAppMan->Game;

@@ -757,7 +757,6 @@ void cFE3DStateDVDContent::createJukebox()
     Jukebox = columns;
     addWidgetToEnd(columns);
     // The title and the artist of the song that plays.
-    // Declared before they are set: no other order matches.
     float y;
     float x;
     float scale;
@@ -811,7 +810,7 @@ void cFE3DStateDVDContent::createRiderList()
     tARGB unfocused(1.0f, 0.0f, 0.0f, 0.0f);
     tARGB disabledFocused(1.0f, 0.5f, 0.5f, 0.5f);
     tARGB disabled(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = kFrontEndListSpacing; // read before the list is made: the match needs it
+    float spacing = kFrontEndListSpacing;
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     list->Spacing = spacing;
     int ids[] = {
@@ -861,7 +860,7 @@ void cFE3DStateDVDContent::createDemoList()
     tARGB unfocused(1.0f, 0.0f, 0.0f, 0.0f);
     tARGB disabledFocused(1.0f, 0.5f, 0.5f, 0.5f);
     tARGB disabled(1.0f, 0.5f, 0.5f, 0.5f);
-    float spacing = kFrontEndListSpacing; // read before the list is made: the match needs it
+    float spacing = kFrontEndListSpacing;
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     list->Spacing = spacing;
     int texts[] = { kDVDDemoSledStorm, kDVDDemoNBAStreet };
@@ -2326,7 +2325,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onSelect__18cFE3DStateUserNameP11cFE3DWidget)
 void cFE3DStateUserName::onSelect(cFE3DWidget* widget)
 {
     int key = Letters->getSelectedChar();
-    if (key == 'd') {
+    if (key == 'd') { // deletes the last character
         int length = libc__strlen(Name);
         if (length > 0) {
             Name[length - 1] = 0;
@@ -2335,7 +2334,7 @@ void cFE3DStateUserName::onSelect(cFE3DWidget* widget)
         NameText->getSize(&size);
         NameText->setPosition((640.0f - size.Vector.X) * 0.5f, NameText->Position.Vector.Y, 0.0f, 1.0f);
         ReplaceName = 0;
-    } else if (key == 'e') {
+    } else if (key == 'e') { // the name is finished
         gGameData.setPlayerName(*gGameData.getSlotIdPointer(UserNum), Name);
         if (AcceptFollows) {
             startClosingForward();

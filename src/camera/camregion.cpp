@@ -22,7 +22,7 @@ CamRegion::CamRegion(const char* name)
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name. The match needs it.
+// Descriptive name.
 static inline float distance(const t3Vector& a, const t3Vector& b) { return ~(a - b); }
 #endif
 

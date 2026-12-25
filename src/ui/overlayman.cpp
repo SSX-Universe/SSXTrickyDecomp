@@ -1950,7 +1950,7 @@ void cPauseMenuOverlay::drawMainPage()
         drawTitle(page->Title, MENU_LAYER_CONTENTS, top + -8.0f);
         // The rider, the page and the number of the trick.
         gShapeRenderer.setColour(COLOUR_YELLOW);
-        TitleFont->textShadowed(0.9f, 40.0f, 242.0f, (gRiderRecords + rider)->Name);
+        TitleFont->textShadowed(0.9f, 40.0f, 242.0f, riderRecord(rider).Name);
         unsigned short title[16];
         formatText(title, appText(kPauseTrickChapter), level + 1);
         TitleFont->textCentred(0.9f, 320.0f, 242.0f, title);

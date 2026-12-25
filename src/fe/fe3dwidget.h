@@ -144,8 +144,7 @@ public:
     /* 0x100 */ t4Vector Size;
 };
 
-// Descriptive name: the widget's size by reference. Not a member: retail has a copy of every inline member and none of this.
-// Only c2PTrackLoad (main/loadmodules) uses it, for the height of its bar; with the member that function doesn't match.
+// Descriptive name: the widget's size by reference. Only c2PTrackLoad (main/loadmodules) uses it, for the height of its bar.
 inline const t4Vector& getWidgetSize(const cFE3DWidget& widget) { return widget.Size; }
 
 #endif /* FE_FE3DWIDGET_H */

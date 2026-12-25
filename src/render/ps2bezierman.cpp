@@ -42,7 +42,7 @@ static unsigned int kPatchMixedPrograms[6] = {
 // Descriptive name: no texture has this number; the first patch sets its own.
 const unsigned short kNoTexture = 0xFFFF;
 
-// Descriptive name: SetVu1Program with no packet, in line. The match needs it.
+// Descriptive name: SetVu1Program with no packet, in line.
 static inline void setShader(cPS2GraphicsMan* graphics, int shader)
 {
     tDrawState* state = graphics->mCurrentDrawState;

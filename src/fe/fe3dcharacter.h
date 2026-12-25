@@ -9,7 +9,7 @@ class tRosterEntry;
 // The front end's character thing (unit `fe/fe3dcharacter`): a rider shown in a menu. The class name, base and
 // 28 vtable slots come from the RTTI; SSX 3 has no 3D front end, so the member names are placeholders.
 
-// Which rider a character shows: an index into gRiderRecords. A type of its own, or fillEntry doesn't match.
+// Which rider a character shows: an index into gRiderRecords.
 // Descriptive name: the real one isn't known.
 enum tFE3DCharacterRider {
     FE3D_CHARACTER_RIDER_COUNT = 12 // descriptive

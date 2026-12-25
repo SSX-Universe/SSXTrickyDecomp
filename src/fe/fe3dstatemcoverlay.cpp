@@ -352,7 +352,7 @@ void cFEStateMCOverlay::onUpdate()
             getWidget(this, kMemCard_Files)->setVisible(true);
             gMemCardPromptShown = 1;
             mFlash = 1.0f;
-            mFlashStep = 0.01667f;
+            mFlashStep = kFlashStep;
         }
     }
     if (isManagerDone()) {
@@ -1081,7 +1081,7 @@ INCLUDE_ASM("fe/fe3dstatemcoverlay", clearFileList__17cFEStateMCOverlay);
 void cFEStateMCOverlay::clearFileList()
 {
     cFE3DMenu* menu = static_cast<cFE3DMenu*>(getWidget(this, kMemCard_Files));
-    int i = 0; // a for loop here doesn't match
+    int i = 0;
     do {
         cFE3DWEntry* entry = static_cast<cFE3DWEntry*>(menu->List.getByIndex(i));
         static_cast<cFE3DWSingleLineText*>(entry->Widget)

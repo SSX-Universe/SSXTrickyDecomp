@@ -290,7 +290,7 @@ void enterCharacterModify(tFE3DStage* stage)
 
 INCLUDE_ASM("fe/fe3dscene", enterCustomBoard__FPv);
 #ifdef SKIP_ASM
-void enterCustomBoard(void* object)
+void enterCustomBoard(void* stage)
 {
     cAppMan::TheAppMan->FE3D->Sound->playCharacterMusic();
 }

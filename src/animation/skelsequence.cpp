@@ -172,7 +172,7 @@ static inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
     m *= rotation;
 }
 
-// Descriptive names: the components, for writing and for reading. The match needs them.
+// Descriptive names: the components, for writing and for reading.
 static inline float& writeX(t3Vector& v)
 {
     return v.Vector.X;

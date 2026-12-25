@@ -29,8 +29,6 @@ bool cMCOverlayManager::mSaveInProgress = false;
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: what an update adds to mFlash, about 1/60.
-static const float kFlashStep = 0.01667f;
 // Descriptive name: the length of the texts that GetMessage writes.
 enum { kMaxMessageLength = 256 };
 

@@ -67,7 +67,6 @@ void tCamLook::aimShot(tCamShot* shot, tCamTarget* targets, int snap, float* sin
                 target += asVector3(bones[Values->Bone].getOffset());
                 target -= targets[Values->Target].Position;
             } else if (Values->Bone == kCamLook_Root) {
-                // Written out: the match needs it.
                 t4Matrix* root = getMatrices(targets[Values->Target].Boarder->Model.Parts[1]);
                 target += reinterpret_cast<const t3Vector&>(static_cast<const t4Vector&>(root[0].getOffset())) -
                           targets[Values->Target].Position;

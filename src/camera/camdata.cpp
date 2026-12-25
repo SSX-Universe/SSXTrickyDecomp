@@ -48,7 +48,7 @@ void tCamData::setShake(float time, float strength)
 INCLUDE_ASM("camera/camdata", placeShot__8tCamDataP8tCamShotP10tCamTargetiPf);
 #ifdef SKIP_ASM
 // Places the shot's camera: behind the target it follows, or where the file says. snap: at once, not smoothly. Whether the
-// course was in the way. The match needs the name bones.
+// course was in the way.
 int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* angle)
 {
     float areaAngle = 0.0f;
@@ -219,7 +219,7 @@ int pushOffGround(t3Vector* position, const t3Vector* target, float size)
 {
     t4Vector from(*position, 1.0f);
     tIntersectInfo info;
-    t4Vector toTarget = t4Vector(*target, 1.0f) - from; // the match needs the name
+    t4Vector toTarget = t4Vector(*target, 1.0f) - from;
     t4Vector front = !toTarget;
     t4Vector up(0.0f, 0.0f, 1.0f, 0.0f);
     up = !(up - (up * front) * front);
@@ -257,7 +257,7 @@ int keepInView(t3Vector* position, const t3Vector* target, float distance)
         }
         line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);
         if (hitsSolid(&gCourseData, &line, &info)) {
-            t4Vector pastHit = from - info.Ipos; // the match needs the name
+            t4Vector pastHit = from - info.Ipos;
             *position -= asVector3((pastHit * info.Inorm) * info.Inorm);
             from = t4Vector(*position, 1.0f);
             line = cWorldLine(t4Vector(centre, 1.0f), from, 0.0f, kIntPrecision_High);

@@ -189,7 +189,7 @@ void cFE3DCharacter::render(int parentMatrix)
         t4Matrix matrix = *reinterpret_cast<t4Matrix*>(parentMatrix);
         if (Place >= 0) {
             t4Vector axis(0.0f, 0.0f, 1.0f, 0.0f);
-            rotate(matrix, axis, Place * (-1.0f / 6.0f) * 3.1415927f - 1.5707964f);
+            rotate(matrix, axis, Place * (-1.0f / 6.0f) * EA::Math::kPi - EA::Math::kPi / 2.0f);
             axis = fe->CharacterOffset;
             matrix.translate(axis);
         }
@@ -199,8 +199,8 @@ void cFE3DCharacter::render(int parentMatrix)
         // A hidden board is moved far away instead of being left out.
         if (ShowBoard == 0) {
             board.translate(t4Vector(0.0f, 1000.0f, 0.0f, 1.0f));
-            rotate(board, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), 1.5707964f);
-            rotate(board, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), 1.5707964f);
+            rotate(board, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), EA::Math::kPi / 2.0f);
+            rotate(board, t4Vector(1.0f, 0.0f, 0.0f, 0.0f), EA::Math::kPi / 2.0f);
             Boarder->Model.getSkeleton(Boarder->Model.PartSkeletons[1])->clearJointAngles();
         }
         Boarder->Model.poseBoard(&board);
@@ -211,7 +211,6 @@ void cFE3DCharacter::render(int parentMatrix)
             t4Vector max;
             min.x() = position.Vector.X - 70.0f;
             min.y() = position.Vector.Y - 70.0f;
-            // Only the added negative number matches.
             min.z() = position.Vector.Z + -50.0f;
             min.w() = 1.0f;
             max.x() = position.Vector.X + 70.0f;

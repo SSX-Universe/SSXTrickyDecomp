@@ -1188,7 +1188,7 @@ INCLUDE_ASM("ai/boarderanim", updateAnimation__12cBoarderAnimf);
 void cBoarderAnim::updateAnimation(float timeWarp)
 {
     for (int i = 0; i < kSEQR_Num; i++) {
-        cSkelSequence* end = &(Layers + i)->Tail; // Layers[i] gives other code here
+        cSkelSequence* end = &(Layers + i)->Tail;
         for (cSkelSequence* node = (Layers + i)->Head.Next; node != end; node = node->Next) {
             updateRule(static_cast<cBoarderSequence*>(node), timeWarp);
         }

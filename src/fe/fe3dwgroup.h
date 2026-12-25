@@ -32,7 +32,7 @@ public:
     /* 0x4 */ const cFE3DInput* Input;
 };
 
-// Descriptive name: lowers a limit to a smaller value. Only an inline like this and the next one matches.
+// Descriptive name: lowers a limit to a smaller value.
 inline void lowerTo(float& limit, float value)
 {
     if (value < limit) {

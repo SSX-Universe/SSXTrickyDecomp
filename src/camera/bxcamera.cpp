@@ -54,10 +54,10 @@ static inline t3Vector divided(const t3Vector& v, float scale)
     return t3Vector(v.Vector.X * inverse, v.Vector.Y * inverse, v.Vector.Z * inverse);
 }
 
-// Descriptive name. The match needs it.
+// Descriptive name.
 static inline eControlState getControlState(const cBoarder* boarder) { return boarder->ControlState; }
 
-// Descriptive name: the point that is amount of the way from a to b. The match needs it.
+// Descriptive name: the point that is amount of the way from a to b.
 static inline t3Vector mixed(const t3Vector& a, const t3Vector& b, float amount)
 {
     return (1.0f - amount) * a + amount * b;
@@ -231,7 +231,7 @@ const tCamShot* cBxCamera::getShot() { return &Shot; }
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: the target of a rider's character, from 14 on, is that rider. The match needs it.
+// Descriptive name: the target of a rider's character, from 14 on, is that rider.
 static inline void setCharacterTarget(cBxCamera* camera, int index)
 {
     for (int i = kCamActor_FirstCharacter; i < NUM_CAMERA_TARGETS; i++) {
@@ -360,7 +360,7 @@ INCLUDE_ASM("camera/bxcamera", getTargetRider__9cBxCamerai);
 #ifdef SKIP_ASM
 int cBxCamera::getTargetRider(int target)
 {
-    const tCamTarget& entry = Targets[target]; // looked up once, before the search: the match needs it
+    const tCamTarget& entry = Targets[target];
     for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
         if (entry.Boarder == cAppMan::TheAppMan->Game->getRider(i)) {
             return i;
@@ -425,7 +425,7 @@ void cBxCamera::moveView()
         } else {
             SmoothPosition = WantedShot.Position;
         }
-        // How long the position takes, as frames is for the angles. The match needs the name.
+        // How long the position takes, as frames is for the angles.
         float positionFrames = 1.0f;
         float frames = WantedShot.TurnFrames;
         if (frames < 50.0f && WipeoutAmount > 0.0f) {
@@ -884,7 +884,7 @@ void cBxCamera::updateScript()
         stopScript(1);
         return;
     }
-    // Carries out the cues up to now. The match needs the cue written out each time.
+    // Carries out the cues up to now.
     bool moved = false; // on to another cue in this frame
     while (director.Data->Cues[index].Start < current.Time) {
         int done = 0;
@@ -1302,7 +1302,6 @@ void cBxCamera::stopScene()
     if (HasScene) {
         for (int i = 0; i < MAX_CAMERA_ACTORS; i++) {
             if ((ActorAnimations + i)->IsPlaying) {
-                // Set before the loop: the match needs it.
                 tRaceRoster* roster = gGameData.getRoster();
                 for (int j = 0; j < roster->Count; j++) {
                     cAppMan::TheAppMan->Game->getRider(j)->RiderAnim.reset();
@@ -1333,13 +1332,13 @@ void cBxCamera::updateScene()
 
 INCLUDE_ASM("camera/bxcamera", update__9cBxCamera);
 #ifdef SKIP_ASM
-// Descriptive name: whether the rider has finished (FinishTime is -1 until then). The match needs it.
+// Descriptive name: whether the rider has finished (FinishTime is -1 until then).
 static inline bool hasFinished(cBoarder* boarder)
 {
     return boarder->FinishTime >= 0;
 }
 
-// Descriptive name: whether the replay neither stands still nor is at its end. The match needs it.
+// Descriptive name: whether the replay neither stands still nor is at its end.
 static inline bool isReplayRunning(cReplay* replay)
 {
     return replay->State != kPlaybackInput && !replay->isEndOfPlayback();

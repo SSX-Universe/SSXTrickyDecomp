@@ -1040,7 +1040,7 @@ void cBoarder::putAtStart(const t4Matrix& start)
     float angle = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
     putAt(position, t4Vector(0.0f, 0.0f, 0.0f, 0.0f), 0, angle, 0.0f);
     if (ViewIndex >= 0) {
-        (cAppMan::TheAppMan->Game->Views + ViewIndex)->Camera->restartView();
+        cAppMan::TheAppMan->Game->getViewCamera(ViewIndex)->restartView();
     }
 }
 #endif

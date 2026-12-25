@@ -405,7 +405,7 @@ void cStartScreenSingle::setState(int state)
         StateTimer = 180;
         MemCard->Format();
         WarningAlpha = 1.0f;
-        WarningAlphaStep = 0.01667f;
+        WarningAlphaStep = kFlashStep;
         break;
     case kStart_FormatComplete:
         StateTimer = 120;
