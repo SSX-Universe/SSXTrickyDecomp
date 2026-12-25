@@ -2471,9 +2471,9 @@ void cBXAudio::SayRankingChange(cBoarder* rider, int previous, int current)
         cAppMan::TheAppMan->Game->AI->NumberOfRidersAllocated >= 2 &&
         rider == GetFocusRider(-1)) {
         int player = 0;
-        if (reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(0)->Boarder) == rider) {
+        if (cAppMan::TheAppMan->Game->getView(0)->Boarder == rider) {
             player = 1;
-        } else if (reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(1)->Boarder) == rider) {
+        } else if (cAppMan::TheAppMan->Game->getView(1)->Boarder == rider) {
             player = 2;
         }
         int ranking;
@@ -2742,8 +2742,8 @@ void cBXAudio::PositionChangeSpeech(cBoarder* rider, cBoarder* opponent)
     if ((rider->Driver == kDriver_Player || opponent->Driver == kDriver_Player || rider == focus ||
          opponent == focus) &&
         SPEECH_IsReady(SPEECH_CHARACTER)) {
-        int view = CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius);
-        if (view >= 0 && view == CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius)) {
+        int view = CameraInRange(rider->Position, gRiderHearingRadius);
+        if (view >= 0 && view == CameraInRange(opponent->Position, gRiderHearingRadius)) {
             int riderTalks = 0;
             int opponentTalks = 0;
             if (rider->Driver == kDriver_Player || rider == focus) {
@@ -2853,9 +2853,8 @@ void PlayBumpSpeech(cBXAudio* audio, cBoarder* rider, cBoarder* opponent, int ha
     if (!audio->SPEECH_IsReady(SPEECH_CHARACTER)) {
         return;
     }
-    int opponentHeard =
-        audio->CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius) >= 0;
-    int riderHeard = audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0;
+    int opponentHeard = audio->CameraInRange(opponent->Position, gRiderHearingRadius) >= 0;
+    int riderHeard = audio->CameraInRange(rider->Position, gRiderHearingRadius) >= 0;
     if (!opponentHeard && !riderHeard) {
         return;
     }
@@ -2926,9 +2925,9 @@ void SayToRider(cBXAudio* audio, cBoarder* rider, cBoarder* opponent)
         cBoarder* focus = audio->GetFocusRider(-1);
         if (rider->Driver == kDriver_Player || opponent->Driver == kDriver_Player || rider == focus ||
             opponent == focus) {
-            int view = audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius);
+            int view = audio->CameraInRange(rider->Position, gRiderHearingRadius);
             if (view >= 0 &&
-                view == audio->CameraInRange(static_cast<const t4Vector&>(opponent->Position), gRiderHearingRadius)) {
+                view == audio->CameraInRange(opponent->Position, gRiderHearingRadius)) {
                 addRiderToRiderEvent(GetRiderSpeakerBit(rider), GetRiderSubjectBit(opponent));
                 audio->SPEECH_SetRequest(SPEECH_CHARACTER, &rider->Position, 0, rider->Entry->Speaker, 0.0f);
             }
@@ -2945,7 +2944,7 @@ void cBXAudio::SayHurt(cBoarder* rider)
         PurgeSpeechIfPlaying(this, rider->Entry->Speaker);
         PurgeSpeechIfPlaying(this, SPEAKER_ANSWER);
         if (SPEECH_IsReady(SPEECH_CHARACTER) &&
-            CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
+            CameraInRange(rider->Position, gRiderHearingRadius) >= 0) {
             int speaker = GetRiderSpeakerBit(rider);
             int line = 0x40;
             if (BXrand() & 1) {
@@ -2967,7 +2966,7 @@ void cBXAudio::SayJumpRemark(cBoarder* rider, int isNaturalAir)
         (rider->Driver == kDriver_Player || GetFocusRider(-1) == rider) && rider->FinishTime < 0 &&
         SPEECH_IsReady(SPEECH_CHARACTER)) {
         int speaker = GetRiderSpeakerBit(rider);
-        if (CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
+        if (CameraInRange(rider->Position, gRiderHearingRadius) >= 0) {
             switch (isNaturalAir) {
             case 0:
                 addLongJumpEvent(speaker);
@@ -2990,7 +2989,7 @@ void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float amount)
     if (rider->FinishTime < 0 && (rider->Driver == kDriver_Player || audio->GetFocusRider(-1) == rider) &&
         audio->SPEECH_IsReady(SPEECH_CHARACTER)) {
         int speaker = GetRiderSpeakerBit(rider);
-        if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
+        if (audio->CameraInRange(rider->Position, gRiderHearingRadius) >= 0) {
             if (amount >= 0.65f) {
                 addGreatReactionEvent(speaker);
             } else {
@@ -3009,7 +3008,7 @@ void SayBumped(cBXAudio* audio, cBoarder* rider, int isSpun)
     if (rider->FinishTime < 0) {
         PurgeSpeechIfPlaying(audio, rider->Entry->Speaker);
         if (audio->SPEECH_IsReady(SPEECH_CHARACTER) &&
-            audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
+            audio->CameraInRange(rider->Position, gRiderHearingRadius) >= 0) {
             if (isSpun) {
                 addBumpedEvent(GetRiderSpeakerBit(rider));
                 audio->SPEECH_SetRequest(SPEECH_CHARACTER, &rider->Position, 0, SPEAKER_HURT, 0.0f);
@@ -3029,7 +3028,7 @@ void SayBadReaction(cBXAudio* audio, cBoarder* rider)
     if (rider->FinishTime < 0 && (rider->Driver == kDriver_Player || audio->GetFocusRider(-1) == rider) &&
         audio->SPEECH_IsReady(SPEECH_CHARACTER)) {
         int speaker = GetRiderSpeakerBit(rider);
-        if (audio->CameraInRange(static_cast<const t4Vector&>(rider->Position), gRiderHearingRadius) >= 0) {
+        if (audio->CameraInRange(rider->Position, gRiderHearingRadius) >= 0) {
             addBadReactionEvent(speaker);
             audio->SPEECH_SetRequest(SPEECH_CHARACTER, &rider->Position, 0, rider->Entry->Speaker, 0.0f);
         }

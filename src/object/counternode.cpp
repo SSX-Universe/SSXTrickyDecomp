@@ -29,7 +29,7 @@ INCLUDE_ASM("object/counternode", __15cControllerNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cControllerNode::cControllerNode(const int bucket, cBxReplayFrame* frame) : cBxSortObjNode(bucket, frame)
 {
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, this, frame));
+    Instance = readReplayInstance(frame, this, frame);
 }
 #endif
 

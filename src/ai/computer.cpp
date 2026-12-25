@@ -184,7 +184,7 @@ void cComputer::getPrewindCmd(tControlCmd* cmd)
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == PE_Jump) {
             if (mask & (1 << PE_Jump)) {
-                if (~static_cast<t4Vector&>(Velocity) < mDesiredSpeed - 138.88889f) {
+                if (~Velocity < mDesiredSpeed - 138.88889f) {
                     cmd->PrewindCmd.BoostHeld = true;
                 }
                 cmd->PrewindCmd.JumpHeld = true;
@@ -623,7 +623,7 @@ void cComputer::setupCrouch(tControlCmd* cmd)
     } else {
         scale = mAccuracy / 2.211699f;
     }
-    if (~static_cast<t4Vector&>(Velocity) < kph2cps(30.0f)) {
+    if (~Velocity < kph2cps(30.0f)) {
         scale = 1.0f;
     }
     cmd->CruiseCmd.CruiseCrouch = static_cast<int>(scale * kFullStick);
@@ -640,7 +640,7 @@ void cComputer::setupRecklessCrouch(tControlCmd* cmd)
     } else {
         scale = mAccuracy / 2.211699f;
     }
-    if (~static_cast<t4Vector&>(Velocity) < kph2cps(30.0f)) {
+    if (~Velocity < kph2cps(30.0f)) {
         scale = 1.0f;
     }
     cmd->CruiseCmd.CruiseCrouch = static_cast<int>(scale * kFullStick);

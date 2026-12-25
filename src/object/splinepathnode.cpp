@@ -87,7 +87,7 @@ cSplinePathNode::cSplinePathNode(int bucket, cBxReplayFrame* frame)
     : cBxSortObjNode(bucket, frame)
 {
     frame->read(reinterpret_cast<char*>(static_cast<cSplinePathNodeState*>(this)), sizeof(cSplinePathNodeState));
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, frame));
+    Instance = readReplayInstance(frame, frame);
     BoxMin = t4Vector(Instance->m_fvMin, 1.0f) - Instance->m_fmTransform.getOffset();
     BoxMax = t4Vector(Instance->m_fvMax, 1.0f) - Instance->m_fmTransform.getOffset();
     Poses = new ("SplinePathModelPoses", MEMF_POOL) tSplinePathPose[NumPoses];
@@ -197,7 +197,7 @@ void cSplinePathNode::updateSpeed(t4Vector* direction)
         }
     }
     float distance = Poses[0].Position * *direction;
-    float target = static_cast<const t4Vector&>(leader->Position) * *direction + 6000.0f; // 60 m on
+    float target = leader->Position * *direction + 6000.0f; // 60 m on
     Speed = (distance - target) / -10.0f;
 }
 #endif

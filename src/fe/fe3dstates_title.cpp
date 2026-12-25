@@ -2295,8 +2295,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onGainFocus__18cFE3DStateUserNameP10cFE3DStat
 // Does not match yet, see doc/problematic_functions.md
 void cFE3DStateUserName::onGainFocus(cFE3DState* other)
 {
-    sprintf(Name,
-        reinterpret_cast<const char*>(gGameData.getPlayerName(*gGameData.getSlotIdPointer(UserNum))));
+    sprintf(Name, gGameData.getPlayerName(*gGameData.getSlotIdPointer(UserNum)));
     t4Vector size;
     NameText->getSize(&size);
     NameText->setPosition((640.0f - size.Vector.X) * 0.5f, NameText->Position.Vector.Y, 0.0f, 1.0f);
@@ -2312,8 +2311,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onBack__18cFE3DStateUserNameP11cFE3DWidget);
 #ifdef SKIP_ASM
 void cFE3DStateUserName::onBack(cFE3DWidget* widget)
 {
-    sprintf(Name,
-        reinterpret_cast<const char*>(gGameData.getPlayerName(*gGameData.getSlotIdPointer(UserNum))));
+    sprintf(Name, gGameData.getPlayerName(*gGameData.getSlotIdPointer(UserNum)));
     t4Vector size;
     NameText->getSize(&size);
     NameText->setPosition((640.0f - size.Vector.X) * 0.5f, NameText->Position.Vector.Y, 0.0f, 1.0f);

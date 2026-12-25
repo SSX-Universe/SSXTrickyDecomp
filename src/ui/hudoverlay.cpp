@@ -807,7 +807,7 @@ void cHUDOverlay::updateOverlay()
                     rider->SpeedBounceTime = 0.0f;
                 }
             }
-            if (~static_cast<const t4Vector&>(boarder->Velocity) >= kph2cps(119.5f)) {
+            if (~boarder->Velocity >= kph2cps(119.5f)) {
                 if (!rider->IsFast) {
                     rider->SpeedBounceTime = 1.0f / 120.0f;
                     rider->IsFast = true;
@@ -1619,7 +1619,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         char speedText[16];
         char unit[16];
         // The speed is in cm/s.
-        float speed = ~static_cast<const t4Vector&>(boarder->Velocity);
+        float speed = ~boarder->Velocity;
         if (gGameData.Options.Settings.UseMph) {
             sprintf(speedText, "%d", static_cast<int>(speed * 0.0223693624f));
             sprintf(unit, " mph");

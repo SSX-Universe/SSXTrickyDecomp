@@ -1234,7 +1234,7 @@ void cBackdropOverlay::drawBox(int parts, float x, float y, float width, float h
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetBlendMode(GM_BLEND_ALPHA);
-    tOverlayPicture* picture = static_cast<tOverlayPicture*>(getOverlayPicture(PICTURE_BOX_FILLING));
+    tOverlayPicture* picture = getOverlayPicture(PICTURE_BOX_FILLING);
     if (parts & BOX_FILLING) {
         float scaleY = (height - 0.5f) / picture->Height;
         float scaleX = width / picture->Width;
@@ -1658,7 +1658,7 @@ cPauseMenuOverlay::cPauseMenuOverlay()
     setUpMainPage();
     setUpOptionsPage();
     PageDepth = -1;
-    TrickInfo.Font = reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont);
+    TrickInfo.Font = cAppMan::TheAppMan->MenuFont;
     gGameData.HasQuit = false;
     gGameData.HasNextEvent = 0;
     gGameData.HasNewRank = 0;
@@ -1676,9 +1676,7 @@ void cPauseMenuOverlay::onShow(int view)
     startTextMove(MOVE_FADE, 0.0f);
     startTitleMove(TITLE_MOVE_FROM_LEFT, 0.0f);
     IsQuitting = 1;
-    TrickBookPage =
-        reinterpret_cast<tTrickBook*>(
-            gGameData.getTrickBook(cAppMan::TheAppMan->Game->OverlayMan->ActivePad))->getFirstNotDone();
+    TrickBookPage = gGameData.getTrickBook(cAppMan::TheAppMan->Game->OverlayMan->ActivePad)->getFirstNotDone();
     // Past the 30 tricks of the six pages it opens at the last page.
     if (TrickBookPage == -1 || TrickBookPage >= 30) {
         TrickBookPage = getFirstOfPage(5);
@@ -2007,9 +2005,7 @@ void cPauseMenuOverlay::updateMainPage()
         return;
     }
     if (TrickBookOpen) {
-        int level =
-            reinterpret_cast<tTrickBook*>(
-                gGameData.getTrickBook(cAppMan::TheAppMan->Game->OverlayMan->ActivePad))->countCompletePages();
+        int level = gGameData.getTrickBook(cAppMan::TheAppMan->Game->OverlayMan->ActivePad)->countCompletePages();
         // With all six pages done the last one stays open.
         if (level == 6) {
             level = 5;
@@ -2498,8 +2494,7 @@ void cPopFinishOverlay::updateOverlay()
                 switch (gGameData.Roster.Mode) {
                 case kGameModePracticeShowoff:
                 case kGameModeCircuitShowoff: {
-                    cBoarder* boarder =
-                        reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(i)->Boarder);
+                    cBoarder* boarder = cAppMan::TheAppMan->Game->getView(i)->Boarder;
                     // One player alone gets a medal for the points. The place in the text is that of the medal.
                     int score = boarder->RiderMetrix.Totals.TotalPoints;
                     if (!(static_cast<float>(boarder->FinishTime) <= 0.0f)) {
@@ -2532,8 +2527,7 @@ void cPopFinishOverlay::updateOverlay()
                     break;
                 }
                 case kGameModeTest: {
-                    cBoarder* boarder =
-                        reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(i)->Boarder);
+                    cBoarder* boarder = cAppMan::TheAppMan->Game->getView(i)->Boarder;
                     Entries[i].ShowsPlace = true;
                     formatRaceTime(boarder->estimateFinishTime(), Entries[i].ResultText);
                     break;
@@ -2545,8 +2539,7 @@ void cPopFinishOverlay::updateOverlay()
                         (gGameData.Roster.Mode == kGameModeCircuitRace && gGameData.getHeat() == kHeat_Final)) {
                         Entries[i].ShowsPlace = true;
                     }
-                    cBoarder* boarder =
-                        reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(i)->Boarder);
+                    cBoarder* boarder = cAppMan::TheAppMan->Game->getView(i)->Boarder;
                     int place = boarder->RaceRanking;
                     int medal = getRaceMedal(place);
                     Entries[i].Place[0] = place + '1';
@@ -2651,8 +2644,7 @@ void cPopFinishOverlay::renderFront()
             cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(FINISH_LAYER_TIME);
         }
         TitleFont->textCentred(2.1f, 320.0f, 158.0f, appText(kOvFinish));
-        times[view] =
-            reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(view)->Boarder)->getRaceTime();
+        times[view] = cAppMan::TheAppMan->Game->getView(view)->Boarder->getRaceTime();
         unsigned short score[24];
         formatSignedTime(times[view], score);
         gShapeRenderer.setColour(COLOUR_WHITE);
@@ -2679,7 +2671,7 @@ void cPopFinishOverlay::renderFront()
     if (!Entries[view].ShowsPlace) {
         gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
-        cBoarder* boarder = reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getCurrentView()->Boarder);
+        cBoarder* boarder = cAppMan::TheAppMan->Game->getCurrentView()->Boarder;
         if (boarder->FinishTime <= 0) {
             TitleFont->textCentred(2.1f, 320.0f, 225.0f, appText(kOvTimeUp));
         } else {
@@ -2714,7 +2706,7 @@ void cBlackFadeOverlay::renderBack()
 {
     cGame* game = cAppMan::TheAppMan->Game;
     tGameView& view = game->Views[game->CurrentView];
-    cBoarder* rider = reinterpret_cast<cBoarder*>(view.Boarder);
+    cBoarder* rider = view.Boarder;
     if (rider->FadeAlpha > 0.0f) {
         cReplay* replay = game->Replay;
         if (!replay || !replay->isPlayback() || replay->isCameraTarget(rider)) {
@@ -4055,13 +4047,11 @@ void cNextRaceOverlay::renderFront()
     if (mode == kGameModePracticeTimedRace) {
         gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.Colour.A = TextAlpha;
-        TitleFont->textShadowed(0.8f, 117.0f, top + 90.0f,
-            reinterpret_cast<const char*>(gGameData.getPlayerName(gGameData.getSlotId(0))));
+        TitleFont->textShadowed(0.8f, 117.0f, top + 90.0f, gGameData.getPlayerName(gGameData.getSlotId(0)));
         TitleFont->textShadowed(0.85f, 117.0f, top + 120.0f,
             (gRiderRecords + gGameData.getRiderId(gGameData.getSlotId(0)))->Name);
         if (gGameData.countPlayers() == 2) {
-            TitleFont->textShadowed(0.8f, 330.0f, top + 90.0f,
-                reinterpret_cast<const char*>(gGameData.getPlayerName(gGameData.getSlotId(1))));
+            TitleFont->textShadowed(0.8f, 330.0f, top + 90.0f, gGameData.getPlayerName(gGameData.getSlotId(1)));
             TitleFont->textShadowed(0.85f, 330.0f, top + 120.0f,
                 (gRiderRecords + gGameData.getRiderId(gGameData.getSlotId(1)))->Name);
         }

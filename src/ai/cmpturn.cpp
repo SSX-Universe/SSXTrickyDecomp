@@ -37,7 +37,7 @@ float cComputer::calcTurn(const t4vect& target)
     t4Vector side = RiderMatrix.getXAxis();
     t4Vector forward = RiderMatrix.getYAxis();
     t4Vector up = RiderMatrix.getZAxis();
-    t4Vector dir = !(static_cast<const t4Vector&>(target) - static_cast<t4Vector&>(Position));
+    t4Vector dir = !(static_cast<const t4Vector&>(target) - Position);
     dir = !(dir - (dir * up) * up);
     float angle = -EA::Math::fATan2(dir * side, dir * forward);
     float turn = EA::Math::fAbs(angle) * 6.2897024f;
@@ -79,7 +79,7 @@ void cComputer::followPathCruise(tControlCmd* cmd)
 
     int inZone;
     if (checkForSpeedZone(&mDesiredSpeed, &inZone)) {
-        float speed = ~static_cast<t4Vector&>(Velocity);
+        float speed = ~Velocity;
         if (mDesiredSpeed + SpeedTolerance < speed) {
             if (inZone) {
                 cmd->CruiseCmd.CruiseBrake = kFullStick;
@@ -133,7 +133,7 @@ void cComputer::jumpSetupCruise(tControlCmd* cmd)
 
     float turn = calcTurn(IntersectPos);
     cmd->CruiseCmd.CruiseTurn = static_cast<int>(turn * kFullStick);
-    float speed = ~static_cast<t4Vector&>(Velocity);
+    float speed = ~Velocity;
     if (reached && PathDistXY < 153.10213f && EA::Math::fAbs(turn) < 0.53616524f) {
         setupPrewindState(spin, flip);
         cmd->CruiseCmd.JumpPressed = true;
@@ -153,8 +153,8 @@ void cComputer::attackTargetCruise(tControlCmd* cmd)
 {
     cBoarder* target = cAppMan::TheAppMan->Game->getRider(mTargetID);
     float angle = minradian(Slots[mTargetID].Theta - PathHeading);
-    float speed = ~static_cast<t4Vector&>(Velocity);
-    float targetSpeed = ~static_cast<t4Vector&>(target->Velocity);
+    float speed = ~Velocity;
+    float targetSpeed = ~target->Velocity;
     float turn;
     if (EA::Math::fAbs(angle) > EA::Math::kPi / 2.0f) {
         turn = calcTurn(IntersectPos);
@@ -162,8 +162,8 @@ void cComputer::attackTargetCruise(tControlCmd* cmd)
             cmd->CruiseCmd.CruiseBrake = kFullStick;
         }
     } else {
-        t4Vector dir = !static_cast<t4Vector&>(target->Velocity);
-        t4Vector aim = static_cast<t4Vector&>(target->Position) + 300.0f * dir;
+        t4Vector dir = !target->Velocity;
+        t4Vector aim = target->Position + 300.0f * dir;
         if (EA::Math::fAbs(angle) < deg2rad(50.0f)) {
             if (EA::Math::fAbs(angle) < deg2rad(15.0f)) {
                 setupRecklessCrouch(cmd);
@@ -202,8 +202,8 @@ void cComputer::avoidTargetCruise(tControlCmd* cmd)
 {
     cBoarder* target = cAppMan::TheAppMan->Game->getRider(mTargetID);
     float angle = minradian(Slots[mTargetID].Theta - PathHeading);
-    float targetSpeed = ~static_cast<t4Vector&>(target->Velocity);
-    float speed = ~static_cast<t4Vector&>(Velocity);
+    float targetSpeed = ~target->Velocity;
+    float speed = ~Velocity;
     float turn;
     if (EA::Math::fAbs(angle) > EA::Math::kPi / 2.0f) {
         turn = calcTurn(IntersectPos);

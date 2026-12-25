@@ -303,7 +303,7 @@ int cScriptNode::runCommand()
             break;
         case kScriptCheck_Speed:
             if (Rider) {
-                float speed = ~static_cast<t4Vector&>(Rider->Velocity);
+                float speed = ~Rider->Velocity;
                 // Only the lower limit is turned from km/h into cm/s.
                 if (command->Args[1].Integer == kScriptLimit_AtMost) {
                     if (speed > command->Args[2].Real) {
@@ -585,7 +585,7 @@ cScriptNode::cScriptNode(const int bucket, cBxReplayFrame* frame) : cBxSortObjNo
     } else {
         Rider = cAppMan::TheAppMan->Game->AI->Boarders[saved[0]];
     }
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, frame));
+    Instance = readReplayInstance(frame, frame);
 }
 #endif
 

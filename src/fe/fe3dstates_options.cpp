@@ -757,7 +757,7 @@ void cFE3DStateOptions::onCreateScreen()
     createMenuScreen(450.0f, kFETitleOptions, kCommand_Select | kCommand_Previous);
     getMenuPanel()->setColour(COLOUR_PANEL);
     createArrows();
-    cFE3DMenu* menu = static_cast<cFE3DMenu*>(getMenu());
+    cFE3DMenu* menu = getMenu();
     Pages[kOptionsPage_Sound].TitleID = kFESound;
     Pages[kOptionsPage_Controller].TitleID = kFEConfigureController;
     Pages[kOptionsPage_Game].TitleID = kFEGameOptions;
@@ -797,7 +797,7 @@ void cFE3DStateOptions::onCreateScreen()
         Pages[i].Menu->Wrap = 1;
         group->addToEnd(Pages[i].Menu);
         group->setActive(1);
-        static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(group);
+        getMenuPanel()->addToEnd(group);
     }
     createSoundPage();
     createControllerPage();
