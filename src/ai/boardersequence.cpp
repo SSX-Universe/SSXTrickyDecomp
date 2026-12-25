@@ -807,6 +807,7 @@ void tSequenceAnim::setupTracks(const tAnimJoint* joints, int count)
                 offsets++;
             } else {
                 int flags = joints[i].Flags;
+                // Three tracks each, for X, Y and Z.
                 if (flags & kJoint_PositionTracks) {
                     *(Tracks + track) = TrackData + *offsets;
                     track++;

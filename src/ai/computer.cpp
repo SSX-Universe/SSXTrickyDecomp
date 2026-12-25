@@ -184,7 +184,7 @@ void cComputer::getPrewindCmd(tControlCmd* cmd)
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == PE_Jump) {
             if (mask & (1 << PE_Jump)) {
-                if (~static_cast<t4Vector&>(Velocity) < mDesiredSpeed - 138.88889f) {
+                if (~static_cast<t4Vector&>(Velocity) < mDesiredSpeed - 5.0f * (100.0f / 3.6f)) { // 5 km/h
                     cmd->PrewindCmd.BoostHeld = true;
                 }
                 cmd->PrewindCmd.JumpHeld = true;
