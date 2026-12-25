@@ -487,11 +487,10 @@ INCLUDE_ASM("ai/boarderground", checkLanding__8cBoarderRC8t4VectorRfT2);
 // Whether the rider lands on their feet; gives how far the board is off the snow's direction and off its way up.
 bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
 {
-    cBoarderAnim* sequences = &RiderAnim;
-    if (sequences->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
-        sequences->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak ||
-        sequences->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
-        if (!sequences->isCurrentAnimEventSet(4, kSEQR_Body)) {
+    if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
+        RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak ||
+        RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
+        if (!RiderAnim.isCurrentAnimEventSet(4, kSEQR_Body)) {
             return false;
         }
     }

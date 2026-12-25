@@ -180,4 +180,15 @@ enum eDmaTagId {
 #define GIF_ST_RGBAQ_XYZF 0x412 // three registers for each vertex
 #define GIF_RGBAQ_XYZF 0x41F // the same with the first left out
 
+// Descriptive name: the bits of a float, as the GS registers take them.
+inline int floatBits(float value)
+{
+    union {
+        float Float;
+        int Int;
+    } bits;
+    bits.Float = value;
+    return bits.Int;
+}
+
 #endif /* RENDER_GSREGS_H */

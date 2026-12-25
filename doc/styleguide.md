@@ -150,7 +150,8 @@ tMIR cBoolMenuItem::input()
   generate, when retail shows that exact sequence inlined in compiled code. Each such helper needs a full
   rebuild with no lost matches and a note in `doc/problematic_functions.md`. No inline asm to force code
   generation in game code.
-  - Allowed so far: `fTrunc` (`cvt.w.s`/`cvt.s.w` in place) and `floatToInt` (descriptive name), which converts through
+  - Allowed so far: `fTrunc` (`cvt.w.s`/`cvt.s.w` in place), `truncate` (descriptive name, the same
+    with `mfc1` between them for the integer: `fSinCos`, `fSin` and `fCos`) and `floatToInt` (descriptive name), which converts through
     `$f4` (`cvt.w.s $f4` then `mfc1`), both in `src/math/eamath.h`. `floatToInt` is a user-approved
     exception for now (2026-12-23): use it only where retail has `cvt.w.s $f4` followed at once by `mfc1`, call it
     at every such site rather than at some of them, and never write the sequence as asm inside a function. It is

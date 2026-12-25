@@ -197,11 +197,7 @@ void fSinCos(float angle, float* sine, float* cosine)
     } else {
         turns += 0.5f;
     }
-    int quadrant;
-    asm("cvt.w.s %0, %0\n\t"
-        "mfc1 %1, %0\n\t"
-        "cvt.s.w %0, %0"
-        : "+f"(turns), "=r"(quadrant));
+    int quadrant = EA::Math::truncate(turns);
     angle -= turns * (EA::Math::kPi / 2.0f);
     float angleSq = angle * angle;
     float s = angleSq * (1.0f / 362880.0f);
@@ -243,12 +239,7 @@ float fSin(float angle)
     } else {
         turns += 0.5f;
     }
-    // Truncates in the FPU, keeping both the integer and its float.
-    int quadrant;
-    asm("cvt.w.s %0, %0\n\t"
-        "mfc1 %1, %0\n\t"
-        "cvt.s.w %0, %0"
-        : "+f"(turns), "=r"(quadrant));
+    int quadrant = EA::Math::truncate(turns);
     angle -= turns * (EA::Math::kPi / 2.0f);
     float angleSq = angle * angle;
     float result;
@@ -283,11 +274,7 @@ float fCos(float angle)
     } else {
         turns += 0.5f;
     }
-    int quadrant;
-    asm("cvt.w.s %0, %0\n\t"
-        "mfc1 %1, %0\n\t"
-        "cvt.s.w %0, %0"
-        : "+f"(turns), "=r"(quadrant));
+    int quadrant = EA::Math::truncate(turns);
     angle -= turns * (EA::Math::kPi / 2.0f);
     float angleSq = angle * angle;
     float result;

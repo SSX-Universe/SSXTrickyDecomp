@@ -24,17 +24,6 @@ extern tFogSortKey gFogSortKeys[];
 // Descriptive name: orders two sort keys by depth, farthest first.
 int compareFogDepth(const void* a, const void* b);
 
-// The bits of a float, as the GS registers take them.
-static inline int floatBits(float value)
-{
-    union {
-        float Float;
-        int Int;
-    } bits;
-    bits.Float = value;
-    return bits.Int;
-}
-
 // Which sides of the view a projected point is outside of, as eOutCode bits.
 static inline int fogOutCode(const cPS2GraphicsMan* graphics, const t4Vector& p)
 {
