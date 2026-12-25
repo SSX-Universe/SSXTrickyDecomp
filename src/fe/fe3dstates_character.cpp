@@ -817,7 +817,7 @@ void cFE3DStateTrickBook::showPage(int index)
         PICK_FOR_RIDER(RIDER_BRODI, file, kPictureFile_TrickPagesBrodi);
         PICK_FOR_RIDER(RIDER_MARISOL, file, kPictureFile_TrickPagesMarisol);
         }
-        static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->loadTrickPagePictures(file + index, 1);
+        cAppMan::TheAppMan->Pictures->loadTrickPagePictures(file + index, 1);
         Loading = kTrickBookLoad_Page;
         int first = index * kTricksPerPage + kNumTrickPages; // the tricks' files follow the pages'
         FirstTrickFile = file + first;
@@ -1094,8 +1094,8 @@ void cFE3DStateTrickBook::onUpdate()
     char slotId = *gGameData.getSlotIdPointer(UserNum);
     // After the film of a trick its picture is shown again.
     if (Stream >= 0
-        && static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getStreamStatus(Stream)) {
-        static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->releaseStream(Stream);
+        && cAppMan::TheAppMan->FE3D->VideoStreams->getStreamStatus(Stream)) {
+        cAppMan::TheAppMan->FE3D->VideoStreams->releaseStream(Stream);
         Stream = -1;
         TrickPicture->Texture = static_cast<cFE3DIcon*>(TrickList->Selected)->Texture;
     }
@@ -1184,7 +1184,7 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
         } else if (rider == RIDER_MARISOL) {
             file = kPictureFile_TrickBookMarisol;
         }
-        static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->loadTrickBookPicture(file, 1);
+        cAppMan::TheAppMan->Pictures->loadTrickBookPicture(file, 1);
         Loading = kTrickBookLoad_Portrait;
     } else if (Page == -1 && Loading == kTrickBookLoad_None) {
         showPage(0);
@@ -1211,11 +1211,11 @@ void cFE3DStateTrickBook::onLoseFocus(cFE3DState* other)
 {
     unloadTrickDefs();
     if (Stream >= 0) {
-        static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->releaseStream(Stream);
+        cAppMan::TheAppMan->FE3D->VideoStreams->releaseStream(Stream);
         Stream = -1;
         TrickPicture->Texture = static_cast<cFE3DIcon*>(TrickList->Selected)->Texture;
     }
-    static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->resetAll();
+    cAppMan::TheAppMan->FE3D->VideoStreams->resetAll();
     Movies.close();
     cFE3DState::onLoseFocus(other);
 }
@@ -1262,14 +1262,12 @@ void cFE3DStateTrickBook::onSelect(cFE3DWidget* widget)
         char path[0x100];
         sprintf(path, "data\\video\\tb\\%s_%03d.sss", riderRecord(rider).Prefix, trick);
         if (Stream < 0) {
-            Stream =
-                static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->OpenFile(path, 128, 128, 1, 15);
+            Stream = cAppMan::TheAppMan->FE3D->VideoStreams->OpenFile(path, 128, 128, 1, 15);
             tOverlayPicture picture = *getOverlayPicture(kFEPicture_TrickVideo);
-            picture.TextureId =
-                static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->GetGsMemoryHandle(Stream);
+            picture.TextureId = cAppMan::TheAppMan->FE3D->VideoStreams->GetGsMemoryHandle(Stream);
             picture.Width = 128.0f;
             picture.Height = 128.0f;
-            static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->setPicture(kFEPicture_TrickVideo, picture);
+            cAppMan::TheAppMan->Pictures->setPicture(kFEPicture_TrickVideo, picture);
             TrickPicture->Texture = kFEPicture_TrickVideo;
         }
     } else {
@@ -1283,7 +1281,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onSelectionChange__19cFE3DStateTrickBookP
 void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* next)
 {
     if (Stream >= 0) {
-        static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->releaseStream(Stream);
+        cAppMan::TheAppMan->FE3D->VideoStreams->releaseStream(Stream);
         Stream = -1;
     }
     char slotId = *gGameData.getSlotIdPointer(UserNum);
@@ -1971,7 +1969,7 @@ void cFE3DStateRiderProfile::onGainFocus(cFE3DState* other)
         PICK_FOR_RIDER(RIDER_BRODI, file, kPictureFile_ProfileBrodi);
         PICK_FOR_RIDER(RIDER_MARISOL, file, kPictureFile_ProfileMarisol);
         }
-        static_cast<cPictureMan*>(cAppMan::TheAppMan->Pictures)->loadProfilePictures(file, 0);
+        cAppMan::TheAppMan->Pictures->loadProfilePictures(file, 0);
     }
     int selected = gGameData.getRank(slotId);
     RankList->setSelectedByIndex(selected);

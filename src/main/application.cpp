@@ -178,7 +178,7 @@ cGameModule* cApplication::CreateModule()
         }
         // No video and no front end: straight on to the next race.
         gGameData.Roster.Course = gGameData.NextCourse;
-        gGameData.Roster.Mode = static_cast<tGameMode>(gGameData.NextMode);
+        gGameData.Roster.Mode = gGameData.NextMode;
         gGameData.Roster.Count = gGameData.NextCount;
         if (gGameData.Roster.Mode == kGameModePracticeTimedRace) {
             gGameData.Roster.TimeToBeat =

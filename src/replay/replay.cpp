@@ -606,7 +606,7 @@ void cReplay::restoreDeadBucket(cBxReplayFrame* frame)
         int id;
         frame->read(reinterpret_cast<char*>(&id), sizeof(id));
         new ("Dead Object", MEMF_POOL)
-            cDeadNode(reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.getInstance(id)), 0);
+            cDeadNode(gCourseData.Resolver.RefMan.getInstance(id), 0);
     }
 }
 #endif

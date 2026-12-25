@@ -220,7 +220,7 @@ int cCourseResolve_PS2::ResolveMeshContext(tPS2MeshContext* context)
     ResolveDebugPrint("%-24s  %-6d", "Length", context->Length);
     ResolveDebugPrint("%-24s  %-6d", "Material Index", context->MaterialIndex);
     ResolveDebugPrint("%-24s  %-6d", "VIF Offset", context->VifOffset);
-    context->VifOffset += reinterpret_cast<tResolveFile*>(RefMan.Header)->VifData;
+    context->VifOffset += RefMan.Header->VifData;
     return 1;
 }
 #endif
@@ -352,7 +352,7 @@ INCLUDE_ASM("main/courseresolve_ps2", getVifData__FP18cCourseResolve_PS2);
 // Descriptive name: returns the start of the packets that the mesh contexts point into.
 int getVifData(cCourseResolve_PS2* resolve)
 {
-    return reinterpret_cast<tResolveFile*>(resolve->RefMan.Header)->VifData;
+    return resolve->RefMan.Header->VifData;
 }
 #endif
 

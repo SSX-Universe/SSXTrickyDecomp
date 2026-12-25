@@ -132,7 +132,7 @@ bool cBoarder::updateGround()
     DigDir = GroundNormal % SlipDir;
     SnowOffset = (start - info.Ipos) * GroundNormal;
     DownHill = getDownHill(GroundNormal, Forward);
-    HitType = static_cast<eHitType>(info.HitType);
+    HitType = info.HitType;
     return true;
 }
 #endif
@@ -142,7 +142,7 @@ INCLUDE_ASM("ai/boarderground", resetOrientation__8cBoarder);
 // Turns the rider to the start's direction.
 void cBoarder::resetOrientation()
 {
-    identity(reinterpret_cast<tquat&>(Rotation));
+    identity(Rotation);
     rotateOrientation(t4Vector(0.0f, 0.0f, 1.0f, 0.0f), -EA::Math::kPi / 2.0f);
 }
 #endif
@@ -155,9 +155,7 @@ void cBoarder::rotateOrientation(const t4Vector& axis, float angle)
     float sine;
     float cosine;
     fSinCos(angle * 0.5f, &sine, &cosine);
-    reinterpret_cast<tquat&>(Rotation) =
-        multiply(tquat(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z),
-                            reinterpret_cast<const tquat&>(Rotation));
+    Rotation = multiply(tquat(cosine, sine * axis.Vector.X, sine * axis.Vector.Y, sine * axis.Vector.Z), Rotation);
     updateOrientationImplicit();
 }
 #endif
@@ -167,8 +165,8 @@ INCLUDE_ASM("ai/boarderground", updateOrientationImplicit__8cBoarder);
 // SSX 3's cRider::updateOrientationImplicit: makes the axes of the rotation.
 void cBoarder::updateOrientationImplicit()
 {
-    reinterpret_cast<tquat&>(Rotation).normalize();
-    const tquat& rotation = reinterpret_cast<const tquat&>(Rotation);
+    Rotation.normalize();
+    const tquat& rotation = Rotation;
     Side = rotation.xform(t4Vector(1.0f, 0.0f, 0.0f, 0.0f));
     Forward = rotation.xform(t4Vector(0.0f, 1.0f, 0.0f, 0.0f));
     Up = rotation.xform(t4Vector(0.0f, 0.0f, 1.0f, 0.0f));
@@ -305,7 +303,7 @@ static inline void set3Matrix(t4Matrix& matrix, const t3Matrix& rotation)
 // corners of the board (SSX 3's cRider::updateSkeleton).
 void cBoarder::updateSkeleton()
 {
-    setRotation(RiderMatrix, reinterpret_cast<const tquat&>(Rotation));
+    setRotation(RiderMatrix, Rotation);
     if (Lean.X != 0.0f && MotionState != MS_Railslide) {
         if (BoardKind == kBoard_Alpine) {
             rotate(RiderMatrix, t4Vector(0.0f, 1.0f, 0.0f, 0.0f), Lean.X * deg2rad(65));
@@ -504,8 +502,8 @@ bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
         return false;
     }
     setControlState(CS_Void);
-    static_cast<t4Vector&>(SlipDir) = !(Forward - (Forward * normal) * normal);
-    reinterpret_cast<t4Vector&>(DigDir) = normal % SlipDir;
+    SlipDir = !(Forward - (Forward * normal) * normal);
+    DigDir = normal % SlipDir;
     t4Vector direction = !Velocity;
     direction = !(direction - (direction * Up) * Up);
     angle = EA::Math::fACos(bracket(-0.9999999f, Forward * direction, 0.9999999f));

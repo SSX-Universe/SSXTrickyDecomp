@@ -131,7 +131,7 @@ public:
 // Descriptive name: the widget with this id in the screen's group at 0x38.
 inline cFE3DWidget* getWidget(cFE3DState* state, int id)
 {
-    return static_cast<cFE3DWidget*>(static_cast<cFE3DWGroup*>(state->MenuPanel)->List.getByID(id));
+    return static_cast<cFE3DWidget*>(state->MenuPanel->List.getByID(id));
 }
 
 // Descriptive name: whether the memory card screen shows its choices.

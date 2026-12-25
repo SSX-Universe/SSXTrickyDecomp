@@ -289,7 +289,7 @@ void loadCourse(cCourseData* obj, int course)
     markLoadStep("InitMap7");
     loadCourseScripts(obj, scriptFile);
     if (!error) {
-        ResolveDataDMA(reinterpret_cast<cCourseResolve*>(obj), reinterpret_cast<tResolveFile*>(file));
+        ResolveDataDMA(reinterpret_cast<cCourseResolve*>(obj), file);
     }
     markLoadStep("InitMap9");
     loadCourseTextures(&obj->Resolver.RefMan, textureFile);

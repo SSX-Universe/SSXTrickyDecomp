@@ -447,7 +447,7 @@ cBoarder* cBXAudio::GetFocusRider(int viewport)
             }
         }
     } else {
-        return reinterpret_cast<cBoarder*>(cAppMan::TheAppMan->Game->getView(viewport)->Boarder);
+        return cAppMan::TheAppMan->Game->getView(viewport)->Boarder;
     }
     return cAppMan::TheAppMan->Game->getRider(0);
 }
@@ -2096,10 +2096,10 @@ INCLUDE_ASM("sound/bxaudio", RiderCollision__8cBXAudioP8cBoarderT1);
 // Two riders bump into each other: louder the faster they go together.
 void cBXAudio::RiderCollision(cBoarder* rider, cBoarder* other)
 {
-    const t4Vector& pos = static_cast<const t4Vector&>(rider->Position);
+    const t4Vector& pos = rider->Position;
     if (CameraInRange(pos, kRiderSoundRadius) >= 0 && InCameraView(pos, kRiderSoundRadius) &&
         !PlayHistoryExists(reinterpret_cast<int>(rider))) {
-        t4Vector speed = static_cast<t4Vector&>(rider->Velocity) + static_cast<t4Vector&>(other->Velocity);
+        t4Vector speed = rider->Velocity + other->Velocity;
         int vol = interpolateSoundCurve(kSoundCurve_RiderHit, static_cast<int>(~speed));
         SFX_Begin(SOUND_BANK_MAIN, kRaceSound_RiderHit);
         OPTS_Vol(vol);
@@ -2201,12 +2201,11 @@ void cBXAudio::CollisionSound(cBoarder* rider, tInstanceRecord* inst)
     if (audio == 0) {
         return;
     }
-    if (CameraInRange(static_cast<const t4Vector&>(rider->Position), kRiderSoundRadius) < 0) {
+    if (CameraInRange(rider->Position, kRiderSoundRadius) < 0) {
         return;
     }
     if (!PlayHistoryExists(reinterpret_cast<int>(inst))) {
-        int vol = interpolateSoundCurve(kSoundCurve_Collision,
-                                        static_cast<int>(~static_cast<t4Vector&>(rider->Velocity)));
+        int vol = interpolateSoundCurve(kSoundCurve_Collision, static_cast<int>(~rider->Velocity));
         vol = SNDOPTS_MAX(SNDOPTS_MIN(vol, 127), 0);
         int handle = gWorldTriggerManager->HandleCollision(
             reinterpret_cast<int>(inst), inst->Audio->Data->CollisionTrigger, rider, vol);
@@ -2297,7 +2296,7 @@ void cBXAudio::Land(cBoarder* rider, float trickPower)
         }
     }
     if (rider->Driver != kDriver_Player &&
-        CameraInRange(*static_cast<const t4Vector*>(&rider->Position), kRiderSoundRadius) < 0) {
+        CameraInRange(rider->Position, kRiderSoundRadius) < 0) {
         return;
     }
     int curve = kSoundCurve_PlayerLand;
@@ -2365,7 +2364,7 @@ void cBXAudio::WipeoutHit(cBoarder* rider)
 {
     SayHurt(rider);
     if (rider->Driver != kDriver_Player &&
-        CameraInRange(*static_cast<const t4Vector*>(&rider->Position), kRiderSoundRadius) < 0) {
+        CameraInRange(rider->Position, kRiderSoundRadius) < 0) {
         return;
     }
     int vol = interpolateSoundCurve(kSoundCurve_Wipeout, static_cast<int>(rider->LastLandSpeed));
@@ -2398,7 +2397,7 @@ void cBXAudio::WipeoutSlideStart(cWipeOutMotion* wipeout)
         return;
     }
     if (wipeout->Driver != kDriver_Player &&
-        CameraInRange(*static_cast<const t4Vector*>(&wipeout->Position), kRiderSoundRadius) < 0) {
+        CameraInRange(wipeout->Position, kRiderSoundRadius) < 0) {
         return;
     }
     int vol = interpolateSoundCurve(kSoundCurve_Wipeout, static_cast<int>(wipeout->LastLandSpeed));
@@ -2746,8 +2745,7 @@ INCLUDE_ASM("sound/bxaudio", GetSlipSpeed__FP8cBoarder);
 #ifdef SKIP_ASM
 int GetSlipSpeed(cBoarder* rider)
 {
-    int speed = EA::Math::floatToInt(static_cast<t4Vector&>(rider->SlipDir) *
-                                     static_cast<t4Vector&>(rider->Velocity));
+    int speed = EA::Math::floatToInt(rider->SlipDir * rider->Velocity);
     return speed < 0 ? -speed : speed;
 }
 #endif

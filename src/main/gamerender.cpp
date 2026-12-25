@@ -154,8 +154,8 @@ void renderPatches(cCourseData* courseData)
     bool skipShowoffOnly = false;
     float nearLevel = 3.0f;
     float farLevel = 1.0f; // the levels count up towards the camera; levels[] turns them into the patch manager's
-    float nearLod = static_cast<cBezierMan*>(graphics->GetBezierMan())->GetNearLOD();
-    float farLod = static_cast<cBezierMan*>(graphics->GetBezierMan())->GetFarLOD();
+    float nearLod = graphics->GetBezierMan()->GetNearLOD();
+    float farLod = graphics->GetBezierMan()->GetFarLOD();
     nearLod = nearLod * nearLod * 2.0f;
     farLod = farLod * farLod * 2.0f;
     float scale = -2.0f / (farLod - nearLod);

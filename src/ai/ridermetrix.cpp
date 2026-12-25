@@ -881,7 +881,7 @@ void cRiderMetrix::update()
     }
     if (CurTrickRailTicks >= 0) {
         CurTrickRailTicks++;
-        float speed = ~static_cast<t4Vector&>(Rider->Velocity);
+        float speed = ~Rider->Velocity;
         float scale = 1.0f;
         // Slower than 800 they earn less, below 50 nothing.
         if (speed < 800.0f) {

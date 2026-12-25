@@ -112,7 +112,7 @@ void cFEStateMCOverlay::onCreateScreen()
     cFE3DMenu* devices = new ("cFE3DMenu", MEMF_FROMTOP) cFE3DMenu(this, 0, kMenu_Vertical, kAlignLeft, 0);
     devices->Wrap = mWrapItems;
     devices->ID = kMemCard_Devices;
-    static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(devices);
+    getMenuPanel()->addToEnd(devices);
     int id = kMemCard_FirstDevice;
     for (i = 0; i < mpMemCard->GetMaxDevices(); i++) {
         widget = new ("cFE3DWBufferedSingleLineText", MEMF_FROMTOP)
@@ -135,7 +135,7 @@ void cFEStateMCOverlay::onCreateScreen()
     cFE3DMenu* files = new ("cFE3DMenu", MEMF_FROMTOP) cFE3DMenu(this, 0, kMenu_Vertical, mWrapItems, 0);
     files->Wrap = mWrapItems;
     files->ID = kMemCard_Files;
-    static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(files);
+    getMenuPanel()->addToEnd(files);
     for (i = 0; i < NUM_REPLAY_FILES; i++) {
         cFE3DWEntry* entry = new ("cFE3DWEntry", MEMF_FROMTOP)
             cFE3DWEntry(this, 0, kAlignTop | kAlignLeft, kAlignTop | kAlignLeft);
@@ -173,13 +173,13 @@ void cFEStateMCOverlay::onCreateScreen()
     strcpy(text, "  ");
     static_cast<cFE3DWSingleLineText*>(widget)->setAsciiString(text);
     widget->ID = kMemCard_DeviceName;
-    static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(widget);
+    getMenuPanel()->addToEnd(widget);
     widget = new ("cFE3DWText", MEMF_FROMTOP)
         cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     strcpy(text, "  ");
     setText(widget, text);
     widget->ID = kMemCard_DeviceDetails;
-    static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(widget);
+    getMenuPanel()->addToEnd(widget);
 
     // The box for questions: a text and two buttons.
     cFE3DDialog* dialog = new ("cFE3DDialog", MEMF_FROMTOP) cFE3DDialog(this, 0);
@@ -227,7 +227,7 @@ void cFEStateMCOverlay::onCreateScreen()
         status->setPosition(t4Vector(20.0f, 280.0f, 0.0f, 0.0f));
     }
     Message->setSize(t4Vector(600.0f, 50.0f, 0.0f, 0.0f));
-    static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Message);
+    getMenuPanel()->addToEnd(Message);
     Warning = new ("cFE3DWText", MEMF_FROMTOP)
         cFE3DWText(this, 0, cAppMan::TheAppMan->MenuFont);
     Warning->ID = kMemCard_Warning;
@@ -236,7 +236,7 @@ void cFEStateMCOverlay::onCreateScreen()
     cFE3DWText* prompt = Warning;
     prompt->setPosition(t4Vector(0.0f, 325.0f, 0.0f, 0.0f));
     Warning->setSize(t4Vector(640.0f, 50.0f, 0.0f, 0.0f));
-    static_cast<cFE3DWGroup*>(getMenuPanel())->addToEnd(Warning);
+    getMenuPanel()->addToEnd(Warning);
     finishList();
     if (mAction != kMCOVAction_DeviceSelect) {
         update();

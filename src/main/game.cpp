@@ -106,7 +106,7 @@ void cGame::Init()
     cAppMan::TheAppMan->LoadStep = 2;
     HasStartedNextLoad = false;
     UpdatesSinceAudio = 0;
-    static_cast<cBlockMan*>(&gBlockMan)->init(12, blockPools);
+    gBlockMan.init(12, blockPools);
     gBucketMan.init(kNumBuckets);
     gBucketMan.setsortflag(kBucket_Objects);
     gAnimBankMan.init(1500000);
@@ -246,7 +246,7 @@ cGame::~cGame()
     gBucketMan.purge();
     while (!cAppMan::TheAppMan->GraphicsMan->IsRenderIdle()) {
     }
-    static_cast<cBlockMan*>(&gBlockMan)->purge();
+    gBlockMan.purge();
     delete OverlapMan;
     cAppMan::TheAppMan->freeEffects();
     freeCourse(&gCourseData, 0);

@@ -98,15 +98,13 @@ void tCamTarget::update(int restart)
         }
         if (getControlState(Boarder) != CS_GetupFromSit && Boarder->getMotionState() == MS_Wipeout) {
             if (!restart) {
-                Direction = (0.99f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
-                            asVector3(0.01f * Boarder->Velocity);
+                Direction = (0.99f * (!Direction)) * ~Boarder->Velocity + asVector3(0.01f * Boarder->Velocity);
             } else {
                 Direction = Boarder->Velocity;
             }
         } else if (getControlState(Boarder) != CS_GetupFromSit && Boarder->getMotionState() == MS_WipeoutRecover) {
             if (!restart) {
-                Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) * ~Boarder->Velocity +
-                            asVector3(0.05f * Boarder->Velocity);
+                Direction = (0.95f * (!Direction)) * ~Boarder->Velocity + asVector3(0.05f * Boarder->Velocity);
             } else {
                 Direction = Boarder->Velocity;
             }
@@ -120,17 +118,15 @@ void tCamTarget::update(int restart)
                 }
             } else {
                 if (~Boarder->Velocity < 10.0f) {
-                    Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) +
-                                asVector3(0.05f * Boarder->Forward);
+                    Direction = (0.95f * (!Direction)) + asVector3(0.05f * Boarder->Forward);
                 } else {
-                    Direction = (0.95f * static_cast<const t3Vector&>(!Direction)) +
-                                asVector3(0.05f * !Boarder->Velocity);
+                    Direction = (0.95f * (!Direction)) + asVector3(0.05f * !Boarder->Velocity);
                 }
             }
         }
         Position = getRow(Boarder->RiderMatrix, 3);
     }
-    Direction = static_cast<const t3Vector&>(!Direction);
+    Direction = !Direction;
 }
 #endif
 

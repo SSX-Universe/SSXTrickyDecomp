@@ -96,7 +96,7 @@ INCLUDE_ASM("fe/fe3danim", openMovie__18cFE3DMovieGeometryPCc);
 void cFE3DMovieGeometry::openMovie(const char* file)
 {
     if (Stream < 0) {
-        cVideoStreamMan* movies = static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams);
+        cVideoStreamMan* movies = cAppMan::TheAppMan->FE3D->VideoStreams;
         Stream = movies->OpenFile(file, 128, 128, 1, 15);
     }
 }
@@ -107,7 +107,7 @@ INCLUDE_ASM("fe/fe3danim", closeMovie__18cFE3DMovieGeometry);
 void cFE3DMovieGeometry::closeMovie()
 {
     if (Stream >= 0) {
-        static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->releaseStream(Stream);
+        cAppMan::TheAppMan->FE3D->VideoStreams->releaseStream(Stream);
         Stream = -1;
     }
 }
@@ -123,8 +123,7 @@ void cFE3DMovieGeometry::render(int matrix)
         int previous = graphics->GetDrawLayer();
         graphics->SetDrawLayer(previous + DrawLayer);
         if (Stream >= 0) {
-            int material =
-                static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getMaterial(Stream);
+            int material = cAppMan::TheAppMan->FE3D->VideoStreams->getMaterial(Stream);
             graphics->SetBlendMode(GM_BLEND_ALPHA);
             tLightMats lights;
             tARGB ambient(1.0f, 0.5f, 0.5f, 0.5f);

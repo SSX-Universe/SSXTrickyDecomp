@@ -777,13 +777,13 @@ cFE3D::~cFE3D()
     delete Sound;
     delete VideoStreams;
     cAppMan::TheAppMan->freeEffects();
-    reinterpret_cast<cFont*>(cAppMan::TheAppMan->TitleFont)->purge();
-    reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->purge();
+    cAppMan::TheAppMan->TitleFont->purge();
+    cAppMan::TheAppMan->MenuFont->purge();
     cAppMan::TheAppMan->GraphicsMan->PurgeTextures();
     gAnimBankMan.reset();
     gAnimBankMan.purge();
     gBucketMan.purge();
-    static_cast<cBlockMan&>(gBlockMan).purge();
+    gBlockMan.purge();
     cAppMan::TheAppMan->FE3D = 0;
 }
 #endif
@@ -890,7 +890,7 @@ void cFE3D::Init()
     int previousFlags = mb_default;
     mb_default = MEMF_FROMTOP;
     cAppMan::TheAppMan->FE3D = this;
-    static_cast<cBlockMan&>(gBlockMan).init(4, kFrontEndBlockPools);
+    gBlockMan.init(4, kFrontEndBlockPools);
     markLoadStep("gBlockMan");
     gBucketMan.init(kNumBuckets);
     markLoadStep("gBucketMan");
@@ -909,12 +909,12 @@ void cFE3D::Init()
     VideoStreams = new ("VideoStreamMan", 0) cVideoStreamMan(2);
     VideoStreams->CreateVideoStream(128, 128);
     VideoStreams->CreateVideoStream(128, 128);
-    reinterpret_cast<cFont*>(cAppMan::TheAppMan->TitleFont)->loadFont("data/fonts/title.sfn", 0);
-    reinterpret_cast<cFont*>(cAppMan::TheAppMan->TitleFont)->ScaleX = 1.4f;
-    reinterpret_cast<cFont*>(cAppMan::TheAppMan->TitleFont)->ScaleY = 1.3f;
-    reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->loadFont("data/fonts/menu.sfn", 0);
-    reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->ScaleX = 1.8f;
-    reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont)->ScaleY = 1.4f;
+    cAppMan::TheAppMan->TitleFont->loadFont("data/fonts/title.sfn", 0);
+    cAppMan::TheAppMan->TitleFont->ScaleX = 1.4f;
+    cAppMan::TheAppMan->TitleFont->ScaleY = 1.3f;
+    cAppMan::TheAppMan->MenuFont->loadFont("data/fonts/menu.sfn", 0);
+    cAppMan::TheAppMan->MenuFont->ScaleX = 1.8f;
+    cAppMan::TheAppMan->MenuFont->ScaleY = 1.4f;
     markLoadStep("FE Fonts");
     cAppMan::TheAppMan->LoadStep = 4;
     WorldFile = new ("f3trkbig", MEMF_FROMTOP) cBigFile;

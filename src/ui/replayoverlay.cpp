@@ -1211,8 +1211,7 @@ void cReplayControlOverlay::drawHelp()
                 drawPicture(PICTURE_PLAIN, x, y, PICTURE_FROM_RIGHT, kReplayHelpTexts[i].Length, 3.0f);
                 if (kReplayHelpTexts[i].Picture != -1) {
                     float width = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
-                    tOverlayPicture* picture =
-                        static_cast<tOverlayPicture*>(getOverlayPicture(kReplayHelpTexts[i].Picture));
+                    tOverlayPicture* picture = getOverlayPicture(kReplayHelpTexts[i].Picture);
                     float pictureX;
                     float pictureY;
                     if (kReplayHelpTexts[i].DrawFlags == 0) {
@@ -1233,8 +1232,7 @@ void cReplayControlOverlay::drawHelp()
                 drawPicture(PICTURE_PLAIN, x, y, 0, kReplayHelpTexts[i].Length, 3.0f);
                 if (kReplayHelpTexts[i].Picture != -1) {
                     float width = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
-                    tOverlayPicture* picture =
-                        static_cast<tOverlayPicture*>(getOverlayPicture(kReplayHelpTexts[i].Picture));
+                    tOverlayPicture* picture = getOverlayPicture(kReplayHelpTexts[i].Picture);
                     float pictureX;
                     float pictureY;
                     if (kReplayHelpTexts[i].DrawFlags == 0) {

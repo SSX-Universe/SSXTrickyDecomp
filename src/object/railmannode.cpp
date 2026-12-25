@@ -757,7 +757,7 @@ INCLUDE_ASM("object/railmannode", applyBoost__10cBoostNodeP8cBoarder);
 // Pushes a rider until it moves at the node's top speed along the push.
 void cBoostNode::applyBoost(cBoarder* rider)
 {
-    t4Vector& velocity = static_cast<t4Vector&>(rider->Velocity);
+    t4Vector& velocity = rider->Velocity;
     float speed = MaxSpeed - velocity * Boost;
     if (speed > 0.0f) {
         t4Vector push = Boost * (speed * Drag * (1.0f / 60.0f));
@@ -870,30 +870,30 @@ void cLapBoostNode::update()
             gTubeEnds[rider->AIIndex] = end;
         }
         if (rider->MotionState == MS_WipeoutRecover) {
-            static_cast<t4Vector&>(rider->Velocity) *= 0.95f;
+            rider->Velocity *= 0.95f;
             continue;
         }
         if (rider->MotionState == MS_Wipeout) {
             rider->Velocity.Vector.X *= 0.95f;
             rider->Velocity.Vector.Y *= 0.95f;
             // The rider's body while they are wiping out.
-            rider->Handler->cWipeOutMotion::Body.setV(static_cast<t4Vector&>(rider->Velocity));
+            rider->Handler->cWipeOutMotion::Body.setV(rider->Velocity);
         }
         // Within 10 m of the middle the rider is lifted off the ground, 10 cm up and 20 cm inwards, and then pushed.
         t4Vector offset((Instance->m_fvMax + Instance->m_fvMin) * 0.5f, 1.0f);
-        offset -= static_cast<t4Vector&>(rider->Position);
+        offset -= rider->Position;
         offset.Vector.Z = 0.0f;
         if (~offset <= 1000.0f || IsBoosted[rider->AIIndex]) {
             if (IsBoosted[rider->AIIndex] == 0) {
                 offset = !offset;
                 offset *= 20.0f;
                 offset.Vector.Z = 10.0f;
-                static_cast<t4Vector&>(rider->Position) += offset;
+                rider->Position += offset;
             }
             IsBoosted[rider->AIIndex] = 1;
             rider->Velocity[0] *= 0.92f;
             rider->Velocity[1] *= 0.92f;
-            t4Vector& velocity = static_cast<t4Vector&>(rider->Velocity);
+            t4Vector& velocity = rider->Velocity;
             float speed = StateMaxSpeed - velocity * Boost;
             if (speed > 0.0f) {
                 t4Vector push = Boost * (speed * StateDrag * (1.0f / 60.0f));
@@ -992,7 +992,7 @@ void cRandomBoostNode::applyBoost(cBoarder* rider)
         }
         direction = !direction;
     }
-    t4Vector& velocity = static_cast<t4Vector&>(rider->Velocity);
+    t4Vector& velocity = rider->Velocity;
     float speed = MaxSpeed - velocity * direction;
     if (speed > 0.0f) {
         t4Vector push = direction * (speed * Drag * (1.0f / 60.0f));
@@ -1074,7 +1074,7 @@ void cTubeEndBoostNode::applyBoost(cBoarder* rider)
         direction = EndBoosts[gTubeEnds[rider->AIIndex]];
         direction = !direction;
     }
-    t4Vector& velocity = static_cast<t4Vector&>(rider->Velocity);
+    t4Vector& velocity = rider->Velocity;
     float speed = EndSpeeds[gTubeEnds[rider->AIIndex]] - velocity * direction;
     if (speed > 0.0f) {
         t4Vector push = direction * (speed * Drag * (1.0f / 60.0f));
@@ -2374,7 +2374,7 @@ void loadCrowdTextures()
         }
     }
     for (int i = 0; i < gCourseData.Resolver.getNumInstances(); i++) {
-        tInstanceRecord* inst = reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.getInstance(i));
+        tInstanceRecord* inst = gCourseData.Resolver.RefMan.getInstance(i);
         if (inst->m_Model->Flags & MODEL_CROWD) {
             tMaterialID* materials = inst->m_MaterialBlock->Materials;
             for (int j = 0; j < inst->m_MaterialBlock->NumMaterials; j++) {
@@ -2453,7 +2453,7 @@ void cCrowdBoxNode::update()
             for (int i = 0; i < cAppMan::TheAppMan->getGame()->AI->NumberOfRidersAllocated; i++) {
                 cBoarder* rider = cAppMan::TheAppMan->Game->AI->Boarders[i];
                 if (rider->Driver == kDriver_Player) {
-                    if (~(static_cast<t4Vector&>(rider->Position) - getMatrixPosition(Instance->m_fmTransform)) <= 20000.0f) {
+                    if (~(rider->Position - getMatrixPosition(Instance->m_fmTransform)) <= 20000.0f) {
                         Excitement = (gpBXAudio->GetInstanceIntensity(rider->ViewIndex) + 4) & MAX_CROWD_EXCITEMENT;
                     }
                 }
@@ -2980,7 +2980,7 @@ INCLUDE_ASM("object/railmannode", __12cEmitterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cEmitterNode::cEmitterNode(const int bucket, cBxReplayFrame* frame) : cBxTypeObjNode(bucket, frame)
 {
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, frame));
+    Instance = readReplayInstance(frame, frame);
     ParticleData = reinterpret_cast<tMakeParticleData*>(readReplayEmitterData(frame, frame));
     Effect.readFromReplayFrame(frame);
     Effect.init(Instance->m_fmTransform, ParticleData);
@@ -3217,7 +3217,7 @@ cCollideEmitterNode::cCollideEmitterNode(const int bucket, cBxReplayFrame* frame
 {
     frame->read(reinterpret_cast<char*>(static_cast<cCollideEmitterNodeState*>(this)),
                sizeof(cCollideEmitterNodeState));
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, frame));
+    Instance = readReplayInstance(frame, frame);
     ParticleData = reinterpret_cast<tMakeParticleData*>(readReplayEmitterData(frame, frame));
     Effect.readFromReplayFrame(frame);
     setupEffect();
