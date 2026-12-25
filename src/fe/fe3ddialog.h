@@ -13,6 +13,9 @@ enum tDialogPicture {
     kDialogPicture_Count = 5
 };
 
+// Descriptive name: the see-through dark of the dialogs and panels.
+#define COLOUR_PANEL tARGB(0.88f, 0.1f, 0.1f, 0.1f)
+
 // A dialog box (RTTI name). Size 0x170.
 class cFE3DDialog : public cFE3DWGroup {
 public:

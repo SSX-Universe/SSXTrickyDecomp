@@ -31,6 +31,9 @@ struct tFE3DPlayerChoice {
     void resetCharacter();
 };
 
+// Descriptive name: how many venues the front end shows.
+enum { kNumFEVenues = 10 };
+
 // Descriptive names: the modes that the stage has a scene for.
 enum tStageMode {
     kStageMode_Practice = 0,
@@ -219,7 +222,7 @@ public:
     // Descriptive name: The screen that plays a movie instead of the scene, 0 for none.
     /* 0xF8 */ cFE3DState* Video;
     // Descriptive name: The surfaces the venues' movies are played on.
-    /* 0xFC */ cFE3DMovieGeometry* VenueMovies[10];
+    /* 0xFC */ cFE3DMovieGeometry* VenueMovies[kNumFEVenues];
     // Descriptive name: The manager of the movies' streams.
     /* 0x124 */ cVideoStreamMan* VideoStreams;
 };
