@@ -36,7 +36,7 @@ struct tCdRecord {
 
 // The primary volume descriptor; only the root directory's record is named.
 struct tCdVolume {
-    /* 0x00 */ char Unknown00[0x9C];
+    /* 0x00 */ char Unknown00[0x9C]; // see above
     /* 0x9C */ tCdRecord Root;
 };
 
@@ -61,7 +61,7 @@ struct tCdReadMode {
     /* 0x0 */ unsigned char TryCount;
     /* 0x1 */ unsigned char SpindleControl;
     /* 0x2 */ unsigned char DataPattern;
-    /* 0x3 */ unsigned char Unknown3;
+    /* 0x3 */ unsigned char Unknown3; // nothing uses it
 };
 
 // The read in progress.
@@ -79,7 +79,7 @@ typedef int (*tCdCompare)(const void* a, const void* b);
 struct tCdState {
     /* 0x00 */ int Flags; // CDREAD_...
     /* 0x04 */ int Count; // the number of files in the table
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int Unknown08; // nothing uses it
     /* 0x0C */ int Sema;
     /* 0x10 */ int Retries;                 // read retries left
     /* 0x14 */ int Cached;                  // the sector in the sector buffer

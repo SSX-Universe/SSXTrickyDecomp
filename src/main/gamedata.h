@@ -97,7 +97,7 @@ public:
     // Descriptive name: the player's rank, 0 to 9. getTrickGrade picks its thresholds by it.
     /* 0x74 */ int Rank;
     /* 0x78 */ bool WalksWithoutBoard;
-    /* 0x7C */ bool Unknown7C; // copied from D_003352A8, which nothing sets; nothing reads it
+    /* 0x7C */ bool Unknown7C; // copied from gUnusedRiderFlag, which nothing sets; nothing reads it
     /* 0x80 */ tEntryValue CheatCharacter;
 };
 

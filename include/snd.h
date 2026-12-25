@@ -22,7 +22,7 @@ typedef struct SNDPLAYOPTS {
     /* 0x02 */ signed char fxlevel0; // Tricky's order of these bytes isn't the PSP's: see SNDI_midiparsenoteon
     /* 0x03 */ signed char keynum;
     /* 0x04 */ signed char velocity;
-    /* 0x05 */ char Unknown05[3];
+    /* 0x05 */ char Unknown05[3]; // nothing uses it
     /* 0x08 */ unsigned short azimuth;
     /* 0x0A */ short elevation;
     /* 0x0C */ unsigned short pitchmult; // these three are 4.12 fixed point

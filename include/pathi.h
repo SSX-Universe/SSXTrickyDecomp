@@ -82,7 +82,7 @@ typedef struct PathStreamRecord {
 typedef struct PathMapHeader {
     /* 0x00 */ int Magic; // PATHMAP_MAGIC
     /* 0x04 */ unsigned short Version; // PATHMAP_VERSION
-    /* 0x06 */ char Unknown06[6];
+    /* 0x06 */ char Unknown06[6]; // nothing reads it
     /* 0x0C */ unsigned char Project;
     /* 0x0D */ unsigned char NumTracks;
     /* 0x0E */ unsigned char NumSections;
@@ -90,7 +90,7 @@ typedef struct PathMapHeader {
     /* 0x10 */ unsigned char NumLevels;
     /* 0x11 */ unsigned char NumRoutes;
     /* 0x12 */ unsigned short NumNodes;
-    /* 0x14 */ char Unknown14[0x10];
+    /* 0x14 */ char Unknown14[0x10]; // nothing reads it
     /* 0x24 */ short NodeOffsets[1]; // NumNodes of them, in words
 } PathMapHeader;
 
@@ -125,11 +125,11 @@ typedef struct PATHTRACK {
     /* 0x00 */ unsigned char Track; // its number in the project
     /* 0x01 */ unsigned char Controller;
     /* 0x02 */ signed char Paused;
-    /* 0x03 */ char Unknown03;
+    /* 0x03 */ char Unknown03; // nothing uses it
     /* 0x04 */ signed char Volume; // percent
     /* 0x05 */ signed char LoopCount;
     /* 0x06 */ signed char Part;   // the next part of the node, 0 when it isn't divided
-    /* 0x07 */ char Unknown07;
+    /* 0x07 */ char Unknown07; // only set to 0
     /* 0x08 */ unsigned char NumRequests;
     /* 0x09 */ unsigned char NextRequest;
     /* 0x0A */ unsigned short Latency; // in ms
@@ -154,7 +154,6 @@ typedef struct PATHPROJECT {
     /* 0x008 */ int ServiceStep;    // the service period of the task (PATHI_servicetask), in ms
     /* 0x00C */ int ServiceStepB;   // and of the timer callback (PATHI_servicetimer)
     /* 0x010 */ unsigned char DefaultController;
-    /* 0x011 */ char Unknown011[3];
     /* 0x014 */ PathMapHeader* Map; // 0 while the slot is free
     /* 0x018 */ short* NodeOffsets; // each node's offset in the map, in words
     /* 0x01C */ PATHFINDNODE* Nodes;

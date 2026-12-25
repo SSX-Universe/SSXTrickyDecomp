@@ -61,8 +61,8 @@ INCLUDE_RODATA("fe/fe3dscene", D_003A86B0);
 // The unit's initialised data (doc/data_sections.md). It is above the functions, as in retail: the tables' strings
 // come before the functions' constants.
 
-// Nothing refers to these. The name is only their address.
-const char* D_00347080[14] = {
+// Descriptive name: the numbers 0 to 12 as text. Nothing refers to them.
+const char* gNumberTexts[14] = {
     "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", 0,
 };
 
@@ -1274,7 +1274,7 @@ int cFE3D::goesToRiderSetup()
 }
 #endif
 
-INCLUDE_ASM("fe/fe3dscene", _GLOBAL_$I$D_00347080);
+INCLUDE_ASM("fe/fe3dscene", _GLOBAL_$I$gNumberTexts);
 
 INCLUDE_ASM("fe/fe3dscene", clearPlayer__10cFE3DInput);
 

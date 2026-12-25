@@ -49,7 +49,6 @@ struct tBoarderRenderRecord {
     /* 0x1C0 */ int NextSlot; // the slot the next matrix goes to
     /* 0x1C4 */ int Count; // the number of matrices in use
     /* 0x1C8 */ tARGB Colour; // alpha first
-    /* 0x1D8 */ char Unknown1D8[8];
 };
 
 // How a value changes over time (our names).

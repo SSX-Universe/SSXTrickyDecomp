@@ -25,7 +25,7 @@ static tRiderOutfit gRiderOutfits[RIDER_COUNT][7];
 static tBoardNumber gRiderBoardNumbers[RIDER_COUNT][12];
 // Descriptive name: whether the riders walk without a board; nothing sets it.
 extern bool gRidersWalk;
-extern bool D_003352A8;
+extern bool gUnusedRiderFlag;
 extern int gCheatMallora;
 extern int gCheatCharacters[1];
 // Descriptive name: set until the tables of the riders and their files are filled in.
@@ -168,7 +168,7 @@ void cRosterFiller::setupPlayer(tPlayerSlot* slot, tRosterEntry* entry)
         entry->Unknown7C = false;
     } else {
         entry->WalksWithoutBoard = gRidersWalk;
-        entry->Unknown7C = D_003352A8;
+        entry->Unknown7C = gUnusedRiderFlag;
     }
     entry->StartBoost = 0.0f;
     entry->CheatCharacter = CHEAT_CHARACTER_NONE;

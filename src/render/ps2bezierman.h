@@ -122,7 +122,7 @@ public:
     // Descriptive name: draws a second pass over the patches that the queued boxes fall on.
     void drawQueued(cPS2GraphicsMan* gfxMan);
 
-    /* 0x004 */ char Unknown04[0xC];
+    /* 0x004 */ char Unknown04[0xC]; // nothing uses it
     /* 0x010 */ float mNearLODcm;
     /* 0x014 */ float mFarLODcm;
     /* 0x018 */ bool mWireModeEnabled;

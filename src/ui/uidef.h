@@ -255,7 +255,6 @@ public:
     /* 0x2C */ int TweenRepeat;
     // Whether the tween runs backwards.
     /* 0x30 */ int TweenReversed;
-    /* 0x34 */ int Unknown34[3];
     // The values that the tween starts and ends with.
     /* 0x40 */ t4Vector TweenStart;
     /* 0x50 */ t4Vector TweenTarget;
@@ -264,11 +263,9 @@ public:
     /* 0x70 */ int DrawLayer;
     // The hash of the thing's name.
     /* 0x74 */ int HashName;
-    /* 0x78 */ int Unknown78[2];
     /* 0x80 */ t4Vector Position;
     // The turns of the thing about the three axes.
     /* 0x90 */ t3Vector Rotation;
-    /* 0x9C */ int Unknown9C;
 };
 
 struct t4Matrix;

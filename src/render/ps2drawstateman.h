@@ -132,7 +132,6 @@ public:
     /* 0xFA60 */ int CurrentWindow;
     /* 0xFA64 */ unsigned int ZBufferFormat;
     /* 0xFA68 */ unsigned int ZBufferPage;
-    /* 0xFA6C */ char UnknownFA6C[4];
 };
 
 #endif /* RENDER_PS2DRAWSTATEMAN_H */

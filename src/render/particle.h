@@ -140,7 +140,6 @@ public:
     /* 0x000 */ float Duration; // the seconds left, negative plays forever
     /* 0x004 */ int TextureId;
     /* 0x008 */ int BlendMode;
-    /* 0x00C */ char Unknown0C[4];
     /* 0x010 */ tParticleEmitter Emitter;
     /* 0x150 */ tBoundBox BoundBox;
 };

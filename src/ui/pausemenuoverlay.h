@@ -44,7 +44,7 @@ struct tPauseMenuEntry {
 
     // Descriptive name: Which option the line stands for.
     /* 0x00 */ int Id;
-    /* 0x04 */ int Unknown04;
+    /* 0x04 */ int Unknown04; // nothing uses it
     // Descriptive name: The value the option is set to.
     /* 0x08 */ int Value;
     // Descriptive name: The number of values the option can take, 0 when the line has none.
@@ -57,7 +57,7 @@ struct tPauseMenuEntry {
 
 // Descriptive name: a page of the pause menu. Size 0x138: the callbacks are pointers to members of the overlay.
 struct tPauseMenuPage {
-    /* 0x000 */ char Unknown000[0x14];
+    /* 0x000 */ char Unknown000[0x14]; // nothing uses it
     // Descriptive name: the selected line.
     /* 0x014 */ int SelectedLine;
     // Descriptive name: the number of lines.

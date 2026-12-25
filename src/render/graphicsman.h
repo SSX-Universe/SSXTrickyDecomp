@@ -282,7 +282,7 @@ enum eVifBufState {
 // The graphics manager's interface. cPS2GraphicsMan has the functions and describes them.
 class cGraphicsMan {
 public:
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ char Unknown00[0x10]; // nothing uses it
     // vtable pointer at 0x10
     virtual ~cGraphicsMan();
     virtual void Init() = 0;

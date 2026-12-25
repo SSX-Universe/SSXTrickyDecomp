@@ -10,10 +10,10 @@ enum { kNumSnowBoxes = 2 * 2 * 2 };
 // A box of snow, sent to VU1 as it is (SSX 3's name, for another layout). Size 0x90.
 struct tSnowBoxData {
     /* 0x00 */ int Count; // of the flakes
-    // Both are made of cSnowFallMan's range: 2 * first - second, and second - first.
-    /* 0x04 */ float Unknown04;
-    /* 0x08 */ float Unknown08;
-    /* 0x0C */ char Unknown0C[4];
+    // Descriptive names: cSnowFallMan's range as RangeBase + r * RangeScale, which goes from its first end to its
+    // second as r goes from 1 to 2, like the seeds.
+    /* 0x04 */ float RangeBase;
+    /* 0x08 */ float RangeScale;
     /* 0x10 */ t4Vector Seed; // each from 1 to 2
     /* 0x20 */ t4Vector Origin;
     /* 0x30 */ t4Vector AxisX;

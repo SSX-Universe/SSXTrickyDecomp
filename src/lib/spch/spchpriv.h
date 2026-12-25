@@ -24,12 +24,12 @@ extern int gSPCH_Initialized; // SN114LIB_INIT_MAGIC while the library is up
 // A file of events (the library's name).
 struct VoxDat {
     /* 0x00 */ unsigned short Format; // VOXDAT_FORMAT
-    /* 0x02 */ char Unknown02[6];
-    /* 0x08 */ unsigned char Unknown08;
+    /* 0x02 */ char Unknown02[6]; // nothing reads it
+    /* 0x08 */ unsigned char Unknown08; // files with the same datId are told apart by it
     /* 0x09 */ unsigned char datId;
-    /* 0x0A */ char Unknown0A[6];
+    /* 0x0A */ char Unknown0A[6]; // nothing reads it
     /* 0x10 */ unsigned short count; // events
-    /* 0x12 */ char Unknown12[2];
+    /* 0x12 */ char Unknown12[2]; // nothing reads it
     /* 0x14 */ unsigned short filterLength; // sentences have to be shorter with SPCHFILTER_LIMIT
     /* 0x16 */ unsigned short level;        // events have to reach it with SPCHFILTER_LIMIT
     /* 0x18 */ unsigned short index[1];     // word offsets of the events
@@ -84,7 +84,7 @@ struct VoxSentence {
 struct VoxPhrase {
     /* 0x00 */ PhraseKey key;
     /* 0x04 */ signed char numparms;
-    /* 0x05 */ char Unknown05[3];
+    /* 0x05 */ char Unknown05[3]; // nothing reads it
     /* 0x08 */ unsigned char parms[4];
     /* 0x0C */ unsigned char rules[4]; // the rule that is told the parameter, 0xFF for none
     /* 0x10 */ unsigned int mask[4];   // the values that fit, as bits
@@ -107,7 +107,7 @@ struct VoxEvent {
     /* 0x08 */ signed char maxrepeats; // 0: may be repeated for ever
     /* 0x09 */ signed char priority;   // the chance that it is queued, in percent
     /* 0x0A */ unsigned char flags;    // VOXEVENT_...
-    /* 0x0B */ char Unknown0B;
+    /* 0x0B */ char Unknown0B; // nothing reads it
     /* 0x0C */ unsigned short index[1]; // word offsets of the sentences; the rules follow them
 };
 
@@ -151,7 +151,7 @@ struct PhrasePickInfo {
     /* 0x04 */ unsigned char start; // the first of the phrase's samples in SentencePickInfo::picks
     /* 0x05 */ unsigned char count;
     /* 0x06 */ unsigned char sel;   // the one that is picked
-    /* 0x07 */ unsigned char Unknown07;
+    /* 0x07 */ unsigned char Unknown07; // nothing uses it
 };
 
 // The samples that fit a sentence, phrase after phrase (the library's name).

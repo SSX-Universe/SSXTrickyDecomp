@@ -676,7 +676,7 @@ public:
     /* 0x6E94 */ int NumUberTricks; // MaxPowerRider's uber tricks when last looked at
     /* 0x6E98 */ int NumJukeboxSongs;
     /* 0x6E9C */ char JukeboxSongs[22][0x40];
-    /* 0x741C */ char Unknown741C[0x4];
+    /* 0x741C */ char Unknown741C[0x4]; // nothing uses it
     /* 0x7420 */ int TunnelSoundRequested;
     /* 0x7424 */ int TunnelSoundHandle;
     /* 0x7428 */ int TunnelSoundKind; // a tTunnelSound

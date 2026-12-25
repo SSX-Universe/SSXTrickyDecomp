@@ -22,7 +22,6 @@ typedef struct BANKLIST {
     /* 0x04 */ char* piopcpumem; // descriptive: the bank's part in IOP memory
     /* 0x08 */ char* pspumem;    // descriptive: the bank's part in SPU memory
     /* 0x0C */ signed char locked;
-    /* 0x0D */ char Unknown0D[3];
 } BANKLIST;
 
 // How a sample is stored (samplerep, tag 160 of a patch). Descriptive names; the numbers are the bank format's.
@@ -119,7 +118,6 @@ typedef struct SNDFXBUS {
     /* 0x4 */ signed char spulevel; // for each kind of voice, 127 for full
     /* 0x5 */ signed char maincpulevel;
     /* 0x6 */ signed char iopcpulevel;
-    /* 0x7 */ char Unknown07;
     /* 0x8 */ int param1; // the reverb's delay, or the SNDFXCONFIG of FXTYPE_CUSTOM
     /* 0xC */ int param2; // the reverb's feedback
 } SNDFXBUS;
@@ -138,7 +136,6 @@ typedef struct CHANPUB {
     /* 0x23 */ unsigned char numchan;
     /* 0x24 */ unsigned short rendermode;
     /* 0x26 */ unsigned char ismaster;
-    /* 0x27 */ char Unknown27;
     /* 0x28 */ short masterchan;
     /* 0x2A */ unsigned char patchkey; // nonzero for the voices of a multi-key patch
     /* 0x2B */ signed char pitchbend;
@@ -196,7 +193,6 @@ typedef struct SNDGLOBALSTATE {
     /* 0x1DE */ signed char numuserdataclients;
     /* 0x1DF */ unsigned char cputypes; // what the mixer's decoders and resampler get
     /* 0x1E0 */ short voicestotal;
-    /* 0x1E2 */ char Unknown1E2[2];
     /* 0x1E4 */ volatile unsigned int audiotick; // counts the 100 Hz server's runs
     /* 0x1E8 */ void (*server100hz)(void); // descriptive: what the timer service calls, SNDSYSI_100hzserver unless set
     /* 0x1EC */ void (*serverclient100hz[6])(void);
@@ -495,7 +491,7 @@ typedef struct SNDSTREAMCHANNEL {
     // lbu and shifts, in SNDSTRMI_removerequest at 0x2D19AC
     /* 0x017 */ volatile signed char parsingrequest; // the index of the one being parsed
     /* 0x018 */ volatile signed char fromtap;   // the file stream isn't this one's to destroy
-    /* 0x019 */ char Unknown19[3];
+    /* 0x019 */ char Unknown19[3]; // nothing uses it
     /* 0x01C */ SNDSAMPLEFORMAT cursf;
     /* 0x020 */ SNDSAMPLEFORMAT newsf;
     /* 0x024 */ SNDSAMPLEATTR cursa;

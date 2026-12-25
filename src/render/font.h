@@ -34,15 +34,14 @@ struct tPackedGlyph {
 
 // The header of a font file in memory.
 struct tFontFile {
-    /* 0x00 */ char Unknown00[0x8];
+    /* 0x00 */ char Unknown00[0x8]; // nothing reads it
     /* 0x08 */ short Version; // before 200 the glyphs are packed to 11 bytes
     /* 0x0A */ short NumGlyphs;
-    /* 0x0C */ char Unknown0C[0x4];
+    /* 0x0C */ char Unknown0C[0x4]; // nothing reads it
     /* 0x10 */ signed char OffsetX;
     /* 0x11 */ signed char OffsetY;
-    /* 0x12 */ char Unknown12[0x2];
     /* 0x14 */ int GlyphTableOffset;
-    /* 0x18 */ char Unknown18[0x4];
+    /* 0x18 */ char Unknown18[0x4]; // nothing reads it
     /* 0x1C */ int ShapeOffset;
 };
 

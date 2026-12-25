@@ -15,7 +15,7 @@ enum tCamFileKind {
 // The camera files (.cml): records of several kinds, found by their names. The places in a file are offsets from its start,
 // -1 for none. Descriptive names, the types and their members.
 struct tCamFileHeader {
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ int Unknown00; // another number in each file; nothing reads it
     /* 0x04 */ int First[kCamFile_NumKinds]; // the first record of each kind
     /* 0x1C */ int Root;     // of the tree of suffixes
 };
@@ -36,7 +36,7 @@ struct tCamFileNode {
     /* 0x08 */ int First; // the first record with it
     /* 0x0C */ int Hash;  // of Name
     /* 0x10 */ int OtherHash;
-    /* 0x14 */ char Unknown14[16];
+    /* 0x14 */ char Unknown14[16]; // nothing reads it, and the files leave it unset
     /* 0x24 */ char Name[16];
 };
 

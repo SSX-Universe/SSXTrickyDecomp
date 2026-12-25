@@ -189,7 +189,7 @@ struct tReplayManSaveHeader {
     /* 0x18 */ int Players;
     /* 0x1C */ int NumHighlights[kMaxReplayPlayers]; // of each player
     /* 0x2C */ int Player;
-    /* 0x30 */ char Unknown30[0x14];
+    /* 0x30 */ char Unknown30[0x14]; // nothing uses it
 };
 
 // The stages of writing a replay, one after the other (WriteState), named after the functions that write them; HighlightsStart,

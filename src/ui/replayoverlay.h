@@ -102,7 +102,7 @@ public:
     /* 0x360 */ float PanelRight;
     // Descriptive name: the panel's width.
     /* 0x364 */ float PanelWidth;
-    /* 0x368 */ char Unknown368[4];
+    /* 0x368 */ char Unknown368[4]; // nothing uses it
     // Descriptive name: the middle of the panel.
     /* 0x36C */ float PanelCentre;
     // Descriptive name: the width of the title.

@@ -119,7 +119,7 @@ struct tCamLook {
 struct tCamDataValues {
     /* 0x000 */ int FollowsTarget; // whether the camera follows a target
     /* 0x004 */ int Target; // which target the camera follows
-    /* 0x008 */ char Unknown008[8];
+    /* 0x008 */ char Unknown008[8]; // nothing reads it; nearly always 0 in the files
     /* 0x010 */ int IsSmooth;
     /* 0x014 */ float SmoothFrames; // how many frames a turn takes then
     /* 0x018 */ int HasPositionSmoothing;
@@ -129,15 +129,15 @@ struct tCamDataValues {
     /* 0x028 */ int FollowsBone;
     /* 0x02C */ int Bone; // the rider's bone it follows, or a tCamFollowPoint
     /* 0x030 */ int StageArea; // what the position is relative to, a tCamStageArea
-    /* 0x034 */ char Unknown034[8];
+    /* 0x034 */ char Unknown034[8]; // nothing reads it, and the files leave it unset
     /* 0x03C */ float X; // the position
-    /* 0x040 */ char Unknown040[0x28];
+    /* 0x040 */ char Unknown040[0x28]; // nothing reads it, and the files leave it unset
     /* 0x068 */ float Y;
-    /* 0x06C */ char Unknown06C[0x28];
+    /* 0x06C */ char Unknown06C[0x28]; // nothing reads it, and the files leave it unset
     /* 0x094 */ float Z;
-    /* 0x098 */ char Unknown098[0x20];
+    /* 0x098 */ char Unknown098[0x20]; // nothing reads it, and the files leave it unset
     /* 0x0B8 */ float ShakeTime; // the seconds left of the shake
-    /* 0x0BC */ char Unknown0BC[8];
+    /* 0x0BC */ char Unknown0BC[8]; // nothing reads it, and the files leave it unset
     /* 0x0C4 */ float ShakeStrength; // how strong the shake is
     /* 0x0C8 */ int StaysBehind; // whether the camera keeps a distance from the position
     /* 0x0CC */ float Distance; // how far the camera stays behind its position
@@ -146,11 +146,11 @@ struct tCamDataValues {
     /* 0x0D8 */ int TurnsWithBone;
     /* 0x0DC */ float Yaw; // the turn about the vertical axis
     /* 0x0E0 */ int MirrorsForGoofy;
-    /* 0x0E4 */ char Unknown0E4[0x14];
+    /* 0x0E4 */ char Unknown0E4[0x14]; // nothing reads it
     /* 0x0F8 */ int TipsWithTarget; // whether it takes the slope of the target's direction
     /* 0x0FC */ int TipsWithBone;
     /* 0x100 */ float Pitch; // the turn up or down
-    /* 0x104 */ char Unknown104[4];
+    /* 0x104 */ char Unknown104[4]; // nothing reads it, and the files leave it unset
     /* 0x108 */ int LimitsPitch;
     /* 0x10C */ float MinPitch; // the least the pitch may be
     /* 0x110 */ float MaxPitch; // the most the pitch may be
@@ -175,7 +175,7 @@ struct tCamData {
 struct tCamDataPair : tCamData {
     /* 0x120 */ tCamLook Look;
     /* 0x168 */ float NearPlane;
-    /* 0x16C */ char Unknown16C[4];
+    /* 0x16C */ char Unknown16C[4]; // nothing reads it; a float, 0 or 0.2 in most of the files' cameras
     /* 0x170 */ int StandsStill; // whether it keeps its place after three frames and only turns
 };
 // The camera of a name.
@@ -249,7 +249,7 @@ public:
     // Descriptive name: where one of the scene's riders stands, and which way they face.
     int getActorPosition(int index, t4Vector* position, float* angle);
 
-    /* 0x4 */ int Unknown4;
+    /* 0x4 */ int Unknown4; // nothing uses it
     /* 0x8 */ tCamSceneData* Data;
 };
 

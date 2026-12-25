@@ -15,7 +15,7 @@ int SNDSTRM_overheadtap(int requests, int packets); // the memory a stream needs
 struct tMpeg {
     /* 0x00 */ int Width;
     /* 0x04 */ int Height;
-    /* 0x08 */ char Unknown08[0x40];
+    /* 0x08 */ char Unknown08[0x40]; // see above
 };
 // Descriptive name: the kind of callback that is called when the decoder needs more data.
 #define MPEG_CB_NODATA 1

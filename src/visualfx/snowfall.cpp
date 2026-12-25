@@ -37,8 +37,8 @@ void cSnowFallMan::initCells()
     tSnowBoxData* cell = &Cells[0][0][0];
     for (int i = 0; i < kNumSnowBoxes; i++, cell++) {
         cell->Count = count;
-        cell->Unknown04 = RangeFirst + RangeFirst - RangeSecond;
-        cell->Unknown08 = RangeSecond - RangeFirst;
+        cell->RangeBase = RangeFirst + RangeFirst - RangeSecond;
+        cell->RangeScale = RangeSecond - RangeFirst;
         cell->Seed.Vector.X = frand(1.0f, 2.0f);
         cell->Seed.Vector.Z = frand(1.0f, 2.0f);
         cell->Seed.Vector.W = frand(1.0f, 2.0f);
@@ -97,8 +97,8 @@ void cSnowFallMan::setRange(float first, float second)
     RangeSecond = second;
     tSnowBoxData* cell = &Cells[0][0][0];
     for (int i = 0; i < kNumSnowBoxes; i++, cell++) {
-        cell->Unknown04 = RangeFirst + RangeFirst - RangeSecond;
-        cell->Unknown08 = RangeSecond - RangeFirst;
+        cell->RangeBase = RangeFirst + RangeFirst - RangeSecond;
+        cell->RangeScale = RangeSecond - RangeFirst;
     }
 }
 #endif
