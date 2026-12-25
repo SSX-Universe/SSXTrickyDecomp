@@ -71,9 +71,9 @@ cBxSortObjNode::cBxSortObjNode(const int bucket, const int type) : cBxTypeObjNod
         SortIndex = nextSortIndex();
     }
     if (cAppMan::TheAppMan->Game != 0) {
-        SectionId = cAppMan::TheAppMan->Game->AI->Tick;
+        CreatedTick = cAppMan::TheAppMan->Game->AI->Tick;
     } else {
-        SectionId = 0;
+        CreatedTick = 0;
     }
 }
 #endif
@@ -412,19 +412,19 @@ void cBucketMan::limitBucket(int bucket, int limit)
     int numNodes;
     do {
         numNodes = 0;
-        cBxObjNode* lowest = first(bucket);
-        for (cBxObjNode* node = lowest; node != 0; node = next(node, bucket)) {
+        cBxObjNode* oldest = first(bucket);
+        for (cBxObjNode* node = oldest; node != 0; node = next(node, bucket)) {
             numNodes++;
-            unsigned int id = node->getSectionId();
-            unsigned int lowestId = lowest->getSectionId();
-            if (!(lowestId < id)) {
-                lowest = node;
+            unsigned int createdTick = node->getCreatedTick();
+            unsigned int oldestTick = oldest->getCreatedTick();
+            if (!(oldestTick < createdTick)) {
+                oldest = node;
             }
         }
         if (numNodes < limit) {
             return;
         }
-        delete lowest;
+        delete oldest;
         numNodes--;
     } while (numNodes >= limit);
 }
@@ -438,7 +438,7 @@ INCLUDE_ASM("bx/bxobjnode", nextSortIndex__14cBxSortObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", init__14cBxSortObjNode);
 
-INCLUDE_ASM("bx/bxobjnode", getSectionId__14cBxSortObjNode);
+INCLUDE_ASM("bx/bxobjnode", getCreatedTick__14cBxSortObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", getSortIndex__C14cBxSortObjNode);
 
@@ -486,7 +486,7 @@ INCLUDE_ASM("bx/bxobjnode", readFromReplayFrame__10cBxObjNodeP14cBxReplayFrame);
 
 INCLUDE_ASM("bx/bxobjnode", writeToReplayFrame__10cBxObjNodeP14cBxReplayFrame);
 
-INCLUDE_ASM("bx/bxobjnode", getSectionId__10cBxObjNode);
+INCLUDE_ASM("bx/bxobjnode", getCreatedTick__10cBxObjNode);
 
 INCLUDE_ASM("bx/bxobjnode", getSortIndex__C10cBxObjNode);
 

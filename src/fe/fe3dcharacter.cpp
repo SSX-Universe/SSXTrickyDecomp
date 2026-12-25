@@ -218,7 +218,7 @@ void cFE3DCharacter::render(int parentMatrix)
             max.y() = position.Vector.Y + 70.0f;
             max.z() = position.Vector.Z + 150.0f;
             max.w() = 1.0f;
-            if (graphics->ClipBoxToView(min, max) == 1) {
+            if (graphics->ClipBoxToView(min, max) == GM_CLIPCODE_OUTSIDE) {
                 return;
             }
         }

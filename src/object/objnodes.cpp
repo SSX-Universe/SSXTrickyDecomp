@@ -217,7 +217,7 @@ void cSkyBoxObjNode::render()
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
-    graphics->RenderModel(Model, Model->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
+    graphics->RenderModel(Model, Model->m_MaterialBlock, transform, lights.getMatrices(), 0, 0);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
     graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);

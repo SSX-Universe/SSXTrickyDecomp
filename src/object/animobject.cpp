@@ -300,7 +300,7 @@ void cAnimObjectNode::drawInstance(const t4Matrix* transform, int clip)
                       &colours[2]);
         turnLightMats(&lights, transform);
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.01f);
-        graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, &lights.Matrix0, matrices, 0);
+        graphics->RenderModel(model, Instance->m_MaterialBlock, *transform, lights.getMatrices(), matrices, 0);
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     }
 }

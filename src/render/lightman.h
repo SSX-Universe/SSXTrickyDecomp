@@ -6,7 +6,7 @@
 #include "render/lightrecord.h"
 
 struct tARGB;
-struct tLightMats; // render/ps2graphicsman.h
+struct tLightMats; // render/graphicsman.h
 struct t4Matrix;
 class cLightInst;
 

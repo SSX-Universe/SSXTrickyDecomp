@@ -238,10 +238,13 @@ struct tWindowRect {
     /* 0x6 */ unsigned short H;
 };
 
-// The two lighting matrices SetLightMats takes.
+// The light of a model: the two matrices that SetLightMats takes.
 struct tLightMats {
-    /* 0x00 */ t4Matrix Matrix0; // the directions of three lights, a column each
-    /* 0x40 */ t4Matrix Matrix1; // their colours and the ambient one, a row each
+    // Descriptive name: both matrices one after the other, as RenderModel takes them.
+    const t4Matrix* getMatrices() const { return &Directions; }
+
+    /* 0x00 */ t4Matrix Directions; // of three lights, a column each
+    /* 0x40 */ t4Matrix Colours; // of the three lights and the ambient one, a row each
 };
 
 // A viewport's projection (our names).
