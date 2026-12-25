@@ -23,8 +23,8 @@ public:
 // Descriptive name: a row of a matrix by value.
 inline t4Vector getRow(const t4Matrix& matrix, int row)
 {
-    t4Vector v = matrix.Rows[row];
-    return v;
+    t4Vector vector = matrix.Rows[row];
+    return vector;
 }
 
 #endif /* AI_BOARDERCACHE_H */

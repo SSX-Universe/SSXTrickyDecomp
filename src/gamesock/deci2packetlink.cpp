@@ -5,9 +5,9 @@
 
 INCLUDE_ASM("gamesock/deci2packetlink", __16cDeci2PacketLinki);
 #ifdef SKIP_ASM
-cDeci2PacketLink::cDeci2PacketLink(int size)
+cDeci2PacketLink::cDeci2PacketLink(int dataSize)
 {
-    BufferSize = size + sizeof(tCommPacket);
+    BufferSize = dataSize + sizeof(tCommPacket);
     Driver.setHandler(acceptData, 0);
     gCommPacketBuffer = new char[BufferSize];
 }

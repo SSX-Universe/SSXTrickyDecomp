@@ -69,11 +69,11 @@ public:
 
     // Collects the events between two distances along the path into the global list, from index; returns how many.
     // Tricky's takes extra arguments (the list and a mask of the event types it found) and has one fork type.
-    virtual int getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index);
+    virtual int getEventsInRange(float start, float end, tPathEventNode*** list, int* typeMask, int index);
     // Whether a fork event lies between two distances along the path.
-    virtual bool isForkInPath(float l, float h);
+    virtual bool isForkInPath(float start, float end);
     virtual void populateDataWithDefaults() {} // called before the data is read
-    virtual void populateData(char* p, int id, int size) {} // reads one extra block of the data
+    virtual void populateData(char* data, int type, int size) {} // reads one extra block of the data
 
     /* 0x00 */ int NumEvents;
     /* 0x04 */ tPathEventNode* Events;

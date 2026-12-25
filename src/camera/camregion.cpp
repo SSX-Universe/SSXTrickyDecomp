@@ -111,15 +111,15 @@ int CamRegion::isInside(tCamTarget* targets)
 
 INCLUDE_ASM("camera/camregion", check__9CamRegionP10tCamTargetT1i);
 #ifdef SKIP_ASM
-// kind is a tCamRegionCheck; others are the targets a frame ago.
-int CamRegion::check(tCamTarget* targets, tCamTarget* others, int kind)
+// kind is a tCamRegionCheck; lastTargets are the targets a frame ago.
+int CamRegion::check(tCamTarget* targets, tCamTarget* lastTargets, int kind)
 {
     if (kind == kCamRegion_Entered) {
-        if (isInside(targets) && !isInside(others)) {
+        if (isInside(targets) && !isInside(lastTargets)) {
             return 1;
         }
     } else if (kind == kCamRegion_Left) {
-        if (isInside(others) && !isInside(targets)) {
+        if (isInside(lastTargets) && !isInside(targets)) {
             return 1;
         }
     } else if (kind == kCamRegion_Inside) {

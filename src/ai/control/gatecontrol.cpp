@@ -99,7 +99,7 @@ void cGateAnticipateControl::update(const tControlCmd& cmd)
     }
     KneeOffset = getStartGateKneeOffset();
     cBoarder* rider = this;
-    float rate = (rider->Entry->Stats[kAbility_GateStart] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * 4.437673f;
+    float rate = scaleAbility(rider->Entry->Stats[kAbility_GateStart], 0.71808594f, 0.4875571f) * 4.437673f;
     float difference = EA::Math::fAbs(target - rider->GateRock.X);
     rider->GateRock.RateSlide(target, rate * (difference < 0.2146618f ? 0.2146618f : difference));
     rider->GateRock.update();
@@ -158,7 +158,7 @@ INCLUDE_ASM("ai/control/gatecontrol", gainFocus__18cGateLaunchControli);
 void cGateLaunchControl::gainFocus(int previous)
 {
     GateRock.RateSlide(1.0f,
-                       (Entry->Stats[kAbility_GateStart] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * 4.437673f * 0.2146618f);
+                       scaleAbility(Entry->Stats[kAbility_GateStart], 0.71808594f, 0.4875571f) * 4.437673f * 0.2146618f);
 }
 #endif
 
@@ -169,7 +169,7 @@ void cGateLaunchControl::update(const tControlCmd& cmd)
     GateRock.update();
     if (~Velocity == 0.0f) {
         if (GateRock.X >= RiderAnim.getCurrentAnimMarkTime(2, kSEQR_Body)) {
-            Velocity = Forward * ((Entry->Stats[kAbility_GateStart] * 0.71808594f * (1.0f / 255.0f) + 0.4875571f) * LaunchAmount);
+            Velocity = Forward * (scaleAbility(Entry->Stats[kAbility_GateStart], 0.71808594f, 0.4875571f) * LaunchAmount);
             setMotionState(MS_Ground);
         }
     }

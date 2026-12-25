@@ -446,9 +446,9 @@ void cLensFXObjNode::placeSun()
 
 INCLUDE_ASM("object/lensfx", _drawFrameCallBack__14cLensFXObjNodePv);
 #ifdef SKIP_ASM
-void cLensFXObjNode::_drawFrameCallBack(void* data)
+void cLensFXObjNode::_drawFrameCallBack(void* lensFX)
 {
-    static_cast<cLensFXObjNode*>(data)->drawReadyBuffer();
+    static_cast<cLensFXObjNode*>(lensFX)->drawReadyBuffer();
 }
 #endif
 

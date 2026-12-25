@@ -126,6 +126,10 @@ void cTransitionMan::renderFade()
 
 INCLUDE_ASM("visualfx/transitionman", startSqueeze__FP14cTransitionManf);
 #ifdef SKIP_ASM
+// Descriptive names: the place and the size of the squeezed picture, as parts of the full one.
+static const float kSqueezedOffset = 0.125f;
+static const float kSqueezedScale = 0.75f;
+
 void startSqueeze(cTransitionMan* transitions, float time)
 {
     int restoring = 0;
@@ -152,14 +156,10 @@ void startSqueeze(cTransitionMan* transitions, float time)
     // already does stays.
     switch (transitions->OldFormat.mDisplayFormat) {
     case GM_FULLSCREEN:
-        transitions->YOffset.Target = 0.125f;
-        transitions->YOffset.Delta = 0.125f - transitions->OldFormat.mfTVYOffset;
-        transitions->YScale.Target = 0.75f;
-        transitions->YScale.Delta = 0.75f - transitions->OldFormat.mfTVYScale;
-        transitions->XAspect.Target = 0.75f;
-        transitions->XAspect.Delta = 0.75f - transitions->OldFormat.mfXAspectAdjust;
-        transitions->YAspect.Target = 0.75f;
-        transitions->YAspect.Delta = 0.75f - transitions->OldFormat.mfYAspectAdjust;
+        transitions->YOffset.set(kSqueezedOffset, transitions->OldFormat.mfTVYOffset);
+        transitions->YScale.set(kSqueezedScale, transitions->OldFormat.mfTVYScale);
+        transitions->XAspect.set(kSqueezedScale, transitions->OldFormat.mfXAspectAdjust);
+        transitions->YAspect.set(kSqueezedScale, transitions->OldFormat.mfYAspectAdjust);
         break;
     case GM_WIDESCREEN:
         transitions->YOffset.Target = transitions->OldFormat.mfTVYOffset;
@@ -172,10 +172,8 @@ void startSqueeze(cTransitionMan* transitions, float time)
         transitions->YAspect.Delta = 0.0f;
         break;
     case GM_ANIMORPHIC:
-        transitions->YOffset.Target = 0.125f;
-        transitions->YOffset.Delta = 0.125f - transitions->OldFormat.mfTVYOffset;
-        transitions->YScale.Target = 0.75f;
-        transitions->YScale.Delta = 0.75f - transitions->OldFormat.mfTVYScale;
+        transitions->YOffset.set(kSqueezedOffset, transitions->OldFormat.mfTVYOffset);
+        transitions->YScale.set(kSqueezedScale, transitions->OldFormat.mfTVYScale);
         transitions->XAspect.Target = transitions->OldFormat.mfXAspectAdjust;
         transitions->XAspect.Delta = 0.0f;
         transitions->YAspect.Target = transitions->OldFormat.mfYAspectAdjust;
@@ -203,14 +201,10 @@ void cTransitionMan::startRestore(float time)
     Active = 1;
     OutTime = time;
     Time = 0.0f;
-    YOffset.Target = OldFormat.mfTVYOffset;
-    YOffset.Delta = OldFormat.mfTVYOffset - Format.mfTVYOffset;
-    YScale.Target = OldFormat.mfTVYScale;
-    YScale.Delta = OldFormat.mfTVYScale - Format.mfTVYScale;
-    XAspect.Target = OldFormat.mfXAspectAdjust;
-    XAspect.Delta = OldFormat.mfXAspectAdjust - Format.mfXAspectAdjust;
-    YAspect.Target = OldFormat.mfYAspectAdjust;
-    YAspect.Delta = OldFormat.mfYAspectAdjust - Format.mfYAspectAdjust;
+    YOffset.set(OldFormat.mfTVYOffset, Format.mfTVYOffset);
+    YScale.set(OldFormat.mfTVYScale, Format.mfTVYScale);
+    XAspect.set(OldFormat.mfXAspectAdjust, Format.mfXAspectAdjust);
+    YAspect.set(OldFormat.mfYAspectAdjust, Format.mfYAspectAdjust);
 }
 #endif
 

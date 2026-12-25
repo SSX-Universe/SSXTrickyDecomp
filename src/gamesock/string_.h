@@ -21,24 +21,24 @@ struct tPackedString {
 class CString {
 public:
     CString();
-    CString(char value);
+    CString(char character);
     CString(const char* text);
     CString(const CString& other);
     CString(const char* text, unsigned int size);
     CString(const unsigned short* text, unsigned int size);
-    CString(int value);
+    CString(int number);
     ~CString();
     CString& operator=(const char* text);
     CString& operator=(const CString& other);
-    CString& operator=(char value);
+    CString& operator=(char character);
     // Returns the characters.
     unsigned short* GetData() const;
     // Copies the text into an 8-bit buffer, up to a size.
     void CopyTo(char* out, unsigned int size) const;
-    bool operator==(char value) const;
+    bool operator==(char character) const;
     bool operator==(const char* text) const;
     bool operator==(const CString& other) const;
-    bool operator!=(char value) const;
+    bool operator!=(char character) const;
     bool operator!=(const char* text) const;
     bool operator!=(const CString& other) const;
     // Returns how many characters fit without a new allocation.
@@ -54,7 +54,7 @@ public:
     // Appends another string.
     CString& Append(const CString& other);
     // Appends one character.
-    CString& Append(char value);
+    CString& Append(char character);
     // Appends an 8-bit text.
     CString& Append(const char* text);
     // Finds the first place of another string.

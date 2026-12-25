@@ -31,7 +31,7 @@ struct tDrawStateNode {
 // Descriptive name: Returns whether two draw states have the same settings, textures aside.
 bool isSameDrawState(const tPS2DrawState* a, const tPS2DrawState* b);
 // Descriptive name: Returns whether a texture state is for these two textures.
-bool hasTextures(tTexStateNode* node, int a, int b);
+bool hasTextures(tTexStateNode* node, int textureA, int textureB);
 
 // Descriptive name: a copy of the graphics manager's view matrices, ViewMatrix to ScreenOffset. Size 0x180.
 struct tDeferViewState {
@@ -73,7 +73,7 @@ public:
     // Descriptive name: Selects the window with this rectangle, or adds it.
     void SetScissor(tWindowRect* window);
     // Descriptive name: Sets the two current textures.
-    void SetTextures(int a, int b);
+    void SetTextures(int textureA, int textureB);
     // Descriptive name: makes a state the current one, and notes whether anything changed.
     void setState(tPS2DrawState* state);
     // Descriptive name: Links a DMA packet to the node of the current textures and draw state.

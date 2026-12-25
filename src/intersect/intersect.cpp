@@ -19,10 +19,10 @@
 #endif
 
 #ifdef SKIP_ASM
-// Descriptive name: a value kept inside a range.
-inline int clampCell(int value, int low, int high)
+// Descriptive name: a cell kept inside a range.
+inline int clampCell(int cell, int low, int high)
 {
-    return value < low ? low : high < value ? high : value;
+    return cell < low ? low : high < cell ? high : cell;
 }
 
 // Descriptive names: a group's place in the table, and the group at a column and row. x and y are kept inside the
@@ -259,29 +259,29 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
 
 INCLUDE_ASM("intersect/intersect", keepBrightestLights__FPfP20tBoarderRenderVectorP8t4VectorPC8t4VectorPC20tBoarderRenderVector);
 #ifdef SKIP_ASM
-void keepBrightestLights(float* values, tBoarderRenderVector* colours, t4Vector* directions, const t4Vector* direction,
-                         const tBoarderRenderVector* colour)
+void keepBrightestLights(float* brightnesses, tBoarderRenderVector* colours, t4Vector* directions,
+                         const t4Vector* direction, const tBoarderRenderVector* colour)
 {
-    float value = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
-    if (values[0] < value) {
-        if (values[1] < value) {
-            values[0] = values[1];
+    float brightness = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
+    if (brightnesses[0] < brightness) {
+        if (brightnesses[1] < brightness) {
+            brightnesses[0] = brightnesses[1];
             colours[0] = colours[1];
             directions[0] = directions[1];
-            if (values[2] < value) {
-                values[1] = values[2];
+            if (brightnesses[2] < brightness) {
+                brightnesses[1] = brightnesses[2];
                 colours[1] = colours[2];
                 directions[1] = directions[2];
-                values[2] = value;
+                brightnesses[2] = brightness;
                 colours[2] = *colour;
                 directions[2] = *direction;
             } else {
-                values[1] = value;
+                brightnesses[1] = brightness;
                 colours[1] = *colour;
                 directions[1] = *direction;
             }
         } else {
-            values[0] = value;
+            brightnesses[0] = brightness;
             colours[0] = *colour;
             directions[0] = *direction;
         }
@@ -364,12 +364,12 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
 {
     *ambient = tBoarderRenderVector(1.0f, 0.0f, 0.0f, 0.0f);
     t4Vector* lightDirections = reinterpret_cast<t4Vector*>(directions);
-    float values[3];
+    float brightnesses[3];
     int i;
     for (i = 0; i < 3; i++) {
         colours[i] = tBoarderRenderVector(0.0f, 0.0f, 0.0f, 0.0f);
         lightDirections[i] = t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
-        values[i] = 0.0f;
+        brightnesses[i] = 0.0f;
     }
     const t4Vector& point = *static_cast<const t4Vector*>(position);
     float x = point.Vector.X;
@@ -450,7 +450,7 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
                 if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                     tintLight(colour, tint);
                 }
-                keepBrightestLights(values, colours, lightDirections, &direction, &colour);
+                keepBrightestLights(brightnesses, colours, lightDirections, &direction, &colour);
                 break;
             }
             case eNEWLight_Ambient:
@@ -468,7 +468,7 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
                     tintLight(colour, tint);
                 }
                 t4Vector direction = -1.0f * t4Vector(light->m_fvDirection, 0.0f);
-                keepBrightestLights(values, colours, lightDirections, &direction, &colour);
+                keepBrightestLights(brightnesses, colours, lightDirections, &direction, &colour);
                 break;
             }
             case eNEWLight_Spot: {
@@ -485,7 +485,7 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
                     if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                         tintLight(colour, tint);
                     }
-                    keepBrightestLights(values, colours, lightDirections, &direction, &colour);
+                    keepBrightestLights(brightnesses, colours, lightDirections, &direction, &colour);
                 }
                 break;
             }
@@ -497,17 +497,17 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
 
 INCLUDE_ASM("intersect/intersect", replaceDimmestLight__FPfPC20tBoarderRenderVector);
 #ifdef SKIP_ASM
-int replaceDimmestLight(float* values, const tBoarderRenderVector* colour)
+int replaceDimmestLight(float* brightnesses, const tBoarderRenderVector* colour)
 {
-    float value = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
+    float brightness = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
     int lowest = 0;
     for (int i = 1; i < 4; i++) {
-        if (values[i] < values[lowest]) {
+        if (brightnesses[i] < brightnesses[lowest]) {
             lowest = i;
         }
     }
-    if (values[lowest] < value) {
-        values[lowest] = value;
+    if (brightnesses[lowest] < brightness) {
+        brightnesses[lowest] = brightness;
         return lowest;
     }
     return -1;

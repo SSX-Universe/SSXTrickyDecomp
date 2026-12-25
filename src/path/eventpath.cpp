@@ -19,30 +19,30 @@ void cEventPath::populateDataWithDefaults()
 
 INCLUDE_ASM("path/eventpath", populateData__10cEventPathPcii);
 #ifdef SKIP_ASM
-void cEventPath::populateData(char* p, int id, int size)
+void cEventPath::populateData(char* data, int type, int size)
 {
-    if (id == kEventPathBlock_BaseDistanceLeft) {
-        pathREAD_float(&BaseDistanceLeft, p);
+    if (type == kEventPathBlock_BaseDistanceLeft) {
+        pathREAD_float(&BaseDistanceLeft, data);
     }
 }
 #endif
 
 INCLUDE_ASM("path/eventpath", getEventsInRange__10cEventPathffPPP14tPathEventNodePii);
 #ifdef SKIP_ASM
-int cEventPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index)
+int cEventPath::getEventsInRange(float start, float end, tPathEventNode*** list, int* typeMask, int index)
 {
-    return cPath::getEventsInRange(BaseDistanceLeft - l, BaseDistanceLeft - h, list, typeMask, index);
+    return cPath::getEventsInRange(BaseDistanceLeft - start, BaseDistanceLeft - end, list, typeMask, index);
 }
 #endif
 
 INCLUDE_ASM("path/eventpath", isForkInPath__10cEventPathff);
 #ifdef SKIP_ASM
 // A distance below zero stands for the start or the end of the path.
-bool cEventPath::isForkInPath(float l, float h)
+bool cEventPath::isForkInPath(float start, float end)
 {
-    float start = l < 0.0f ? 0.0f : BaseDistanceLeft - l;
-    float end = h < 0.0f ? getLength() : BaseDistanceLeft - h;
-    return cPath::isForkInPath(start, end);
+    float pathStart = start < 0.0f ? 0.0f : BaseDistanceLeft - start;
+    float pathEnd = end < 0.0f ? getLength() : BaseDistanceLeft - end;
+    return cPath::isForkInPath(pathStart, pathEnd);
 }
 #endif
 

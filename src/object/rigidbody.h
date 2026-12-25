@@ -29,8 +29,8 @@ public:
     void setW(const t4Vector& w);
     // Bounces the body off a surface at a point with the given normal.
     void rigidImpact(float elastic, float friction, const t4Vector& hitP, const t4Vector& hitN);
-    void writeToReplayFrame(cBxReplayFrame* data);
-    void readFromReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
     void applyImpulse(const t4Vector& pos, const t4Vector& impulse); // pos is relative to the centre of mass
 
     void updateImplicit(); // the velocities from the momenta

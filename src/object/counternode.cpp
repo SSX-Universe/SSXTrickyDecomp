@@ -27,9 +27,9 @@ cControllerNode::cControllerNode(const int bucket, const int type, tInstanceReco
 
 INCLUDE_ASM("object/counternode", __15cControllerNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cControllerNode::cControllerNode(const int bucket, cBxReplayFrame* data) : cBxSortObjNode(bucket, data)
+cControllerNode::cControllerNode(const int bucket, cBxReplayFrame* frame) : cBxSortObjNode(bucket, frame)
 {
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, this, data));
+    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, this, frame));
 }
 #endif
 
@@ -197,10 +197,10 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data)
 
 INCLUDE_ASM("object/counternode", writeToReplayFrame__15cControllerNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cControllerNode::writeToReplayFrame(cBxReplayFrame* data)
+void cControllerNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBxSortObjNode::writeToReplayFrame(data);
-    writeReplayInstance(data, this, Instance, data);
+    cBxSortObjNode::writeToReplayFrame(frame);
+    writeReplayInstance(frame, this, Instance, frame);
 }
 #endif
 
@@ -246,16 +246,16 @@ cRestoreNode::~cRestoreNode()
 
 INCLUDE_ASM("object/counternode", __12cRestoreNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cRestoreNode::cRestoreNode(int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cRestoreNode::cRestoreNode(int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
 }
 #endif
 
 INCLUDE_ASM("object/counternode", writeToReplayFrame__12cRestoreNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cRestoreNode::writeToReplayFrame(cBxReplayFrame* data)
+void cRestoreNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
 }
 #endif
 
@@ -272,9 +272,9 @@ cCounterNode::cCounterNode(const int bucket, tInstanceRecord* inst, tMakeCounter
 
 INCLUDE_ASM("object/counternode", __12cCounterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cCounterNode::cCounterNode(const int bucket, cBxReplayFrame* data) : cControllerNode(bucket, data)
+cCounterNode::cCounterNode(const int bucket, cBxReplayFrame* frame) : cControllerNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cCounterNodeState*>(this)), sizeof(cCounterNodeState));
+    frame->read(reinterpret_cast<char*>(static_cast<cCounterNodeState*>(this)), sizeof(cCounterNodeState));
 }
 #endif
 
@@ -378,13 +378,13 @@ void cCounterNode::signal(int signal, float arg)
 
 INCLUDE_ASM("object/counternode", writeToReplayFrame__12cCounterNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cCounterNode::writeToReplayFrame(cBxReplayFrame* data)
+void cCounterNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cControllerNode::writeToReplayFrame(data);
+    cControllerNode::writeToReplayFrame(frame);
     cCounterNodeState* state = this;
     state->StateSize = sizeof(cCounterNodeState);
     state->StateMarker = kStateMarker_CounterNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cCounterNodeState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cCounterNodeState));
 }
 #endif
 

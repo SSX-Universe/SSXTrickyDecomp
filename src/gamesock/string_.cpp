@@ -20,13 +20,13 @@ CString::CString()
 
 INCLUDE_ASM("gamesock/string_", __7CStringc);
 #ifdef SKIP_ASM
-CString::CString(char value)
+CString::CString(char character)
 {
     Data = 0;
     Size = 0;
     Capacity = 0;
     Resize(1);
-    Data[0] = value;
+    Data[0] = character;
 }
 #endif
 
@@ -106,13 +106,13 @@ CString::CString(const unsigned short* text, unsigned int size)
 
 INCLUDE_ASM("gamesock/string_", __7CStringi);
 #ifdef SKIP_ASM
-CString::CString(int value)
+CString::CString(int number)
 {
     char text[32];
     Data = 0;
     Size = 0;
     Capacity = 0;
-    sprintf(text, "%d", value);
+    sprintf(text, "%d", number);
     *this = text;
 }
 #endif
@@ -127,10 +127,10 @@ CString::~CString()
 
 INCLUDE_ASM("gamesock/string_", __as__7CStringc);
 #ifdef SKIP_ASM
-CString& CString::operator=(char value)
+CString& CString::operator=(char character)
 {
     Resize(1);
-    Data[0] = value;
+    Data[0] = character;
     return *this;
 }
 #endif
@@ -220,11 +220,11 @@ CString& CString::Append(const CString& other)
 
 INCLUDE_ASM("gamesock/string_", Append__7CStringc);
 #ifdef SKIP_ASM
-CString& CString::Append(char value)
+CString& CString::Append(char character)
 {
     unsigned int length = Length();
     Resize(length + 1);
-    Data[length] = value;
+    Data[length] = character;
     return *this;
 }
 #endif
@@ -247,12 +247,12 @@ CString& CString::Append(const char* text)
 
 INCLUDE_ASM("gamesock/string_", __eq__C7CStringc);
 #ifdef SKIP_ASM
-bool CString::operator==(char value) const
+bool CString::operator==(char character) const
 {
     if (Length() != 1 || !Valid()) {
         return false;
     }
-    return Data[0] == static_cast<unsigned short>(value);
+    return Data[0] == static_cast<unsigned short>(character);
 }
 #endif
 
@@ -281,25 +281,25 @@ bool CString::operator==(const char* text) const
 
 INCLUDE_ASM("gamesock/string_", __ne__C7CStringc);
 #ifdef SKIP_ASM
-bool CString::operator!=(char value) const
+bool CString::operator!=(char character) const
 {
-    return !(*this == value);
+    return !(*this == character);
 }
 #endif
 
 INCLUDE_ASM("gamesock/string_", __ne__C7CStringPCc);
 #ifdef SKIP_ASM
-bool CString::operator!=(const char* value) const
+bool CString::operator!=(const char* text) const
 {
-    return !(*this == value);
+    return !(*this == text);
 }
 #endif
 
 INCLUDE_ASM("gamesock/string_", __ne__C7CStringRC7CString);
 #ifdef SKIP_ASM
-bool CString::operator!=(const CString& value) const
+bool CString::operator!=(const CString& other) const
 {
-    return !(*this == value);
+    return !(*this == other);
 }
 #endif
 
@@ -658,8 +658,8 @@ void CString::GetBytes(void* p) const
         libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 664, "p != NULL");
     }
     if (Valid()) {
-        unsigned int* data = reinterpret_cast<unsigned int*>(Data);
-        memcpy(p, data + 1, data[0]);
+        unsigned int* sizeAndBytes = reinterpret_cast<unsigned int*>(Data);
+        memcpy(p, sizeAndBytes + 1, sizeAndBytes[0]);
     }
 }
 #endif
@@ -690,9 +690,9 @@ void CString::Set(void* p, unsigned int size)
         message.Format("Cstring::Set(%d), resizing buffer to %d chars", size, length);
     }
     Resize(length);
-    unsigned int* data = reinterpret_cast<unsigned int*>(Data);
-    data[0] = size;
-    memcpy(data + 1, p, size);
+    unsigned int* sizeAndBytes = reinterpret_cast<unsigned int*>(Data);
+    sizeAndBytes[0] = size;
+    memcpy(sizeAndBytes + 1, p, size);
 }
 #endif
 

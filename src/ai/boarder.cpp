@@ -64,10 +64,10 @@ cBoarder::~cBoarder()
 
 INCLUDE_ASM("ai/boarder", dropModel__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::dropModel(int flag)
+void cBoarder::dropModel(int dropAnimations)
 {
     Model.reset();
-    if (flag) {
+    if (dropAnimations) {
         RiderAnim.reset();
     }
 }
@@ -75,9 +75,9 @@ void cBoarder::dropModel(int flag)
 
 INCLUDE_ASM("ai/boarder", setEntry__8cBoarderiP12tRosterEntry);
 #ifdef SKIP_ASM
-void cBoarder::setEntry(int count, tRosterEntry* entry)
+void cBoarder::setEntry(int index, tRosterEntry* entry)
 {
-    AIIndex = count;
+    AIIndex = index;
     BoardKind = entry->BoardKind;
     Entry = entry;
     IsGoofyStance = entry->IsGoofy;
@@ -86,9 +86,9 @@ void cBoarder::setEntry(int count, tRosterEntry* entry)
 
 INCLUDE_ASM("ai/boarder", createModelBanks__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::createModelBanks(int flag)
+void cBoarder::createModelBanks(int isSmall)
 {
-    if (flag) {
+    if (isSmall) {
         Model.createBanks(330000, 5000);
     } else {
         Model.createBanks(600000, 20000);
@@ -119,7 +119,7 @@ void cBoarder::initAlways()
     for (int i = 0; i < 50; i++) {
         DefaultBones[i] = t4Matrix::Identity;
     }
-    SphereTree.setBones(Model.Parts[0] ? Model.Parts[0]->Matrices : 0);
+    SphereTree.setBones(Model.Parts[kModelPart_Body] ? Model.Parts[kModelPart_Body]->Matrices : 0);
     SphereTree.init(Entry->Scale);
     GroundHint.Clear();
     MotionState = MS_None;
@@ -469,10 +469,10 @@ void cBoarderHandler::readFromReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("ai/boarder", setPaths__8cBoarderP10cEventPathP7cAIPath);
 #ifdef SKIP_ASM
-void cBoarder::setPaths(cEventPath* first, cAIPath* second)
+void cBoarder::setPaths(cEventPath* trackPath, cAIPath* aiPath)
 {
-    TrackPath = first;
-    AIPath = second;
+    TrackPath = trackPath;
+    AIPath = aiPath;
     PathParam = 0;
     PrevPathParam = 0;
     PathDistXY = 0;
@@ -947,10 +947,10 @@ void cBoarder::startReset(float ahead, float height)
 
 INCLUDE_ASM("ai/boarder", startReset__8cBoarderffi);
 #ifdef SKIP_ASM
-void cBoarder::startReset(float ahead, float height, int third)
+void cBoarder::startReset(float ahead, float height, int unknown14)
 {
     if (FinishTime < 0 && isResetPermitted(AIPath, PathParam)) {
-        Handler->cResetWaitControlState::Unknown14 = third;
+        Handler->cResetWaitControlState::Unknown14 = unknown14;
         Handler->ResetAhead = ahead;
         Handler->ResetHeight = height;
         setMotionState(MS_Static);
@@ -961,10 +961,10 @@ void cBoarder::startReset(float ahead, float height, int third)
 
 INCLUDE_ASM("ai/boarder", putAtDistance__8cBoarderffi);
 #ifdef SKIP_ASM
-void cBoarder::putAtDistance(float first, float second, int third)
+void cBoarder::putAtDistance(float distanceLeft, float height, int avoid)
 {
     t4Vector position;
-    TrackPath = gPaths.findTrackPathAt(&position, first);
+    TrackPath = gPaths.findTrackPathAt(&position, distanceLeft);
     float best = 1e37f;
     cAIPath* paths[6];
     int count = gPaths.getNearResetPaths(position, paths, 6);
@@ -995,19 +995,19 @@ void cBoarder::putAtDistance(float first, float second, int third)
             MinDistanceLeft = DistanceLeft;
         }
     }
-    putAtPath(second, third);
+    putAtPath(height, avoid);
 }
 #endif
 
 INCLUDE_ASM("ai/boarder", putNearRider__8cBoarderffi);
 #ifdef SKIP_ASM
-void cBoarder::putNearRider(float first, float second, int index)
+void cBoarder::putNearRider(float behind, float height, int index)
 {
-    float value = cAppMan::TheAppMan->Game->getRider(index)->DistanceLeft + first;
-    if (value < 0.0f) {
-        value = 0.0f;
+    float distanceLeft = cAppMan::TheAppMan->Game->getRider(index)->DistanceLeft + behind;
+    if (distanceLeft < 0.0f) {
+        distanceLeft = 0.0f;
     }
-    putAtDistance(value, second, 1);
+    putAtDistance(distanceLeft, height, 1);
 }
 #endif
 
@@ -1129,21 +1129,21 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
     }
     if (event->Type == PE_Tunnel) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->RequestTunnelAmbience(0);
+            gpBXAudio->RequestTunnelAmbience(kTunnelSound_Tunnel);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == PE_SmallRiver) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->RequestTunnelAmbience(1);
+            gpBXAudio->RequestTunnelAmbience(kTunnelSound_SmallRiver);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
     }
     if (event->Type == PE_TrackAmbience) {
         if (isEventNew(PrevEventMask, EventMask, event->Type)) {
-            gpBXAudio->RequestTunnelAmbience(2);
+            gpBXAudio->RequestTunnelAmbience(kTunnelSound_Track);
         } else if (isEventOver(PrevEventMask, EventMask, event->Type)) {
             gpBXAudio->StopTunnelAmbience();
         }
@@ -1153,9 +1153,9 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
 
 INCLUDE_ASM("ai/boarder", rumbleOnHit__8cBoarderRC8t4VectorT1T1);
 #ifdef SKIP_ASM
-void cBoarder::rumbleOnHit(const t4Vector& position, const t4Vector& a, const t4Vector& b)
+void cBoarder::rumbleOnHit(const t4Vector& position, const t4Vector& velocity, const t4Vector& normal)
 {
-    Handler->addTrail(position, a, b);
+    Handler->addTrail(position, velocity, normal);
 }
 #endif
 
@@ -1186,10 +1186,10 @@ void cBoarder::launchFromGate()
 
 INCLUDE_ASM("ai/boarder", waitAtGate__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::waitAtGate(int flag)
+void cBoarder::waitAtGate(int countdown)
 {
     cAppMan::TheAppMan->Game->OverlayMan->showOverlay(kOverlayHUD, -1);
-    if (flag) {
+    if (countdown) {
         setControlState(CS_GateAnticipate);
     } else {
         setControlState(CS_SitAndWait);
@@ -1220,8 +1220,8 @@ void cBoarder::putAtGate(int countdown)
     t4Matrix matrix = t4Matrix::Identity;
     Model.poseBoard(&matrix);
     Model.poseBody(&matrix);
-    t4Matrix* bones = getMatrices(Model.Parts[0]);
-    t4Matrix* base = getMatrices(Model.Parts[1]);
+    t4Matrix* bones = getMatrices(Model.Parts[kModelPart_Body]);
+    t4Matrix* base = getMatrices(Model.Parts[kModelPart_Board]);
     t3Matrix rotation = as3Matrix(base[0]);
     rotation.transpose();
     FootRotation0 = rotation * as3Matrix(bones[kRiderJoint_Foot0]);
@@ -1266,16 +1266,16 @@ void cBoarder::putAtLessonGate()
 
 INCLUDE_ASM("ai/boarder", flagEventBoostPowerUp__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::flagEventBoostPowerUp(float value)
+void cBoarder::flagEventBoostPowerUp(float power)
 {
-    float amount = value * (Entry->Stats[kAbility_Trick] * 0.35966223f * (1.0f / 255.0f) + 0.9787758f);
+    float amount = power * scaleAbility(Entry->Stats[kAbility_Trick], 0.35966223f, 0.9787758f);
     setTrickScore(amount);
     if (BoostPowerBar < 0.85f && BoostPowerBar + amount >= 1.0f) {
         gpBXAudio->StartTurboUseCheck(this);
     }
     BoostPowerBar += amount;
     BoostPowerBar = bracket(0.0f, BoostPowerBar, 1.0f);
-    if (BoostPowerBar == 1.0f && 0.0f < value) {
+    if (BoostPowerBar == 1.0f && 0.0f < power) {
         float previous = UberStateSec;
         UberStateSec = 20.0f;
         if (previous <= 0.0f) {
@@ -1305,7 +1305,7 @@ void cBoarder::updateBoost()
         BoostPowerBar = 1.0f;
         UberStateSec = 1.0f;
     } else if (FinishTime < 0 && BoostPowerBar != 0.0f) {
-        BoostPowerBar -= (Entry->Stats[kAbility_BoostKeep] * -15.210359f * (1.0f / 255.0f) + 15.483508f) * 9.166667e-06f;
+        BoostPowerBar -= scaleAbility(Entry->Stats[kAbility_BoostKeep], -15.210359f, 15.483508f) * 9.166667e-06f;
         if (BoostPowerBar < 0.0f) {
             BoostPowerBar = 0.0f;
         }
@@ -1748,15 +1748,15 @@ void cBoarder::putAt(const t4Vector& position, const t4Vector& velocity, int isS
 
 INCLUDE_ASM("ai/boarder", updateTimeWarp__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::updateTimeWarp(float value)
+void cBoarder::updateTimeWarp(float warp)
 {
     const float kStep = 0.008446341f;
-    if (value + kStep < TimeWarp) {
-        value = TimeWarp - kStep;
-    } else if (TimeWarp < value - kStep) {
-        value = TimeWarp + kStep;
+    if (warp + kStep < TimeWarp) {
+        warp = TimeWarp - kStep;
+    } else if (TimeWarp < warp - kStep) {
+        warp = TimeWarp + kStep;
     }
-    TimeWarp = value;
+    TimeWarp = warp;
 }
 #endif
 
@@ -1914,7 +1914,7 @@ INCLUDE_ASM("ai/boarder", getMass__8cBoarder);
 #ifdef SKIP_ASM
 float cBoarder::getMass()
 {
-    float scale = Entry->Weight * (Entry->Stats[kAbility_Collision] * 2.1457789f * (1.0f / 255.0f) + 0.79599f);
+    float scale = Entry->Weight * scaleAbility(Entry->Stats[kAbility_Collision], 2.1457789f, 0.79599f);
     return BoostWarp * 7.999995f * scale + scale;
 }
 #endif
@@ -1925,12 +1925,12 @@ INCLUDE_ASM("ai/boarder", flagEventWipeout__8cBoarderRC12tCollideInfo);
 void cBoarder::flagEventWipeout(const tCollideInfo& wipeOut)
 {
     cRiderMetrix* tricks = &RiderMetrix;
-    float value = tricks->getCurTrickPower();
-    if (value > 0.0f && UberStateSec > 0.0f && !hasAllUberTricks()) {
+    float trickPower = tricks->getCurTrickPower();
+    if (trickPower > 0.0f && UberStateSec > 0.0f && !hasAllUberTricks()) {
         BoostPowerBar = BoostPowerBar < kBoostLevelHigh ? BoostPowerBar : kBoostLevelHigh;
         UberStateSec = 0.0f;
     }
-    gpBXAudio->Wipeout(this, value);
+    gpBXAudio->Wipeout(this, trickPower);
     Handler->Hit = wipeOut;
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
@@ -2069,22 +2069,22 @@ void cBoarder::flagEventAddPoints(int points)
 
 INCLUDE_ASM("ai/boarder", flagEventTrickMultiplier__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::flagEventTrickMultiplier(float value)
+void cBoarder::flagEventTrickMultiplier(float multiplier)
 {
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         if (MotionState == MS_Air || MotionState == MS_Railslide) {
-            RiderMetrix.evCollectMultiplier(value);
+            RiderMetrix.evCollectMultiplier(multiplier);
         }
     }
     if (Driver == kDriver_Player) {
-        gpBXAudio->PlayMultiplierSound(value);
+        gpBXAudio->PlayMultiplierSound(multiplier);
     }
 }
 #endif
 
 INCLUDE_ASM("ai/boarder", flagEventPathCheckpoint__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::flagEventPathCheckpoint(int amount)
+void cBoarder::flagEventPathCheckpoint(int bonusSeconds)
 {
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
         if (FinishTime >= 0) {
@@ -2098,9 +2098,9 @@ void cBoarder::flagEventPathCheckpoint(int amount)
                 return;
             }
         }
-        float value = amount;
-        RiderMetrix.evCheckpoint(1, value);
-        cAppMan::TheAppMan->Game->AI->EventTimer += value;
+        float seconds = bonusSeconds;
+        RiderMetrix.evCheckpoint(1, seconds);
+        cAppMan::TheAppMan->Game->AI->EventTimer += seconds;
     } else if (gGameData.Roster.Mode == kGameModePracticeRace || gGameData.Roster.Mode == kGameModeCircuitRace) {
         int points = getLead();
         RiderMetrix.evCheckpoint(0, points);
@@ -2111,39 +2111,39 @@ void cBoarder::flagEventPathCheckpoint(int amount)
 
 INCLUDE_ASM("ai/boarder", flagEventTimeBonus__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::flagEventTimeBonus(float value)
+void cBoarder::flagEventTimeBonus(float seconds)
 {
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
-        RiderMetrix.addTimeBonus(value);
-        cAppMan::TheAppMan->Game->AI->EventTimer += value;
+        RiderMetrix.addTimeBonus(seconds);
+        cAppMan::TheAppMan->Game->AI->EventTimer += seconds;
     }
-    gpBXAudio->PlayTimeBonusSound(value);
+    gpBXAudio->PlayTimeBonusSound(seconds);
 }
 #endif
 
 INCLUDE_ASM("ai/boarder", extendSpeedBoost__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::extendSpeedBoost(float value)
+void cBoarder::extendSpeedBoost(float seconds)
 {
-    SpeedBoostSec = value < SpeedBoostSec ? SpeedBoostSec : value;
+    SpeedBoostSec = seconds < SpeedBoostSec ? SpeedBoostSec : seconds;
 }
 #endif
 
 INCLUDE_ASM("ai/boarder", extendTrickBoost__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::extendTrickBoost(float value)
+void cBoarder::extendTrickBoost(float seconds)
 {
-    TrickBoostSec = value < TrickBoostSec ? TrickBoostSec : value;
+    TrickBoostSec = seconds < TrickBoostSec ? TrickBoostSec : seconds;
     HasTrickBoost = 1;
 }
 #endif
 
 INCLUDE_ASM("ai/boarder", addShowoffBoost__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::addShowoffBoost(float value)
+void cBoarder::addShowoffBoost(float power)
 {
     if (gGameData.Roster.Mode == kGameModePracticeShowoff || gGameData.Roster.Mode == kGameModeCircuitShowoff) {
-        flagEventBoostPowerUp(value);
+        flagEventBoostPowerUp(power);
     }
 }
 #endif
@@ -2193,14 +2193,14 @@ INCLUDE_ASM("ai/boarder", getRaceTime__8cBoarder);
 #ifdef SKIP_ASM
 int cBoarder::getRaceTime()
 {
-    int value = FinishTime;
-    if (value < 0) {
-        value = cAppMan::TheAppMan->Game->AI->EventTimer * 100.0f;
+    int time = FinishTime;
+    if (time < 0) {
+        time = cAppMan::TheAppMan->Game->AI->EventTimer * 100.0f;
     }
-    if (value < 0) {
+    if (time < 0) {
         return 0;
     }
-    return value;
+    return time;
 }
 #endif
 
@@ -2330,11 +2330,11 @@ void cBoarder::coolAnger(int reason)
             Slots[PissedAIIndex].Annoyance -= 45;
             break;
         case kAngerCooling_Knockdown: {
-            int value = Slots[PissedAIIndex].Annoyance;
-            int half = value / 2;
-            int lower = value - 45;
+            int annoyance = Slots[PissedAIIndex].Annoyance;
+            int half = annoyance / 2;
+            int lower = annoyance - 45;
             if (half > 45) {
-                lower = value - half;
+                lower = annoyance - half;
             }
             Slots[PissedAIIndex].Annoyance = lower;
             break;
@@ -2425,18 +2425,18 @@ INCLUDE_ASM("ai/boarder", isRecord__8cBoarder);
 #ifdef SKIP_ASM
 bool cBoarder::isRecord()
 {
-    tRecordTable* part = gGameData.getRecords(kRecordList_Race, gGameData.Roster.Course);
-    return estimateFinishTime() < part->Entries[part->Count - 1].Value;
+    tRecordTable* records = gGameData.getRecords(kRecordList_Race, gGameData.Roster.Course);
+    return estimateFinishTime() < records->Entries[records->Count - 1].Value;
 }
 #endif
 
 INCLUDE_ASM("ai/boarder", scheduleGoodReaction__8cBoarderif);
 #ifdef SKIP_ASM
-void cBoarder::scheduleGoodReaction(int flag, float value)
+void cBoarder::scheduleGoodReaction(int isWanted, float amount)
 {
-    if (flag) {
+    if (isWanted) {
         GoodReactionTick = cAppMan::TheAppMan->Game->AI->Tick;
-        GoodReactionAmount = value;
+        GoodReactionAmount = amount;
         BadReactionTick = -1;
     } else {
         GoodReactionTick = -1;
@@ -2446,9 +2446,9 @@ void cBoarder::scheduleGoodReaction(int flag, float value)
 
 INCLUDE_ASM("ai/boarder", scheduleBadReaction__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::scheduleBadReaction(int flag)
+void cBoarder::scheduleBadReaction(int isWanted)
 {
-    if (flag) {
+    if (isWanted) {
         GoodReactionTick = -1;
         BadReactionTick = cAppMan::TheAppMan->Game->AI->Tick;
     } else {
@@ -2467,11 +2467,11 @@ bool cBoarder::hasAllUberTricks()
 
 INCLUDE_ASM("ai/boarder", setBoardSoundsMuted__8cBoarderi);
 #ifdef SKIP_ASM
-void cBoarder::setBoardSoundsMuted(int value)
+void cBoarder::setBoardSoundsMuted(int isMuted)
 {
-    if (BoardSoundsMuted != value) {
-        BoardSoundsMuted = value;
-        if (!value) {
+    if (BoardSoundsMuted != isMuted) {
+        BoardSoundsMuted = isMuted;
+        if (!isMuted) {
             BoardSoundSteps = 5;
         }
     }

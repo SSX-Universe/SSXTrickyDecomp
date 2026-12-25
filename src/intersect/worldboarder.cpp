@@ -57,16 +57,16 @@ INCLUDE_ASM("intersect/worldboarder", IsTriInt__C13cWorldBoarderRC8t4VectorT1T1T
 bool cWorldBoarder::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
                              const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
 {
-    t4Vector offset;
+    t4Vector overlap;
     bool hit;
     if (FrontOnly) {
-        hit = st->IsTriFrontCollision(p0, p1, p2, normal, offset, point);
+        hit = st->IsTriFrontCollision(p0, p1, p2, normal, overlap, point);
     } else {
-        hit = st->IsTriCollision(p0, p1, p2, normal, offset, point);
+        hit = st->IsTriCollision(p0, p1, p2, normal, overlap, point);
     }
     if (hit) {
-        param = ~offset;
-        hitNormal = offset / param;
+        param = ~overlap;
+        hitNormal = overlap / param;
     }
     return hit;
 }
@@ -77,11 +77,11 @@ INCLUDE_ASM("intersect/worldboarder", Is2SidedTriInt__C13cWorldBoarderRC8t4Vecto
 bool cWorldBoarder::Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
                                    const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
 {
-    t4Vector offset;
-    bool hit = st->Is2SidedTriCollision(p0, p1, p2, normal, offset, point);
+    t4Vector overlap;
+    bool hit = st->Is2SidedTriCollision(p0, p1, p2, normal, overlap, point);
     if (hit) {
-        param = ~offset;
-        hitNormal = offset / param;
+        param = ~overlap;
+        hitNormal = overlap / param;
     }
     return hit;
 }
@@ -91,11 +91,11 @@ INCLUDE_ASM("intersect/worldboarder", IsSphTreeInt__C13cWorldBoarderP12bxSphereT
 #ifdef SKIP_ASM
 bool cWorldBoarder::IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const
 {
-    t4Vector offset;
-    bool hit = tree->IsRiderTreeCollision(st, offset, *point);
+    t4Vector overlap;
+    bool hit = tree->IsRiderTreeCollision(st, overlap, *point);
     if (hit) {
-        *param = ~offset;
-        *hitNormal = offset / *param;
+        *param = ~overlap;
+        *hitNormal = overlap / *param;
     }
     return hit;
 }
@@ -106,11 +106,11 @@ INCLUDE_ASM("intersect/worldboarder", IsBoxInt__C13cWorldBoarderRC8t3VectorT1P8t
 bool cWorldBoarder::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,
                              float* param) const
 {
-    t4Vector offset;
-    bool hit = st->IsBoxCollision(bMin, bMax, offset, *point);
+    t4Vector overlap;
+    bool hit = st->IsBoxCollision(bMin, bMax, overlap, *point);
     if (hit) {
-        *param = ~offset;
-        *hitNormal = offset / *param;
+        *param = ~overlap;
+        *hitNormal = overlap / *param;
     }
     return hit;
 }

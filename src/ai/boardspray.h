@@ -29,7 +29,6 @@ struct tSnowPuff {
 
     /* 0x00 */ float Age;
     /* 0x04 */ t2Vector TexCorners[2];
-    /* 0x14 */ char Unknown14[0xC];
     /* 0x20 */ t4Vector Position; // where it started
     /* 0x30 */ t4Vector Direction; // the way it rises
     /* 0x40 */ int Texture; // 0 to 3, from the loader's texture 24 on
@@ -39,7 +38,6 @@ struct tSnowPuff {
     /* 0x5C */ float Life; // the age it ends at
     /* 0x60 */ float MinSize;
     /* 0x64 */ float EndSize;
-    /* 0x68 */ char Unknown68[8];
 };
 
 class cSnowPuffs {
@@ -59,7 +57,6 @@ public:
     /* 0x0010 */ tSnowPuff Puffs[kMaxPuffs];
     /* 0x1C10 */ int NumPuffs;
     /* 0x1C14 */ int OldestPuff;
-    /* 0x1C18 */ char Unknown1C18[8];
 };
 
 // One place along the wave of snow a carving board throws up. Size 0xA0.
@@ -92,17 +89,14 @@ public:
 
     /* 0x0000 */ bool IsActive;
     /* 0x0004 */ int NumAdded; // since the wave began; it moves the texture along
-    /* 0x0008 */ char Unknown0008[8];
     /* 0x0010 */ t4Vector LastPosition; // where the last particle was added
     /* 0x0020 */ t4Vector FrontPosition; // the board's front end, where the wave starts
     /* 0x0030 */ float Jitter; // wanders between -0.3 and 0.3
     /* 0x0034 */ float Width;
     /* 0x0038 */ float Alpha;
-    /* 0x003C */ char Unknown003C[4];
     /* 0x0040 */ t4Vector Direction; // the way the spray goes
     /* 0x0050 */ int NumPoints;
     /* 0x0054 */ int NewestPoint; // the next older one stands after it
-    /* 0x0058 */ char Unknown0058[8];
     /* 0x0060 */ tCarvePoint Points[kMaxPoints];
 };
 
@@ -113,7 +107,6 @@ struct tBoardEmitter {
     /* 0x000 */ tParticleEmitter Emitter; // drawn while it has particles
     /* 0x140 */ int Texture;
     /* 0x144 */ eGMBlendMode Blend;
-    /* 0x148 */ char Unknown148[8];
 };
 
 class cBoardEmitters {
@@ -135,7 +128,6 @@ public:
     /* 0x0010 */ t4Vector LastSparkPosition; // where the last sparks were thrown from
     /* 0x0020 */ bool IsSparking;
     /* 0x0024 */ tBoarderRenderVector GlowLight; // added to the light on the rider, from sparks or glowing hands; alpha first
-    /* 0x0034 */ char Unknown0034[0xC];
     /* 0x0040 */ tBoardEmitter Emitters[kMaxEmitters];
 };
 
@@ -197,11 +189,9 @@ public:
     /* 0x1948 */ float TrailFade; // goes up to 1 while the trail is made
     /* 0x194C */ float LightSide; // the side the light is on, from -1 (right) to 1 (left)
     /* 0x1950 */ bool RecordDrawn; // whether the current record is drawn
-    /* 0x1954 */ char Unknown1954[0xC];
     /* 0x1960 */ t4Vector LastPosition; // where the last record was made
     /* 0x1970 */ t4Vector LastDirection; // the direction of travel then
     /* 0x1980 */ float LastWidth; // the trail's width then
-    /* 0x1984 */ char Unknown1984[0xC];
 };
 
 // A strip of thrown snow: points that fly apart from one place. Size 0x3C0.
@@ -264,7 +254,6 @@ struct tSnowBurst {
     /* 0x40 */ float Age;
     /* 0x44 */ int Texture; // the texture, from 24 on
     /* 0x48 */ float MaxAlpha; // the most opaque it gets
-    /* 0x4C */ char Unknown4C[4];
 };
 
 class cSnowBursts {
@@ -340,7 +329,6 @@ public:
     /* 0x0050 */ tPowderPuff Puffs[kMaxPuffs];
     /* 0x0D50 */ int NumPuffs;
     /* 0x0D54 */ int OldestPuff;
-    /* 0x0D58 */ char Unknown0D58[8];
 };
 
 // What a board throws up as it rides, all kinds together (the game allocates it as "BoardSpray"). Size 0xC360.

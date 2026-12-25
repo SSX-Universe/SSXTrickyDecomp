@@ -47,7 +47,7 @@ public:
     // Descriptive name: draws a decoded picture in columns of 16 pixels.
     void drawPicture(tMpeg* mpeg, unsigned char* picture);
     // Descriptive name: gives the decoder the next chunk of the film.
-    int supplyData(tMpeg* mpeg, void* data);
+    int supplyData(tMpeg* mpeg, void* callbackData);
     // Descriptive name: destroys the streams and the decoder and frees the buffers.
     void shutDown();
 
@@ -76,7 +76,7 @@ public:
 };
 
 // Descriptive name: the MPEG library asks for more data through this.
-int supplyDataCallback(tMpeg* mpeg, void* data, void* player);
+int supplyDataCallback(tMpeg* mpeg, void* callbackData, void* player);
 #endif
 
 INCLUDE_ASM("video/ps2videoplayer", createVideoPlayer__Fv);
@@ -174,16 +174,16 @@ void cPS2VideoPlayer::drawPicture(tMpeg* mpeg, unsigned char* picture)
 
 INCLUDE_ASM("video/ps2videoplayer", supplyDataCallback__FP5tMpegPvT1);
 #ifdef SKIP_ASM
-int supplyDataCallback(tMpeg* mpeg, void* data, void* player)
+int supplyDataCallback(tMpeg* mpeg, void* callbackData, void* player)
 {
-    return static_cast<cPS2VideoPlayer*>(player)->supplyData(mpeg, data);
+    return static_cast<cPS2VideoPlayer*>(player)->supplyData(mpeg, callbackData);
 }
 #endif
 
 INCLUDE_ASM("video/ps2videoplayer", supplyData__15cPS2VideoPlayerP5tMpegPv);
 #ifdef SKIP_ASM
 // Hands the next chunk of the film to the MPEG library, or its end code once the stream is over.
-int cPS2VideoPlayer::supplyData(tMpeg* mpeg, void* data)
+int cPS2VideoPlayer::supplyData(tMpeg* mpeg, void* callbackData)
 {
     unsigned char* chunk;
     while ((chunk = STREAM_get(Stream)) == 0 && !STREAM_isendofstream(Stream)) {

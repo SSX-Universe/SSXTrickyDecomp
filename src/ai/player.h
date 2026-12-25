@@ -51,21 +51,21 @@ public:
             Recorder->begin(type);
         }
     }
-    virtual void setTrickScore(float value)
+    virtual void setTrickScore(float score)
     {
         if (Recorder) {
             cHighlight* highlight = Recorder->Current;
-            if (highlight && value != 0.0f) {
-                highlight->TrickScore = value;
+            if (highlight && score != 0.0f) {
+                highlight->TrickScore = score;
             }
         }
     }
-    virtual void setWipeoutScore(float value)
+    virtual void setWipeoutScore(float score)
     {
         if (Recorder) {
             cHighlight* highlight = Recorder->Current;
-            if (highlight && value != 0.0f) {
-                highlight->WipeoutScore = value;
+            if (highlight && score != 0.0f) {
+                highlight->WipeoutScore = score;
             }
         }
     }

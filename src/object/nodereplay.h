@@ -8,13 +8,13 @@
 // How the object nodes save what they point to (replay/replay.cpp). The first parameter is not used.
 
 // Reads a reference to an instance, 0 for none.
-tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* data);
-void writeReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, tInstanceRecord* item, cBxReplayFrame* data);
-void writeReplayInstance(cBxReplayFrame* unused, tInstanceRecord* item, cBxReplayFrame* data);
+tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* frame);
+void writeReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, tInstanceRecord* item, cBxReplayFrame* frame);
+void writeReplayInstance(cBxReplayFrame* unused, tInstanceRecord* item, cBxReplayFrame* frame);
 // Descriptive names: the pointer to the data a node was made from. It is saved as an offset from the course's scripts.
-char* readReplayEmitterData(cBxReplayFrame* unused, cBxReplayFrame* data);
-char* readReplayNodeData(cBxReplayFrame* unused, cBxReplayFrame* data);
-void writeReplayEmitterData(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data);
-void writeReplayNodeData(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* data);
+char* readReplayEmitterData(cBxReplayFrame* unused, cBxReplayFrame* frame);
+char* readReplayNodeData(cBxReplayFrame* unused, cBxReplayFrame* frame);
+void writeReplayEmitterData(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* frame);
+void writeReplayNodeData(cBxReplayFrame* unused, char* pointer, cBxReplayFrame* frame);
 
 #endif /* OBJECT_NODEREPLAY_H */

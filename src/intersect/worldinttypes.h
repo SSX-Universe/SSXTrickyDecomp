@@ -30,11 +30,13 @@ public:
     virtual float GetIdealParam() const = 0;
     // Descriptive name: whether a hit with this normal doesn't count.
     virtual bool IsIgnored(const t4Vector& normal, float t) { return false; }
+    // The tests return the hit point, its normal and param: for a line how far along it the hit is, from 0 to 1, for the other
+    // shapes how deep the two overlap.
     virtual bool IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
                           t4Vector& point, t4Vector& hitNormal, float& param) const = 0;
     virtual bool Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
                                 t4Vector& point, t4Vector& hitNormal, float& param) const = 0;
-    // Intersects a sphere tree (SSX 3 name; Tricky's takes the hit point, normal and distance as three outputs).
+    // Intersects a sphere tree (SSX 3 name; Tricky's has the hit point, normal and param as three outputs).
     virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const = 0;
     // Intersects the box bMin-bMax (SSX 3 name; Tricky's has the same three outputs as IsSphTreeInt).
     virtual bool IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* point, t4Vector* hitNormal,

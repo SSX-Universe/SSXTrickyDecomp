@@ -456,17 +456,17 @@ void cWipeOutMotion::hitRoller(cRollerNode* roller)
     t4Vector point;
     if (roller->SphTree.IsRiderTreeCollision(&SphereTree, normal, point)) {
         t4Vector direction = !normal;
-        t4Vector mine = Body.pointVelocity(point);
-        t4Vector its = roller->pointVelocity(point);
-        float speed = (mine - its) * direction;
+        t4Vector ownVelocity = Body.pointVelocity(point);
+        t4Vector otherVelocity = roller->pointVelocity(point);
+        float speed = (ownVelocity - otherVelocity) * direction;
         if (speed < 0.0f) {
-            t4Vector r1 = point - Body.Pose.P;
-            t4Vector r2 = point - roller->Pose.P;
-            float mine2 = direction * ((Body.getInvMOI() * (r1 % direction)) % r1);
-            float its2 = direction * ((roller->getInvMOI() * (r2 % direction)) % r2);
-            t4Vector impulse = speed * -1.5f / (Body.getInvM() + roller->getInvM() + mine2 + its2) * direction;
-            Body.applyImpulse(r1, impulse);
-            roller->applyImpulse(r2, -1.0f * impulse);
+            t4Vector ownArm = point - Body.Pose.P;
+            t4Vector otherArm = point - roller->Pose.P;
+            float ownTurn = direction * ((Body.getInvMOI() * (ownArm % direction)) % ownArm);
+            float otherTurn = direction * ((roller->getInvMOI() * (otherArm % direction)) % otherArm);
+            t4Vector impulse = speed * -1.5f / (Body.getInvM() + roller->getInvM() + ownTurn + otherTurn) * direction;
+            Body.applyImpulse(ownArm, impulse);
+            roller->applyImpulse(otherArm, -1.0f * impulse);
             roller->startRolling(0);
         }
     }

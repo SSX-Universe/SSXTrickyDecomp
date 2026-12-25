@@ -307,7 +307,7 @@ void cComputer::getSpinCmd(tControlCmd* cmd)
     }
     if (mGrabID == kIS_NoGrab) {
         if (mIsNaturalAir) {
-            float limit = 0.8f / (Entry->Stats[kAbility_GrabSpeed] * 0.8057834f * (1.0f / 255.0f) + 0.78212035f);
+            float limit = 0.8f / scaleAbility(Entry->Stats[kAbility_GrabSpeed], 0.8057834f, 0.78212035f);
             if (AirPredictor.CurAirTime > limit && time > limit) {
                 mGrabID = chooseRandomGrab();
                 mIsNaturalAir = 0;
@@ -318,7 +318,7 @@ void cComputer::getSpinCmd(tControlCmd* cmd)
             mGrabID = kIS_NoGrab;
         }
     } else {
-        if (time < 0.8f / (Entry->Stats[kAbility_GrabSpeed] * 0.8057834f * (1.0f / 255.0f) + 0.78212035f)) {
+        if (time < 0.8f / scaleAbility(Entry->Stats[kAbility_GrabSpeed], 0.8057834f, 0.78212035f)) {
             mGrabID = kIS_NoGrab;
         }
     }
@@ -358,10 +358,10 @@ bool cComputer::checkForJumpEvent(float* speed, int* reached, int* spin, int* fl
     int count = AIPath->getEventsInRange(PrevPathParam, PathParam + 300.0f, &events, &mask, 0);
     for (int i = 0; i < count; i++) {
         if (events[i]->Type == PE_Jump) {
-            int arg = events[i]->Arg;
-            *speed = (arg >> 2) * 27.777777f; // km/h in cm/s
-            *spin = (arg >> 1) & 1;
-            *flip = arg & 1;
+            int jump = events[i]->Arg; // the speed over a bit for a spin and one for a flip
+            *speed = (jump >> 2) * 27.777777f; // km/h in cm/s
+            *spin = (jump >> 1) & 1;
+            *flip = jump & 1;
             *reached = events[i]->ParamStart <= PathParam;
             return true;
         }

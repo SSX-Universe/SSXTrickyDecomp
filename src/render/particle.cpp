@@ -409,21 +409,21 @@ void tNodeEffect::render()
 
 INCLUDE_ASM("render/particle", writeToReplayFrame__11tNodeEffectP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void tNodeEffect::writeToReplayFrame(cBxReplayFrame* data)
+void tNodeEffect::writeToReplayFrame(cBxReplayFrame* frame)
 {
     float values[2];
     values[0] = Duration;
     values[1] = Emitter.EndTime;
-    data->write(reinterpret_cast<const char*>(values), sizeof(values));
+    frame->write(reinterpret_cast<const char*>(values), sizeof(values));
 }
 #endif
 
 INCLUDE_ASM("render/particle", readFromReplayFrame__11tNodeEffectP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void tNodeEffect::readFromReplayFrame(cBxReplayFrame* data)
+void tNodeEffect::readFromReplayFrame(cBxReplayFrame* frame)
 {
     float values[2];
-    data->read(reinterpret_cast<char*>(values), sizeof(values));
+    frame->read(reinterpret_cast<char*>(values), sizeof(values));
     Duration = values[0];
     Emitter.EndTime = values[1];
 }
