@@ -53,7 +53,7 @@ enum tAnimJointFlag {
 
 // A joint of a skeleton. Size 0x54.
 struct tAnimJoint {
-    /* 0x00 */ char Unknown00[0x10];
+    /* 0x00 */ char Name[0x10]; // SSX 3's name (mName); nothing reads it
     /* 0x10 */ short ParentPartId; // the model part its parent is in, -1 for none
     /* 0x12 */ short ParentJoint; // its parent's number in that part, -1 for none
     /* 0x14 */ unsigned short Flags; // tAnimJointFlag
@@ -100,7 +100,7 @@ public:
 
 // Descriptive names, from here to the end of the file: what a bank's file (.afl) starts with.
 struct tAnimFileHeader {
-    /* 0x00 */ short Unknown00;
+    /* 0x00 */ short Unknown00; // nothing reads it
     /* 0x02 */ short Count; // of the animations, whose tSequenceFrames follow
     /* 0x04 */ int TrackOffsets; // where the two parts start in the file
     /* 0x08 */ int TrackData;

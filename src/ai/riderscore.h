@@ -43,7 +43,7 @@ public:
     /* 0x48 */ float ApexTime; // when the highest point comes
     /* 0x4C */ float CurAirTime;
     /* 0x50 */ float ApexTimeLeft; // descriptive name; negative after the highest point
-    /* 0x54 */ char Unknown54[0xC];
+    /* 0x54 */ char Unknown54[0xC]; // fills up the part that the replay keeps
     /* 0x60 */ cBoarder* Rider; // descriptive name
 };
 
@@ -170,7 +170,7 @@ public:
 
     /* 0x000 */ int StateSize;
     /* 0x004 */ int StateMarker;
-    /* 0x008 */ int Unknown08;
+    /* 0x008 */ int Unknown08; // nothing uses it
     /* 0x00C */ bool ScoreIsZero; // descriptive name: set for a rider who runs out of time in showoff
     // How the trick being made has begun. The rail slide modes are eRailslideMode.
     /* 0x010 */ int InitTrickIsFakie;
@@ -186,7 +186,7 @@ public:
     // Descriptive names, up to CurTrickBestFlip. The counts of ticks are -1 while there is nothing to count.
     /* 0x038 */ int CurGrabHoldTicks;
     /* 0x03C */ int CurTrickRailTicks;
-    /* 0x040 */ int Unknown40; // counts ticks too, once it isn't 0
+    /* 0x040 */ int Unknown40; // counts ticks once func_00156898 has started it, but nothing calls that
     /* 0x044 */ int CurTrickAirTicks;
     /* 0x048 */ int CurTrickBestSpin; // the biggest angles that have scored
     /* 0x04C */ int CurTrickBestFlip;

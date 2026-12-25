@@ -4,7 +4,8 @@ Used by check_func.py (one function) and matching_report.py (every function).
 
 A function matches when objdiff reports 100%, or when the only differences are:
   - the trailing nop that pads the retail function to an 8-byte boundary (part of the retail symbol's
-    size but not of the compiled function's): one nop only, since more is another alignment, or
+    size but not of the compiled function's): one nop only, since more is another alignment. More count only
+    where the compiled object has exactly as many nops before its next function (an `.align` in the source), or
   - the name of a data symbol: retail code still refers to unsplit data as D_XXXXXXXX (or jtbl_/lit_),
     while the C++ defines that data itself (a static table, a string literal, a vtable). When both sides
     name a symbol with a known address, the two addresses, addends included, must be equal, or
@@ -332,8 +333,18 @@ def claim_copy(address, unit):
     _claimed_copies[address] = unit
 
 
-def compare(left, right):
-    """left = retail symbol, right = compiled symbol (objdiff JSON). Returns (matched, percent, notes)."""
+def fillers(right, symbols):
+    """How many nops the compiled object has between a function's end and the next function: what an alignment line in the
+    source gives. 0 unless it is less than 16 bytes. symbols: the compiled side's list in objdiff's JSON."""
+    end = int(right.get("address") or 0) + int(right.get("size") or 0)
+    starts = [int(s.get("address") or 0) for s in symbols if s.get("kind") == "SYMBOL_FUNCTION"]
+    gap = min((a - end for a in starts if a >= end), default=0)
+    return gap // 4 if gap < 16 and gap % 4 == 0 else 0
+
+
+def compare(left, right, symbols=()):
+    """left = retail symbol, right = compiled symbol (objdiff JSON). Returns (matched, percent, notes). symbols: the
+    compiled side's symbols, so that more than one alignment nop counts where the compiled object has the same ones."""
     pct = left.get("match_percent") or 0.0
     if right is None:
         return False, pct, []
@@ -396,8 +407,10 @@ def compare(left, right):
 
     def is_padding(i):
         # One nop at most: what 8-byte alignment can need after a compiled function. More would be another
-        # alignment (hand-written asm padded to 16), which a real link wouldn't reproduce (audit of 2026-12-24).
-        return len([j for j in range(i, len(lr)) if lr[j][0].strip()]) <= 1 and \
+        # alignment (hand-written asm padded to 16), which a real link wouldn't reproduce (audit of 2026-12-24), unless the
+        # compiled object has exactly as many there.
+        nops = len([j for j in range(i, len(lr)) if lr[j][0].strip()])
+        return (nops <= 1 or nops == fillers(right, symbols)) and \
             all(lr[j][0].strip() in ("nop", "") and (j >= len(rr) or not rr[j][0].strip()) for j in range(i, len(lr)))
 
     first_diff = next((i for i in range(max(len(lr), len(rr)))

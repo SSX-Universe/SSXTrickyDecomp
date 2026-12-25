@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eeasm.h"
 #include "dtsencoder.h"
 #include "eeregs.h"
 
@@ -817,6 +818,10 @@ int DTSENC_encodeframe(char** data, int output, char* buf)
 }
 #endif
 
+// EA's hand-written functions from here to the end of the file start at multiples of 16, in SSX 3 too; only
+// DTSENC_quantize10bit doesn't. ALIGN_TO_16 is the alignment of the function that follows, and what fills the space behind the
+// one before. It stands only where that space is more than one nop.
+
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_copyblock);
 #ifdef SKIP_ASM
@@ -970,6 +975,7 @@ void DTSENC_window4(void* input, void* weights, void* out)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_window6);
 #ifdef SKIP_ASM
+ALIGN_TO_16;
 // DTSENC_window4 with 6 taps.
 void DTSENC_window6(void* input, void* weights, void* out)
 {
@@ -1148,6 +1154,7 @@ void DTSENC_window8(void* input, void* weights, void* out)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform1);
 #ifdef SKIP_ASM
+ALIGN_TO_16;
 // First pass of the filterbank's transform: four butterflies over mirrored rows of the 64-row block, in place. The back
 // pointer and the counter are the asm's own.
 void DTSENC_transform1(void* src)
@@ -1260,6 +1267,7 @@ void DTSENC_transform2(void* src, void* dst)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform3);
 #ifdef SKIP_ASM
+ALIGN_TO_16;
 // Descriptive names for the vu0 steps below, from SSX 3's dtsencoder.
 static inline void vu0LoadRows16(const void* p)
 {
@@ -1810,6 +1818,7 @@ void DTSENC_transform7(char* src, void* table, char* dst)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_transform8);
 #ifdef SKIP_ASM
+ALIGN_TO_16;
 // Descriptive names for the vu0 steps below, from SSX 3's dtsencoder.
 static inline void vu0AddRowHalves(void)
 {
@@ -2285,6 +2294,7 @@ void DTSENC_bandpeaks(void* src, float* dst)
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/ps2/dtsencoder", DTSENC_quantize12bit);
 #ifdef SKIP_ASM
+ALIGN_TO_16;
 // Scales 16 floats, truncates them and packs them as halfwords masked with 0xFFF.
 void DTSENC_quantize12bit(void* in, void* out, float scale)
 {

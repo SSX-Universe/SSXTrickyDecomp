@@ -17,13 +17,13 @@ struct tPS2ParticleModel; // main/courseresolve_ps2.h
 
 // Where a rider can start; nothing reads its members. Size 0xC.
 struct tPlayerStartRecord {
-    /* 0x0 */ char Unknown0[0xC];
+    /* 0x0 */ char Unknown0[0xC]; // see above
 };
 
 // Descriptive name: an entry of the table at 0x50 of tPS2TGroupData, which nothing reads. It has the size of a tPS2TGroup
 // without its inodes.
 struct tPS2TGroupEntry {
-    /* 0x00 */ char Unknown00[0x54];
+    /* 0x00 */ char Unknown00[0x54]; // see above
 };
 
 // An entry of the texture group table: an offset from the data, resolved to a pointer; 0 for none.
@@ -36,7 +36,7 @@ union tPS2TGroupRef {
 // The head of the course's terrain: its bounds and the grid of groups it is divided into. Each group is divided into
 // INodeWide by INodeWide inodes. The member names are the resolver's debug strings.
 struct tPS2TGroupData {
-    /* 0x00 */ char Unknown00[4];
+    /* 0x00 */ char Unknown00[4]; // nothing reads it
     /* 0x04 */ float BBoxMin[3]; // riders 10000 below it are put back
     /* 0x10 */ float BBoxMax[3];
     /* 0x1C */ float BBoxCenter[3];
@@ -62,9 +62,8 @@ struct tParticleInstanceRecord {
     };
     /* 0x44 */ t3Vector m_fvMin; // the bounds, in the world
     /* 0x50 */ t3Vector m_fvMax;
-    /* 0x5C */ char Unknown5C[8];
+    /* 0x5C */ char Unknown5C[8]; // nothing reads it
     /* 0x64 */ int Unknown64; // set to 0 when the course is loaded; nothing reads it
-    /* 0x68 */ char Unknown68[8];
 };
 class cSplineSegment;
 

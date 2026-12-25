@@ -208,7 +208,7 @@ public:
     /* 0x73C */ int NextModule; // a tNextModule: which module CreateModule makes next
     /* 0x740 */ char BuildDate[0x80]; // the build's date and time
     /* 0x7C0 */ bool Unknown7C0; // this and the next start as true; the functions that read and switch them are never called
-    /* 0x7C4 */ bool Unknown7C4;
+    /* 0x7C4 */ bool Unknown7C4; // see above
     /* 0x7C8 */ int Unknown7C8; // only set to 0
 };
 

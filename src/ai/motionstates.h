@@ -11,7 +11,7 @@
 // The saved states. Each derives from cReplayRecordHeader (their type info).
 class cAirMotionState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ char Unknown08[0x18];
+    /* 0x08 */ char Unknown08[0x18]; // saved in the replay, but nothing else uses it
 };
 
 class cGroundMotionState : public cReplayRecordHeader {

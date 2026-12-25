@@ -42,17 +42,6 @@ extern char D_1E0[]; // a grid mesh's other chunks
 extern char D_4B0[]; // a rider's mesh with morph targets
 extern char D_5E0[]; // the menu strip
 
-// The bits of a float, as the GS registers take them.
-static inline int floatBits(float value)
-{
-    union {
-        float Float;
-        int Int;
-    } bits;
-    bits.Float = value;
-    return bits.Int;
-}
-
 // Descriptive name: what SetVu1Program does, inlined.
 static inline void setShader(tDrawState* state, bool& dirty, int shader, unsigned long* packet)
 {

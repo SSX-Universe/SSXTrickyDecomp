@@ -7,7 +7,7 @@ INCLUDE_ASM("main/gamedatactor", compareValues__FPC14cUnknown161720T0);
 #ifdef SKIP_ASM
 // What compareValues gets; its other members are not known.
 struct cUnknown161720 {
-    /* 0x0 */ char Unknown0[8];
+    /* 0x0 */ char Unknown0[8]; // see above
     /* 0x8 */ int Value;
 };
 

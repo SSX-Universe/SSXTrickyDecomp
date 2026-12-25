@@ -30,8 +30,8 @@ public:
     /* 0x0C */ int Trick; // which of their tricks
     /* 0x10 */ float Width;
     /* 0x14 */ float Unknown14; // cGameTrickInfo sets it to 240 and the next to 20; nothing reads them
-    /* 0x18 */ float Unknown18;
-    /* 0x1C */ int Unknown1C;
+    /* 0x18 */ float Unknown18; // see above
+    /* 0x1C */ int Unknown1C; // nothing uses it
     /* 0x20 */ float Scale;
     /* 0x24 */ // vtable pointer
 };

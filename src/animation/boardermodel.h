@@ -58,26 +58,26 @@ public:
     /* 0x000 */ int NumTextures;
     /* 0x004 */ char Names[kMaxBoarderTextures][kTextureNameLength + 1];
     /* 0x130 */ int TextureIds[kMaxBoarderTextures]; // -1 when there is none
-    /* 0x220 */ char Unknown220[8];
+    /* 0x220 */ char Unknown220[8]; // from the size; nothing uses it
 };
 
 // Descriptive name: A DMA tag of a model's packet. It fills a quadword.
 struct tDmaTag {
     /* 0x0 */ unsigned long Tag; // from the low bit: 16 bits how many quadwords follow, at bit 28 the eDmaTagId, 32 the address
-    /* 0x8 */ unsigned long Unknown8;
+    /* 0x8 */ unsigned long Unknown8; // nothing here reads it; in SSX 3 it holds two VIF codes
 };
 // Descriptive name: A run of vertices of a packet.
 struct tVertexRun {
     /* 0x0 */ int NumVertices;
     /* 0x4 */ int NumToScale; // descriptive name: how many of them are scaled in packets for one matrix each
     /* 0x8 */ int NumToSkip; // descriptive name: how many are left as they are
-    /* 0xC */ int UnknownC;
+    /* 0xC */ int UnknownC; // nothing reads it
 };
 // Descriptive name: The runs of vertices at the start of a packet's data.
 struct tVertexRuns {
-    /* 0x00 */ char Unknown00[0x20];
+    /* 0x00 */ char Unknown00[0x20]; // nothing reads it
     /* 0x20 */ int NumRuns;
-    /* 0x24 */ char Unknown24[0xC];
+    /* 0x24 */ char Unknown24[0xC]; // nothing reads it
     /* 0x30 */ tVertexRun Runs[1]; // NumRuns of them
 };
 // Descriptive names: these scale the vertices of a packet, each for another kind, and return the tag behind it. No caller
@@ -132,7 +132,7 @@ enum { NUM_MATERIAL_TEXTURES = 5 };
 struct tMaterialTextures {
     /* 0x00 */ char Names[NUM_MATERIAL_TEXTURES][kTextureNameLength]; // the texture first; the last two are environment textures
     /* 0x14 */ float EnvMapStrength; // descriptive name
-    /* 0x18 */ char Unknown18[8];
+    /* 0x18 */ char Unknown18[8]; // nothing reads it
 };
 // Descriptive name: a point of the model that moves with a joint.
 struct tModelHotSpot {
@@ -152,11 +152,11 @@ struct tMdfModelHeader {
     /* 0x18 */ int JointOffset;
     /* 0x1C */ int HotSpotOffset;
     /* 0x20 */ int MaterialOffset;
-    /* 0x24 */ int Unknown24;
+    /* 0x24 */ int Unknown24; // nothing reads it; in this place SSX 3 has the offset of the mesh data
     /* 0x28 */ int DataBlockOffset;
     /* 0x2C */ int MatrixBlockOffset;
     /* 0x30 */ int BlendedMatrixOffset;
-    /* 0x34 */ char Unknown34[8];
+    /* 0x34 */ char Unknown34[8]; // nothing reads it
     /* 0x3C */ short NumBlendedMatrices;
     /* 0x3E */ short NumMatrixBlocks;
     /* 0x40 */ short mNumMaterialGroups;
@@ -165,7 +165,7 @@ struct tMdfModelHeader {
     /* 0x46 */ short NumHotSpots;
     /* 0x48 */ short mNumMorphTargs;
     /* 0x4A */ signed char mPartId; // a tModelPartId
-    /* 0x4B */ char Unknown4B[5];
+    /* 0x4B */ char Unknown4B[5]; // nothing reads it
 };
 // Descriptive names: the parts of a rider's model. Those behind the board hang on the body.
 enum tModelPartId { kModelPart_Body = 0, kModelPart_Board = 1, NUM_MODEL_PARTS = 17 };
@@ -209,7 +209,7 @@ public:
     /* 0x18 */ tAnimJoint* Joints;
     /* 0x1C */ tModelHotSpot* HotSpots;
     /* 0x20 */ tModelDataBlock* DataBlocks;
-    /* 0x24 */ char Unknown24[8];
+    /* 0x24 */ char Unknown24[8]; // nothing uses it
     /* 0x2C */ tMdfBlendedMatrix* BlendedMatrices;
     /* 0x30 */ tMpfMatrixBlock* MatrixBlocks; // one for each track of each material
     /* 0x34 */ tMdfMaterial* Materials;

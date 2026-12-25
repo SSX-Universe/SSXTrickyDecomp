@@ -54,7 +54,7 @@ struct tModelRecord {
     /* 0x14 */ float AnimTime; // the length of its animation in 30ths of a second
     /* 0x18 */ t3Vector Scale; // of the packed vertices
     /* 0x24 */ int NumContexts;
-    /* 0x28 */ char Unknown28[4];
+    /* 0x28 */ char Unknown28[4]; // nothing reads it
     /* 0x2C */ int NumStrips;
     /* 0x30 */ int NumStripVerts;
 };

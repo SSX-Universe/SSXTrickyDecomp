@@ -202,7 +202,7 @@ public:
     // Descriptive name: The alpha the black fade over the rider's view is drawn with.
     /* 0x43C */ float FadeAlpha;
     /* 0x440 */ t3Vector StartPos; // descriptive name
-    /* 0x44C */ char Unknown45C[4];
+    /* 0x44C */ char Unknown45C[4]; // nothing uses it
     /* 0x450 */ int AIIndex;
     // Descriptive name: The rider's entry in the race's roster.
     /* 0x454 */ tRosterEntry* Entry;

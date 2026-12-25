@@ -5686,8 +5686,9 @@ void cSelectNextVenueOverlay::onShow(int view)
             break;
         }
     }
+    unsigned short (*text)[0x28] = texts;
     for (int i = 0; i < NumLines; i++) {
-        LineTexts[i] = texts[i];
+        LineTexts[i] = *text++;
     }
     for (int i = 0; i < NumVenues; i++) {
         VenueEnabled[i] = gGameData.isCourseOpen(mode, Venues[i]);

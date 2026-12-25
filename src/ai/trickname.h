@@ -80,7 +80,7 @@ struct tTrickKeys {
     /* 0x08 */ short Flips; // full turns, below zero backwards
     /* 0x0A */ short Spins; // half turns, below zero to the left
     /* 0x0C */ short Rail; // whether it is done on a rail; 0 in the whole file
-    /* 0x0E */ short Unknown0E;
+    /* 0x0E */ short Unknown0E; // from the file; nothing reads it
     /* 0x10 */ short Tweak; // whether the first grab is tweaked
     /* 0x12 */ short NextTweak; // whether the second one is
     /* 0x14 */ int Grab; // an input, kIS_NoGrab for none

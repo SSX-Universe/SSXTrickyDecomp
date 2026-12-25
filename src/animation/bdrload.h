@@ -39,7 +39,6 @@ struct tBoarderLoadFlags {
     unsigned int SuitTextures : 1;
     unsigned int HeadTextures : 1;
     unsigned int KeepsAnimation : 1; // the rider's animation goes on when the models change
-    unsigned int Unknown14 : 18;
 };
 
 // Descriptive names: the state of a load.

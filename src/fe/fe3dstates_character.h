@@ -92,7 +92,7 @@ public:
     // Descriptive name: enables the characters that the player has unlocked.
     void updateLocks();
 
-    /* 0x54 */ char Unknown54[0x30]; // unknown
+    /* 0x54 */ char Unknown54[0x30]; // nothing uses it
     // Descriptive name: The rider's record for each character.
     /* 0x84 */ const tRiderRecord* RiderRecords[12];
     /* 0xB4 */ int StatNames[kNumStats]; // the texts of the stats

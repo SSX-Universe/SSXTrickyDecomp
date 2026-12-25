@@ -197,7 +197,7 @@ public:
     /* 0x50 */ tRaceView Views[kNumRaceLoadModes];
     /* 0x8C */ int Variants[kNumRaceLoadModes];
     /* 0xC8 */ int Rider;
-    /* 0xCC */ char UnknownCC[4];
+    /* 0xCC */ char UnknownCC[4]; // from the size; nothing uses it
 };
 // Descriptive name: Picks the records of a race's opening.
 extern cRaceOpening gRaceOpening;

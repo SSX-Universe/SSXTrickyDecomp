@@ -94,7 +94,7 @@ public:
     /* 0x3C */ cPatchGroupList GroupsInView; // the groups in view
     /* 0x2C8 */ int Unknown2C8[512]; // -1 when the course is loaded and when it is freed
     /* 0xAC8 */ int UnknownAC8; // 0 when the course is loaded
-    /* 0xACC */ char UnknownACC[4];
+    /* 0xACC */ char UnknownACC[4]; // nothing uses it
     /* 0xAD0 */ cWorldSound* WorldSound;
 };
 // Descriptive name: the loaded course.

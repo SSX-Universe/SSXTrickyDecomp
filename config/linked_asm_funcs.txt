@@ -50,7 +50,6 @@ fe/fe3dstatemcoverlay showMessage__17cFEStateMCOverlayPCUs
 object/rollermodifier stepMotion__10cRigidBodyfRC8t4VectorT2
 fe/fe3dstate createFrame__10cFE3DStateiii
 util/bxmemcard shiftJISToAscii__Fi
-gamesock/deci2copydatacommdriver CDeci2CopyDataDriver__DeciHandler
 gamesock/deci2copydatacommdriver receivePacket__24CDeci2CopydataCommDriverP12tDeci2Packet
 gamesock/deci2packetlink open__16cDeci2PacketLink
 gamesock/deci2packetlink sendPacket__16cDeci2PacketLinkP11tCommPacketPCvi
@@ -63,14 +62,9 @@ object/lensfx placeSun__14cLensFXObjNode
 object/lensfx placeHalos__14cLensFXObjNode
 lib/path/pathfinder PATH_destroy
 snd/ps2/snddrv SNDPLATFORM_init__Fv
-snd/ps2/snddrv SNDDRV_queuetransfer
 snd/ps2/snddrv SNDPLATFORM_memalloc
-snd/ps2/dtsencoder DTSENC_window8
-snd/ps2/dtsencoder DTSENC_window4
-snd/ps2/dtsencoder DTSENC_bandpeaks
 snd/ps2/dtsencoder DTSENC_transform7
 snd/ps2/dtsencoder DTSENC_quantize10bit
-snd/ps2/dtsencoder DTSENC_transform2
 snd/ps2/smemcpy SNDI_memcpy
 snd/mix/sfft16 MIXI_convertfloatto16
 snd/mix/sfft16 MIXI_convertmixto16

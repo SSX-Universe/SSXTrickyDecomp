@@ -17,7 +17,7 @@ extern int kTrickInputs[12][3][kNumTrickRows][kNumTrickCols];
 // An outfit as the custom body screen lists it, seven for each character.
 struct tFE3DOutfit {
     /* 0x0 */ const char* Name;
-    /* 0x4 */ int Unknown4;
+    /* 0x4 */ int Unknown4; // 0, 0, 50, 120, 200, 250 and 25000 for each character's seven; nothing reads it
 };
 // Descriptive name: The seven outfits of each character.
 extern tFE3DOutfit kCharacterOutfits[][7];

@@ -32,11 +32,11 @@ struct tDeci2Header {
 };
 
 // The link's state (descriptive names), shared with DeciHandler, which Sony's Deci2 code calls while the driver runs. A
-// member is volatile when both sides use it.
+// member is volatile when both sides use it, and BytesReceived as retail loads it again each time (0x2B75F8).
 struct tDeci2State {
     /* 0x00 */ int Socket;
     /* 0x04 */ volatile int BytesToSend; // the driver sets it, the handler counts it down
-    /* 0x08 */ int BytesReceived;        // of the packet that is arriving; only the handler uses it
+    /* 0x08 */ volatile int BytesReceived; // of the packet that is arriving
     /* 0x0C */ char* SendNext;
     /* 0x10 */ char* Packet;             // the last whole packet
     /* 0x14 */ volatile int PacketSize;  // 0 when none is waiting: the handler sets it, the driver clears it

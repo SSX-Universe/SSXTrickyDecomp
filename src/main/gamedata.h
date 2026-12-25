@@ -64,7 +64,6 @@ public:
     /* 0x0E */ unsigned char Stats[kNumAbilities];
     // Descriptive name: The rider's weight, from which getMass works out the mass.
     /* 0x1E */ unsigned char Weight;
-    /* 0x1F */ char Unknown1F;
     // Descriptive name: what the rider thinks of each of the riders at the start.
     /* 0x20 */ tOpinion Opinions[kMaxRiders];
     // Descriptive name: Which rider it is.
@@ -89,9 +88,8 @@ public:
     // Descriptive name: The id of the player's slot, negative for a computer rider.
     /* 0x65 */ signed char SlotId;
     /* 0x66 */ signed char Unknown66; // this and the next are always -1; only func_0011CAC0 of cBoarder asks for it
-    /* 0x67 */ signed char Unknown67;
+    /* 0x67 */ signed char Unknown67; // see above
     /* 0x68 */ signed char Slot; // descriptive name: the number of the player's slot, -1 for none
-    /* 0x69 */ char Unknown69[3];
     // Descriptive name: the number of the button map file the player's pad is set up from.
     /* 0x6C */ int PadConfig;
     // Descriptive name: What the boost power bar holds at the start of the race.
@@ -116,13 +114,11 @@ public:
     /* 0x0C */ unsigned char Stats[kNumAbilities]; // averaged into the four stats (averageStats)
     /* 0x1C */ unsigned char StatScale[kNumStats];
     /* 0x20 */ unsigned char Weight;
-    /* 0x21 */ char Unknown21[3];
     /* 0x24 */ float Scale;
     /* 0x28 */ bool IsGoofy;
     /* 0x2C */ int TrickSet;
     /* 0x30 */ tEntryValue Unknown30; // the number of the rider up to Elise, 7 for all after her; copied to tRiderSetup
     /* 0x34 */ unsigned char Speaker;
-    /* 0x35 */ char Unknown35[3];
 };
 
 // Descriptive name: the rider, outfit and board that a player chose.
@@ -250,7 +246,7 @@ public:
     int getFirstNotDone();
 
     /* 0x0 */ int Rider;
-    /* 0x4 */ int Unknown04; // a bit for each trick, too: isDone tests both
+    /* 0x4 */ int Unknown04; // a bit for each trick, too: isDone tests both, but nothing sets one here
     /* 0x8 */ int Done; // a bit for each trick
     /* 0xC */ int IsComplete; // set once the prize for the whole book has been given
 };
@@ -307,7 +303,7 @@ struct tGameSettings {
     // Descriptive name: the number of the button map file of each player.
     /* 0x34 */ int PadConfigs[4];
     /* 0x44 */ int Unknown1694; // this and the next are 0 in new settings; nothing reads them
-    /* 0x48 */ int Unknown1698;
+    /* 0x48 */ int Unknown1698; // see above
     /* 0x4C */ int AutoLoad;
     // Descriptive name: the number of the camera each view uses.
     /* 0x50 */ int Cameras[2];
@@ -525,7 +521,6 @@ public:
 class tPlayerSlot {
 public:
     /* 0x00 */ char Id; // -1: the slot is free
-    /* 0x01 */ char Unknown01[3];
     // Descriptive name: The number of the button map file of the player's pad.
     /* 0x04 */ int PadConfig;
     /* 0x08 */ int LastId;
@@ -889,7 +884,7 @@ public:
     /* 0x0C */ int ShowoffTime; // descriptive name: the time a showoff starts with, in hundredths of a second
     /* 0x10 */ const char* ShortName; // a string read by setTitleString
     /* 0x14 */ const char* ModelFile; // the model's file name
-    /* 0x18 */ int Unknown18;
+    /* 0x18 */ int Unknown18; // 5 for every course, 0 for the front end; nothing reads it
 };
 // Descriptive name: One record per venue, indexed by tVenue.
 extern tVenueRecord gVenueRecords[];

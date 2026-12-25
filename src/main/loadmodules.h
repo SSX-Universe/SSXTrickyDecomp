@@ -156,7 +156,7 @@ public:
     /* 0x008 */ int LoadHandle; // the file that is loading
     /* 0x00C */ cFont MenuFont; // data/fonts/menu.sfn
     /* 0x048 */ cFont TitleFont; // data/fonts/title.sfn
-    /* 0x084 */ char Unknown84[0x4];
+    /* 0x084 */ char Unknown84[0x4]; // nothing uses it
     /* 0x088 */ float Seconds; // how long the screen has been up
     // Volatile: cAppMan::OnVBlankEnd steps and draws the screen while the game loads.
     // Descriptive names: a quad over the whole screen fades out as the screen appears, and in again (FadingIn) to cover

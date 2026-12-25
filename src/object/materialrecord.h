@@ -6,7 +6,7 @@
 // One texture of a flip. Size 0x4.
 struct tTextureFlipEntry {
     /* 0x0 */ unsigned short Texture;
-    /* 0x2 */ short Unknown2;
+    /* 0x2 */ short Unknown2; // nothing reads it
 };
 
 // The textures of an animated material; the table follows the count.
@@ -31,7 +31,7 @@ enum eMaterialFlags {
 struct tMaterialRecord {
     // The first is the one drawn, the others are -1. One array: cTexFlip::init clears them with a loop from 1 to 3.
     /* 0x00 */ short Textures[4];
-    /* 0x08 */ char Unknown08[0x38];
+    /* 0x08 */ char Unknown08[0x38]; // nothing reads it
     /* 0x40 */ int Flags;
     union {
         /* 0x44 */ int m_iTextureFlip; // an index or -1 until the course is resolved

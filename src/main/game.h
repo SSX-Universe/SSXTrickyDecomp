@@ -234,10 +234,9 @@ public:
     /* 0x70 */ float FrameRate; // the smoothed number of frames drawn a second
     /* 0x74 */ bool IsSnowing;
     /* 0x78 */ float SnowDensity; // chosen at random for each race
-    /* 0x7C */ char Unknown7C[4];
+    /* 0x7C */ char Unknown7C[4]; // nothing uses it
     /* 0x80 */ cParticleMan* ParticleMan;
     /* 0x84 */ cCamControl* CamControl;
-    /* 0x88 */ char Unknown88[8];
     /* 0x90 */ tGameView Views[4];
     /* 0x290 */ int CurrentView; // the view being drawn
     /* 0x294 */ int UsualNumViews; // one for each player

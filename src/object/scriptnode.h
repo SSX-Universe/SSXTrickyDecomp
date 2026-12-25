@@ -104,7 +104,7 @@ struct tPackedModels {
         int DataOffset; // resolved to a pointer
         char* Data;
     };
-    /* 0x4 */ int Unknown4;
+    /* 0x4 */ int Unknown4; // nothing reads it
     /* 0x8 */ int Count;
 };
 // What the file gives a rail (descriptive name). Size 8.
@@ -127,12 +127,12 @@ struct tInstanceScriptRow {
 };
 // The course's .ssf file (descriptive name).
 struct tCourseScripts {
-    /* 0x00 */ char Unknown00[4];
+    /* 0x00 */ char Unknown00[4]; // nothing reads it
     /* 0x04 */ union {
         unsigned short Version; // 0x1500
         char Cookie[4];
     };
-    /* 0x08 */ char Unknown08[8];
+    /* 0x08 */ char Unknown08[8]; // nothing reads it
     /* 0x10 */ union {
         int IndicesOffset; // resolved to a pointer
         tInstanceScriptRow* Indices; // tInstanceScripts' Index says which row an instance has
@@ -157,7 +157,7 @@ struct tCourseScripts {
         int NamedScriptsOffset; // resolved to a pointer
         tNamedScript* NamedScripts;
     };
-    /* 0x34 */ int Unknown34;
+    /* 0x34 */ int Unknown34; // nothing reads it
     /* 0x38 */ union {
         int InstanceScriptsOffset; // resolved to a pointer
         tInstanceScripts* InstanceScripts;

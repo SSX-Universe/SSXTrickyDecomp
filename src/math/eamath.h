@@ -35,6 +35,16 @@ inline float fTrunc(float x)
     return r;
 }
 
+// Descriptive name: truncates x towards zero in the FPU and gives the integer as well.
+inline int truncate(float& x)
+{
+    float value = x;
+    int whole;
+    asm("cvt.w.s %0, %0\n\tmfc1 %1, %0\n\tcvt.s.w %0, %0" : "+f"(value), "=r"(whole));
+    x = value;
+    return whole;
+}
+
 inline float fFloor(float x)
 {
     float f = fTrunc(x);

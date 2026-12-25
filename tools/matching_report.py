@@ -102,7 +102,7 @@ def collect(units):
             if r is None or not r.get("instructions"):
                 rows.append((unit["name"], name, left.get("demangled_name"), size, "Not started", None))
                 continue
-            matched, pct, _ = match_rules.compare(left, r)
+            matched, pct, _ = match_rules.compare(left, r, data["right"]["symbols"])
             if matched and check_strings.wrong_literals(left, r, secs, retail):
                 matched = False
             if name in proved:                    # a type-info function: type_info.py compares more, and knows the copies
