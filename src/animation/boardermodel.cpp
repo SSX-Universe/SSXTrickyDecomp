@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The order of the headers matters for the match.
+// Order matters for the match.
 #include "gamevecdelete.h"
 #include "bx/appman.h"
 #include "ai/boardercache.h"
@@ -1083,7 +1083,7 @@ void resetBoards(cBoarderModel* model)
 
 INCLUDE_ASM("animation/boardermodel", setupParts__13cBoarderModelP8t4Matrixf);
 #ifdef SKIP_ASM
-// Descriptive names: what setupParts sets in a skeleton and in a part. Doesn't match without the references.
+// Descriptive names: what setupParts sets in a skeleton and in a part.
 static inline void setPartId(cBoarderSkeleton& skeleton, int id)
 {
     skeleton.PartId = id;
@@ -1202,7 +1202,7 @@ void cBoarderModel::allocModels(int count)
 
 INCLUDE_ASM("animation/boardermodel", render__13cBoarderModeli);
 #ifdef SKIP_ASM
-// Descriptive name: a part by its number. The callers don't match with a pointer.
+// Descriptive name: a part by its number.
 static inline cBoarderModelPart& getPartAt(tCharModel* model, int index)
 {
     return model->Parts[index];

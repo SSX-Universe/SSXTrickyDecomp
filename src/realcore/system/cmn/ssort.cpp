@@ -85,7 +85,7 @@ void PRINT_debuggerfunc(PRINTCHANNEL, const char* text)
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 // SORT_shell's gaps.
 int inctable[14] = {
     1, 4, 13, 40, 121, 364, 1093, 3280, 9841, 29524, 88573, 265720, 797161, 0x7FFFFFFF

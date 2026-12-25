@@ -80,8 +80,7 @@ inline void cFE3DWTextEntry::setText(const char* text)
     static_cast<cFE3DWSingleLineText*>(Entry)->setAsciiString(text);
 }
 
-// Descriptive name, like the two above: the text of a string id. Retail reads an id out of an array before it sets up the call
-// (the stat loops of onCreateScreen of cFE3DStateCustomBoard and cFE3DStateCharacterSelect), as an argument of an inline is.
+// Descriptive name, like the two above: the text of a string id.
 inline void cFE3DWTextEntry::setText(int id)
 {
     static_cast<cFE3DWSingleLineText*>(Entry)->setUnicodeStringByID(id);

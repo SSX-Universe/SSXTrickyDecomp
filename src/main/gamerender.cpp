@@ -135,8 +135,7 @@ static inline float clampLevel(float level, float low, float high)
     return clamped;
 }
 
-// Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation. Written in place it
-// doesn't match.
+// Descriptive name: a view matrix's position with its sign changed, not yet turned back by the rotation.
 static inline t4Vector viewPosition(const t4Matrix& view)
 {
     return -1.0f * view.getOffset();

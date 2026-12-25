@@ -3,7 +3,7 @@
 
 // The base of the results screens, with the tables of texts, places and colours that they fill in and that renderFront
 // draws: gResultsText by column and row, gResultsHeadings by column, and gResultsTitle.
-// Keep the order of the variables and of the inline functions (doc/decomp_workflow.md).
+// Order matters for the match.
 
 #include "main/memcard.h"
 #include "main/gamedata.h"

@@ -55,7 +55,7 @@ enum tRiderAbility {
 // Descriptive name: One rider of the race as they were set up.
 class tRosterEntry {
 public:
-    // Descriptive name: the rider the entry is for. coolRoster and coolRosterFirstRace don't match with the member.
+    // Descriptive name: the rider the entry is for.
     tRiderId getRider() const { return Rider; }
 
     /* 0x00 */ int Index; // descriptive name: its place in the roster, -1 when unused
@@ -125,7 +125,7 @@ public:
     /* 0x35 */ char Unknown35[3];
 };
 
-// Descriptive name: the rider, outfit and board that a player chose. resetRecord doesn't match if all members are ints.
+// Descriptive name: the rider, outfit and board that a player chose.
 class tRiderSetup {
 public:
     /* 0x00 */ tRiderId Rider;
@@ -164,7 +164,7 @@ public:
     /* 0xE0 */ tRecordTable TimedRace;
 };
 
-// Descriptive name: what a rider has won and opened on a course. Bitfields: resetProgress doesn't match without them.
+// Descriptive name: what a rider has won and opened on a course.
 class tCourseProgress {
 public:
     /* 0x0 */ unsigned int ShowoffMedal : 8;
@@ -181,8 +181,7 @@ struct tRivalProgress {
 };
 
 
-// Descriptive name: a track, an index into gVenueRecords. An enum: resetOptions stores the bests' tracks and the ints
-// around them in another order than for ints.
+// Descriptive name: a track, an index into gVenueRecords.
 enum tCourseId { COURSE_NONE = 13 }; // one more than the last course
 
 // Descriptive name: a best value and the track it was made on (updateRiderRecords keeps them).
@@ -385,7 +384,7 @@ enum tHeat {
     kHeat_None = 3 // a single event
 };
 
-// Inferred: the bits of cGameData's member at 0x3260, named by value. An enum: cFE3D::Init doesn't match with an int.
+// Inferred: the bits of cGameData's member at 0x3260, named by value.
 enum tNextScreen {
     NEXT_NONE,
     NEXT_INTRO = 0x1,
@@ -448,8 +447,7 @@ public:
     /* 0x1C */ int RivalAnger[12];
 };
 
-// Descriptive names: the venues, after the records of gVenueRecords they index. An enum: onShow of cSelectNextVenueOverlay
-// needs a type of its own for the match.
+// Descriptive names: the venues, after the records of gVenueRecords they index.
 enum tVenue {
     kVenueNone = -1,
     kVenueGaribaldi = 0,
@@ -496,7 +494,7 @@ public:
     // Descriptive names.
     int getCourse() const { return Course; }
     int getMode() const { return Mode; }
-    // Descriptive name. With the member in its place, cBoarder::resetToPath doesn't match.
+    // Descriptive name.
     int getCount() const { return Count; }
 
     /* 0x000 */ int Count; // the number of entries
@@ -562,8 +560,7 @@ extern tRiderRecord gRiderRecords[];
 // Descriptive name: The board records, by rider and board ([][12]).
 extern tBoardInfo gBoardInfo[][kNumBoards];
 
-// Two accessors for the tables above; that the original had them is an inference. Some uses only match through them, others only
-// with plain indexing.
+// Two accessors for the tables above; that the original had them is an inference.
 // Descriptive name: a rider's record.
 inline const tRiderRecord& riderRecord(int rider)
 {
@@ -588,8 +585,7 @@ int getPage(int trick);
 // Descriptive name: the first trick of a page of the book.
 int getFirstOfPage(int page);
 
-// Descriptive names: what a rider is to one of the players, as a rider's result keeps it; 3 is the player's own record. An
-// enum: cAI::rankRiders doesn't match with an int.
+// Descriptive names: what a rider is to one of the players, as a rider's result keeps it; 3 is the player's own record.
 enum tResultRelation { RESULT_RELATION_NEUTRAL, RESULT_RELATION_FRIEND, RESULT_RELATION_RIVAL, RESULT_RELATION_SELF };
 
 // One of the six records in the table's results. Size 0xBC.
@@ -683,9 +679,9 @@ public:
     int isSlotUsed(int index);
     // Descriptive name: the heat of the race (a tHeat).
     unsigned short getHeat();
-    // Descriptive name: the roster. Some functions only match through this.
+    // Descriptive name: the roster.
     tRaceRoster* getRoster() { return &Roster; }
-    // Descriptive name: the results. Written in place, setShowoffStats of cRaceResultsOverlay doesn't match.
+    // Descriptive name: the results.
     tRaceResults* getResults() { return &Results; }
     // Descriptive name: names the four players by number, in the game's language.
     void resetPlayerNames();
@@ -864,7 +860,7 @@ public:
     // Used by other classes; cGameData's own methods read Options directly.
     tGameOptions* getOptions() { return &Options; } // descriptive name
     tGameSettings* getSettings() { return &Options.Settings; } // descriptive name
-    // Descriptive name: a copy of a rider's bests. By value, or createBestsPage of cFE3DStateRiderProfile doesn't match.
+    // Descriptive name: a copy of a rider's bests.
     tRiderBests getRiderBests(int id) const { return Options.RiderProgress[id].Bests; }
 
     // Descriptive name: keeps how each rider feels about the player at the end of a race.
@@ -901,7 +897,7 @@ public:
 // Descriptive name: The game's data: options, roster, player slots and records.
 extern cGameData gGameData;
 
-// Descriptive names: the three record lists of a course (tCourseRecords). An enum: the list below doesn't match with an int.
+// Descriptive names: the three record lists of a course (tCourseRecords).
 enum tRecordList {
     kRecordList_Race,
     kRecordList_Showoff,

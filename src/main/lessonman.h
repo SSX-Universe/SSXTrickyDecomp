@@ -112,7 +112,7 @@ public:
     virtual void OnUpdate(cLessonMan& man) = 0;
 };
 
-// Has to stay behind the handler: the order of the classes counts (doc/decomp_workflow.md).
+// Order matters for the match.
 #include "ui/overlayman_callees.h"
 
 class cLessonInitHandler : public cLessonStateHandler {

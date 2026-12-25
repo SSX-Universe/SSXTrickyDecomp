@@ -269,7 +269,6 @@ void cSpinControl::update(const tControlCmd& cmd)
         // What is left to turn until the rider points forwards or backwards, or where the air adjustment points them.
         float angle = SpinAngle + OutOfSpinAngle;
         float spinLeft = minradian(angle);
-        // The 120 degrees are written out: deg2rad doesn't match here.
         float difference = EA::Math::fAbs(minradian(angle - AirAdjTargetLR * (120.0f * (EA::Math::kPi / 180.0f))));
         if (difference < deg2rad(40.0f)) {
             spinLeft = -spinLeft;

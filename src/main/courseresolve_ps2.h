@@ -76,7 +76,7 @@ struct tPS2INode {
         tParticleInstanceRef* ParticleModels;
     };
 
-    // Descriptive name. Written in place, clipGroups doesn't match.
+    // Descriptive name: whether there is nothing in it.
     bool isEmpty() const
     {
         return !NumPatchesInside && !NumModelsInside && !NumModelsAndGemsInside && !NumSplinesInside && !NumLightsInside &&

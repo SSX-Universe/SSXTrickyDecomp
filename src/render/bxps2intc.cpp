@@ -5,7 +5,7 @@
 #ifdef SKIP_ASM
 #include "eeasm.h"
 
-// VIF1_STAT, read as a plain value, not as the volatile one of eeregs.h. The match needs it.
+// VIF1_STAT, read as a plain value, not as the volatile one of eeregs.h.
 #define VIF1_STATUS (*reinterpret_cast<int*>(0x10003C00))
 
 // One register of the save and the restore below, through $2.

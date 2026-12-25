@@ -287,7 +287,6 @@ void cGameData::resetOptions()
         Options.RiderProgress[i].Bests.MostTricks.Track = COURSE_NONE;
         Options.RiderProgress[i].Bests.MostUberTricks.Value = 0;
         Options.RiderProgress[i].Bests.MostUberTricks.Track = COURSE_NONE;
-        // A loop over the three times doesn't match.
         Options.RiderProgress[i].Bests.LongestTimes[kLongestTime_Air].Value = 0.0f;
         Options.RiderProgress[i].Bests.LongestTimes[kLongestTime_Air].Track = COURSE_NONE;
         Options.RiderProgress[i].Bests.LongestTimes[kLongestTime_Grab].Value = 0.0f;
@@ -881,7 +880,7 @@ int cGameData::raiseStat(int id, int stat)
         CurrentStats[index][stat]++;
         Slots[index].Progress->Stats[stat]++;
         int rider = Slots[index].Info->Rider;
-        // The points left and then the stat, as parts of their maximum. Doesn't match without the name.
+        // The points left and then the stat, as parts of their maximum.
         float ratio = static_cast<float>(AvailablePoints[index]) / MaxPoints[index];
         Slots[index].Progress->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
@@ -902,7 +901,7 @@ int cGameData::lowerStat(int id, int stat)
         CurrentStats[index][stat]--;
         Slots[index].Progress->Stats[stat]--;
         int rider = Slots[index].Info->Rider;
-        // The points left and then the stat, as parts of their maximum. Doesn't match without the name.
+        // The points left and then the stat, as parts of their maximum.
         float ratio = static_cast<float>(AvailablePoints[index]) / MaxPoints[index];
         Slots[index].Progress->ScaledPoints = static_cast<int>(ratio * PointScale[index]);
         ratio = static_cast<float>(CurrentStats[index][stat]) / MaxStats[index][stat];
@@ -1494,8 +1493,7 @@ void cGameData::setupComputers()
 
 INCLUDE_ASM("main/gamedata", setupRace__9cGameData);
 #ifdef SKIP_ASM
-// Descriptive name: swaps two places of the start, each a player's slot and a rider. Slot and rider are the caller's, as
-// only that matches.
+// Descriptive name: swaps two places of the start, each a player's slot and a rider. Slot and rider are the caller's.
 #define SWAP_PLACES(slots, riders, a, b, slot, rider) \
     {                                                 \
         (slot) = (slots)[a];                          \

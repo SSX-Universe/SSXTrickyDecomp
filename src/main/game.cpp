@@ -435,7 +435,7 @@ void cGame::updateViews()
         setMatrix(translation, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f,
                   -position.Vector.X, -position.Vector.Y, -position.Vector.Z, 1.0f);
         t4Matrix view = basis * translation;
-        t4Matrix& matrix = view; // doesn't match without the reference
+        t4Matrix& matrix = view;
         matrix.transpose();
         Views[i].View.Matrix = matrix;
         // From 3.14 to 80 degrees.
@@ -1043,7 +1043,7 @@ INCLUDE_ASM("main/game", gainFocus__11cGameModule);
 
 INCLUDE_ASM("main/game", func_00182070);
 
-// After the functions, for the match: the static initialiser is named after the first global of the file.
+// Order matters for the match.
 // The buckets of each pass, in tBucket's numbers (bx/bxobjnode.h): first the scenery, the effects and the scripted
 // objects, then the lesson, the riders' control and the riders. 4 and 10 stay empty in a race.
 int kUpdateBuckets[11] = { 0, 1, 2, 3, 5, 6, 7, 8, 4, 10, 11 };

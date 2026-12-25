@@ -1,7 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The file has no code of its own, only what its headers bring. The order of the headers
-// sets the order of their type names in .rodata.
+// The file has no code of its own, only what its headers bring. Order matters for the match.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "ai/boardercache.h"

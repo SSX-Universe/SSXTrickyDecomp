@@ -42,7 +42,7 @@ inline void vu0ClipBox(const t4Vector& min, const t4Vector& max, const t4Matrix&
 extern char D_570[]; // tests a point against a triangle
 
 // Descriptive name: whether the point is inside the triangle. In: vf10-vf12 = the corners, vf13 = the point.
-// Out: vi2 (nonzero = inside). The match needs a signed entry here.
+// Out: vi2 (nonzero = inside).
 inline int vu0IsPointInTriangle(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point)
 {
     int entry = reinterpret_cast<int>(D_570) >> 3;

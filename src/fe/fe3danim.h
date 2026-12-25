@@ -10,8 +10,7 @@ class cCameraNode;
 struct tInstanceRecord;
 
 // The front end's animation, camera and geometry things. The names of the classes are from the RTTI. SSX 3 has no 3D front
-// end, so most of the members' names are descriptive. Keep the order of the classes and of their inline functions
-// (doc/decomp_workflow.md).
+// end, so most of the members' names are descriptive. Order matters for the match.
 
 // An animation that drives another thing. Size 0xB0. The time (0xA0) steps by the rate (0xA8) in slot 12; the
 // A thing that draws a model. Size 0xB0.

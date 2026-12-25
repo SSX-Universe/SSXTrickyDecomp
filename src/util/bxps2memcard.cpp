@@ -37,7 +37,7 @@ extern float kMemCardIconLightDir[3][4];
 extern float kMemCardIconLightColour[3][4];
 extern float kMemCardIconAmbient[4];
 
-// Descriptive names. Static, for the match.
+// Descriptive names.
 #ifdef SKIP_ASM
 static const int kSaveFileSizes[4] = { 0x1F788, 0, 0, 0 }; // the icon files' sizes
 static const char kIconSysName[] = "icon.sys"; // the file with the save's title and icons

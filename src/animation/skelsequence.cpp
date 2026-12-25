@@ -48,7 +48,6 @@ INCLUDE_ASM("animation/skelsequence", blendAngles__FRC8t3VectorT0R8t3Vectorf);
 #ifdef SKIP_ASM
 void blendAngles(const t3Vector& from, const t3Vector& to, t3Vector& out, float amount)
 {
-    // Doesn't match without the name.
     t3Vector turn = getShortestTurn(from, to);
     out = from + amount * turn;
 }

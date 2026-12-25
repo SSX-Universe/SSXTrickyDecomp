@@ -71,7 +71,7 @@ public:
     int BANK_Status(int Bank) { return mBank[Bank].mBankStatus; } // SSX 3's PSP name
     int BANK_Used(int Bank) { return mBank[Bank].GetStatus() == USED; } // SSX 3's PSP name
     int BANK_Loading(int Bank) { return mBank[Bank].mBankStatus == LOADING; } // SSX 3's PSP name
-    // Whether a sound of the loaded bank is still playing (SSX 3's PSP name). In front of BANK_Handle, for the match.
+    // Whether a sound of the loaded bank is still playing (SSX 3's PSP name). Order matters for the match.
     int BANK_InUse(int Bank)
     {
         SNDSYS_entercritical();

@@ -2509,5 +2509,5 @@ void DTSENC_decimatelfe(short* in, float* out, float* state, const float* coef)
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 #include "snd/ps2/dtsencoder_data.inc"

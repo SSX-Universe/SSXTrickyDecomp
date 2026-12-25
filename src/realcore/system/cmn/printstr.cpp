@@ -185,7 +185,7 @@ void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 // The channels, 16 of them named.
 PRINTCHANNELINFO PRINTchannellist[NUMPRINTCHANNELS] = {
     { "all", 1, 1 },

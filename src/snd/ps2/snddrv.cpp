@@ -473,8 +473,7 @@ void SNDDRV_strcat(unsigned char* dest, const unsigned char* src)
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_initpacketbuffer);
 #ifdef SKIP_ASM
 // Descriptive name: takes the next bytes of the packet buffer and returns where they start. The PCM block's header is
-// taken with it and filled in; the effect and DTS blocks have one of the same size that stays empty. The match needs four
-// other blocks written out.
+// taken with it and filled in; the effect and DTS blocks have one of the same size that stays empty.
 static inline char* packetalloc(int size)
 {
     char* block = SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused;

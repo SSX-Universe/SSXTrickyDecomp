@@ -103,7 +103,7 @@ inline tquat& identity(tquat& q)
     return q;
 }
 
-// The match needs it after the function that uses it.
+// Order matters for the match.
 inline tquat& tquat::set(float w, float x, float y, float z)
 {
     W = w;
@@ -200,7 +200,7 @@ inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
     }
 }
 
-// The match needs it after the members that use it.
+// Order matters for the match.
 inline tquat multiplyQuats(const tquat& a, const tquat& b)
 {
     tquat result(a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z,

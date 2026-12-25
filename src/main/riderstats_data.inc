@@ -1,4 +1,4 @@
-// The file's data. It stands above the functions, for the match.
+// The file's data. Order matters for the match.
 #include "main/gamedata.h"
 #include "main/riderstats.h"
 

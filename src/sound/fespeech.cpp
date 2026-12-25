@@ -1,5 +1,5 @@
 #include "common.h"
-// The order of the headers matters for the match.
+// Order matters for the match.
 #include "ai/motionstates.h"
 #include "sound/bxaudio.h"
 #include "ai/boarderhandler.h"
@@ -58,7 +58,7 @@ void cBXAudio::SayFrontEndLine(int line)
 #endif
 
 INCLUDE_ASM("sound/fespeech", _GLOBAL_$I$GetSpeechLanguageMask__Fv);
-// These stay after the functions: the static initialiser is named after the first global of the file.
+// Order matters for the match.
 tFrontEndLine kFrontEndLines[81] = {
     { 0x1, 0x20000000 }, { 0x1, 0x1 }, { 0x1, 0x2 }, { 0x2, 0x20000000 },
     { 0x2, 0x1 }, { 0x2, 0x2 }, { 0x2, 0x4 }, { 0x4, 0x20000000 },

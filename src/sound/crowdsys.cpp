@@ -778,7 +778,7 @@ INCLUDE_ASM("sound/crowdsys", func_002215E8__FPv);
 
 INCLUDE_ASM("sound/crowdsys", func_00221628__FPv);
 
-// These stay after the functions: the static initialiser is named after the first global of the file.
+// Order matters for the match.
 class cCrowdSys;
 class cMidiSys;
 cCrowdSys* gpCrowdSys = 0;

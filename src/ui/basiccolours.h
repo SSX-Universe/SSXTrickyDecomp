@@ -5,8 +5,8 @@
 #include "render/graphicsman.h"
 
 // Four colours that several files' static initialisers build, each file with its own copy. The header is inferred: the
-// same four also stand alone in some units, without ui/overlaycolours.h. Include only under SKIP_ASM. The copies' order
-// in .bss is the reverse of their declaration.
+// same four also stand alone in some units, without ui/overlaycolours.h. Include only under SKIP_ASM.
+// Order matters for the match.
 static tRGB Magenta = tRGB(1.0f, 0.0f, 1.0f); // descriptive names
 static tRGB Purple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB Blue = tRGB(0.0f, 0.0f, 1.0f);

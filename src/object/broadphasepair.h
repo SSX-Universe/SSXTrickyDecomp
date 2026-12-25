@@ -10,7 +10,7 @@ class cBroadPhaseBox;
 // Two boxes that overlap. Each box has a list of the pairs it is in. Size 0x20.
 class cBroadPhasePair {
 public:
-    // Descriptive names. The match needs isSecond behind the first five.
+    // Descriptive names. Order matters for the match.
     cBroadPhasePair* getNext(cBroadPhaseBox* box) { return Next[isSecond(box)]; }         // the next pair in the box's list
     cBroadPhasePair* getPrevious(cBroadPhaseBox* box) { return Previous[isSecond(box)]; } // the one before it
     void setNext(cBroadPhaseBox* box, cBroadPhasePair* pair) { Next[isSecond(box)] = pair; }

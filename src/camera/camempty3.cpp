@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The order of the headers matters, see doc/data_sections.md.
+// Order matters for the match.
 #include "ai/motionstates.h"
 #include "bx/appman.h"
 #include "camera/camera.h"

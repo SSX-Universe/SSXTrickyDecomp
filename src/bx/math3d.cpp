@@ -10,7 +10,7 @@ const t3Matrix t3Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f
 const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                                   0.0f, 1.0f);
 
-// Descriptive name: the coefficients of the arc sine's polynomial, for fASin and fATan. In small data, for the match.
+// Descriptive name: the coefficients of the arc sine's polynomial, for fASin and fATan. In small data.
 float kASinCoeff[4] __attribute__((section(".sdata"))) =
     { 0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f };
 #endif

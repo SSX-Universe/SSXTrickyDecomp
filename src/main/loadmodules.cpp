@@ -33,7 +33,7 @@
 
 
 #ifdef SKIP_ASM
-// Descriptive name: the table that LOCALE_getstr takes a text from. For ids that a call gives; appText doesn't match there.
+// Descriptive name: the table that LOCALE_getstr takes a text from. For ids that a call gives.
 inline const void* getTexts()
 {
     return cAppMan::TheAppMan->TextTable;
@@ -58,7 +58,7 @@ inline tRiderResult* getRecord(int pad)
     return gGameData.getResults()->getRecord(gGameData.findEntry(pad));
 }
 
-// Descriptive name: writes the subheading that names the kind of event. A macro, as an inline function doesn't match.
+// Descriptive name: writes the subheading that names the kind of event.
 #define SET_MODE_TEXT(out, mode)                             \
     switch (mode) {                                          \
     case kGameModeLesson:                                    \
@@ -850,7 +850,7 @@ void c1PTrackLoad::startLoad()
     screen->Slots[index].Height = height
 
 // Descriptive name: sets the 28 pictures that the loading screens draw from. That it is a template is inferred: each screen
-// class has its own Slots, and with these as an argument it doesn't match.
+// class has its own Slots.
 template <class tScreen>
 static inline void setSpinnerSlots(tScreen* screen, const cPictureMan* textures)
 {
@@ -2208,7 +2208,7 @@ void cRiderRankingLoad::setupTexts()
     rider = gGameData.getRiderId(gGameData.getSlotId(0));
     const tPrize* prizes;
     int numPrizes = getPrizes(prizes);
-    // The loop tests this as well, but without the test here it doesn't match.
+    // The loop tests this as well.
     if (numPrizes > 0) {
         for (int i = 0; i < numPrizes; i++) {
             if (prizes[i].Kind == PRIZE_KIND_BOARD) {

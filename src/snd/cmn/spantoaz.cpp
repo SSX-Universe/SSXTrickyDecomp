@@ -15,7 +15,7 @@ int SNDI_pantoazimuth(int pan)
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 unsigned short sndpantoazimuthtab[128] = {
     0xC000, 0xC007, 0xC016, 0xC02F, 0xC052, 0xC07E, 0xC0B5, 0xC0F5,
     0xC13F, 0xC192, 0xC1EF, 0xC256, 0xC2C6, 0xC340, 0xC3C3, 0xC44F,

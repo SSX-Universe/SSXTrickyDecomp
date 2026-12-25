@@ -16,7 +16,7 @@
 
 class cGraphicsMan;
 
-// Four floats as a plain struct, aligned to 4 bytes, for the match.
+// Four floats as a plain struct, aligned to 4 bytes.
 struct tFloat4 {
     float X;
     float Y;
@@ -103,7 +103,7 @@ extern int gNumPrizes;
 extern tPrize gPrizes[];
 
 // The prizes of the race: returns how many there are, and sets prizes to the first one.
-// Descriptive name. Written in place, setupTexts (main/loadmodules) and onShow of cUnlockedOverlay don't match.
+// Descriptive name.
 inline int getPrizes(const tPrize*& prizes)
 {
     prizes = gPrizes;

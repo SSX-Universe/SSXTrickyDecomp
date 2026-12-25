@@ -444,7 +444,6 @@ void SphereTree::checkTriCollision(const t4Vector& a, const t4Vector& b, const t
         float radiusSq = radius * radius;
         float distSqA = fromA * fromA;
         if (radiusSq < distSqA) {
-            // Doesn't match without the names of the first two edges.
             t4Vector edgeAB = b - a;
             bool miss = !tree_raySphereIntersect(fromA, distSqA, edgeAB, radiusSq);
             if (miss) {

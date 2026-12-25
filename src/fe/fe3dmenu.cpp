@@ -10,7 +10,7 @@
 #endif
 #include "fe/fe3dstates_character.h"
 #ifdef SKIP_ASM
-// This order: the file's static initialiser builds the record first.
+// Order matters for the match.
 #include "ui/overlaydefaults.h"
 #include "ui/overlaycolours.h"
 #include "ui/uilistops.h"

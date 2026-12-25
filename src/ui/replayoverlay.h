@@ -1,7 +1,7 @@
 #ifndef UI_REPLAYOVERLAY_H
 #define UI_REPLAYOVERLAY_H
 
-// The two overlays of a replay. Keep the order of their inline functions (doc/decomp_workflow.md).
+// The two overlays of a replay. Order matters for the match.
 
 #include "replay/replay.h"
 #include "ui/saveoverlay.h"

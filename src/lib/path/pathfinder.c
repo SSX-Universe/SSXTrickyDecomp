@@ -219,7 +219,6 @@ int PATHI_routenode(int index, int node)
         return node;
     }
     project = pfstate;
-    // getNode written out: with the function the code differs.
     list = ((PATHFINDNODE*)((int*)project->Map + project->NodeOffsets[index]))->Route;
     if (!list) {
         return node;
@@ -559,7 +558,6 @@ int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait)
     }
     if (track->PartLength) {
         if (track->Part) {
-            // getNode written out: with the function the code differs.
             int offset = pfstate->NodeOffsets[track->Levels[0].Node];
             int parts = ((PATHFINDNODE*)((int*)pfstate->Map + offset))->Bars - (track->Part - 1);
             left += parts * track->PartLength;
@@ -689,7 +687,6 @@ void PATHI_servicetask(void)
                     int nodeLeft = left;
                     unsigned int due;
                     if (track->PartLength && track->Part) {
-                        // getNode written out: with the function the code differs.
                         int offset = pfstate->NodeOffsets[track->Levels[0].Node];
                         int parts = ((PATHFINDNODE*)((int*)pfstate->Map + offset))->Bars - (track->Part - 1);
                         nodeLeft = parts * track->PartLength + left;

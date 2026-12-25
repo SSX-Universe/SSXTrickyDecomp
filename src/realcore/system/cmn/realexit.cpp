@@ -71,5 +71,5 @@ void REAL_removeexit(void (*func)(void))
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 void (*exitfunctions[64])(void) = { 0 };

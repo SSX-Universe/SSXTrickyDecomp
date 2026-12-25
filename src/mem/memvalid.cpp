@@ -252,7 +252,7 @@ __asm__(".text\n"
         ".end MEM_checksum__FPCvi\n");
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 // The table of MEM_checksum: the CRC-16 of every byte, all the low halves and then the high ones. Descriptive name.
 unsigned char kMemCRCTable[512] = {
     0x00, 0xC1, 0x81, 0x40, 0x01, 0xC0, 0x80, 0x41, 0x01, 0xC0, 0x80, 0x41,

@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-// The order of the headers matters for the match.
+// Order matters for the match.
 #include "gamedelete.h"
 #include "gamevecdelete.h"
 #include "bx/bxobjnode.h"

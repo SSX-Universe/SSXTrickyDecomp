@@ -146,7 +146,6 @@ cRaceOpening::cRaceOpening()
             record = records[i];
             gRaceRecordVariants[record].First = i;
             gRaceRecordVariants[record].Count = 1;
-            // A loop over the six riders doesn't match.
             gRaceRecordVariants[record].Riders[0] = riders[run][0];
             gRaceRecordVariants[record].Riders[1] = riders[run][1];
             gRaceRecordVariants[record].Riders[2] = riders[run][2];

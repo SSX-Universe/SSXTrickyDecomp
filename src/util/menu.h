@@ -1,7 +1,7 @@
 #ifndef UTIL_MENU_H
 #define UTIL_MENU_H
 
-// No #pragma interface here, for the match.
+// Order matters for the match: no #pragma interface here.
 
 #include "common.h"
 #include "render/graphicstypes.h"
@@ -47,7 +47,7 @@ enum tMIGainFocus {
     MIGF_FromOutside = 2,
 };
 
-// The order of the classes matters for the match.
+// Order matters for the match.
 
 // One line of a menu (SSX 3's names).
 class cMenuItem {

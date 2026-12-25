@@ -6,8 +6,7 @@
 #include "render/graphicsman.h"
 #include "render/drawlayers.h"
 
-// The state of one GS draw call that the draw state manager (render/ps2drawstateman.h) compares and caches. The match needs
-// its bit-fields.
+// The state of one GS draw call that the draw state manager (render/ps2drawstateman.h) compares and caches.
 class tPS2DrawState {
 public:
     // Descriptive name: sets every field to its default.

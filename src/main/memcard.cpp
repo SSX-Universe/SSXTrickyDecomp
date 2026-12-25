@@ -2141,7 +2141,7 @@ INCLUDE_ASM("main/memcard", func_001D3B48__FPv);
 #include "main/memcard.h"
 
 #ifndef SKIP_ASM
-// The C++ build defines it above the functions: the static initialiser is named after it.
+// Order matters for the match: the C++ build defines it above the functions.
 bool cMCOverlayManager::mSaveInProgress = false;
 #endif
 int gNoCardsBackPressed = 0;

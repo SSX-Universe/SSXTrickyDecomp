@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #include "gamevecdelete.h"
-// The order of the headers sets the order of their type names in .rodata.
+// Order matters for the match.
 #include "object/objunknown346488.h"
 #include "bx/appman.h"
 #endif

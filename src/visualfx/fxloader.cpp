@@ -39,7 +39,7 @@ cEffectsLoader::cEffectsLoader()
 
 INCLUDE_ASM("visualfx/fxloader", _GLOBAL_$I$__14cEffectsLoader);
 
-// After the functions, for the match: the static initialiser is named after the first global of the file.
+// Order matters for the match.
 tParticleTexture kParticleTextures[FXTEX_COUNT] = {
     { "part", GM_TEXTYPE_DYNAMIC },
     { "snfl", GM_TEXTYPE_DYNAMIC },

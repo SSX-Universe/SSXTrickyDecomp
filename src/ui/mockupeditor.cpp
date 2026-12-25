@@ -651,5 +651,5 @@ INCLUDE_ASM("ui/mockupeditor", func_001D5058__FPv);
 
 INCLUDE_ASM("ui/mockupeditor", func_001D5098__9c2DRenderffff);
 
-// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
+// The file's variables with values. Order matters for the match.
 int gMockupBlinkTimer = 0;

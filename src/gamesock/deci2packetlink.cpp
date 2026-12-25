@@ -182,5 +182,5 @@ int cDeci2PacketLink::handlePacket()
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 char* gCommPacketBuffer = 0; // the packet being sent or received

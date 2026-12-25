@@ -311,7 +311,6 @@ void SPCH_AddEventV(int first, int count, ...)
 
     args[0] = first;
     va_start(ap, count);
-    // Counted down: a plain loop gives other code.
     if (count > 0) {
         next = &args[1];
         do {

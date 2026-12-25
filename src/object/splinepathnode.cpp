@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #ifdef SKIP_ASM
-// The match needs the headers in this order.
+// Order matters for the match.
 #include "gamevecdelete.h"
 #include "ai/motionstates.h"
 #include "bx/appman.h"
@@ -21,7 +21,7 @@
 #include "ui/overlaycolours.h"
 #include "render/lightman.h"
 
-// Descriptive names: four more colours of this file's own. The match needs them in this order.
+// Descriptive names: four more colours of this file's own. Order matters for the match.
 static tRGB PathMagenta = tRGB(1.0f, 0.0f, 1.0f);
 static tRGB PathPurple = tRGB(0.5f, 0.0f, 0.5f);
 static tRGB PathBlue = tRGB(0.0f, 0.0f, 1.0f);

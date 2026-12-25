@@ -120,7 +120,7 @@ void cFinishLineControl::update(const tControlCmd& cmd)
 #endif
 
 #ifdef SKIP_ASM
-// Here and not on top: retail has this header's strings (0x361378) behind the jump table of update.
+// Order matters for the match.
 #include "ui/resultsoverlay.h"
 #endif
 

@@ -3,7 +3,7 @@
 
 // The in-game screen overlays (RTTI names) and the manager that owns them. This is the header of the unit
 // `ui/overlayman` (the file's real name is unknown; SSX 3 has no such classes).
-// Keep the order of the classes and of their inline functions (doc/decomp_workflow.md).
+// Order matters for the match.
 
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"

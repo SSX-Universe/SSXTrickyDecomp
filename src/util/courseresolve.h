@@ -8,7 +8,7 @@ class cCourseResolve : public cCourseResolve_PS2 {
 public:
     cCourseResolve() {}
 
-    // Names unknown. Written in place, the calls on a member (cCourseData) don't match.
+    // Names unknown.
     void unknownInit() { InitCopy_(); }
     void unknownPurge() { InitCopy2_(); }
 };

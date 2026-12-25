@@ -53,8 +53,7 @@ extern int kTrickBookTweenFrames;
 // Descriptive name: where the panel of the board screen ends.
 extern float kBoardPanelBottom;
 
-// Descriptive name: the sounds of the trick book's two menus. Retail reads the menu once for the three stores; this order
-// of the calls gives retail's order of the stores (2, 6, 4).
+// Descriptive name: the sounds of the trick book's two menus. Order matters for the match.
 inline void setTrickBookSounds(cFE3DMenu* menu)
 {
     menu->setSound(kMenuSound_CircleRefused, kFESound_Move);
