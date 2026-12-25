@@ -344,8 +344,9 @@ def write_graphic(rows, date, desc):
 
     dd, dt = data_progress()
     fn, fc, ft = name_progress.function_names([r[1] for r in rows])
-    vn, vc, vt = name_progress.variable_names()
-    height = 480
+    vn, vc, vt, compiler = name_progress.variable_names()
+    mn, mt = name_progress.member_names()
+    height = 540
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <style>
     .bg {{ fill: #0d1117; }}
@@ -358,12 +359,13 @@ def write_graphic(rows, date, desc):
     .done {{ fill: #3fb950; }}
     .partial {{ fill: #d29922; }}
     .created {{ fill: #388bfd; }}
+    .members {{ fill: #a371f7; }}
     .section {{ font: 600 13px sans-serif; fill: #8b949e; letter-spacing: 1px; }}
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · without Sony's SDK and the compiler's libraries · updated {date}</text>{bar(76, "Total matching", mb, pb, tb, f"{mb:,} of {tb:,} bytes of code matched (functions in split source files)")}{bar(136, "Functions", mat, par, total, f"{mat:,} of {total:,} functions matched · {par:,} partial")}{bar(196, "Data", dd, 0, dt, f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files · data not split yet" if dd == 0 else f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files")}
-  <text x="24" y="270" class="section">Names</text>{bar(292, "Function names", fn - fc, fc, ft, f"{fn:,} of {ft:,} functions named · {fn - fc:,} original (green) · {fc:,} created (blue)", "created", True)}{bar(352, "Variable names", vn - vc, vc, vt, f"{vn:,} of {vt:,} variables named · {vn - vc:,} original (green) · {vc:,} created (blue)", "created", True)}{bar(412, "Files", real, de, len(units), f"{len(units)} source files · {real} real names (green) · {de} descriptive (blue) · {ph} placeholders", "created", True)}
+  <text x="24" y="270" class="section">Names</text>{bar(292, "Function names", fn - fc, fc, ft, f"{fn:,} of {ft:,} functions named · {fn - fc:,} original (green) · {fc:,} created (blue)", "created", True)}{bar(352, "Variable names", vn - vc, vc, vt, f"{vn:,} of {vt:,} named · {vn - vc:,} original (green; {compiler:,} are vtables and type info) · {vc:,} created (blue)", "created", True)}{bar(412, "Class and struct members", 0, mn, mt, f"{mn:,} of {mt:,} members with an offset named, original and created together · {mt - mn:,} Unknown", "members", True)}{bar(472, "Files", real, de, len(units), f"{len(units)} source files · {real} real names (green) · {de} descriptive (blue) · {ph} placeholders", "created", True)}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)
