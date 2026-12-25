@@ -1032,7 +1032,7 @@ INCLUDE_ASM("ai/ridermetrix", addHUDfx__12cRiderMetrixiiif);
 void cRiderMetrix::addHUDfx(int type, int value, int basePoints, float duration)
 {
     int index = -1;
-    float best = 1.0f;
+    float best = 1.0f; // never lowered: of those still running, the last one goes
     if (type == kHFX_TrickName || type == kHFX_RepeatTrickName) {
         for (int i = 0; i < kNumHUDfx; i++) {
             if (Events[i].getType() == kHFX_TrickName || Events[i].getType() == kHFX_RepeatTrickName) {
