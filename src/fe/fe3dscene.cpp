@@ -432,6 +432,7 @@ void sayGameOptionsLine(tFE3DStage* stage)
 
 INCLUDE_ASM("fe/fe3dscene", func_00262730__FP10tFE3DStage);
 #ifdef SKIP_ASM
+// Nothing calls it. Line 42 stands with the lines of the options, but nothing shows what it says.
 void func_00262730(tFE3DStage* stage)
 {
     cAppMan::TheAppMan->FE3D->Sound->sayLine(42);

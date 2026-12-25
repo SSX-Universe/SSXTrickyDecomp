@@ -482,6 +482,7 @@ void cRaceOpening::setupRoster(tRaceRoster* roster, int variant)
 }
 #endif
 
+// Empty; nothing calls it.
 void func_00169638()
 {
 }

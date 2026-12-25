@@ -576,6 +576,7 @@ void cScreenOverlay::renderFrontForView()
 }
 #endif
 
+// Empty; nothing calls it.
 void func_001A82E0()
 {
 }
@@ -1147,6 +1148,7 @@ void cBackdropOverlay::drawChangeBar(float x, float y, float from, float to, flo
 }
 #endif
 
+// Empty; nothing calls it.
 void func_001A9920()
 {
 }

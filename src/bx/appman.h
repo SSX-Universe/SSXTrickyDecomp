@@ -126,7 +126,8 @@ public:
     virtual void Init(int argc, char** argv);
     virtual void Purge();
     virtual cGameModule* CreateModule();
-    void func_0017BDF0(); // empty; Init calls it with this still in a0
+    // Descriptive name: empty; the first thing that Init calls.
+    void onInitStart();
     void InitOnce();
     void AlsoInitLocale_(int language);
     // Descriptive name: opens the archive of a course, if the disc has it.

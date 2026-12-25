@@ -132,7 +132,7 @@ INCLUDE_ASM("main/application", Init__12cApplicationiPPc);
 // Makes the managers that live as long as the application, then loads the text, the sound and the triggers.
 void cApplication::Init(int, char**)
 {
-    func_0017BDF0();
+    onInitStart();
     gPatchTessellator.open();
     gPatchTessellator.UploadProgramChainA();
     GraphicsMan = cGraphicsMan::construct();
@@ -196,7 +196,7 @@ cGameModule* cApplication::CreateModule()
 }
 #endif
 
-void cApplication::func_0017BDF0()
+void cApplication::onInitStart()
 {
 }
 

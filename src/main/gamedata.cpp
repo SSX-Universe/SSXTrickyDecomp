@@ -913,6 +913,7 @@ int cGameData::lowerStat(int id, int stat)
 }
 #endif
 
+// Empty; nothing calls it.
 void func_00164630()
 {
 }

@@ -401,7 +401,7 @@ tNextScreen cWorldCircuit::nextRace()
             return NEXT_RACE;
         }
     } else {
-        func_0016D0A8();
+        onNextShowoff();
     }
     Heat = kHeat_QuarterFinal;
     return NEXT_FRONT_END;
@@ -610,7 +610,7 @@ void cWorldCircuit::setupEntry(int index, int rider)
 }
 #endif
 
-void cWorldCircuit::func_0016D0A8()
+void cWorldCircuit::onNextShowoff()
 {
 }
 

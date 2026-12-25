@@ -8,7 +8,8 @@ public:
     void removeHandlers();
     void init();
     void purge();
-    void func_001C09C8(); // empty; called when a frame is handed over
+    // Descriptive name: empty; DrawFrame calls it once the frame is handed over.
+    void onFrameDrawn();
     void resetCounters();
 
     /* 0x00 */ int IntcHandlerId; // descriptive name: the VIF1 handler's, -1 when there is none

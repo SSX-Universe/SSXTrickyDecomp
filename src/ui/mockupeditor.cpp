@@ -77,8 +77,10 @@ public:
     void previousField();
     // Selects a field of the item.
     void setField(int field);
-    void func_001D41C8(float x, float y); // empty
-    void func_001D41D0(float x, float y); // empty
+    // Empty; the editor calls it for every item when Square is pressed, for the current one when Circle is.
+    void onSquareOrCircle(float x, float y);
+    // Empty; the editor calls it for every item when Triangle is pressed.
+    void onTriangle(float x, float y);
 
     /* 0x00 */ char Name[20];
     /* 0x14 */ eMockupItemType Type;
@@ -132,8 +134,10 @@ public:
     void show();
     // Hides the editor.
     void hide();
-    void func_001D4D08(); // calls func_001D41C8 of every item
-    void func_001D4D78(); // calls func_001D41D0 of every item
+    // Hands the button on to every item.
+    void onSquare();
+    // Hands the button on to every item.
+    void onTriangle();
     // Adds the test items; only page 0 has any.
     void makeTestPage(int page);
 
@@ -383,16 +387,16 @@ void cMockupItem::setField(int field)
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D41C8__11cMockupItemff);
+INCLUDE_ASM("ui/mockupeditor", onSquareOrCircle__11cMockupItemff);
 #ifdef SKIP_ASM
-void cMockupItem::func_001D41C8(float x, float y)
+void cMockupItem::onSquareOrCircle(float x, float y)
 {
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D41D0__11cMockupItemff);
+INCLUDE_ASM("ui/mockupeditor", onTriangle__11cMockupItemff);
 #ifdef SKIP_ASM
-void cMockupItem::func_001D41D0(float x, float y)
+void cMockupItem::onTriangle(float x, float y)
 {
 }
 #endif
@@ -566,13 +570,13 @@ void cMockupEditor::update()
         }
     }
     if (pressed & PAD_SQUARE) {
-        func_001D4D08();
+        onSquare();
     }
     if (pressed & PAD_CIRCLE) {
-        Items[Current].func_001D41C8(getX(), getY());
+        Items[Current].onSquareOrCircle(getX(), getY());
     }
     if (pressed & PAD_TRIANGLE) {
-        func_001D4D78();
+        onTriangle();
     }
     if (pressed & PAD_START) {
         hide();
@@ -605,22 +609,22 @@ void cMockupEditor::hide()
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4D08__13cMockupEditor);
+INCLUDE_ASM("ui/mockupeditor", onSquare__13cMockupEditor);
 #ifdef SKIP_ASM
-void cMockupEditor::func_001D4D08()
+void cMockupEditor::onSquare()
 {
     for (int i = 0; i < Count; i++) {
-        Items[i].func_001D41C8(getX(), getY());
+        Items[i].onSquareOrCircle(getX(), getY());
     }
 }
 #endif
 
-INCLUDE_ASM("ui/mockupeditor", func_001D4D78__13cMockupEditor);
+INCLUDE_ASM("ui/mockupeditor", onTriangle__13cMockupEditor);
 #ifdef SKIP_ASM
-void cMockupEditor::func_001D4D78()
+void cMockupEditor::onTriangle()
 {
     for (int i = 0; i < Count; i++) {
-        Items[i].func_001D41D0(getX(), getY());
+        Items[i].onTriangle(getX(), getY());
     }
 }
 #endif
