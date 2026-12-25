@@ -15,7 +15,7 @@
 #ifdef SKIP_ASM
 // Descriptive names.
 enum {
-    kStreamBufferSize = 0x19000,
+    kStreamBufferSize = 100 * 1024,
     kUpdatesPerSecond = 60,
 };
 #endif
@@ -44,7 +44,7 @@ cVideoStream::cVideoStream(int width, int height)
     Materials.Material.Textures[3] = -1;
     Materials.Material.Flags = 1;
 
-    int size = STREAM_overhead(2, 1, 1) + 0x18000;
+    int size = STREAM_overhead(2, 1, 1) + 96 * 1024;
     size += width * height / 2;
     size = size < kStreamBufferSize ? kStreamBufferSize : size;
     StreamBuffer = REAL__MEM_alloc("buffer", size, 0);
