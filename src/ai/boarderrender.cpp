@@ -22,6 +22,7 @@
 #include "main/game.h"
 #include "object/objunknown346488.h"
 #include "render/bxshadow.h"
+#include "render/drawlayers.h"
 #include "main/memcard.h"
 
 #endif
@@ -1654,7 +1655,7 @@ void cBoardTrailRing::render()
     if (NumRecords >= 2) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int previous = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(2);
+        graphics->SetDrawLayer(DRAW_LAYER_TERRAIN);
         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_TRAL], 0);
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDepthMask(1);
@@ -2534,7 +2535,7 @@ void cBoarderHandler::renderEffects()
             Shadow->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(Up), light,
                                                   DefaultBones, BoardCorners.Rows);
             int previous = graphics->GetDrawLayer();
-            graphics->SetDrawLayer(1);
+            graphics->SetDrawLayer(DRAW_LAYER_SHADOW_TEXTURE);
             graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
             graphics->SetDepthMask(1);
             graphics->SetBlendMode(GM_BLEND_OPAQUE);

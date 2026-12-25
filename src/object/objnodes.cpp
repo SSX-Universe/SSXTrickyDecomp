@@ -24,6 +24,7 @@
 #include "object/counternode.h"
 #include "ai/aimanager.h"
 #include "replay/replay.h"
+#include "render/drawlayers.h"
 #include "stricmp.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -95,12 +96,12 @@ void renderGame(cGame* game)
                                          (game->Views + game->CurrentView)->View.NearPlane, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->SetBlendMode(GM_BLEND_OPAQUE);
-        int layer = graphics->GetDrawLayer(); // the sky is in layer 0, the terrain in 2, the nodes in 3
-        graphics->SetDrawLayer(3);
+        int layer = graphics->GetDrawLayer();
+        graphics->SetDrawLayer(DRAW_LAYER_OBJECTS);
         renderBuckets(game);
         graphics->SetDrawLayer(layer);
         layer = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(2);
+        graphics->SetDrawLayer(DRAW_LAYER_TERRAIN);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->drawPatches();
         graphics->SetDrawLayer(layer);
@@ -208,7 +209,7 @@ void cSkyBoxObjNode::render()
     t4Vector ambient(1.0f, 1.992f, 1.992f, 1.992f);
     setLightMats(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
     int previous = graphics->GetDrawLayer();
-    graphics->SetDrawLayer(0);
+    graphics->SetDrawLayer(DRAW_LAYER_SKY);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);

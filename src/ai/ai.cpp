@@ -284,7 +284,7 @@ void cAI::restart()
 {
     gBucketMan.purgeBucket(kBucket_Objects);
     gBucketMan.purgeBucket(kBucket_Dead);
-    gBucketMan.purgeBucket(4);
+    gBucketMan.purgeBucket(kBucket_Emitters);
     gGameData.getRoster()->RandomSeed = BXrand();
     IsRestart = true;
     HasNewEntries = false;
@@ -298,7 +298,7 @@ void cAI::restartRiders()
 {
     gBucketMan.purgeBucket(kBucket_Objects);
     gBucketMan.purgeBucket(kBucket_Dead);
-    gBucketMan.purgeBucket(4);
+    gBucketMan.purgeBucket(kBucket_Emitters);
     gGameData.getRoster()->RandomSeed = BXrand();
     HasNewEntries = true;
     IsRestart = false;

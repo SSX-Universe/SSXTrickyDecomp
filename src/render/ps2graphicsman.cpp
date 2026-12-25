@@ -169,8 +169,8 @@ void cPS2GraphicsMan::Init()
 
     // Reset the way to the GS and give it some time.
     *D_STAT = 0xA006; // clears the interrupts of channels 1 and 2, of a stall and of a bus error
-    *D1_CHCR = 0x81;  // stopped, from memory, with an interrupt at tags that ask for one
-    *D2_CHCR = 0x81;
+    *D1_CHCR = DMACHCR_FROM_MEMORY | DMACHCR_TAG_INTERRUPT; // stopped
+    *D2_CHCR = DMACHCR_FROM_MEMORY | DMACHCR_TAG_INTERRUPT;
     *GIF_CTRL = 1;   // reset
     *VIF1_FBRST = 9; // reset, and go on after a stall
     *VIF1_ERR = 0;
@@ -184,7 +184,7 @@ void cPS2GraphicsMan::Init()
     }
     *D1_MADR = SCRATCHPAD_DMA(scratchpad);
     *D1_QWC = 1;
-    *D1_CHCR = 0x101; // start: one block, from memory
+    *D1_CHCR = DMACHCR_START | DMACHCR_FROM_MEMORY;
     while (*D1_CHCR & DMA_BUSY) {
     }
     while (*D2_CHCR & DMA_BUSY) {
@@ -2529,7 +2529,7 @@ int cPS2GraphicsMan::RunDmaKickThread()
             KickState = KICK_SENDING_FRAME;
             FlushCache(0);
             *D1_TADR = reinterpret_cast<int>(ReadyVifChain);
-            *D1_CHCR = 0x185; // start: a chain from memory, stopping at tags with an interrupt
+            *D1_CHCR = DMACHCR_START | DMACHCR_CHAIN | DMACHCR_FROM_MEMORY | DMACHCR_TAG_INTERRUPT;
         } else if (KickState == KICK_FRAME_SENT) {
             ActiveVifHead[0] = DMA_END(0);
             ActiveVifHead[1] = 0;
@@ -2539,7 +2539,7 @@ int cPS2GraphicsMan::RunDmaKickThread()
             KickState = KICK_SENDING_LENS_FX;
             FlushCache(0);
             *D1_TADR = reinterpret_cast<int>(ActiveVifHead);
-            *D1_CHCR = 0x185; // start: a chain from memory, stopping at tags with an interrupt
+            *D1_CHCR = DMACHCR_START | DMACHCR_CHAIN | DMACHCR_FROM_MEMORY | DMACHCR_TAG_INTERRUPT;
         }
         SignalSema(FrameSemaId);
     }

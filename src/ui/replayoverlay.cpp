@@ -39,6 +39,7 @@ enum { NUM_HELP_PICTURES = 13, NUM_HELP_TEXTS = 18 };
 #include "ui/textblock.h"
 #include "render/font.h"
 #include "render/2drender.h"
+#include "render/drawlayers.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #include "ui/overlaypictures.h"
@@ -655,7 +656,7 @@ void cReplayControlOverlay::renderBack()
             float topEdge = height * 0.26f;
             float half = scale * width;
             float sideEdge = half * 0.455f;
-            graphics->SetDrawLayer(10);
+            graphics->SetDrawLayer(REPLAY_LAYER_PANEL);
             if (IsDimmed) {
                 gShapeRenderer.setColour(0.8f, 0.1f, 0.1f, 0.1f);
                 drawPicture(PICTURE_PLAIN, 0.0f, 0.0f, 0, 640.0f, 480.0f);
@@ -667,11 +668,11 @@ void cReplayControlOverlay::renderBack()
                     height - bottomEdge - topEdge);
                 gShapeRenderer.setColour(COLOUR_WHITE);
             }
-            graphics->SetDrawLayer(12);
+            graphics->SetDrawLayer(REPLAY_LAYER_PANEL_CORNERS);
             drawPicture(PICTURE_PANEL_CORNER, -20.0f, top, PICTURE_UPSIDE_DOWN, scale, 1.0f);
             drawPicture(PICTURE_PANEL_CORNER, 320.0f, top, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN, scale, 1.0f);
         }
-        graphics->SetDrawLayer(13);
+        graphics->SetDrawLayer(REPLAY_LAYER_CONTENTS);
         // The buttons to open and close the help, left of their text.
         if (!PanelMoving) {
             float width;
@@ -680,10 +681,10 @@ void cReplayControlOverlay::renderBack()
             } else {
                 width = MessageFont->textExtent(appText(kOVHelpOn), 0, 1.0f);
             }
-            graphics->SetDrawLayer(14);
+            graphics->SetDrawLayer(REPLAY_LAYER_BUTTONS);
             gShapeRenderer.setColour(shadow);
             drawPicture(PICTURE_DPAD, PanelRight - width - 42.0f, PanelTop - 43.0f, PICTURE_CENTRED, 1.0f, 1.0f);
-            graphics->SetDrawLayer(15);
+            graphics->SetDrawLayer(REPLAY_LAYER_PRESSED);
             if (PanelSize == MaxPanelSize) {
                 gShapeRenderer.setColour(white);
                 drawPicture(PICTURE_DPAD_DOWN, PanelRight - width - 42.0f, PanelTop - 33.0f, PICTURE_CENTRED, 1.0f,
@@ -693,7 +694,7 @@ void cReplayControlOverlay::renderBack()
                 drawPicture(PICTURE_DPAD_UP, PanelRight - width - 41.0f, PanelTop - 52.0f, PICTURE_CENTRED, 1.0f, 1.0f);
             }
         }
-        graphics->SetDrawLayer(13);
+        graphics->SetDrawLayer(REPLAY_LAYER_CONTENTS);
         if (FullControls) {
             drawTimeline();
             drawTimelineMarks();
@@ -726,9 +727,9 @@ void cReplayControlOverlay::drawStateText()
             red = tARGB(0.5f, 0.4f, 0.0f, 0.0f);
         }
         if (cAppMan::TheAppMan->Game->Replay->isEndOfPlayback()) {
-            drawTitle(appText(kOVEOPTitle), 6, 18.0f);
+            drawTitle(appText(kOVEOPTitle), REPLAY_LAYER_TITLE, 18.0f);
         } else {
-            drawTitle(Title, 6, 18.0f);
+            drawTitle(Title, REPLAY_LAYER_TITLE, 18.0f);
         }
         // The camera's kind and the rider it follows.
         if (PanelMoving || PanelSize) {
@@ -766,7 +767,7 @@ void cReplayControlOverlay::drawStateText()
             float scale = 0.63f;
             float top = PanelTop + -47.0f;
             gShapeRenderer.setColour(yellow);
-            graphics->SetDrawLayer(17);
+            graphics->SetDrawLayer(REPLAY_LAYER_CAMERA_TEXT);
             if (text == -1) {
                 TitleFont->textShadowed(scale, 20.0f, top, "Artist");
             } else {
@@ -1082,7 +1083,7 @@ void cReplayControlOverlay::drawShortHelp()
     float pictureX1 = 381.0f;
     float pictureX2 = 593.0f;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(14);
+    graphics->SetDrawLayer(REPLAY_LAYER_BUTTONS);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(white);
     float shift = MessageFont->MaxCharHeight * 0.5f;
@@ -1109,7 +1110,7 @@ void cReplayControlOverlay::drawShortHelp()
     gShapeRenderer.setColour(white);
     y0 -= shift;
     y1 -= shift;
-    graphics->SetDrawLayer(13);
+    graphics->SetDrawLayer(REPLAY_LAYER_CONTENTS);
     {
         float x = textX0 - MessageFont->textExtent(appText(kOVReplayButton13), 0, 0.85f);
         MessageFont->textShadowed(0.85f, x, y0, appText(kOVReplayButton13));
@@ -1159,7 +1160,7 @@ void cReplayControlOverlay::drawHelp()
     float centre = 320.0f;
     float scale = 0.9f;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(13);
+    graphics->SetDrawLayer(REPLAY_LAYER_CONTENTS);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     gShapeRenderer.setColour(pictureColour);
     float top = PanelTop + 70.0f;
@@ -1171,12 +1172,12 @@ void cReplayControlOverlay::drawHelp()
     // The pad's pictures.
     int i;
     for (i = 0; i < NUM_HELP_PICTURES; i++) {
-        graphics->SetDrawLayer(14);
+        graphics->SetDrawLayer(REPLAY_LAYER_BUTTONS);
         drawPicture(kReplayHelpPictures[i].Picture, centre + kReplayHelpPictures[i].X, top + kReplayHelpPictures[i].Y,
             PICTURE_CENTRED, 1.0f, 1.0f);
     }
     // What each button does.
-    graphics->SetDrawLayer(13);
+    graphics->SetDrawLayer(REPLAY_LAYER_CONTENTS);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     for (i = 0; i < NUM_HELP_TEXTS; i++) {
         float offset = MessageFont->textExtent(appText(kReplayHelpTexts[i].Text), 0, scale);
@@ -1546,9 +1547,9 @@ void cReplayOverlay::drawReplayMenu()
     texts[REPLAY_MENU_SAVE] = appText(kOVMenuSaveReplay);
     texts[REPLAY_MENU_EXIT] = appText(kOVExitReplay);
     texts[REPLAY_MENU_CONTINUE] = appText(kPauseMainContinue);
-    drawBackdrop(165.0f, 15);
+    drawBackdrop(165.0f, REPLAY_LAYER_MENU);
     drawMenu(320.0f, 240.0f, MENU_CENTRED_X | MENU_CENTRED_Y, 0, 0.92f, texts, 3, SelectedLine, PICTURE_X, 1, 1, flags);
-    drawTitle(appText(kOVReplayMenu), 17, 155.0f);
+    drawTitle(appText(kOVReplayMenu), REPLAY_LAYER_MENU_TITLE, 155.0f);
 }
 #endif
 
