@@ -1634,8 +1634,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `tCharModel::allocParts(int)` | Matching | 100.00% | 200 |
 | `cMdfMemBank::alloc(int)` | Matching | 100.00% | 64 |
 | `cBoarderModelPart::clear` | Matching | 100.00% | 24 |
-| `cBoarderModel::copyBones` | Matching | 100.00% | 104 |
-| `cBoarderModelPart::copyBones(cBoarderModelPart **)` | Matching | 100.00% | 648 |
 | `cBoarderTextures::createTextures` | Matching | 100.00% | 568 |
 | `cMdfMemBank::create(int)` | Matching | 100.00% | 112 |
 | `cBoarderModel::drawFullDetail(int)` | Matching | 100.00% | 528 |
@@ -1656,6 +1654,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoarderModel::poseBodyWithIK(t4Matrix *, t4Vector const *, t4Vector const *)` | Matching | 100.00% | 8 |
 | `cBoarderModel::poseBody(t4Matrix *)` | Matching | 100.00% | 16 |
 | `cBoarderModelPart::poseChildren(int, t4Matrix *)` | Matching | 100.00% | 600 |
+| `cBoarderModelPart::poseFromParts(cBoarderModelPart **)` | Matching | 100.00% | 648 |
+| `cBoarderModel::poseOtherParts` | Matching | 100.00% | 104 |
 | `cBoarderModelPart::poseWithIK(t4Matrix *, t4Vector const *, t4Vector const *)` | Matching | 100.00% | 1056 |
 | `cBoarderModel::renderShadow(cPlayerShadow *, tARGB const &, tARGB const &)` | Matching | 100.00% | 248 |
 | `cBoarderModel::render(int)` | Matching | 100.00% | 544 |
