@@ -116,7 +116,7 @@ cLessonMan::cLessonMan(cAsyncBdrLoad*, int bucket) : cBxObjNode(bucket)
         REAL__MEM_free(file);
     }
     sprintf(path, kLessonArchiveFormat, rider->Prefix);
-    InputFile = 0;
+    InputFile = 0; // has no effect, the next line sets it again
     InputFile = new ("inputbig", 0) cBigFile;
     InputFile->open(path, 0);
     // The player's own buttons are kept. The preview has a second set, which the button map file gives.
