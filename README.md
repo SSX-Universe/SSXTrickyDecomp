@@ -1,6 +1,7 @@
-# SSX Tricky decomp: notes and documents from the main PC, 2026-12-24
+# SSX Tricky decomp: notes and documents from the main PC, 2026-12-25
 
-State: main = ce563e754dda8de0694948e5f82aa84ec9878b03 (batch 50, full gate passed twice). 8,177 functions matching (98.77% of EA's), 102 partial, 0 lost, 362 units linked. All workers are stopped (weekly limit); none starts again without the user's word.
+State: main = 32a9e58f71e67e83109cbd901327a1f9119ba5dd (batch 55, full gate passed). 8,184 of 8,279 functions of EA's code match (98.85%), 95 partial, 0 lost, 12 units not linked. The naming and readability pass is finished (89% of the sampled functions read naturally, 82% of the lines); all workers are paused and the Tricky manager finishes the project.
+New since 24 December: BULLETIN 216 to 227 (225 = the user's answers to the open points), notes/match_reasons.tsv (why odd-looking code has to stay), notes/user_list.md, notes/readability.md section 9, notes/variables/.
 
 Read first:
 1. BULLETIN.md: all rules and what each batch brought. The ones in force for the work ahead: 182 (readable code), 206 (long functions first), 207 (degrees, km/h), 209 (flags of new), 210 (folding from three repetitions on, user), 211 (func_ names left), 215 (batch 50, how to go on).

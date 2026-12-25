@@ -1,0 +1,127 @@
+# Why an odd form stays, moved out of the comments by w15 (2026-12-25). The plain forms marked "tried" were built again on 9b7a1a89 and lost the match.
+ai/boarderanim	cBoarderAnim::updateAnimation	(Layers + i)->, not Layers[i]; a reference or pointer to the layer loses it too (tried)
+animation/boardermodel	asT3, cBoarderModelPart::solveTwoBoneIK	the inline; the names reach and end
+animation/skelsequence	writeX/Y/Z, getX/Y/Z	the inlines
+camera/bxcamera	getControlState, mixed, setCharacterTarget, hasFinished, isReplayRunning	the inlines
+camera/bxcamera	cBxCamera::getTargetRider	entry looked up before the loop (tried)
+camera/bxcamera	cBxCamera::moveView	the name positionFrames
+camera/bxcamera	cBxCamera::updateScript	director.Data->Cues[index] written out each time
+camera/bxcamera	cBxCamera::stopScene	roster in a variable; (ActorAnimations + i)->, a reference or pointer to the animation loses it (tried)
+camera/camdata	tCamData::placeShot	the name bones
+camera/camdata	pushOffGround, keepInView	the names toTarget and pastHit (tried)
+camera/camlook	tCamLook::aimShot	the casts of root[0].getOffset(); asVector3 loses it (tried)
+camera/camregion	distance	the inline
+intersect/worldline	cWorldLine::IsBoxInt	the four pointers; indexes lose it
+object/lensfx	transformed	the order of the parameters, for placeHalos
+object/spline3d	cSplineSegment::getPos, cSplineCursor::isVisible	the names powers, derivative, min and max (min and max tried)
+object/splinepathnode	cSplinePathNode::updatePose	roll in the sums of the pitch (tried)
+render/bxps2tex	cPS2TexMan::UpdateLodSettings	bias in a variable
+render/fogman	groupInView, viewPosition	the inlines
+render/ps2bezierman	setShader	the inline
+ui/overlayman	cSaveOverlay::drawSaving	the name filled (tried)
+world/coursedata	loadCourseScripts	padding read before data moves on (tried); two steps for data
+fe/fe3dstate	getPad	the accessor: retail works out the element's address before the call of isCtrlBitSet and reads the pointer after it (tried)
+fe/fe3dstates_title	createRiderList, createDemoList	spacing read before the list is made (tried)
+fe/fe3dstates_title	cFE3DStateDVDContent::createJukebox	y, x and scale declared first and then set as x, y, scale: no other order matches
+fe/fe3dstates_character	cFE3DStateCharacterAccept::createNextState	= 0 at the declaration: retail goes on with a second copy of the new state
+fe/fe3dstatemcoverlay	cFEStateMCOverlay::clearFileList	do-while; a for loop loses it
+fe/fe3dwgroup.h	lowerTo, raiseTo	the inlines
+fe/fe3danim	getPartOfWay	the inline; written in place cFE3DAnimRotate::update loses it
+fe/fe3dcharacter	cFE3DCharacter::render	+ -50.0f; - 50.0f loses it
+fe/fe3dcharacter.h	tFE3DCharacterRider	a type of its own, for fillEntry
+fe/fe3dwlist	isColumn	the inline
+fe/fe3dwidget.h	getWidgetSize	not a member: retail has a copy of every inline member and none of this; with the member c2PTrackLoad doesn't match
+fe/fe3dscene.h	getChosenCharacter	an inline: retail keeps the zero check of "% 12" in two functions that don't use the character; not a member: fe3dscene has a copy of every inline member of cFE3D
+# From the comments in the whole code (2026-12-25), as they said it; not tried again.
+(all units)	"Order matters for the match."	above includes: the order of the headers sets the order of the type names in .rodata and of the inline copies. See doc/data_sections.md and doc/decomp_workflow.md
+(all units)	"Order matters for the match.", data behind the functions	the static initialiser is named after the first global that a file defines; retail's is named after a function
+(all units)	"Order matters for the match.", classes and inline members in headers	GCC writes the copies of inline members in the reverse of the declaration order
+util/menu.h, main/game.h	no #pragma interface	with it the copies of the inline members move in front of main/game's code
+main/memcard	cMCOverlayManager::mSaveInProgress	the C++ build defines it above the functions: the static initialiser is named after it
+ui/hudoverlay, ui/basiccolours.h	the colours	last in hudoverlay, so that the static initialiser comes after the functions; the copies' order in .bss is the reverse of their declaration
+fe/fe3dmenu	ui/overlaydefaults.h before ui/overlaycolours.h	the static initialiser builds the record first
+fe/fe3dinput	the headers	retail's .rodata has the type names of their classes, the last declared first
+ai/control/finishlinecontrol	ui/resultsoverlay.h at the end	retail has this header's strings behind the jump table of update
+ai/aimanager.h	getAIState and on	the declarations' order gives the order of the copies in ai/ai
+render/ps2graphicsman	cPS2GraphicsMan::CalcSortZ	stands before ComputeNetMatrix, which has to stay a call there
+main/lessonman.h	ui/overlayman_callees.h	stays behind the handler: the order of the classes counts
+sound/bankmanager.h	BANK_InUse	in front of BANK_Handle
+sound/bxaudio	the headers	the colours come first
+object/broadphasepair.h	isSecond	behind the first five members
+math/vector.h	t4Vector::t4Vector	after tPose, which needs real calls to them; everything below has them in line
+math/vector.h	translate, scaled, t3vect::operator* and /, operator*(float, t4Vector)	translate before the operator and before scaled; scaled, * and / after the operators that use them; the last before the operator it uses
+math/vector.h	tquat::tquat	ai/motion/wipeoutmotion has copies, in the reverse order of the definitions
+math/vector.h	asVector3	an inline: a cast in place doesn't keep the address
+math/vector.h	the VU0 operators	no "memory" clobber
+math/quat.h, math/matrix.h	tquat::set, multiplyQuats, transposeInverse	set and multiplyQuats after what uses them, transposeInverse before the operator it uses
+math/matrix.h	getMatrixPosition	the local position
+math/eamath.h	bracket	a conditional expression, as in the int overload
+math/vu0micro.h	vu0IsPointInTriangle	a signed entry
+bx/math3d	kASinCoeff	in .sdata by attribute
+ai/boarderanim	ADD_VARIANT	a macro; an inline function loses it
+ai/control/spincontrol	the 120 degrees	written out; deg2rad loses it
+animation/bdrload	setShadowModel	the inline
+animation/bdrload.h	hasRiderModels and on	the inlines
+animation/boardermodel	setPartId, setTargets, setJoints; getPartAt	the references; a pointer loses it
+animation/skelsequence	blendAngles	the name turn
+camera/camera.h	tCamShotKind, tCamShotValue	enums, not ints
+input/ps2pad	cPS2Device::hasPressure	two conditions, not one
+intersect/tree	edgeAB, edgeAC	the names
+lib/spch/spchevnt	the loop over the arguments	counted down; a plain loop loses it
+lib/path/pathfinder	PATHI_routenode and two more	getNode written out; the function loses it
+main/courseresolve_ps2.h	isEmpty	the inline, for clipGroups
+main/game	matrix in the view's setup	the reference
+main/game.h	tGameView's copy	written out: resetViews and showLeaderFirst copy field by field
+main/game.h	getView, getCurrentView	createViews and resetViews only match with Views[index], most others with these
+main/gamedata	LongestTimes	three pairs written out; a loop loses it
+main/gamedata	ratio	the name, two places
+main/gamedata	SWAP_PLACES	slot and rider are the caller's
+main/gamedata.h	tRosterEntry::getRider	coolRoster and coolRosterFirstRace lose it with the member
+main/gamedata.h	tRiderSetup	resetRecord loses it with ints for all members
+main/gamedata.h	tCourseId	an enum: resetOptions stores the bests' tracks and the ints around them in another order than for ints
+main/gamedata.h	tCourseProgress	bit-fields, for resetProgress
+main/gamedata.h, ai/riderstats.h (tResultRelation)	tNextScreen, tVenue, tResultRelation, tRecordList	enums, for cFE3D::Init, cSelectNextVenueOverlay::onShow, cAI::rankRiders and the list below tRecordList
+main/gamedata.h	getCount	cBoarder::resetToPath loses it with the member
+main/gamedata.h	riderRecord, riderBoard	some uses only match through them, others only with plain indexing
+main/gamedata.h	getRoster, getResults	some functions only match through them (cRaceResultsOverlay::setShowoffStats for the results)
+main/gamedata.h	getRiderBests	by value, for cFE3DStateRiderProfile::createBestsPage
+main/gamedatarecords	copyMemory	returns the destination, for useReplayRoster
+main/gamerender	viewPosition	the inline
+main/loadmodules	getTexts	for ids that a call gives; appText loses it
+main/loadmodules	SET_MODE_TEXT	a macro; an inline function loses it
+main/loadmodules	setSpinnerSlots	a template; Slots as an argument loses it
+main/loadmodules	numPrizes > 0	the test in front of the loop
+main/loadmodules.h	tFloat4	a plain struct, aligned to 4 bytes
+main/loadmodules.h	getPrizes	the inline, for setupTexts and cUnlockedOverlay::onShow
+main/loadscreens	skipQuote; createStartScreen	the inline, for getText; = 0 at the declaration
+main/raceopening	Riders[0] to Riders[5]	written out; a loop loses it
+main/raceopening.h	tRiderId, tEntryValue, tRaceRecord, tRaceView; tRaceRivals	enums, for setupPlayer and setupComputer; a struct
+main/raceprogress	ADD_PRIZE	a macro; an inline function loses it
+main/riderstats	tBoardNumber	a type of its own
+main/riderstats.h	characterOutfit	the inline, as riderBoard
+object/keyframeanim.h	cAnimSegment::getValue	value stored in each branch
+object/railmannode.h	tUVScrollDrawn; setMaterial	an enum; the inline
+object/scriptnode	placement new	throw()
+render/bxps2intc	VIF1_STATUS	a plain read, not the volatile one of eeregs.h
+render/graphicstypes.h	tRGB's copy	written out
+render/ps2drawstate.h	tPS2DrawState	bit-fields
+replay/replay	cReplay::findFreeableFrame	both searches written out; plain conditions lose it
+snd/ps2/snddrv	packetalloc	the inline; four other blocks only match written out
+sound/bxaudio.h	tArcadeSFX, tRailSurface	enums, for the constructor and checkRailBoardCollisions
+sound/monitor.h	Calls	the inline
+sound/ssxSpeech	medal	the name; the call in the test loses it
+util/bxps2memcard	kSaveFileSizes, kIconSysName	static
+util/courseresolve.h	unknownInit, unknownPurge	the inlines, for the calls on a member of cCourseData
+video/videostreamman	header	the copy that nothing reads
+world/coursedata	getSphereTreeList	the inline, for loadCourseScripts
+fe/fe3dtextentry.h	setText(int)	the inline: retail reads an id out of an array before it sets up the call
+fe/fe3dstates_character.h	setTrickBookSounds	the inline reads the menu once; the calls' order gives retail's order of the stores (2, 6, 4)
+main/riderstats_data.inc, main/raceopening_data.inc	the data; the race opening tables	above the functions; static
+include/snd_internal.h	SNDSTREAMREQUEST firstpacket, lastpacket, totalchunks	volatile; plain loses SNDSTRMI_queue (tried)
+include/snd_internal.h	SNDSTREAMCHANNEL maxrequests	volatile; plain loses SNDSTRMI_queue (tried)
+include/snd_internal.h	SNDSTREAMCHANNEL numrequests	volatile; plain loses SNDSTRMI_queue, SNDSTRMI_removerequest, SNDSTRMI_service, SNDSTRMI_getrequestptr, SNDSTRM_destroy, SNDSTRM_purge, SNDSTRM_status (tried)
+include/snddrv.h	SNDPLATFORMSTATE lasttransferid	volatile; plain loses SNDDRV_queuetransfer (tried)
+gamesock/deci2copydatacommdriver	tDeci2State BytesReceived	volatile; plain loses CDeci2CopyDataDriver__DeciHandler (tried)
+ui/overlayman	cSelectNextVenueOverlay::onShow	the pointer `text` that walks through the texts; texts[i] loses it (tried)
+snd/ps2/dtsencoder	ALIGN_TO_16	an alignment line in front of the function; DTSENC_window4, window8, transform2 and bandpeaks need it
+math/eamath.h	truncate	the local `value`; the asm operand on the reference itself does not compile

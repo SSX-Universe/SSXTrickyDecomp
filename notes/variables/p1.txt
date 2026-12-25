@@ -1,0 +1,224 @@
+global	src/animation/boardermodel.cpp:727	static t3Vector D_003D2978 = t3Vector(1.0f, 0.0758f, 0.002f);
+global	src/animation/boardermodel.cpp:728	static t3Vector D_003D2968 = t3Vector(1.0f, 0.4746f, 0.0f);
+global	src/animation/boardermodel.cpp:729	static t3Vector D_003D2958 = t3Vector(1.0f, 0.9645f, 0.0f);
+global	src/input/ps2pad.cpp:423	int D_00337C48[2] = { 0 }; // nothing uses these
+member	src/animation/boardermodel.h:59	/* 0x220 */ char Unknown220[8];
+member	src/animation/boardermodel.h:65	/* 0x8 */ unsigned long Unknown8;
+member	src/animation/boardermodel.h:72	/* 0xC */ int UnknownC;
+member	src/animation/boardermodel.h:76	/* 0x00 */ char Unknown00[0x20];
+member	src/animation/boardermodel.h:78	/* 0x24 */ char Unknown24[0xC];
+member	src/animation/boardermodel.h:133	/* 0x18 */ char Unknown18[8];
+member	src/animation/boardermodel.h:142	/* 0x0 */ int Unknown0;
+member	src/animation/boardermodel.h:153	/* 0x24 */ int Unknown24;
+member	src/animation/boardermodel.h:157	/* 0x34 */ char Unknown34[8];
+member	src/animation/boardermodel.h:166	/* 0x4B */ char Unknown4B[5];
+member	src/animation/boardermodel.h:210	/* 0x24 */ char Unknown24[8];
+member	src/gamesock/deci2copydatacommdriver.h:40	/* 0x1CC */ bool Unknown1CC;
+member	src/gamesock/deci2copydatacommdriver.h:41	/* 0x1D0 */ int Unknown1D0;
+member	src/gamesock/deci2copydatacommdriver.h:42	/* 0x1D4 */ bool Unknown1D4;
+member	src/gamesock/deci2packetlink.h:11	/* 0x04 */ int Unknown04;
+member	src/gamesock/deci2packetlink.h:48	/* 0x000 */ int Unknown000[2];
+member	src/gamesock/deci2packetlink.h:50	/* 0x1E0 */ int Unknown1E0;
+member	src/input/padcache.h:115	/* 0x00 */ int Unknown00;
+member	src/input/padcache.h:210	/* 0x8C */ char Unknown8C[0xC0 - 0x8C]; // keeps the buffer on a multiple of 64
+member	src/intersect/patchrecord.h:13	/* 0x010 */ char Unknown010[0x40];
+member	src/intersect/patchrecord.h:25	/* 0x1B8 */ char Unknown1B8[8];
+member	src/intersect/worldconf.h:29	/* 0x58 */ float Unknown58;
+member	src/intersect/worldconf.h:38	/* 0x7C */ int Unknown7C;
+member	src/object/instancerecord.h:57	/* 0x28 */ char Unknown28[4];
+member	src/object/materialrecord.h:9	/* 0x2 */ short Unknown2;
+member	src/object/materialrecord.h:34	/* 0x08 */ char Unknown08[0x38];
+member	src/object/meshrecord.h:12	/* 0x08 */ int Unknown08;
+member	src/object/objunknown346488.h:102	/* 0x2C8 */ int Unknown2C8[512]; // -1 when the course is loaded and when it is freed
+member	src/object/objunknown346488.h:103	/* 0xAC8 */ int UnknownAC8; // 0 when the course is loaded
+member	src/object/objunknown346488.h:104	/* 0xACC */ char UnknownACC[4];
+member	src/object/railmannode.h:111	/* 0x14 */ int Unknown14;
+member	src/object/railmannode.h:558	/* 0x308 */ int Unknown308; // only passed to renderTexFlip, which doesn't read it
+member	src/object/railmannode.h:559	/* 0x30C */ char Unknown30C[0x24];
+member	src/object/railmannode.h:721	/* 0x0C */ int Unknown0C;
+member	src/object/railmannode.h:801	/* 0x0C */ short Unknown0C;
+member	src/object/scriptnode.h:107	/* 0x4 */ int Unknown4;
+member	src/object/scriptnode.h:130	/* 0x00 */ char Unknown00[4];
+member	src/object/scriptnode.h:135	/* 0x08 */ char Unknown08[8];
+member	src/object/scriptnode.h:160	/* 0x34 */ int Unknown34;
+vague	src/animation/boardermodel.cpp:112	char* data = new ("dummy", MEMF_FROMTOP) char[0x10000];
+vague	src/animation/boardermodel.cpp:268	static inline char* skipPadded4(char* data, int count)
+vague	src/animation/boardermodel.cpp:274	static inline char* skipPadded8(char* data, int count)
+vague	src/animation/boardermodel.cpp:280	static inline char* skipPadded6(char* data, int count)
+vague	src/animation/boardermodel.cpp:294	unsigned long value;
+vague	src/animation/boardermodel.cpp:301	char* data;
+vague	src/animation/boardermodel.cpp:334	unsigned long value;
+vague	src/animation/boardermodel.cpp:341	char* data;
+vague	src/animation/boardermodel.cpp:370	unsigned long value;
+vague	src/animation/boardermodel.cpp:376	char* data;
+vague	src/animation/boardermodel.cpp:411	unsigned long value;
+vague	src/animation/boardermodel.cpp:456	unsigned long value;
+vague	src/animation/boardermodel.cpp:491	unsigned long value;
+vague	src/animation/boardermodel.cpp:563	void cBoarderModelPart::load(const tMdfModelHeader* header, const void* data)
+vague	src/animation/boardermodel.cpp:657	float value;
+vague	src/animation/boardermodel.cpp:812	static inline float clamp(float value, float min, float max)
+vague	src/animation/boardermodel.cpp:910	void tCharModel::addPart(const tMdfModelHeader* header, const void* data)
+vague	src/animation/boardermodel.cpp:1287	void cBoarderModel::setScale(float value)
+vague	src/animation/boardermodel.h:182	void load(const tMdfModelHeader* header, const void* data);
+vague	src/gamesock/boolstack.h:19	void push(bool value)
+vague	src/gamesock/checksum.cpp:12	unsigned int computeChecksum(const void* data, int size)
+vague	src/gamesock/commdriver.cpp:8	void CCommDriver::handleStatus(int* value, int size)
+vague	src/gamesock/commdriver.cpp:38	int CCommDriver::handleData(int* data, int size)
+vague	src/gamesock/commdriver.cpp:80	int CCommDriver::run(int value)
+vague	src/gamesock/commdriver.h:31	virtual bool send(const void* data, int size) = 0;
+vague	src/gamesock/commdriver.h:33	virtual int handleData(int* data, int size);
+vague	src/gamesock/commdriver.h:35	virtual void handleStatus(int* value, int size);
+vague	src/gamesock/commdriver.h:36	virtual void sendStatus(int value) = 0;
+vague	src/gamesock/commdriver.h:63	virtual int run(int value);
+vague	src/gamesock/deci2copydatacommdriver.cpp:87	bool CDeci2CopydataCommDriver::send(const void* data, int size)
+vague	src/gamesock/deci2copydatacommdriver.cpp:114	void CDeci2CopydataCommDriver::sendStatus(int value)
+vague	src/gamesock/deci2copydatacommdriver.h:27	virtual bool send(const void* data, int size);
+vague	src/gamesock/deci2copydatacommdriver.h:28	virtual void sendStatus(int value);
+vague	src/gamesock/deci2packetlink.cpp:118	int cDeci2PacketLink::sendPacket(tCommPacket* packet, const void* data, int size)
+vague	src/gamesock/deci2packetlink.cpp:138	int cDeci2PacketLink::receivePacket(tCommPacket* packet, void* data)
+vague	src/gamesock/deci2packetlink.cpp:175	char* data = gCommPacketBuffer + sizeof(tCommPacket);
+vague	src/gamesock/deci2packetlink.h:17	typedef void (*tCommPacketHandler)(tCommPacket* packet, char* data); // descriptive name
+vague	src/gamesock/deci2packetlink.h:40	int sendPacket(tCommPacket* packet, const void* data, int size);
+vague	src/gamesock/deci2packetlink.h:42	int receivePacket(tCommPacket* packet, void* data);
+vague	src/gamesock/deci2packetlink.h:56	unsigned int computeChecksum(const void* data, int size); // descriptive name
+vague	src/gamesock/string_.cpp:23	CString::CString(char value)
+vague	src/gamesock/string_.cpp:109	CString::CString(int value)
+vague	src/gamesock/string_.cpp:130	CString& CString::operator=(char value)
+vague	src/gamesock/string_.cpp:223	CString& CString::Append(char value)
+vague	src/gamesock/string_.cpp:250	bool CString::operator==(char value) const
+vague	src/gamesock/string_.cpp:284	bool CString::operator!=(char value) const
+vague	src/gamesock/string_.cpp:292	bool CString::operator!=(const char* value) const
+vague	src/gamesock/string_.cpp:661	unsigned int* data = reinterpret_cast<unsigned int*>(Data);
+vague	src/gamesock/string_.cpp:693	unsigned int* data = reinterpret_cast<unsigned int*>(Data);
+vague	src/gamesock/string_.h:24	CString(char value);
+vague	src/gamesock/string_.h:29	CString(int value);
+vague	src/gamesock/string_.h:33	CString& operator=(char value);
+vague	src/gamesock/string_.h:38	bool operator==(char value) const;
+vague	src/gamesock/string_.h:41	bool operator!=(char value) const;
+vague	src/gamesock/string_.h:57	CString& Append(char value);
+vague	src/input/input.cpp:68	float value = 0.0f;
+vague	src/intersect/bxtree.cpp:51	int bxSphereTree::Load(unsigned char* data, int treeID)
+vague	src/intersect/bxtree.h:15	int Load(unsigned char* data, int treeID);
+vague	src/intersect/intersect.cpp:23	inline int clampCell(int value, int low, int high)
+vague	src/intersect/intersect.cpp:175	float x0 = 0.0f;
+vague	src/intersect/intersect.cpp:176	float x3 = 1.0f;
+vague	src/intersect/intersect.cpp:205	float x1 = x0 + (x3 - x0) * kBottomSplit;
+vague	src/intersect/intersect.cpp:206	float x2 = x0 + (x3 - x0) * kTopSplit;
+vague	src/intersect/intersect.cpp:265	float value = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
+vague	src/intersect/intersect.cpp:502	float value = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
+vague	src/intersect/treedef.cpp:36	t4Vector& inorm, float& param)
+vague	src/intersect/treedef.h:13	t4Vector& inorm, float& param);
+vague	src/intersect/worldboarder.cpp:58	const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+vague	src/intersect/worldboarder.cpp:78	const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+vague	src/intersect/worldboarder.cpp:92	bool cWorldBoarder::IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const
+vague	src/intersect/worldboarder.cpp:107	float* param) const
+vague	src/intersect/worldboarder.h:68	t4Vector& point, t4Vector& hitNormal, float& param) const;
+vague	src/intersect/worldboarder.h:70	t4Vector& point, t4Vector& hitNormal, float& param) const;
+vague	src/intersect/worldboarder.h:71	virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const;
+vague	src/intersect/worldboarder.h:73	float* param) const;
+vague	src/intersect/worldboarder.h:82	void setFrontOnly(int value) { FrontOnly = value; }
+vague	src/intersect/worldinttypes.cpp:158	float* param)
+vague	src/intersect/worldinttypes.h:34	t4Vector& point, t4Vector& hitNormal, float& param) const = 0;
+vague	src/intersect/worldinttypes.h:36	t4Vector& point, t4Vector& hitNormal, float& param) const = 0;
+vague	src/intersect/worldinttypes.h:38	virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const = 0;
+vague	src/intersect/worldinttypes.h:41	float* param) const = 0;
+vague	src/intersect/worldinttypes.h:95	bool IsMeshInt(const tPolyModelMesh* mesh, bool is2Sided, t4Vector* point, t4Vector* hitNormal, float* param);
+vague	src/intersect/worldline.cpp:56	const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+vague	src/intersect/worldline.cpp:75	const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+vague	src/intersect/worldline.cpp:86	bool cWorldLine::IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const
+vague	src/intersect/worldline.cpp:96	float* param) const
+vague	src/intersect/worldline.h:15	t4Vector& point, t4Vector& hitNormal, float& param) const;
+vague	src/intersect/worldline.h:17	t4Vector& point, t4Vector& hitNormal, float& param) const;
+vague	src/intersect/worldline.h:18	virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const;
+vague	src/intersect/worldline.h:20	float* param) const;
+vague	src/intersect/worldsphere.cpp:52	const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+vague	src/intersect/worldsphere.cpp:70	const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+vague	src/intersect/worldsphere.cpp:93	bool cWorldSphere::IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const
+vague	src/intersect/worldsphere.cpp:108	float* param) const
+vague	src/intersect/worldsphere.h:14	t4Vector& point, t4Vector& hitNormal, float& param) const;
+vague	src/intersect/worldsphere.h:16	t4Vector& point, t4Vector& hitNormal, float& param) const;
+vague	src/intersect/worldsphere.h:17	virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const;
+vague	src/intersect/worldsphere.h:19	float* param) const;
+vague	src/intersect/worldsphtree.cpp:55	t4Vector& point, t4Vector& hitNormal, float& param) const
+vague	src/intersect/worldsphtree.cpp:70	const t4Vector& normal, t4Vector& point, t4Vector& hitNormal, float& param) const
+vague	src/intersect/worldsphtree.cpp:84	bool cWorldSphTree::IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const
+vague	src/intersect/worldsphtree.cpp:99	float* param) const
+vague	src/intersect/worldsphtree.h:15	t4Vector& point, t4Vector& hitNormal, float& param) const;
+vague	src/intersect/worldsphtree.h:17	t4Vector& point, t4Vector& hitNormal, float& param) const;
+vague	src/intersect/worldsphtree.h:18	virtual bool IsSphTreeInt(bxSphereTree* tree, t4Vector* point, t4Vector* hitNormal, float* param) const;
+vague	src/intersect/worldsphtree.h:20	float* param) const;
+vague	src/math/matrix.h:133	int temp;
+vague	src/math/quat.h:39	float x2 = X + X;
+vague	src/math/quat.h:67	float x2 = X + X;
+vague	src/object/animobject.cpp:229	int flags = Instance->m_iFlags & INST_START_FLAGS;
+vague	src/object/animobject.cpp:312	void cAnimObjectNode::signal(int signal, float arg)
+vague	src/object/animobject.cpp:474	void cAnimDeltaNode::signal(int signal, float arg)
+vague	src/object/animobject.cpp:562	void cAnimComboNode::signal(int signal, float arg)
+vague	src/object/animobject.cpp:593	int flags = Instance->m_iFlags & INST_START_FLAGS;
+vague	src/object/animobject.h:81	virtual void signal(int signal, float arg);
+vague	src/object/animobject.h:122	virtual void signal(int signal, float arg);
+vague	src/object/animobject.h:146	virtual void signal(int signal, float arg);
+vague	src/object/counternode.cpp:86	void cControllerNode::signal(int signal, float arg)
+vague	src/object/counternode.cpp:328	void cCounterNode::signal(int signal, float arg)
+vague	src/object/counternode.h:69	virtual void signal(int signal, float arg);
+vague	src/object/counternode.h:94	virtual void signal(int signal, float arg) {}
+vague	src/object/counternode.h:104	virtual void signal(int signal, float arg) {}
+vague	src/object/counternode.h:131	void signal(int signal, float arg);
+vague	src/object/keyframeanim.cpp:87	float* val = Vals;
+vague	src/object/keyframeanim.h:17	void getValue(const float time, float& value) const
+vague	src/object/lensfx.cpp:449	void cLensFXObjNode::_drawFrameCallBack(void* data)
+vague	src/object/lensfx.h:132	static void _drawFrameCallBack(void* data);
+vague	src/object/lensfx.h:157	cLensFXObjNode* createLensFX(int bucket, int flags);
+vague	src/object/objnodes.cpp:51	static inline float clamp(float value, float low, float high)
+vague	src/object/objnodes.h:19	void clipGroups(cCourseData* obj, const cRenderView* view, float value);
+vague	src/object/railmannode.cpp:523	void cTimerNode::signal(int signal, float arg)
+vague	src/object/railmannode.cpp:551	unsigned int flags = Instance->m_iFlags;
+vague	src/object/railmannode.cpp:588	unsigned int flags = rail->m_iFlags;
+vague	src/object/railmannode.cpp:630	void cRailNode::signal(int signal, float arg)
+vague	src/object/railmannode.cpp:770	void cBoostNode::signal(int signal, float arg)
+vague	src/object/railmannode.cpp:1418	void cUVScrollNode::renderTexFlip(tTexFlipMaterialBlockRecord* materials, int flag)
+vague	src/object/railmannode.cpp:1446	void cUVScrollNode::signal(int signal, float arg)
+vague	src/object/railmannode.cpp:1708	void cTexFlipNode::signal(int signal, float arg)
+vague	src/object/railmannode.cpp:2300	void cCrackedNode::signal(int signal, float arg)
+vague	src/object/railmannode.cpp:2615	void cUVScrollTexFlipNode::signal(int signal, float arg)
+vague	src/object/railmannode.cpp:3070	void cParticleNode::signal(int signal, float arg)
+vague	src/object/railmannode.cpp:3444	unsigned int flags = rail->m_iFlags;
+vague	src/object/railmannode.h:178	void signal(int signal, float arg);
+vague	src/object/railmannode.h:206	void signal(int signal, float arg);
+vague	src/object/railmannode.h:242	void signal(int signal, float arg);
+vague	src/object/railmannode.h:342	static void setTubeEnd(int index, int value) { gTubeEnds[index] = value; }
+vague	src/object/railmannode.h:439	void renderTexFlip(tTexFlipMaterialBlockRecord* materials, int flag);
+vague	src/object/railmannode.h:440	void signal(int signal, float arg);
+vague	src/object/railmannode.h:519	void signal(int signal, float arg);
+vague	src/object/railmannode.h:552	void signal(int signal, float arg);
+vague	src/object/railmannode.h:671	void signal(int signal, float arg);
+vague	src/object/railmannode.h:842	void signal(int signal, float arg);
+vague	src/path/basepath.cpp:23	int cPath::initPath(char* data)
+vague	src/path/basepath.cpp:40	int value;
+vague	src/path/basepath.cpp:69	void cPath::populateNode(char* data, tPathNode* node)
+vague	src/path/basepath.cpp:79	void cPath::populateEvent(char* data, tPathEventNode* node)
+vague	src/path/basepath.cpp:106	float param = 0.0f;
+vague	src/path/basepath.cpp:140	float param = 0.0f;
+vague	src/path/basepath.cpp:207	tPathEventNode* cPath::findEvent(int type, int arg)
+vague	src/path/basepath.h:87	int initPath(char* data);
+vague	src/path/basepath.h:88	void populateNode(char* data, tPathNode* node); // SSX 3 names
+vague	src/path/basepath.h:89	void populateEvent(char* data, tPathEventNode* node);
+vague	src/path/basepath.h:99	tPathEventNode* findEvent(int type, int arg);
+vague	src/path/pathsys.cpp:33	char* data = static_cast<char*>(FILE_loadpack(fileName, 0));
+vague	src/path/pathsys.cpp:35	int value;
+vague	src/path/pathsys.cpp:202	int cPathSys::loadTrackPaths(char* data)
+vague	src/path/pathsys.cpp:205	int value;
+vague	src/path/pathsys.cpp:223	int cPathSys::loadAIPaths(char* data)
+vague	src/path/pathsys.cpp:226	int value;
+vague	src/path/pathsys.h:17	int loadTrackPaths(char* data); // SSX 3 names
+vague	src/path/pathsys.h:18	int loadAIPaths(char* data);
+vague	src/shape/cmn/unpackf.cpp:123	int S3_decompress(const void* data, void* dest, int unpack)
+vague	src/shape/cmn/unpackstream.cpp:12	static inline void putm(void* dest, unsigned int value, int bytes)
+vague	src/shape/cmn/unpackstream.cpp:68	void* UnpackStreamingShape(void* data)
+vague	src/video/ps2videoplayer.cpp:50	int supplyData(tMpeg* mpeg, void* data);
+vague	src/video/ps2videoplayer.cpp:79	int supplyDataCallback(tMpeg* mpeg, void* data, void* player);
+vague	src/video/ps2videoplayer.cpp:177	int supplyDataCallback(tMpeg* mpeg, void* data, void* player)
+vague	src/video/ps2videoplayer.cpp:186	int cPS2VideoPlayer::supplyData(tMpeg* mpeg, void* data)
+vague	src/video/videostreamman.cpp:83	void cVideoStream::DecompressStreamChunk(unsigned char* data)
+vague	src/video/videostreamman.cpp:212	char* data = new ("VidStreamShape", 0) char[size];
+vague	src/video/videostreamman.h:33	void DecompressStreamChunk(unsigned char* data);

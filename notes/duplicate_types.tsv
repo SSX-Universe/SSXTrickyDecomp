@@ -1,0 +1,15 @@
+type	places	differ	real one	result
+cParticleMan	render/particleman.h; main/game.cpp	yes: game.cpp had three functions and a filler of 0xB54	render/particleman.h	done: game.cpp includes it
+tRiderStats / tRiderResult	ai/riderscore.h; main/gamedata.h	names only: tRiderResult was the same 0xBC bytes with fillers	tRiderStats (SSX 3's name)	done: ai/riderstats.h, included by both
+tOverlayPicture / tSpinnerSlot	ui/overlayrecord.h; main/loadmodules.h	no: the same seven members and defaults	ui/overlayrecord.h	done: tSpinnerSlot is gone
+tARGB / tBoarderRenderVector / tFloat4	render/graphicstypes.h; render/valuetimeline.h; main/loadmodules.h	no: four floats, alpha first	tARGB	done: both others are gone; light directions are t4Vector
+tViewportWindow / tRect	render/graphicsman.h; render/rect.h	tRect has a written-out copy constructor	both: tViewportWindow is in the mangled name of EA's SetViewportWindow	stays: with tViewportWindow in tGameView the link is identical, but resetViews falls to 86.4% and showLeaderFirst to 82.2% (main/game is not linked). A line at tViewportWindow says so
+REQUESTSTRUCTtag	include/realfile.h; realcore/file/cmn/hlafile.cpp	yes: two different structs of EA's	each its own	stays: a comment is at both
+CODEXABOUT	include/huff.h; util/huffread.cpp	only declared in the header	util/huffread.cpp	fine
+tSpecularMap / tParticleTexture	world/coursedata.cpp; visualfx/fxloader.cpp	no: char Name[8] and a lock type	unknown, both names are ours	stays: two tables, each local to its file and with its own meaning
+tAnimMemBank / cMdfMemBank	ai/animbank.h; animation/boardermodel.h	layout the same, functions differ	each its own	not duplicates
+cFloatMenuItem / cAngleMenuItem	two to five plain ints or floats each	layout the same	each its own (RTTI)	not duplicates
+tHUDLetter, cLessonManState, SYNCTASK and others	see .scratch d28 scan: two to five plain ints or floats	layout the same, meanings differ	each its own	not duplicates
+tTexFlipMaterialBlockRecord / tVideoStreamMaterialBlock / tMaterialBlockRecord	render and video	fixed and variable length	each its own	not duplicates
+cLightInst	render/lightman.h	declared, never defined	none	nothing in the code shows its members
+SNDDRVSIFCMD, cPS2LightMan, tPS2TGroupEntry, tPlayerStartRecord, tMpeg, tMaterialRecord, tPatchRecord, SNDSYSSET, SNDMIXSTATE and others with a filler	one place each	-	that place	a filler for members nobody reads; there is no fuller definition

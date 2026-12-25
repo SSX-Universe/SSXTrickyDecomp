@@ -1,0 +1,223 @@
+global	src/fe/fe3dscene.cpp:64	const char* D_00347080[14] = {
+global	src/fe/fe3dstate.cpp:55	extern const float D_003AE528 = 595.0f;
+global	src/fe/fe3dstate.cpp:56	extern const float D_003AE52C = 37.0f;
+global	src/fe/fe3dstate.cpp:57	extern const float D_003AE530 = 20.0f;
+global	src/fe/fe3dstate.cpp:58	extern const float D_003AE534 = 20.0f;
+global	src/fe/fe3dstate.cpp:63	extern const float D_003AE53C = 37.0f;
+global	src/fe/fe3dstate.cpp:941	int D_00347FEC = 3;
+global	src/fe/fe3dstate.cpp:942	int D_00347FF0[2] = { 0 };
+global	src/ui/overlayman.cpp:58	tARGB D_003381E8(1.0f, 0.0f, 0.0f, 1.0f);
+global	src/ui/overlayman.cpp:59	tARGB D_003381F8(1.0f, 1.0f, 0.0f, 0.0f);
+global	src/ui/overlayman.cpp:62	float D_00338210 = 0.0f; // nothing reads it
+global	src/ui/overlayman.cpp:66	float D_00338220 = 35.0f;
+global	src/ui/overlayman.cpp:69	static float gNameEntryLeft = D_00338220 + 131.0f;
+global	src/ui/replayoverlay.cpp:1667	int D_0033F390[2] = { 0 };
+member	src/fe/fe3dmenu.h:220	/* 0x164 */ char Unknown164[0xC];
+member	src/fe/fe3dscene.h:206	/* 0x54 */ char Unknown54[0xC];
+member	src/fe/fe3dstatebase.h:230	/* 0x50 */ int Unknown50;
+member	src/fe/fe3dstatemcoverlay.h:119	/* 0x48C */ char Unknown48C[4];
+member	src/fe/fe3dstatemcoverlay.h:121	/* 0x494 */ int Unknown494;
+member	src/fe/fe3dstates_character.h:86	/* 0x54 */ char Unknown54[0x30]; // unknown
+member	src/fe/fe3dstates_options.h:189	/* 0x20 */ char Unknown20[4];
+member	src/fe/fe3dstates_title.h:190	/* 0x90 */ int Unknown90;
+member	src/fe/fe3dwidget.h:142	/* 0xF4 */ char Unknown0F4[0xC];
+member	src/fe/fe3dwidgets.h:99	/* 0x128 */ int Unknown128;
+member	src/ui/pausemenuoverlay.h:47	/* 0x04 */ int Unknown04;
+member	src/ui/pausemenuoverlay.h:60	/* 0x000 */ char Unknown000[0x14];
+member	src/ui/replayoverlay.h:98	/* 0x368 */ char Unknown368[4];
+vague	src/fe/fe3danim.cpp:60	void cFE3DGeometry::render(int value)
+vague	src/fe/fe3danim.cpp:77	void signalInstance(cFE3DThing* thing, int signal, float arg)
+vague	src/fe/fe3danim.cpp:119	void cFE3DMovieGeometry::render(int value)
+vague	src/fe/fe3danim.cpp:210	void cFE3DAnimRotate::render(int value)
+vague	src/fe/fe3danim.cpp:250	void cFE3DAnimTranslate::render(int value)
+vague	src/fe/fe3danim.cpp:281	void cFE3DCamera::render(int value)
+vague	src/fe/fe3danim.cpp:501	void cFE3DCameraScripted::render(int value)
+vague	src/fe/fe3danim.cpp:595	void cFE3DCameraCombined::render(int value)
+vague	src/fe/fe3danim.cpp:933	int cFE3DCameraCombined::goToPlace(int value)
+vague	src/fe/fe3danim.h:22	virtual void render(int value);
+vague	src/fe/fe3danim.h:37	virtual void render(int value);
+vague	src/fe/fe3danim.h:63	void setDuration(float value) { Duration = value; }
+vague	src/fe/fe3danim.h:67	void setProgress(float value) { Progress = value; }
+vague	src/fe/fe3danim.h:85	virtual void render(int value);
+vague	src/fe/fe3danim.h:104	virtual void render(int value);
+vague	src/fe/fe3danim.h:212	virtual void render(int value);
+vague	src/fe/fe3danim.h:219	void setFieldOfView(float value) { FieldOfView = value; }
+vague	src/fe/fe3danim.h:223	void setNearPlane(float value) { NearPlane = value; }
+vague	src/fe/fe3danim.h:227	void setFarPlane(float value) { FarPlane = value; }
+vague	src/fe/fe3danim.h:245	virtual void render(int value);
+vague	src/fe/fe3danim.h:269	virtual void render(int value);
+vague	src/fe/fe3danim.h:287	int goToPlace(int value); // tFE3DCameraPlace
+vague	src/fe/fe3dcharacter.cpp:184	void cFE3DCharacter::render(int value)
+vague	src/fe/fe3dcharacter.cpp:354	inline float clampBlend(float value, float low, float high)
+vague	src/fe/fe3dcharacter.h:41	virtual void render(int value);
+vague	src/fe/fe3ddialog.cpp:141	void cFE3DDialog::render(int value)
+vague	src/fe/fe3ddialog.h:21	virtual void render(int value);
+vague	src/fe/fe3dlistwidgets.h:55	void setNumColumns(int value) { NumColumns = value; }
+vague	src/fe/fe3dlistwidgets.h:62	void selectChar(char value);
+vague	src/fe/fe3dlistwidgets.h:66	void setTextScale(float value) { TextScale = value; }
+vague	src/fe/fe3dlistwidgets.h:84	void setSound(int index, char value) { Sounds[index] = value; }
+vague	src/fe/fe3dlistwidgets.h:119	void addLine(int value);
+vague	src/fe/fe3dlistwidgets.h:131	void setSpeed(float value);
+vague	src/fe/fe3dlistwidgets.h:135	void setTextScale(float value) { TextScale = value; }
+vague	src/fe/fe3dlistwidgets.h:138	void setAlign(int value) { Alignment = value; }
+vague	src/fe/fe3dlistwidgets.h:144	void setFirstString(int value) { FirstString = value; }
+vague	src/fe/fe3dlistwidgets.h:148	void setLastString(int value) { LastString = value; }
+vague	src/fe/fe3dlistwidgets.h:152	void setDirection(int value) { Direction = value; }
+vague	src/fe/fe3dlistwidgets.h:158	void setLineSpacing(float value) { LineSpacing = value; }
+vague	src/fe/fe3dlistwidgets.h:162	void setTextShadow(int value) { TextShadow = value; }
+vague	src/fe/fe3dlistwidgets.h:164	void setHeadingShadow(int value) { HeadingShadow = value; }
+vague	src/fe/fe3dmenu.h:70	void setFlipInput(int value) { FlipInput = value; }
+vague	src/fe/fe3dmenu.h:89	void setArrowsFixed(int value) { ArrowsFixed = value; }
+vague	src/fe/fe3dmenu.h:99	void renderArrows(int value)
+vague	src/fe/fe3dmenu.h:125	void setOrientation(int value) { Orientation = value; }
+vague	src/fe/fe3dmenu.h:133	void setAlignment(int value) { Alignment = value; }
+vague	src/fe/fe3dmenu.h:151	void setWrap(int value) { Wrap = value; }
+vague	src/fe/fe3dmenu.h:155	void setSpacing(float value) { Spacing = value; }
+vague	src/fe/fe3dmenu.h:158	void setCellSizeMeasured(int value) { CellSizeMeasured = value; }
+vague	src/fe/fe3dmenu.h:166	void setManualLayout(int value) { ManualLayout = value; }
+vague	src/fe/fe3dmenu.h:183	virtual void setFocus(int value)
+vague	src/fe/fe3dscene.cpp:790	void cFE3D::setNumPlayers(char value)
+vague	src/fe/fe3dscene.cpp:887	int flags = mb_default;
+vague	src/fe/fe3dscene.h:148	void setNumPlayers(char value);
+vague	src/fe/fe3dscene.h:166	void setActivePad(char value) { ActivePad = value; }
+vague	src/fe/fe3dsound.h:95	virtual void playVenueChosen(int value) {}
+vague	src/fe/fe3dsound.h:203	cFE3DSound(int value);
+vague	src/fe/fe3dsound.h:207	virtual void playVenueChosen(int value);
+vague	src/fe/fe3dstate.h:15	void startFade(cTransitionMan* obj, const tRGB& colour, float fadeIn, float hold, float fadeOut, int value);
+vague	src/fe/fe3dstatebase.h:78	void setOptionsAllowed(int value) { OptionsAllowed = value; }
+vague	src/fe/fe3dstatebase.h:80	void setBackAllowed(int value) { BackAllowed = value; }
+vague	src/fe/fe3dstatebase.h:84	void setBackFade(int value) { BackFade = value; }
+vague	src/fe/fe3dstatebase.h:86	void setForwardFade(int value) { ForwardFade = value; }
+vague	src/fe/fe3dstatebase.h:88	void setCameraSkippable(int value) { CameraSkippable = value; }
+vague	src/fe/fe3dstatebase.h:94	void setCurrentCtrl(char value) { CurrentCtrl = value; }
+vague	src/fe/fe3dstatebase.h:98	void setAllCtrlBits(char value) { CtrlBits = value; }
+vague	src/fe/fe3dstatebase.h:122	void setUserNum(char value) { UserNum = value; }
+vague	src/fe/fe3dstatebase.h:143	void func_002763B8(int value) { Unknown50 = value; }
+vague	src/fe/fe3dstatemcoverlay.cpp:431	char* data = static_cast<char*>(gGameData.ReplayFile);
+vague	src/fe/fe3dstatemcoverlay.cpp:733	void cFEStateMCOverlay::showDialog(int id, bool visible, int flags)
+vague	src/fe/fe3dstatemcoverlay.cpp:741	void cFEStateMCOverlay::showDialog(const unsigned short* text, bool visible, int flags)
+vague	src/fe/fe3dstatemcoverlay.h:100	void showDialog(int id, bool visible, int flags);
+vague	src/fe/fe3dstatemcoverlay.h:102	void showDialog(const unsigned short* text, bool visible, int flags);
+vague	src/fe/fe3dstates_character.cpp:740	char* value = gGameData.getSlotIdPointer(index);
+vague	src/fe/fe3dstates_character.cpp:2220	char* value = gGameData.getSlotIdPointer(index);
+vague	src/fe/fe3dstates_character.cpp:2363	char* value = gGameData.getSlotIdPointer(index);
+vague	src/fe/fe3dstates_character.h:26	void sayCharacter(tFE3DStage* stage, int value);
+vague	src/fe/fe3dstates_options.cpp:872	int value = selection->ID;
+vague	src/fe/fe3dstates_options.cpp:925	int flags = table[i].Flags;
+vague	src/fe/fe3dstates_title.h:21	void signalInstance(cFE3DThing* thing, int signal, float arg);
+vague	src/fe/fe3dstates_title.h:345	void setAcceptFollows(int value) { AcceptFollows = value; }
+vague	src/fe/fe3dwgroup.h:36	inline void lowerTo(float& limit, float value)
+vague	src/fe/fe3dwgroup.h:44	inline void raiseTo(float& limit, float value)
+vague	src/fe/fe3dwidget.h:60	virtual void setFocus(int value)
+vague	src/fe/fe3dwidget.h:66	virtual void setStatic(int value)
+vague	src/fe/fe3dwidget.h:72	virtual void setEnabled(int value)
+vague	src/fe/fe3dwidgets.cpp:70	void cFE3DIcon::setIcon(float x, float y, int value)
+vague	src/fe/fe3dwidgets.cpp:312	int flags = 0;
+vague	src/fe/fe3dwidgets.cpp:321	float value = Value - Minimum;
+vague	src/fe/fe3dwidgets.cpp:523	void cFE3DWEntry::setVisible(bool value)
+vague	src/fe/fe3dwidgets.cpp:535	void cFE3DWEntry::setFocus(int value)
+vague	src/fe/fe3dwidgets.cpp:547	void cFE3DWEntry::setActive(int value)
+vague	src/fe/fe3dwidgets.cpp:559	void cFE3DWEntry::setEnabled(int value)
+vague	src/fe/fe3dwidgets.cpp:899	void cFE3DWNameEntry::selectChar(char value)
+vague	src/fe/fe3dwidgets.cpp:1498	void cFE3DScrollingText::addLine(int value)
+vague	src/fe/fe3dwidgets.cpp:1578	void cFE3DScrollingText::setSpeed(float value)
+vague	src/fe/fe3dwidgets.h:28	void setShadow(bool value)
+vague	src/fe/fe3dwidgets.h:45	void setAlign(int value)
+vague	src/fe/fe3dwidgets.h:63	void setRemeasureWord(bool value) { RemeasureWord = value; }
+vague	src/fe/fe3dwidgets.h:85	void setTextScale(float value) { TextLayout.setScale(value, TextLayout.getLineHeight()); }
+vague	src/fe/fe3dwidgets.h:87	void setLineHeight(float value) { TextLayout.setLineHeight(value); }
+vague	src/fe/fe3dwidgets.h:127	void setShadow(bool value) { Shadow = value; }
+vague	src/fe/fe3dwidgets.h:131	void setTextScale(float value) { TextScale = value; }
+vague	src/fe/fe3dwidgets.h:244	void setIcon(float x, float y, int value);
+vague	src/fe/fe3dwidgets.h:254	void setTexture(int value) { Texture = value; }
+vague	src/fe/fe3dwidgets.h:256	void setPictureFlags(int value) { PictureFlags = value; }
+vague	src/fe/fe3dwidgets.h:381	void setMaximum(float value) { Maximum = value; }
+vague	src/fe/fe3dwidgets.h:383	void setMinimum(float value) { Minimum = value; }
+vague	src/fe/fe3dwidgets.h:385	void setUpperLimit(float value) { UpperLimit = value; }
+vague	src/fe/fe3dwidgets.h:387	void setLowerLimit(float value) { LowerLimit = value; }
+vague	src/fe/fe3dwidgets.h:389	void setValue(float value)
+vague	src/fe/fe3dwidgets.h:395	void setStep(float value) { Step = value; }
+vague	src/fe/fe3dwidgets.h:405	void setDirection(int value) { Direction = value; }
+vague	src/fe/fe3dwidgets.h:411	void setEmptyPicture(int value) { EmptyPicture = value; }
+vague	src/fe/fe3dwidgets.h:412	void setEndPicture(int value) { EndPicture = value; }
+vague	src/fe/fe3dwidgets.h:413	void setFilledPicture(int value) { FilledPicture = value; }
+vague	src/fe/fe3dwidgets.h:480	virtual void setActive(int value);
+vague	src/fe/fe3dwidgets.h:482	virtual void setVisible(bool value);
+vague	src/fe/fe3dwidgets.h:498	virtual void setFocus(int value);
+vague	src/fe/fe3dwidgets.h:500	virtual void setEnabled(int value);
+vague	src/fe/fe3dwidgets.h:530	void setSpacing(float value) { Spacing = value; }
+vague	src/fe/fe3dwidgets.h:538	void setEntryAlignment(int value) { EntryAlignment = value; }
+vague	src/fe/fe3dwidgets.h:560	void setWidgetAlignment(int value) { WidgetAlignment = value; }
+vague	src/fe/fe3dwlist.cpp:147	void cFE3DWList::render(int value)
+vague	src/fe/fe3dwlist.h:39	virtual void render(int value);
+vague	src/fe/fe3dwlist.h:54	void setNumShown(int value) { NumShown = value; }
+vague	src/fe/flagindex.cpp:12	int getFlagIndex(int flag)
+vague	src/ui/overlayman.cpp:137	void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags)
+vague	src/ui/overlayman.cpp:306	void cOverlayMan::showOverlay(int index, int arg)
+vague	src/ui/overlayman.cpp:314	void cOverlayMan::hideOverlay(int index, int arg)
+vague	src/ui/overlayman.cpp:493	void cScreenOverlay::show(int arg)
+vague	src/ui/overlayman.cpp:511	void cScreenOverlay::hide(int arg)
+vague	src/ui/overlayman.cpp:584	float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop)
+vague	src/ui/overlayman.cpp:584	float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop)
+vague	src/ui/overlayman.cpp:821	void cBackdropOverlay::startPanelMove(int bits, float value)
+vague	src/ui/overlayman.cpp:858	void cBackdropOverlay::startTextMove(int bits, float value)
+vague	src/ui/overlayman.cpp:866	int flags = TextFlags;
+vague	src/ui/overlayman.cpp:982	int flags = TextFlags;
+vague	src/ui/overlayman.cpp:1015	int flags = TitleFlags;
+vague	src/ui/overlayman.cpp:1212	void cBackdropOverlay::drawBox(int flags, float x, float y, float width, float height)
+vague	src/ui/overlayman.cpp:1307	void cBackdropOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:1314	const unsigned short** texts, int count, int selected, int picture, int arg,
+vague	src/ui/overlayman.cpp:1315	int animate, bool* flags)
+vague	src/ui/overlayman.cpp:1640	void cPauseMenuOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:2229	int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Master) * 50.0f);
+vague	src/ui/overlayman.cpp:2243	int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Music) * 50.0f);
+vague	src/ui/overlayman.cpp:2257	int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_PA) * 50.0f);
+vague	src/ui/overlayman.cpp:2271	int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_SFX) * 50.0f);
+vague	src/ui/overlayman.cpp:2285	int value = static_cast<int>(gpBXAudio->GetCurrSetVolume(keVolumeControl_Character) * 50.0f);
+vague	src/ui/overlayman.cpp:2353	void cCountdownOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:2449	void cPopFinishOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:2462	void cPopFinishOverlay::onHide(int arg)
+vague	src/ui/overlayman.cpp:2726	void cRaceResultsOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:2788	void cRaceResultsOverlay::onHide(int arg)
+vague	src/ui/overlayman.cpp:3693	void cViewHiScoresOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:3768	bool flag = true;
+vague	src/ui/overlayman.cpp:3803	void cNextRaceOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:3837	void cNextRaceOverlay::onHide(int arg)
+vague	src/ui/overlayman.cpp:4231	void cUnlockedOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:4329	void cUnlockedOverlay::onHide(int arg)
+vague	src/ui/overlayman.cpp:4451	void cHiScoreRecordOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:4508	void cHiScoreRecordOverlay::onHide(int arg)
+vague	src/ui/overlayman.cpp:5045	const unsigned short* no, int flag)
+vague	src/ui/overlayman.cpp:5286	void cPointDistributionOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:5309	void cPointDistributionOverlay::onHide(int arg)
+vague	src/ui/overlayman.cpp:5554	void cSelectNextVenueOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:5830	void cSelectNextEventOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:6056	void cHelpRaceOverlay::onShow(int arg)
+vague	src/ui/overlayman.cpp:6067	void cHelpRaceOverlay::onHide(int arg)
+vague	src/ui/overlayman.h:64	void setActivePad(int value) { ActivePad = value; }
+vague	src/ui/overlayman.h:72	void showOverlay(int index, int arg);
+vague	src/ui/overlayman.h:74	void hideOverlay(int index, int arg);
+vague	src/ui/overlayman.h:162	void drawPicture(int index, float x, float y, int flags, float scaleX, float scaleY)
+vague	src/ui/overlayman.h:173	virtual void onShow(int arg) {}
+vague	src/ui/overlayman.h:175	virtual void onHide(int arg) {}
+vague	src/ui/overlayman.h:200	void show(int arg);
+vague	src/ui/overlayman.h:202	void hide(int arg);
+vague	src/ui/overlayman_callees.h:27	float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
+vague	src/ui/overlayman_callees.h:27	float drawNumber(cScreenOverlay* overlay, int value, int flags, float x, float y, float scale, float drop);
+vague	src/ui/overlayman_callees.h:29	void drawWrappedText(const char* text, float x, float y, float width, float scale, const tARGB& colour, int flags);
+vague	src/ui/pausemenuoverlay.h:36	void Set(int id, int value, int count, int isChoice, const unsigned short* text)
+vague	src/ui/pausemenuoverlay.h:96	virtual void onShow(int arg);
+vague	src/ui/replayoverlay.cpp:531	void cReplayControlOverlay::onShow(int arg)
+vague	src/ui/replayoverlay.cpp:616	void cReplayControlOverlay::onHide(int arg)
+vague	src/ui/replayoverlay.cpp:938	void cReplayControlOverlay::showMessage(int value)
+vague	src/ui/replayoverlay.cpp:1278	void cReplayOverlay::onShow(int arg)
+vague	src/ui/replayoverlay.cpp:1300	void cReplayOverlay::onHide(int arg)
+vague	src/ui/replayoverlay.cpp:1553	char* data = 0;
+vague	src/ui/replayoverlay.h:48	virtual void onShow(int arg);
+vague	src/ui/replayoverlay.h:50	virtual void onHide(int arg);
+vague	src/ui/replayoverlay.h:59	void showMessage(int value);
+vague	src/ui/replayoverlay.h:176	void setNextOverlay(int value) { NextOverlay = value; }
+vague	src/ui/replayoverlay.h:194	virtual void onShow(int arg);
+vague	src/ui/replayoverlay.h:196	virtual void onHide(int arg);
+vague	src/ui/saveoverlay.h:30	void setTitleText(int value) { TitleText = value; }
+vague	src/ui/saveoverlay.h:43	int flag);

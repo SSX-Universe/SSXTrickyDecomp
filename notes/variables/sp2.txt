@@ -1,0 +1,522 @@
+global	src/lib/path/pathfinder.c:1432	int D_003495D4 = 0;
+global	src/lib/path/pathfinder.c:1433	int D_003495D8[2] = { 0 };
+global	src/lib/path/pathfinder.c:1437	int D_00349D34 = 0;
+global	src/lib/path/pathfinder.c:1438	int D_00349D38[2] = { 0 };
+global	src/mem/memvars.cpp:8	int D_003BB980 = 0;
+global	src/mem/memvars.cpp:9	int D_003BB984 = 0;
+global	src/mem/memvars.cpp:10	int D_003BB988 = 0;
+global	src/realcore/file/cmn/filevars.cpp:6	int D_003BBA5C = 0; // nothing refers to it
+global	src/realcore/file/ps2/cdvd.cpp:567	int D_00349D98[10] = { 0 }; // nothing refers to these; the gap before the 64-byte aligned sector buffer
+global	src/realcore/system/cmn/systemvars.cpp:9	int D_003BBA94 = 0;
+global	src/realcore/system/cmn/systemvars.cpp:10	int D_003BBA98 = 0;
+global	src/realcore/system/cmn/systemvars.cpp:12	int D_003BBAA0 = 0;
+global	src/realcore/system/cmn/systemvars.cpp:13	int D_003BBAA4 = 0;
+global	src/realcore/system/cmn/systemvars.cpp:14	int D_003BBAA8 = 0;
+global	src/realcore/system/cmn/systemvars.cpp:16	int D_003BBAB0 = 0;
+global	src/realcore/system/ps2/inittmr.cpp:314	int D_003506A8[8] = { 0 };
+global	src/snd/cmn/srandom.cpp:49	int D_00351AB0[20] = { 0 };
+global	src/snd/mix/smixfx.cpp:152	int D_0035A6C8[14] = { 0 };
+global	src/snd/ps2/dtsencoder_data.inc:361	unsigned char D_00353140[64] = { 0 }; // nothing refers to these
+member	include/cdvd_internal.h:20	/* 0x01 */ char Unknown01;
+member	include/cdvd_internal.h:22	/* 0x06 */ char Unknown06[4];
+member	include/cdvd_internal.h:24	/* 0x0E */ char Unknown0E[0xB];
+member	include/cdvd_internal.h:26	/* 0x1A */ char Unknown1A[6];
+member	include/cdvd_internal.h:33	/* 0x00 */ char Unknown00[0x9C];
+member	include/cdvd_internal.h:58	/* 0x3 */ unsigned char Unknown3;
+member	include/cdvd_internal.h:76	/* 0x08 */ int Unknown08;
+member	include/dtsencoder.h:32	/* 0x02 */ char Unknown02[2];
+member	include/memclass.h:54	/* 0x3C */ int (*Unknown3C)(void); // the last argument of MEMCLASS_create; nothing reads it
+member	include/pathi.h:85	/* 0x06 */ char Unknown06[6];
+member	include/pathi.h:93	/* 0x14 */ char Unknown14[0x10];
+member	include/pathi.h:128	/* 0x03 */ char Unknown03;
+member	include/pathi.h:132	/* 0x07 */ char Unknown07;
+member	include/pathi.h:157	/* 0x011 */ char Unknown011[3];
+member	include/realthread.h:37	/* 0x00 */ int Unknown00;
+member	include/realthread.h:40	/* 0x0C */ int Unknown0C;
+member	include/realthread.h:42	/* 0x14 */ int Unknown14;
+member	include/realthread.h:43	/* 0x18 */ int Unknown18;
+member	include/snd.h:25	/* 0x05 */ char Unknown05[3];
+member	include/snd_internal.h:25	/* 0x0D */ char Unknown0D[3];
+member	include/snd_internal.h:122	/* 0x7 */ char Unknown07;
+member	include/snd_internal.h:141	/* 0x27 */ char Unknown27;
+member	include/snd_internal.h:199	/* 0x1E2 */ char Unknown1E2[2];
+member	include/snd_internal.h:498	/* 0x019 */ char Unknown19[3];
+member	include/snddrv.h:76	/* 0x00D */ char Unknown00D[3];
+member	include/snddrv.h:121	/* 0x03C */ char Unknown03C[4];
+member	include/snddrv.h:125	/* 0x150 */ char Unknown150[4];
+member	include/snddrv.h:136	/* 0x167 */ char Unknown167;
+member	include/snddrv.h:139	int Unknown0;
+member	include/snddrv.h:141	int Unknown8;
+member	include/snddrv.h:142	int UnknownC;
+member	include/snddrv.h:175	/* 0x00 */ char Unknown00[0xC];
+member	include/snddrv.h:183	/* 0x01 */ char Unknown01[0xF];
+member	include/snddrv.h:189	/* 0x22 */ char Unknown22[2];
+member	include/sndmix.h:157	/* 0x40 */ int Unknown40;
+member	include/sndmix.h:173	/* 0x3A */ char Unknown3A[2];
+member	include/sndmix.h:189	/* 0x2 */ char Unknown02[2];
+member	include/sndmix.h:202	/* 0x00 */ int Unknown00; // nothing uses it
+member	include/sndmix.h:257	/* 0x6 */ unsigned char Unknown6;
+member	include/sndmix.h:276	/* 0x138 */ char Unknown138[0x1C8 - 0x138];
+member	include/sndmix.h:312	/* 0x2 */ char Unknown2[2];
+member	include/sndsysopts.h:9	/* 0x00 */ char Unknown00[4];
+member	include/sndsysopts.h:16	/* 0x0D */ char Unknown0D[5];
+member	include/sndsysopts.h:17	/* 0x12 */ unsigned char Unknown12;
+member	include/sndsysopts.h:19	/* 0x14 */ unsigned char Unknown14;
+member	include/sndsysopts.h:23	/* 0x18 */ char Unknown18[2];
+member	include/sndsysopts.h:31	/* 0x2C */ char Unknown2C[8];
+member	include/sndsysopts.h:36	/* 0x88 */ char Unknown88[0x48];
+member	include/sndsysopts.h:48	/* 0x09 */ char Unknown09[3];
+member	include/sndsysopts.h:49	/* 0x0C */ unsigned char Unknown0C;
+member	include/sndsysopts.h:50	/* 0x0D */ char Unknown0D[6];
+member	include/sndsysopts.h:57	/* 0x00 */ char Unknown00[8];
+member	include/sndsysopts.h:58	/* 0x08 */ int (*Unknown08)(void); // the game sets it to a function that returns 0
+member	include/sndsysopts.h:60	/* 0x10 */ char Unknown10[8];
+member	include/videoplayer_callees.h:18	/* 0x08 */ char Unknown08[0x40];
+member	src/lib/spch/spchpriv.h:27	/* 0x02 */ char Unknown02[6];
+member	src/lib/spch/spchpriv.h:28	/* 0x08 */ unsigned char Unknown08;
+member	src/lib/spch/spchpriv.h:30	/* 0x0A */ char Unknown0A[6];
+member	src/lib/spch/spchpriv.h:32	/* 0x12 */ char Unknown12[2];
+member	src/lib/spch/spchpriv.h:42	/* 0x03 */ unsigned char Unknown03; // VoxDat::Unknown08
+member	src/lib/spch/spchpriv.h:87	/* 0x05 */ char Unknown05[3];
+member	src/lib/spch/spchpriv.h:110	/* 0x0B */ char Unknown0B;
+member	src/lib/spch/spchpriv.h:148	/* 0x07 */ unsigned char Unknown07;
+member	src/lib/spch/spchrule.cpp:8	char Unknown00[6];
+member	src/ui/popoverlays.h:144	/* 0x43C */ int Unknown43C;
+member	src/ui/popoverlays.h:185	/* 0x4E4 */ char Unknown4E4[8];
+member	src/ui/popoverlays.h:188	/* 0x520 */ char Unknown520[0x38];
+member	src/ui/popoverlays.h:197	/* 0x568 */ char Unknown568[8];
+member	src/ui/popoverlays.h:242	/* 0x474 */ char Unknown474[4];
+member	src/ui/resultsoverlay.h:278	/* 0x14 */ float Unknown14;
+member	src/ui/resultsoverlay.h:279	/* 0x18 */ float Unknown18;
+member	src/ui/resultsoverlay.h:284	/* 0xC0 */ int UnknownC0;
+member	src/ui/resultsoverlay.h:289	/* 0xCC */ int UnknownCC;
+member	src/ui/resultsoverlay.h:292	/* 0xE0 */ char UnknownE0[8];
+member	src/ui/resultsoverlay.h:295	/* 0xEC */ char UnknownEC[0x20];
+member	src/ui/uidef.h:266	/* 0x34 */ int Unknown34[3];
+member	src/ui/uidef.h:276	/* 0x78 */ int Unknown78[2];
+member	src/ui/uidef.h:281	/* 0x9C */ int Unknown9C;
+member	src/util/bxps2memcard.cpp:18	/* 0x004 */ unsigned short Unknown04;
+member	src/util/bxps2memcard.cpp:20	/* 0x008 */ unsigned int Unknown08;
+member	src/util/bxps2memcard.cpp:30	/* 0x1C4 */ char Unknown1C4[0x200];
+member	src/util/bxps2memcard.h:100	/* 0x00 */ char Unknown00[0x10];
+member	src/util/bxps2memcard.h:102	/* 0x14 */ char Unknown14[0xC];
+member	src/util/bxps2memcard.h:197	/* 0x08 */ int Unknown08;
+member	src/util/bxps2memcard.h:213	/* 0x48 */ int Unknown48;
+member	src/util/bxps2memcard.h:220	/* 0x171 */ char Unknown171[0x3];
+member	src/util/bxps2memcard.h:223	/* 0x35C */ char Unknown35C[0x24];
+member	src/util/bxps2memcard.h:227	/* 0x4E0 */ char Unknown4E0[0x20];
+member	src/util/huffread.cpp:21	/* 0x10 */ int Unknown10;
+member	src/util/huffread.cpp:22	/* 0x14 */ int Unknown14;
+member	src/util/huffread.cpp:23	/* 0x18 */ int Unknown18;
+member	src/util/huffread.cpp:24	/* 0x1C */ int Unknown1C;
+member	src/util/huffread.cpp:25	/* 0x20 */ int Unknown20;
+member	src/util/menu.h:174	/* 0x20 */ char Unknown20[4]; // from the size; no method uses it
+vague	include/asyncfile.h:8	int ASYNCFILE_load(const char* name, int flags);
+vague	include/cdvd_internal.h:107	void CDVD_readerthread(void* arg);
+vague	include/cdvd_internal.h:112	int CDVD_readstep(int file, void* data, int offset, int size);
+vague	include/deci2_callees.h:21	int sceDeci2ExSend(int socket, void* data, unsigned short size);
+vague	include/deci2_callees.h:22	int sceDeci2ExRecv(int socket, void* data, unsigned short size);
+vague	include/dtsencoder.h:13	/* 0x0 */ float value;
+vague	include/dtsencoder.h:77	void DTSENC_dmatospr(void* source, void* dest, int count, int flags);   // DMA to the scratchpad
+vague	include/dtsencoder.h:78	void DTSENC_dmafromspr(void* source, void* dest, int count, int flags); // DMA from the scratchpad
+vague	include/dtsencoder.h:79	void DTSENC_putbits(int value, int n);
+vague	include/eedmac.h:9	int AddDmacHandler_00306500(int channel, int (*handler)(int channel, void* arg, void* addr), int next, void* arg); // Ad
+vague	include/eedmac.h:9	int AddDmacHandler_00306500(int channel, int (*handler)(int channel, void* arg, void* addr), int next, void* arg); // Ad
+vague	include/eekernel.h:20	void (*entry)(void* arg);
+vague	include/eekernel.h:42	int StartThread(int thread, void* arg);
+vague	include/eekernel.h:52	int AddIntcHandler2(int cause, int (*handler)(int cause, void* arg, void* addr), int next, void* arg);
+vague	include/eekernel.h:52	int AddIntcHandler2(int cause, int (*handler)(int cause, void* arg, void* addr), int next, void* arg);
+vague	include/filesys.h:11	int REAL__unpack_wrapper_(const void* data, void* dest);
+vague	include/filesys.h:12	int REAL__unpacksize_wrapper_(const void* data);
+vague	include/filesys.h:30	void* REAL__loadfileadr_(const char* path, int flags);
+vague	include/filesys.h:32	void* FILE_loadbigheader(const char* path, int flags);
+vague	include/filesys_internal.h:18	int FILESYS_read(int handle, int offset, void* data, int size, int priority, void* userdata);
+vague	include/filesys_internal.h:19	int FILESYS_write(int handle, int offset, void* data, int size, int priority, void* userdata);
+vague	include/filesys_internal.h:38	int FILESYS_readsync(int handle, int offset, void* data, int size, int priority);
+vague	include/filesys_internal.h:39	int FILESYS_writesync(int handle, int offset, void* data, int size, int priority);
+vague	include/filesys_internal.h:52	int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length);
+vague	include/filesys_internal.h:56	void FILESYS_setmemcallbacks(void* (*allocate)(const char* name, int size, int flags), int (*release)(void* block));
+vague	include/filesys_internal.h:63	int REAL__unpacksize(const void* data);
+vague	include/filesys_internal.h:64	int REAL__unpack(const void* data, void* dest);
+vague	include/filesys_internal.h:76	int loadbigheaderatom(int priority, void* data);
+vague	include/filesys_internal.h:80	int FILE_save(const char* path, const char* data, int size);
+vague	include/filesys_internal.h:81	int FILE_savez(const char* path, const char* data, int size);
+vague	include/filesys_internal.h:83	int FILESYS_atomic(int (*func)(int priority, void* data), int arg1, int priority, void* data);
+vague	include/filesys_internal.h:83	int FILESYS_atomic(int (*func)(int priority, void* data), int arg1, int priority, void* data);
+vague	include/filesys_internal.h:92	int filesizeatom(int priority, void* data);
+vague	include/filesys_internal.h:93	int scatterloadatom(int priority, void* data);
+vague	include/filesys_internal.h:95	int BIG_typeofheader(const void* data);
+vague	include/filesys_internal.h:96	int BIG_sizeofheader(const void* data);
+vague	include/filesys_internal.h:97	char* BIG_locateentryz(const void* data, const char* name, int index, int* offset, int* size);
+vague	include/filesys_internal.h:98	int BIG_locateoffset(const void* data, const char* name);
+vague	include/filesys_internal.h:99	void* BIG_pointer(const void* data, int index);
+vague	include/filesys_internal.h:100	void* BIG_locate(const void* data, const char* name);
+vague	include/filesys_internal.h:101	void* BIG_locatez(const void* data, const char* name);
+vague	include/filesys_internal.h:102	void BIG_locatemany(const void* data, char* names, void** addresses);
+vague	include/filesys_internal.h:103	int BIG_count(const void* data);
+vague	include/filesys_internal.h:104	char* BIG_name(const void* data, int index, char* buffer);
+vague	include/filesys_internal.h:111	int CDVD_readstep(int fd, void* data, int offset, int size);
+vague	include/filesys_internal.h:122	int sceOpen(const char* name, int flags, ...);
+vague	include/filesys_internal.h:125	int sceRead(int fd, void* data, int size);
+vague	include/filesys_internal.h:126	int sceWrite(int fd, const void* data, int size);
+vague	include/filesys_internal.h:134	int FILEDEV_readreq(int fd, void* data, int offset, int size);
+vague	include/filesys_internal.h:135	int FILEDEV_write(int fd, void* data, int offset, int size);
+vague	include/filesys_state.h:64	/* 0x18 */ int value;
+vague	include/filesys_state.h:66	/* 0x20 */ void* data;
+vague	include/filesys_state.h:115	extern void* (*gFileAlloc)(const char* name, int size, int flags);
+vague	include/gamesock_libc.h:15	void* libc__realloc(void* data, unsigned int size);
+vague	include/gamesock_libc.h:16	void libc__free(void* data);
+vague	include/libpad.h:24	int scePadRead(int port, int slot, unsigned char* data);
+vague	include/libpad.h:32	int scePadSetActAlign(int port, int slot, const unsigned char* data); // which byte is for which motor
+vague	include/libpad.h:33	int scePadSetActDirect(int port, int slot, const unsigned char* data); // the motors' bytes
+vague	include/memclass.h:52	/* 0x34 */ int flags;
+vague	include/memclass.h:65	int MEM_infosize(const char* name, int flags);
+vague	include/memclass.h:67	void* _MEM_resize(void* data, int size);
+vague	include/memclass.h:69	const char* MEM_name(void* data);
+vague	include/memclass.h:71	void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int);
+vague	include/memclass.h:73	void* _MEM_allocalign(const char* name, int size, int align, int offset, int flags);
+vague	include/memclass.h:74	void* _MEM_allocz(const char* name, int size, int flags);
+vague	include/pathi.h:200	int PATHI_routenode(int index, int value);
+vague	include/realfile.h:27	/* 0x114 */ char* data;      // of a request from memory: what is still to be copied
+vague	include/realfile.h:36	/* 0x4 */ int value;
+vague	include/reallocale.h:11	/* 0x08 */ unsigned int flags; // LOCALEF_INDEX
+vague	include/reallocale.h:41	int LOCALE_getstate(const void* data, unsigned int state);
+vague	include/reallocale.h:43	void LOCALE_setstate(LOCALE_HEADER* header, int skip, unsigned int value);
+vague	include/reallocale.h:45	const unsigned short* LOCALE_getstr(const void* data, int id);
+vague	include/realmem.h:14	void* MemPool_Alloc(struct tMemPool* pool, int size, int flags, const char* name, int arg5, int arg6);
+vague	include/realmem.h:47	inline void* operator new(unsigned int size, const char* name, int flags)
+vague	include/realmem.h:65	inline void* operator new[](unsigned int size, const char* name, int flags)
+vague	include/realmemlib.h:19	int MEMSYS_validaddress(const void* data, int size, int flags);
+vague	include/realmemlib.h:19	int MEMSYS_validaddress(const void* data, int size, int flags);
+vague	include/realmemlib.h:22	int MEM_size(void* data);
+vague	include/realmemlib.h:23	int MEM_type(void* data); // the class id and flags of a block; descriptive name
+vague	include/realmemlib.h:26	void* REAL__MEM_alloc(const char* name, int size, int flags);
+vague	include/realthread.h:53	int THREAD_create(void (*entry)(void* arg), int stackSize, int priority, int unused, THREAD* thread);
+vague	include/realthread.h:54	int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int priority, int unused, THREAD* thread);
+vague	include/realthread.h:54	int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int priority, int unused, THREAD* thread);
+vague	include/refpack.h:8	unsigned int value = 0;
+vague	include/shape.h:46	/* 0x08 */ int num;
+vague	include/snd.h:93	int SNDSTRM_setgreedylevel(int stream, int value);
+vague	include/snd.h:115	int SNDSYSI_init(void* heap, int size, int flags); // starts the library on a heap
+vague	include/snd2.h:23	void* _MEM_allocz(const char* name, int size, int flags); // allocates a named block
+vague	include/snd2.h:24	int SNDbankadd(int* handle, void* data); // adds a bank: one of these two, or -6 without the memory for it
+vague	include/snd2.h:39	int SNDMIDI_play(struct SNDPLAYOPTS* opts, const char* data, int bank, int drumbank); // plays a MIDI file
+vague	include/snd_internal.h:350	/* 0x3 */ unsigned char flags;
+vague	include/snd_internal.h:424	/* 0x34 */ void (*preleasefunc)(void* data, void* clientdata);
+vague	include/snd_internal.h:646	int SNDI_getb(void* data, int size);
+vague	include/snd_internal.h:648	int SNDI_cheapsqrt(int value);
+vague	include/snd_internal.h:679	int SNDI_fxrestore(int flags, int value, int type, int param1, int param2);
+vague	include/snd_internal.h:679	int SNDI_fxrestore(int flags, int value, int type, int param1, int param2);
+vague	include/snd_internal.h:680	int SNDI_fxbuslevel(int flags, int value);
+vague	include/snd_internal.h:680	int SNDI_fxbuslevel(int flags, int value);
+vague	include/snd_internal.h:683	int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
+vague	include/snd_internal.h:703	int SNDfxlevel(int handle, int bus, int value);
+vague	include/sndcoda.h:10	/* 0x8 */ float value; // the sample it stands for
+vague	include/sndcoda.h:32	void initmut(unsigned char* data, UTALKSTATE_CODA* state);
+vague	include/sndcoda.h:34	void lpcsynthesis(int count, const float* lpc, float* history, float* data);
+vague	include/snddrv.h:55	/* 0x1C */ void (*func)(void* arg);
+vague	include/snddrv.h:62	/* 0x0 */ unsigned int data;
+vague	include/snddrv.h:150	/* 0xAC4 */ void (*initfx)(int flags, int type); // SNDDRV_initfx, once an effect has been set
+vague	include/snddrv.h:176	/* 0x0C */ int value;
+vague	include/snddrv.h:248	void sceSifAddCmdHandler(int command, void (*handler)(void* packet, void* data), void* data);
+vague	include/snddrv.h:248	void sceSifAddCmdHandler(int command, void (*handler)(void* packet, void* data), void* data);
+vague	include/snddrv.h:268	void SNDDRV_vu0setmacflags(int flags);
+vague	include/snddrv.h:276	void SNDDRV_sifcmdhandler(void* packet, void* data);
+vague	include/snddrv.h:279	void SNDDRV_thread(void* arg);
+vague	include/snddrv.h:284	void SNDDRV_initfx(int flags, int type);
+vague	include/snddrv.h:285	int SNDDRV_resetfx(int flags);
+vague	include/snddrv.h:296	void SNDDRV_sendblock(void* data, void* addr, int size, int inInterrupt);
+vague	include/snddrv.h:297	void SNDDRV_dmatospr(int a, int b, int count, int flags);
+vague	include/snddrv.h:298	void SNDDRV_dmafromspr(int a, int b, int count, int flags);
+vague	include/sndmix.h:382	void SFILTER_clipsetlevel(CLIPSTATE* state, int value);
+vague	include/sort.h:6	void SORT_radix(int count, int* values, int* temp); // descriptive name
+vague	include/spch.h:22	int SPCH_Play(int value);
+vague	include/spch_internal.h:16	int iSPCH_AddEvent(int* data);
+vague	include/spch_internal.h:27	int iSPCH_TestSubBankBounds(int index, unsigned int value);
+vague	include/spch_internal.h:74	void iSPCH_SaveChosenSentence(SentencePickInfo* q, int channel, int event, VoxSentence* sentence, int index, int* data);
+vague	include/spch_internal.h:75	int iSPCH_ParmFitsContext(unsigned int context, unsigned int value, int parm); // descriptive name
+vague	include/spch_internal.h:76	void SPCH_SetPreLoadTicks(int value);
+vague	include/spch_internal.h:80	int iSPCH_FindRecentRand(unsigned short value, int count, unsigned short tag);
+vague	include/spch_internal.h:81	void iSPCH_AddRecentRand(unsigned short value, unsigned short tag);
+vague	include/spch_internal.h:84	int iSPCH_TestRuleBits(unsigned char value, unsigned char ignore, EventSpec* key);
+vague	include/spch_internal.h:92	void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int which, int* args);
+vague	include/spch_internal.h:108	int iSPCH_ChooseSentence(int* data);
+vague	include/stream.h:26	void STREAM_setfilter(int handle, int filternum, int mask, int value, int tapnum);
+vague	include/stream.h:31	int STREAM_queuemem(int handle, void* data, int size, int id);
+vague	include/string.h:21	void MEM_fill(void* dest, unsigned int value, int size); // EA realcore (memfill), used as memset
+vague	include/string.h:22	void* memset(void* dest, int value, unsigned int size);
+vague	include/synctask.h:15	int SYNCTASK_run(int arg);
+vague	include/ustr.h:18	unsigned short* format_uint(unsigned short* end, unsigned int value, unsigned int base,
+vague	include/ustr.h:20	unsigned short* format_int(unsigned short* end, int value, unsigned int base, const unsigned short* digits);
+vague	include/videoplayer_callees.h:29	int sceMpegAddBs(struct tMpeg* mpeg, void* data, int size); // gives the decoder a piece of the stream
+vague	include/videoplayer_callees.h:32	void* sceMpegAddCallback(struct tMpeg* mpeg, int type, int (*callback)(struct tMpeg*, void*, void*), void* data);
+vague	src/lib/path/pathfinder.c:210	int PATHI_routenode(int index, int value)
+vague	src/lib/spch/spchbank.cpp:116	int iSPCH_TestSubBankBounds(int index, unsigned int value)
+vague	src/lib/spch/spchbank.cpp:147	unsigned char* data;
+vague	src/lib/spch/spchbank.cpp:179	unsigned char* data;
+vague	src/lib/spch/spchbank.cpp:210	unsigned char* data = bankData(bank);
+vague	src/lib/spch/spchbank.cpp:245	unsigned char* data = bankData(bank);
+vague	src/lib/spch/spchevnt.cpp:225	int iSPCH_AddEvent(int* data)
+vague	src/lib/spch/spchpick.cpp:39	inline int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value)
+vague	src/lib/spch/spchpick.cpp:64	inline int validParmsMask(VoxEvent* rec, int* data)
+vague	src/lib/spch/spchpick.cpp:96	unsigned int value = phrase->parms[i];
+vague	src/lib/spch/spchpick.cpp:161	unsigned char* data = bankData(bank);
+vague	src/lib/spch/spchpick.cpp:186	unsigned char* data;
+vague	src/lib/spch/spchpick.cpp:443	unsigned char tmp = order[i];
+vague	src/lib/spch/spchpick.cpp:464	unsigned char tmp = picks[j];
+vague	src/lib/spch/spchpick.cpp:648	long value = 1 << sample.ids[j];
+vague	src/lib/spch/spchpick.cpp:744	void iSPCH_SaveChosenSentence(SentencePickInfo* q, int channel, int event, VoxSentence* sentence, int index, int* data)
+vague	src/lib/spch/spchpick.cpp:825	int iSPCH_ParmFitsContext(unsigned int context, unsigned int value, int parm)
+vague	src/lib/spch/spchpick.cpp:849	int iSPCH_ChooseSentence(int* data)
+vague	src/lib/spch/spchpick.cpp:927	int* data = gVoxEvents.events[index].data;
+vague	src/lib/spch/spchpick.cpp:948	void SPCH_SetPreLoadTicks(int value)
+vague	src/lib/spch/spchpriv.h:61	/* 0x02 */ unsigned char value;
+vague	src/lib/spch/spchpriv.h:109	/* 0x0A */ unsigned char flags;    // VOXEVENT_...
+vague	src/lib/spch/spchpriv.h:194	/* 0x04 */ int (*getRule)(EventKey* key, int rule, int value, int datId); // negative when the game doesn't know
+vague	src/lib/spch/spchpriv.h:195	/* 0x08 */ void (*setRule)(EventKey* key, int rule, int value, int datId);
+vague	src/lib/spch/spchpriv.h:197	/* 0x10 */ int (*reparm)(int attempt, int* data); // changes an event that has no sentence
+vague	src/lib/spch/spchpriv.h:234	/* 0x04 */ unsigned char flags; // VOXBANK_...
+vague	src/lib/spch/spchpriv.h:249	unsigned char* data = reinterpret_cast<unsigned char*>(bank) + (bank->width * ((bank->flags & VOXBANK_NUMPARMS) + 2) + 1
+vague	src/lib/spch/spchrand.cpp:62	int iSPCH_FindRecentRand(unsigned short value, int count, unsigned short tag)
+vague	src/lib/spch/spchrand.cpp:105	void iSPCH_AddRecentRand(unsigned short value, unsigned short tag)
+vague	src/lib/spch/spchrule.cpp:62	void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int which, int* args)
+vague	src/lib/spch/spchrule.cpp:120	int value;
+vague	src/lib/spch/spchrule.cpp:171	int iSPCH_TestRuleBits(unsigned char value, unsigned char ignore, EventSpec* key)
+vague	src/mem/memalloc.cpp:9	int (*MEM_allocfailcallback)(const char* name, int size, int flags) = 0;
+vague	src/mem/memalloc.cpp:14	int MEM_infosize(const char* name, int flags)
+vague	src/mem/memalloc.cpp:29	void* _MEM_allocaligna(const char* name, int size, int align, int offset, int flags, int)
+vague	src/mem/memalloc.cpp:171	void* _MEM_allocalign(const char* name, int size, int align, int offset, int flags)
+vague	src/mem/memalloc.cpp:179	void* REAL__MEM_alloc(const char* name, int size, int flags)
+vague	src/mem/memalloc.cpp:187	void* _MEM_allocz(const char* name, int size, int flags)
+vague	src/mem/memblock.cpp:31	unsigned int value = 0;
+vague	src/mem/memclass.cpp:26	int flags = classID;
+vague	src/mem/memfree.cpp:11	int REAL__MEM_free(void* ptr)
+vague	src/mem/memvalid.cpp:59	unsigned int value = 0;
+vague	src/mem/resize.cpp:20	int MEM_size(void* data)
+vague	src/mem/resize.cpp:29	const char* MEM_name(void* data)
+vague	src/mem/resize.cpp:44	int MEM_type(void* data)
+vague	src/mem/resize.cpp:54	void* _MEM_resize(void* data, int size)
+vague	src/realcore/codec/cmn/unpack.cpp:9	int (*gCustomDecoder)(const void* data, void* dest) = 0;
+vague	src/realcore/codec/cmn/unpack.cpp:16	int REAL__unpack(const void* data, void* dest)
+vague	src/realcore/codec/cmn/unpack.cpp:60	int REAL__unpack_wrapper_(const void* data, void* dest)
+vague	src/realcore/codec/cmn/unpack.cpp:70	int REAL__unpacksize(const void* data)
+vague	src/realcore/codec/cmn/unpack.cpp:114	int REAL__unpacksize_wrapper_(const void* data)
+vague	src/realcore/file/cmn/hlafile.cpp:39	void loadfilesizecallback(int op, int result, void* data);
+vague	src/realcore/file/cmn/hlafile.cpp:45	void loadfileclosecallback(int op, int result, void* data);
+vague	src/realcore/file/cmn/hlafile.cpp:46	void loadfilereadcallback(int op, int result, void* data);
+vague	src/realcore/file/cmn/hlafile.cpp:47	void loadfileopencallback(int op, int result, void* data);
+vague	src/realcore/file/cmn/hlafile.cpp:48	void readfilereadcallback(int op, int result, void* data);
+vague	src/realcore/file/cmn/hlafile.cpp:154	void loadfileclosecallback(int op, int result, void* data)
+vague	src/realcore/file/cmn/hlafile.cpp:166	void loadfilereadcallback(int op, int result, void* data)
+vague	src/realcore/file/cmn/hlafile.cpp:192	void loadfilesizecallback(int op, int result, void* data)
+vague	src/realcore/file/cmn/hlafile.cpp:219	void loadfileopencallback(int op, int result, void* data)
+vague	src/realcore/file/cmn/hlafile.cpp:249	void readfilereadcallback(int op, int result, void* data)
+vague	src/realcore/file/cmn/hlafile.cpp:382	int ASYNCFILE_read(int handle, int offset, void* data, int size)
+vague	src/realcore/file/cmn/hlsfile.cpp:30	int loadfileatom(int priority, void* data);
+vague	src/realcore/file/cmn/hlsfile.cpp:31	int loadfilesizeatom(int priority, void* data);
+vague	src/realcore/file/cmn/hlsfile.cpp:32	int loadfileatatom(int priority, void* data);
+vague	src/realcore/file/cmn/hlsfile.cpp:46	int filesizeatom(int priority, void* data)
+vague	src/realcore/file/cmn/hlsfile.cpp:88	int loadfileatom(int priority, void* data)
+vague	src/realcore/file/cmn/hlsfile.cpp:139	int loadfilesizeatom(int priority, void* data)
+vague	src/realcore/file/cmn/hlsfile.cpp:202	int loadfileatatom(int priority, void* data)
+vague	src/realcore/file/cmn/hlsfile.cpp:250	int scatterloadatom(int priority, void* data)
+vague	src/realcore/file/cmn/hlsfile.cpp:303	int loadbigheaderatom(int priority, void* data)
+vague	src/realcore/file/cmn/hlsfile.cpp:369	int FILE_save(const char* path, const char* data, int size)
+vague	src/realcore/file/cmn/hlsfile.cpp:398	int FILE_savez(const char* path, const char* data, int size)
+vague	src/realcore/file/cmn/locatbig.cpp:15	unsigned int value = 0;
+vague	src/realcore/file/cmn/locatbig.cpp:27	int BIG_typeofheader(const void* data)
+vague	src/realcore/file/cmn/locatbig.cpp:42	int BIG_sizeofheader(const void* data)
+vague	src/realcore/file/cmn/locatbig.cpp:63	char* BIG_locateentryz(const void* data, const char* name, int index, int* offset, int* size)
+vague	src/realcore/file/cmn/locatbig.cpp:128	int BIG_locateoffset(const void* data, const char* name)
+vague	src/realcore/file/cmn/locatbig.cpp:142	void* BIG_pointer(const void* data, int index)
+vague	src/realcore/file/cmn/locatbig.cpp:156	void* BIG_locate(const void* data, const char* name)
+vague	src/realcore/file/cmn/locatbig.cpp:171	void* BIG_locatez(const void* data, const char* name)
+vague	src/realcore/file/cmn/locatbig.cpp:191	void BIG_locatemany(const void* data, char* names, void** addresses)
+vague	src/realcore/file/cmn/locatbig.cpp:212	int BIG_count(const void* data)
+vague	src/realcore/file/cmn/locatbig.cpp:233	char* BIG_name(const void* data, int index, char* buffer)
+vague	src/realcore/file/cmn/stream.cpp:10	int inbetween(char* start, char* end, char* ptr);
+vague	src/realcore/file/cmn/stream.cpp:18	void opencallback(int op, int result, void* data);
+vague	src/realcore/file/cmn/stream.cpp:19	void readcallback(int op, int result, void* data);
+vague	src/realcore/file/cmn/stream.cpp:46	int inbetween(char* start, char* end, char* ptr)
+vague	src/realcore/file/cmn/stream.cpp:255	void opencallback(int op, int result, void* data)
+vague	src/realcore/file/cmn/stream.cpp:267	void opencallback(int op, int result, void* data);
+vague	src/realcore/file/cmn/stream.cpp:270	void closecallback(int op, int result, void* data)
+vague	src/realcore/file/cmn/stream.cpp:287	void readcallback(int op, int result, void* data)
+vague	src/realcore/file/cmn/stream.cpp:491	char* data;
+vague	src/realcore/file/cmn/stream.cpp:566	void STREAM_setfilter(int handle, int filternum, int mask, int value, int tapnum)
+vague	src/realcore/file/cmn/stream.cpp:729	int STREAM_queuemem(int handle, void* data, int size, int id)
+vague	src/realcore/file/cmn/stream.cpp:1060	char* ptr;
+vague	src/realcore/file/cmn/syncfile.cpp:17	/* 0x1C */ int (*opfunc)(int handle, int offset, void* data, int size, int priority, void* userdata);
+vague	src/realcore/file/cmn/syncfile.cpp:62	int syncblockio(int handle, int offset, void* data, int size, int priority,
+vague	src/realcore/file/cmn/syncfile.cpp:109	int FILESYS_readsync(int handle, int offset, void* data, int size, int priority)
+vague	src/realcore/file/cmn/syncfile.cpp:117	int FILESYS_writesync(int handle, int offset, void* data, int size, int priority)
+vague	src/realcore/file/ps2/cdvd.cpp:491	int CDVD_readstep(int file, void* data, int offset, int size)
+vague	src/realcore/file/ps2/filedev.cpp:12	/* 0x08 */ void* data;
+vague	src/realcore/file/ps2/filedev.cpp:117	int flags;
+vague	src/realcore/file/ps2/filedev.cpp:179	int FILEDEV_readreq(int fd, void* data, int offset, int size)
+vague	src/realcore/file/ps2/filedev.cpp:224	int FILEDEV_write(int fd, void* data, int offset, int size)
+vague	src/realcore/file/ps2/filesys.cpp:326	int FILESYS_read(int handle, int offset, void* data, int size, int priority, void* userdata)
+vague	src/realcore/file/ps2/filesys.cpp:351	int FILESYS_write(int handle, int offset, void* data, int size, int priority, void* userdata)
+vague	src/realcore/file/ps2/filesys.cpp:540	int FILESYS_atomic(int (*atom)(int priority, void* data), int unused, int priority, void* data)
+vague	src/realcore/file/ps2/filesys.cpp:540	int FILESYS_atomic(int (*atom)(int priority, void* data), int unused, int priority, void* data)
+vague	src/realcore/file/ps2/filesys.cpp:788	int FILESYS_bypassqueuefileinfo(const char* fileName, int flags, int* length)
+vague	src/realcore/file/ps2/filesys.cpp:926	void FILESYS_setmemcallbacks(void* (*allocate)(const char* name, int size, int flags), int (*release)(void* block))
+vague	src/realcore/file/ps2/filesys.cpp:943	void* (*gFileAlloc)(const char* name, int size, int flags) = REAL__MEM_alloc; // the file library's allocator
+vague	src/realcore/std/cmn/locale.cpp:13	unsigned int value = 0;
+vague	src/realcore/std/cmn/locale.cpp:25	int LOCALE_getstate(const void* data, unsigned int state)
+vague	src/realcore/std/cmn/locale.cpp:50	void LOCALE_setstate(LOCALE_HEADER* header, int skip, unsigned int value)
+vague	src/realcore/std/cmn/locale.cpp:101	const unsigned short* LOCALE_getstr(const void* data, int id)
+vague	src/realcore/std/cmn/ustrspf.cpp:22	unsigned short* format_uint(unsigned short* end, unsigned int value, unsigned int base,
+vague	src/realcore/std/cmn/ustrspf.cpp:40	unsigned short* format_int(unsigned short* end, int value, unsigned int base, const unsigned short* digits)
+vague	src/realcore/std/cmn/ustrspf.cpp:81	int output_number(unsigned short** out, double value, int base, int flags, int width, int precision,
+vague	src/realcore/std/cmn/ustrspf.cpp:170	int flags;
+vague	src/realcore/system/cmn/memfill.cpp:15	void MEM_fill(void* dest, unsigned int val, int count)
+vague	src/realcore/system/cmn/memmove.cpp:41	int MEMSYS_validaddress(const void* data, int size, int flags)
+vague	src/realcore/system/cmn/memmove.cpp:41	int MEMSYS_validaddress(const void* data, int size, int flags)
+vague	src/realcore/system/cmn/ssort.cpp:13	void SORT_radix(int count, int* values, int* temp)
+vague	src/realcore/system/cmn/ssort.cpp:19	int value;
+vague	src/realcore/system/cmn/ssort.cpp:62	int value = order[i];
+vague	src/realcore/system/cmn/systask.cpp:80	int SYNCTASK_run(int arg)
+vague	src/realcore/system/ps2/threads.cpp:49	int THREAD_create(void (*entry)(void* arg), int stackSize, int priority, int unused, THREAD* thread)
+vague	src/realcore/system/ps2/threads.cpp:57	int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int priority, int unused, THREAD* thread)
+vague	src/realcore/system/ps2/threads.cpp:57	int THREAD_createparam(void (*entry)(void* arg), void* arg, int stackSize, int priority, int unused, THREAD* thread)
+vague	src/snd/cmn/SNDI_cos.cpp:15	float x2 = angle * angle;
+vague	src/snd/cmn/SNDI_cos.cpp:16	float x4 = x2 * x2;
+vague	src/snd/cmn/SNDI_cos.cpp:17	float x6 = x2 * x4;
+vague	src/snd/cmn/SNDI_cos.cpp:18	float x8 = x4 * x4;
+vague	src/snd/cmn/SNDI_findprime.cpp:10	int SNDI_cheapsqrt(int value)
+vague	src/snd/cmn/SNDI_findprime.cpp:33	int value = time * rate / 1000;
+vague	src/snd/cmn/SNDI_sin.cpp:15	float x2 = angle * angle;
+vague	src/snd/cmn/SNDI_sin.cpp:16	float x3 = x2 * angle;
+vague	src/snd/cmn/SNDI_sin.cpp:17	float x5 = x2 * x3;
+vague	src/snd/cmn/SNDI_sin.cpp:18	float x7 = x2 * x5;
+vague	src/snd/cmn/SNDI_sin.cpp:19	float x9 = x2 * x7;
+vague	src/snd/cmn/salloc.cpp:90	short temp = sndvoicereserved[i];
+vague	src/snd/cmn/sbadd.cpp:37	int SNDbankadd(int* handle, void* data)
+vague	src/snd/cmn/seffect.cpp:11	int SNDI_fxrestore(int flags, int value, int type, int param1, int param2)
+vague	src/snd/cmn/seffect.cpp:11	int SNDI_fxrestore(int flags, int value, int type, int param1, int param2)
+vague	src/snd/cmn/seffect.cpp:40	int SNDI_fxbuslevel(int flags, int value)
+vague	src/snd/cmn/seffect.cpp:40	int SNDI_fxbuslevel(int flags, int value)
+vague	src/snd/cmn/sfxlevel.cpp:10	int SNDfxlevel(int handle, int bus, int value)
+vague	src/snd/cmn/sgetdata.cpp:10	int SNDI_getb(void* data, int size)
+vague	src/snd/cmn/sgetdata.cpp:13	int value = 0;
+vague	src/snd/cmn/smidi.cpp:241	unsigned char data;
+vague	src/snd/cmn/smidplay.cpp:11	int SNDMIDI_play(SNDPLAYOPTS* opts, const char* data, int bank, int drumbank)
+vague	src/snd/cmn/spktplay.cpp:43	int SNDPKTPLAY_create(void (*preleasefunc)(void* data, void* clientdata),
+vague	src/snd/cmn/sstsetgl.cpp:11	int SNDSTRM_setgreedylevel(int handle, int value)
+vague	src/snd/extern/coda/cmn/mtdecf.cpp:177	void Snd::initmut(unsigned char* data, UTALKSTATE_CODA* state)
+vague	src/snd/extern/coda/ps2/lpcsynthesis.cpp:13	void Snd::lpcsynthesis(int count, const float* lpc, float* history, float* data)
+vague	src/snd/mix/sfclip.cpp:64	void SFILTER_clipsetlevel(CLIPSTATE* state, int value)
+vague	src/snd/ps2/dtsencoder.cpp:34	void DTSENC_dmatospr(void* source, void* dest, int count, int flags)
+vague	src/snd/ps2/dtsencoder.cpp:52	void DTSENC_dmafromspr(void* source, void* dest, int count, int flags)
+vague	src/snd/ps2/dtsencoder.cpp:71	void DTSENC_putbits(int value, int n)
+vague	src/snd/ps2/snddrv.cpp:26	void SNDDRV_vu0setmacflags(int flags)
+vague	src/snd/ps2/snddrv.cpp:33	float value;
+vague	src/snd/ps2/snddrv.cpp:440	void SNDDRV_sifcmdhandler(void* packet, void* data)
+vague	src/snd/ps2/snddrv.cpp:561	void SNDDRV_thread(void* arg)
+vague	src/snd/ps2/snddrv.cpp:1163	void SNDDRV_initfx(int flags, int type)
+vague	src/snd/ps2/snddrv.cpp:1203	int SNDDRV_resetfx(int flags)
+vague	src/snd/ps2/snddrv.cpp:1470	static inline void sendBlockToIop(unsigned int data, unsigned int addr, int size, int inInterrupt)
+vague	src/snd/ps2/snddrv.cpp:1674	void SNDDRV_sendblock(void* data, void* addr, int size, int inInterrupt)
+vague	src/snd/ps2/snddrv.cpp:1692	void SNDDRV_dmatospr(int a, int b, int count, int flags)
+vague	src/snd/ps2/snddrv.cpp:1714	void SNDDRV_dmafromspr(int a, int b, int count, int flags)
+vague	src/ui/backdropoverlay.h:54	virtual void onShow(int arg);
+vague	src/ui/backdropoverlay.h:64	void drawTitle(const unsigned short* text, int value, float y);
+vague	src/ui/backdropoverlay.h:66	void drawBackdrop(float value, int bits);
+vague	src/ui/backdropoverlay.h:68	void drawBox(int flags, float x, float y, float width, float height);
+vague	src/ui/backdropoverlay.h:79	const unsigned short** texts, int count, int selected, int picture, int arg, int animate,
+vague	src/ui/backdropoverlay.h:80	bool* flags);
+vague	src/ui/backdropoverlay.h:84	void startPanelMove(int bits, float value);
+vague	src/ui/backdropoverlay.h:86	void startTextMove(int bits, float value);
+vague	src/ui/fe3dgroup.h:26	virtual void render(int value);
+vague	src/ui/overlayrecord.h:42	void drawPictureSized(void* picture, float x, float y, float width, float height, int flags);
+vague	src/ui/overlayrecord.h:45	inline void drawPictureScaled(void* picture, float x, float y, int flags, float scaleX, float scaleY)
+vague	src/ui/overlayrecord.h:51	void drawPictureTiled(void* picture, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
+vague	src/ui/popoverlays.h:21	virtual void onShow(int arg);
+vague	src/ui/popoverlays.h:67	virtual void onShow(int arg);
+vague	src/ui/popoverlays.h:69	virtual void onHide(int arg);
+vague	src/ui/popoverlays.h:88	virtual void onShow(int arg) { Frames = 0; }
+vague	src/ui/popoverlays.h:129	virtual void onShow(int arg);
+vague	src/ui/popoverlays.h:131	virtual void onHide(int arg);
+vague	src/ui/popoverlays.h:165	void setBackToResults(bool value) { BackToResults = value; }
+vague	src/ui/popoverlays.h:167	virtual void onShow(int arg);
+vague	src/ui/popoverlays.h:218	void setBackToResults(bool value) { BackToResults = value; }
+vague	src/ui/popoverlays.h:220	virtual void onShow(int arg);
+vague	src/ui/resultsoverlay.h:89	void Set(int value, const unsigned short* text)
+vague	src/ui/resultsoverlay.h:147	void setColumnX(int index, float value) { gResultsColumnPositions[index] = value; }
+vague	src/ui/resultsoverlay.h:192	void setColumnText(int group, int index, int value)
+vague	src/ui/resultsoverlay.h:197	void setColumnText(int group, int index, int value, const char* suffix)
+vague	src/ui/resultsoverlay.h:202	void setColumnText(int group, int index, float value)
+vague	src/ui/resultsoverlay.h:207	void setColumnText(int group, int index, const char* suffix, float value)
+vague	src/ui/resultsoverlay.h:212	void setColumnText(int group, int index, int value);
+vague	src/ui/resultsoverlay.h:213	void setColumnText(int group, int index, int value, const char* suffix);
+vague	src/ui/resultsoverlay.h:214	void setColumnText(int group, int index, float value);
+vague	src/ui/resultsoverlay.h:215	void setColumnText(int group, int index, const char* suffix, float value);
+vague	src/ui/resultsoverlay.h:241	virtual void onShow(int arg);
+vague	src/ui/resultsoverlay.h:243	virtual void onHide(int arg);
+vague	src/ui/resultsoverlay.h:304	virtual void onShow(int arg);
+vague	src/ui/resultsoverlay.h:326	virtual void onShow(int arg);
+vague	src/ui/resultsoverlay.h:328	virtual void onHide(int arg);
+vague	src/ui/resultsoverlay.h:369	virtual void onShow(int arg);
+vague	src/ui/resultsoverlay.h:371	virtual void onHide(int arg);
+vague	src/ui/resultsoverlay.h:415	virtual void onShow(int arg);
+vague	src/ui/resultsoverlay.h:417	virtual void onHide(int arg);
+vague	src/ui/resultsoverlay.h:428	virtual void onShow(int arg);
+vague	src/ui/resultsoverlay.h:430	virtual void onHide(int arg);
+vague	src/ui/textblock.cpp:275	void cTextBlock::setLineHeight(float value)
+vague	src/ui/textblock.h:37	void setShadow(bool value) { HasShadow = value; }
+vague	src/ui/textblock.h:63	void setLineHeight(float value);
+vague	src/ui/uidef.cpp:65	void cFE3DGroup::render(int value)
+vague	src/ui/uidef.h:148	virtual void setActive(int value) { Active = value; }
+vague	src/ui/uidef.h:150	virtual void setVisible(bool value) { Visible = value; }
+vague	src/ui/uidef.h:157	void setTweenReversed(int value) { TweenReversed = value; }
+vague	src/ui/uidef.h:161	void setTweenKind(int value) { TweenKind = value; }
+vague	src/ui/uidef.h:165	void setTweenTime(int value) { TweenTime = value; }
+vague	src/ui/uidef.h:169	void setTweenDuration(int value) { TweenDuration = value; }
+vague	src/ui/uidef.h:180	void setDrawLayer(int value) { DrawLayer = value; }
+vague	src/util/bxps2memcard.cpp:263	void cPS2MemCard::StartFileSlotWrite(const unsigned short* name, char* data, int size)
+vague	src/util/bxps2memcard.cpp:269	void cPS2MemCard::StartFileSlotWrite(const char* name, char* data, int size)
+vague	src/util/bxps2memcard.cpp:281	void cPS2MemCard::StartFileSlotWrite(int slot, char* data, int size)
+vague	src/util/bxps2memcard.cpp:291	void cPS2MemCard::WriteData(char* data, int size)
+vague	src/util/bxps2memcard.cpp:325	void cPS2MemCard::StartFileSlotRead(const char* name, char* data, int size)
+vague	src/util/bxps2memcard.cpp:337	void cPS2MemCard::StartFileSlotRead(int slot, char* data, int size)
+vague	src/util/bxps2memcard.cpp:347	void cPS2MemCard::ReadData(char* data, int size)
+vague	src/util/bxps2memcard.h:132	virtual void StartFileSlotRead(int slot, char* data, int size);
+vague	src/util/bxps2memcard.h:133	virtual void ReadData(char* data, int size);
+vague	src/util/bxps2memcard.h:139	virtual void StartFileSlotWrite(const char* name, char* data, int size);
+vague	src/util/bxps2memcard.h:140	virtual void StartFileSlotWrite(const unsigned short* name, char* data, int size);
+vague	src/util/bxps2memcard.h:141	virtual void StartFileSlotWrite(int slot, char* data, int size);
+vague	src/util/bxps2memcard.h:143	virtual void WriteData(char* data, int size);
+vague	src/util/bxps2memcard.h:185	void StartFileSlotRead(const char* name, char* data, int size);
+vague	src/util/courseresolve.cpp:169	void cCourseResolvers::setNumLoaded(int value)
+vague	src/util/courseresolve.h:56	void setNumLoaded(int value);
+vague	src/util/huffread.cpp:487	unsigned int value = 0;
+vague	src/util/huffwrite.cpp:12	char *ptr;
+vague	src/util/huffwrite.cpp:218	void HUFF_writenum(HuffEncodeContext* EC, HUFFMemStruct* dest, unsigned int num)
+vague	src/util/menu.cpp:577	cBoolMenuItem::cBoolMenuItem(int id, bool* flag, const char* cap, const char* on, const char* off) : cMenuItem(id)
+vague	src/util/menu.cpp:655	cEnumMenuItem::cEnumMenuItem(int id, int* value, const char* caption, int numTags, const tCFMEnumTag* tags)
+vague	src/util/menu.cpp:854	cCommandMenuItem::cCommandMenuItem(int id, const char* cap, int arg) : cMenuItem(id)
+vague	src/util/menu.cpp:864	void cCommandMenuItem::init(const char* caption, int arg)
+vague	src/util/menu.cpp:991	cIntMenuItem::cIntMenuItem(int id, int* value, int mini, int maxi, const char* cap) : cMenuItem(id)
+vague	src/util/menu.cpp:1095	cFloatMenuItem::cFloatMenuItem(int id, float* value, float minf, float maxf, const char* cap) : cMenuItem(id)
+vague	src/util/menu.cpp:1176	cAngleMenuItem::cAngleMenuItem(int id, float* value, float min, float max, const char* caption) : cMenuItem(id)
+vague	src/util/menu.cpp:1397	float value = (*Color)[Adjust];
+vague	src/util/menu.cpp:1785	tRect cMenuItem::textPreRender(const char* caption, const char* value, const char* widest)
+vague	src/util/menu.cpp:1815	void cMenuItem::textRender(tRect rect, const char* caption, const char* value, const char* widest, tRGB boxColour,
+vague	src/util/menu.cpp:1836	void cMenuItem::textRender(tRect rect, const char* caption, const char* value, const char* widest)
+vague	src/util/menu.h:162	cBoolMenuItem(int id, bool* flag, const char* cap, const char* on, const char* off);
+vague	src/util/menu.h:167	void setValue(bool* flag) { Flag = flag; }
+vague	src/util/menu.h:188	cEnumMenuItem(int id, int* value, const char* caption, int numTags, const tCFMEnumTag* tags);
+vague	src/util/menu.h:194	void setEnum(int* value) { Enum = value; }
+vague	src/util/menu.h:234	cCommandMenuItem(int id, const char* cap, int arg);
+vague	src/util/menu.h:235	void init(const char* caption, int arg);
+vague	src/util/menu.h:278	cIntMenuItem(int id, int* value, int mini, int maxi, const char* cap);
+vague	src/util/menu.h:284	void setValue(int* value) { Value = value; }
+vague	src/util/menu.h:300	cFloatMenuItem(int id, float* value, float minf, float maxf, const char* cap);
+vague	src/util/menu.h:305	void setValue(float* value) { Value = value; }
+vague	src/util/menu.h:324	cAngleMenuItem(int id, float* value, float min, float max, const char* caption);
+vague	src/util/menu.h:329	void setValue(float* value) { Value = value; }
+vague	src/world/coursedata.cpp:476	unsigned char* data = reinterpret_cast<unsigned char*>(packed->Data);
+vague	src/world/coursedata.cpp:500	char* data = packed->Data;
+vague	src/world/coursedata.cpp:672	inline int clampCell(int value, int low, int high)
+vague	src/world/coursedata.cpp:719	void clipGroups(cCourseData* obj, const cRenderView* view, float value)

@@ -1038,3 +1038,94 @@ Then: w11's text order, w05's range and its two shared changes, w06's next range
 - BATCH 50 pushed ce563e75 (8,177, 0 lost). Unknown 707, func_ 1,142. ALL STOPPED 2026-12-24 ~21:50. SSX Universe Manager told to take ce563e75. AFTER RESET (2026-12-30T03:00Z): wake n1 n2 p1 p2 sp2 w08 w15 with BULLETIN 215, sp3 with the second measurement; land/batch51 is ready.
 - USER 2026-12-24: n2 stays stopped until the user says so (not automatically after the reset). Ask before waking the others too.
 - Notes and documents sent to the Tricky manager: Z:/Handoff/agent-control/tricky-2026-12-24/notes-ce563e75 (387 files).
+- Tricky manager can't reach Z:. User OK'd: notes pushed to branch notes (2e9be94a, orphan). DELETE that branch before the repo goes public.
+- 2026-12-25 09:35: USER: go on with naming and readable code (this is the go-ahead for all, n2 too). Weekly limit 6%. Woken with BULLETIN 216: n1 n2 p1 p2 sp2 sp3 w08 w15. Next bulletin 217, next gate 86, batch 51 on land/batch51.
+- 2026-12-25: second measurement ce563e75: 77% of the old 150, 79% of 150 new (lines 51/59%), long ones 12 of 34. Next bulletin 218.
+- sp3 finished 2026-12-25 (396 names of batches 49/50 read, 1 false group: trail Left/Right, w08 fixes; 6 rows for n2, w15). sp3 idle, next: third measurement with a NEW sample after batches 51/52, and doc/partials_behaviour.md names c88c3ff7 as its state.
+- into 50: 8b3c016a
+- into 50: 8c7c850a
+- into 50: 6fe584f2
+- into 50: abc04062
+- into 50: c45627bf
+- into 50: c8c274e4
+- into 50: 00e24a06
+- into 50: 3968ebc1
+- into 50: fd24cfdd cb670ed2
+- p1 fd24cfdd, n2 cb670ed2 handed in, into batch 51. Both idle until 51 is on tricky-base: next p1 = animation + bxps2tex, n2 = ps2graphicsman/render rest with p2, or overlayman with w15.
+- into 50: fd24cfdd cb670ed2
+- into 50: 1b688493
+- sp2 71be4e33 held for batch 52 (contextMasks out, __pure_virtual in).
+- into 50: 0ba9a93b
+- BATCH 51 in gate86 (42e1268e). Next bulletin 220, next gate 87, batch 52 on land/batch52.
+- LANDED 96f48393 (2026-12-24): batch 51 (sp2 library names, n2 sound and lessons, n1 main, p1 objects and input, w15 menus, w08 riders, p2 render and camera), 8177 of 8,279, 0 lost, gate 86a+b PASS.
+- LANDED 96f48393 batch 51, percentages: fell 0, rose 0. BULLETIN 220: variables round. Next bulletin 221, gate 87, land/batch52. Universe: tell about padding members removed (p1), new small headers.
+- into 52: 9e6aa579
+- into 52: 3cf3de84
+- into 52: dc982604
+- into 52: 97d13cc9
+- into 52: 927da1b2
+- into 52: 5829d13c
+- into 52: 4ff9acf3
+- into 52: ea7dc76e
+- into 52: 3cf60980
+- into 52: 128d4e46
+- into 52: 35e651b7
+- into 52: 229bac9d
+- into 52: df1f14a0
+- BATCH 52 in gate87 (c916ba14). Next bulletin 222, next gate 88, batch 53 on land/batch53.
+- LANDED 8d6d8150 (2026-12-25): batch 52 (variables of all owners, full reads of main, sound, util, world and the libraries), 8177 of 8,279, 0 lost, gate 87a+b PASS.
+- into 53: a0857515
+- into 53: e769a700
+- into 53: 7f876898
+- MEASURE 3 (2026-12-25): 85% functions / 74% lines weighted (before 80/59); long 14 of 24. BULLETIN 222 hands out the rest. Next bulletin 223, gate 88, batch 53.
+- into 53: 00bf65bb
+- into 53: a928aa13
+- into 53: 80a52d22
+- into 53: f6cd0638
+- into 53: 5d17bf30
+- into 53: ae1dbe69
+- into 53: c1d522aa
+- NEVER publish notes/triggers_by_object.tsv (EA's object names from the disc): leave it out of the branch notes and of Z:.
+- into 53: 9b7a1a89
+- into 53: 5bbb47f1
+- into 53: 0fdf8507
+- into 53: 8bd54479
+- into 53: d5f2c783
+- into 53: 3dfab444
+- BATCH 53 in gate88 (f0c902a9). Next bulletin 224, next gate 89, batch 54 on land/batch54.
+- FOR BATCH 54: p1 719ef9d3, n1 b0ff71b5 (gated on 8d6d8150); sp2 9dd43c77 comes joined with batch 53 by sp2.
+- USER LIST: tLightMats::getMatrices() (p2 9dd64b49), accessor of our own with 6 uses, hands over the pair of matrices.
+- FOR BATCH 54 also: p2 9dd64b49 (through sp2, which joins it with 9dd43c77 and batch 53).
+- LANDED ea1480ac (2026-12-25): batch 53 (full reads of all folders, draw layers, sound triggers named from the course files), 8177 of 8,279, 0 lost, gate 88a+b PASS.
+- into 54: 719ef9d3
+- into 54: b0ff71b5
+- into 54: b31effd3
+- into 54: ea66110c
+- into 54: cf1acc10
+- MEASURE 4 (2026-12-25, batch 53): weighted 89% functions / 82% lines (before 85/74, 80/59); long 30 of 38; ceiling about 92% / 85% because of the match. sp3: no further full pass is worth it, only the list in readability.md section 9. n1 does that list in one commit; then batch 54 closes the readability pass, then the USER LIST goes to the user.
+- In batch 54: p1 719ef9d3, n1 b0ff71b5, n2 b31effd3, w08 ea66110c, w15 cf1acc10, sp3 4d169adf. Coming: sp2 (with p2 9dd64b49), w15 comments in headers, n1 list of section 9.
+- Next bulletin 224, gate 89, batch 54.
+- into 54: 4d169adf
+- into 54: 8a1b8c99
+- into 54: 00363a27
+- n1 e63b9a39 accepted without its macro SCALE_VOLUME_OR_RETURN (hides a return and members, against BULLETIN 210); my commit f82981da42a55f478aa617ecc43798aa222372ae on top puts bankmonitor.cpp back. Only w15's header comments are missing for batch 54.
+- into 54: f82981da42a5
+- USER LIST written: notes/user_list.md (sp3, 11 questions). Asked the user 2026-12-25 whether to follow all recommendations; NO answer yet, change nothing from section A before it. Small clean-ups for a worker afterwards: math3d asm helper, checkLanding sequences, floatBits twice, comment on numrequests.
+- into 54: eb58d67d
+- into 54: eb58d67d
+- BATCH 54 in gate89 (b6297bea). Next bulletin 225, next gate 90, batch 55 on land/batch55.
+- LANDED 74cfed23 (2026-12-25): batch 54 (double types, light and colour names, match comments, closing list of the readability pass), 8177 of 8,279, 0 lost, gate 89a+b PASS.
+- USER 2026-12-25 on user_list.md: yes to all 11 'if you believe it's all accurate' (BULLETIN 225). sp3 does it on 74cfed23, w08 checks the evidence of points 1, 2, 4 on its own. Batch 55, next bulletin 226, gate 90.
+- RULING after w08 check (r3-w08.md): poseBoard and SNDSYSI_timerservice out, expected gain 8 (5 DTSENC, queuetransfer, DeciHandler, onShow). Tell the user with batch 55.
+- USER 2026-12-25: 'do the variable names, but check that everything is actually being counted' (BULLETIN 226). n1 = tool, n2 + p1 = names. SSX 3's graph may have the same fault (its scripts/matching_report.py is the model): tell its manager when next in touch.
+- into 55: 843e2030
+- BATCH 55: p1 843e2030 (4 members named, 14 padding out, 121 stay), sp3 68bae385 (+7: 4 DTSENC, queuetransfer, DeciHandler, onShow; 8181 -> 8188). Read by me and ACCEPTED: match rule f1570dae (more than one filler nop counts only if the compiled object has exactly the same before its next function, checked by two tools) and ALIGN_TO_16 in eeasm.h (dtsencoder only). quantize10bit doesn't fit (retail 2 nops, the line gives 1). Tell the user both.
+- Missing for batch 55: n1 (count of variables), n2 (133 variables, members). Expected gate line 8181 -> 8188.
+- into 55: 68bae385
+- n1 d80564af: variables 878/1,795 (48.91%) -> 1,896/1,941 (97.68%); without vtables/type info 1,093/1,138 (96.05%); each name once 675 named, 45 not (about 94%); members 5,647/5,910 (95.55%). Accepted for batch 55. Tell the user that 97.68% isn't hand-naming. n1 follow-up: 7 functions counted as named by mistake, blockPools' mark.
+- into 55: d80564af
+- into 55: d439e25d
+- into 55: 6c7ff159
+- BATCH 55 in gate90 (bd0bb6ef). Next bulletin 228, next gate 91, batch 56 on land/batch56.
+- LANDED 32a9e58f (2026-12-25): batch 55 (seven matches, count of names, last variables and members), 8184 of 8,279, 0 lost, gate 90a+b PASS.
+- BATCH 55 LANDED 12:51: main 32a9e58f, 8,184 of 8,279 (98.85%), 95 partials, gate 90 a+b PASS, 0 lost. Variables 98.09%, 96.75% without the compiler names; members 96.21%. All workers paused; nothing open with the user. Later: D_00338228 and D_0033F0AC are compiler flags, no variables (n2).

@@ -1,0 +1,229 @@
+global	src/camera/bxcamera.cpp:597	extern const char D_00382DE0[]; // empty
+global	src/camera/bxcamera.cpp:606	{ kCameraMode_End, D_00382DE0 },
+global	src/camera/bxcamera.cpp:1658	int D_0033668C = 0; // nothing refers to it, as 0x336694 and 0x33669C
+global	src/camera/bxcamera.cpp:1660	int D_00336694 = 0;
+global	src/camera/bxcamera.cpp:1662	int D_0033669C = 0;
+global	src/camera/camcontrol.cpp:28	CamAnimation D_003366A0[8]; // of the riders a camera scene places
+global	src/camera/camcontrol.cpp:34	int D_00337778;
+global	src/camera/camcontrol.cpp:46	extern int D_00337778;
+global	src/camera/camcontrol.cpp:71	D_00337778 = 1;
+global	src/render/ps2screentint.cpp:793	static tOverlayPicture D_003D20F0; // nothing refers to it
+global	src/render/ps2screentint.cpp:874	unsigned int D_00341310 = 1; // nothing refers to it
+global	src/render/recordempty.cpp:5	static tOverlayPicture D_003D0EF0;
+member	src/camera/camera.h:43	/* 0x34 */ tCamShotValue Unknown34; // nothing reads it
+member	src/camera/camera.h:46	/* 0x40 */ tCamShotValue Unknown40; // whether 0x44 is set; nothing reads the two
+member	src/camera/camera.h:47	/* 0x44 */ float Unknown44;
+member	src/camera/camera.h:122	/* 0x008 */ char Unknown008[8];
+member	src/camera/camera.h:127	/* 0x020 */ int Unknown020;
+member	src/camera/camera.h:128	/* 0x024 */ float Unknown024; // the shot's 0x44, when 0x20 is set
+member	src/camera/camera.h:132	/* 0x034 */ char Unknown034[8];
+member	src/camera/camera.h:134	/* 0x040 */ char Unknown040[0x28];
+member	src/camera/camera.h:136	/* 0x06C */ char Unknown06C[0x28];
+member	src/camera/camera.h:138	/* 0x098 */ char Unknown098[0x20];
+member	src/camera/camera.h:140	/* 0x0BC */ char Unknown0BC[8];
+member	src/camera/camera.h:149	/* 0x0E4 */ char Unknown0E4[0x14];
+member	src/camera/camera.h:153	/* 0x104 */ char Unknown104[4];
+member	src/camera/camera.h:178	/* 0x16C */ char Unknown16C[4];
+member	src/camera/camera.h:252	/* 0x4 */ int Unknown4;
+member	src/camera/camfile.h:18	/* 0x00 */ int Unknown00;
+member	src/camera/camfile.h:39	/* 0x14 */ char Unknown14[16];
+member	src/render/bxps2tex.h:81	/* 0x0C */ tPS2TexBlock* Unknown0C; // also the first block; nothing reads it
+member	src/render/bxps2tex.h:82	/* 0x10 */ tPS2TexBlock* Unknown10; // the same
+member	src/render/bxps2tex.h:110	/* 0x08 */ int Unknown08; // nothing uses it
+member	src/render/charmodel.h:68	/* 0x0C60 */ t4Matrix Unknown0C60[256];
+member	src/render/charmodel.h:69	/* 0x4C60 */ int Unknown4C60;
+member	src/render/charmodel.h:71	/* 0x58F0 */ int Unknown58F0;
+member	src/render/font.h:37	/* 0x00 */ char Unknown00[0x8];
+member	src/render/font.h:40	/* 0x0C */ char Unknown0C[0x4];
+member	src/render/font.h:43	/* 0x12 */ char Unknown12[0x2];
+member	src/render/font.h:45	/* 0x18 */ char Unknown18[0x4];
+member	src/render/graphicsman.h:281	/* 0x00 */ char Unknown00[0x10];
+member	src/render/lightrecord.h:29	/* 0x0C */ char Unknown0C[4];
+member	src/render/lightrecord.h:33	/* 0x34 */ char Unknown34[0x18];
+member	src/render/lightrecord.h:37	/* 0x58 */ char Unknown58[4];
+member	src/render/particle.h:142	/* 0x00C */ char Unknown0C[4];
+member	src/render/particleman.h:51	/* 0x0C */ char Unknown0C[4];
+member	src/render/ps2bezierman.h:123	/* 0x004 */ char Unknown04[0xC];
+member	src/render/ps2drawstateman.h:128	/* 0xFA6C */ char UnknownFA6C[4];
+member	src/render/ps2graphicsman.h:226	/* 0xE8 */ char UnknownE8[0x8];
+member	src/render/ps2graphicsman.h:239	/* 0x488 */ char Unknown488[0x8];
+member	src/render/ps2graphicsman.h:302	/* 0x70C */ char Unknown70C[0x4];
+member	src/render/ps2graphicsman.h:316	/* 0x17E8 */ char Unknown17E8[0x8];
+member	src/render/ps2graphicsman.h:325	/* 0x1D94 */ char Unknown1D94[0xC];
+member	src/render/ps2intc.h:15	/* 0x04 */ int Unknown04;
+member	src/render/ps2intc.h:16	/* 0x08 */ int Unknown08;
+member	src/render/ps2intc.h:18	int Unknown0;
+member	src/render/ps2intc.h:19	int Unknown4;
+member	src/render/ps2lightman.h:28	/* 0x04 */ char Unknown04[0x8C];
+member	src/render/valuetimeline.h:82	/* 0x1D8 */ char Unknown1D8[8];
+vague	src/camera/bxcamera.cpp:278	int value = kCameraView_ChaseNear;
+vague	src/camera/bxcamera.cpp:318	void cBxCamera::setView(int value)
+vague	src/camera/bxcamera.cpp:651	int cBxCamera::blendValues(const char* from, const char* to, int arg, float amount)
+vague	src/camera/bxcamera.cpp:702	int flag, int arg)
+vague	src/camera/bxcamera.cpp:702	int flag, int arg)
+vague	src/camera/bxcamera.cpp:743	void cBxCamera::startPath(const char* name, float value, int arg)
+vague	src/camera/bxcamera.cpp:743	void cBxCamera::startPath(const char* name, float value, int arg)
+vague	src/camera/bxcamera.cpp:785	void cBxCamera::startScript(const char* name, int arg)
+vague	src/camera/bxcamera.cpp:825	void cBxCamera::stopScript(int arg)
+vague	src/camera/bxcamera.cpp:1521	void cBxCamera::setEyesView(int value)
+vague	src/camera/bxcamera.cpp:1547	static inline unsigned int getStageAreaModel(int which)
+vague	src/camera/bxcamera.cpp:1561	int stageAreaToWorld(int which, t4Vector* position, float* angle)
+vague	src/camera/bxcamera.cpp:1581	int worldToStageArea(int which, t4Vector* position, float* angle)
+vague	src/camera/bxcamera.h:67	void stopScript(int arg);
+vague	src/camera/bxcamera.h:79	void startScript(const char* name, int arg);
+vague	src/camera/bxcamera.h:99	void setView(int value);
+vague	src/camera/bxcamera.h:107	void setEyesView(int value);
+vague	src/camera/bxcamera.h:123	int blendValues(const char* from, const char* to, int arg, float amount);
+vague	src/camera/bxcamera.h:125	int blendTimed(const char* from, const char* to, float start, float time, float end, int type, int flag, int arg);
+vague	src/camera/bxcamera.h:125	int blendTimed(const char* from, const char* to, float start, float time, float end, int type, int flag, int arg);
+vague	src/camera/bxcamera.h:127	void startPath(const char* name, float value, int arg);
+vague	src/camera/bxcamera.h:127	void startPath(const char* name, float value, int arg);
+vague	src/camera/camcontrol.cpp:64	void setReplayCameraMode(int value);
+vague	src/camera/camcontrol.h:61	void setReplayCameraMode(int value);
+vague	src/camera/camera.h:261	int stageAreaToWorld(int which, t4Vector* position, float* angle);
+vague	src/camera/camfile.cpp:167	void* getNextRecord(void** file, void* data, int kind)
+vague	src/camera/camfile.h:69	void* getNextRecord(void** file, void* data, int kind);
+vague	src/camera/camlook.cpp:171	float value = Values->ZoomDistance / (~(target - position) * Values->FieldOfView);
+vague	src/camera/offlineobject.cpp:33	void* data = findRecord(&gpTrackCameraFile, name, kind);
+vague	src/camera/offlineobject.cpp:49	void* data = findRecordOfNode(&gpTrackCameraFile, name, suffix, kind);
+vague	src/render/2drender.cpp:37	float x2 = x + w;
+vague	src/render/2drender.cpp:53	float x2 = x + w;
+vague	src/render/2drender.cpp:70	float x2 = x + w;
+vague	src/render/2drender.cpp:85	float x2 = x + w;
+vague	src/render/2drender.cpp:114	float x2 = x + w;
+vague	src/render/2drender.cpp:152	float x2 = x + w;
+vague	src/render/2drender.cpp:175	float x2 = x + w;
+vague	src/render/2drender.cpp:192	float x2 = x + w;
+vague	src/render/2drender.cpp:205	void c2DRender::drawLine(float x1, float y1, float x2, float y2)
+vague	src/render/2drender.cpp:205	void c2DRender::drawLine(float x1, float y1, float x2, float y2)
+vague	src/render/2drender.cpp:216	void c2DRender::drawLine(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end)
+vague	src/render/2drender.cpp:216	void c2DRender::drawLine(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end)
+vague	src/render/2drender.cpp:229	float x2 = x + w;
+vague	src/render/2drender.cpp:243	void c2DRender::drawTriangle(float x1, float y1, float x2, float y2, float x3, float y3)
+vague	src/render/2drender.cpp:243	void c2DRender::drawTriangle(float x1, float y1, float x2, float y2, float x3, float y3)
+vague	src/render/2drender.cpp:243	void c2DRender::drawTriangle(float x1, float y1, float x2, float y2, float x3, float y3)
+vague	src/render/2drender.h:40	void drawLine(float x1, float y1, float x2, float y2);
+vague	src/render/2drender.h:40	void drawLine(float x1, float y1, float x2, float y2);
+vague	src/render/2drender.h:41	void drawLine(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end);
+vague	src/render/2drender.h:41	void drawLine(float x1, float y1, float x2, float y2, const tARGB& start, const tARGB& end);
+vague	src/render/2drender.h:43	void drawTriangle(float x1, float y1, float x2, float y2, float x3, float y3); // filled
+vague	src/render/2drender.h:43	void drawTriangle(float x1, float y1, float x2, float y2, float x3, float y3); // filled
+vague	src/render/2drender.h:43	void drawTriangle(float x1, float y1, float x2, float y2, float x3, float y3); // filled
+vague	src/render/bxps2tex.cpp:191	int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int height, unsigned int mipLevels,
+vague	src/render/bxps2tex.cpp:377	void cPS2TexMan::SetNewTextureData(const char* data, const char* clut, int textureId)
+vague	src/render/bxps2tex.cpp:542	int flags = 0;
+vague	src/render/bxps2tex.cpp:938	void cPS2TexMan::beginLoad(int flags)
+vague	src/render/bxps2tex.cpp:1909	unsigned long value = ZBufferPage | (static_cast<unsigned long>(ZBufferFormat - 0x30) << 24);
+vague	src/render/bxps2tex.h:130	void SetNewTextureData(const char* data, const char* clut, int textureId);
+vague	src/render/bxps2tex.h:132	void beginLoad(int flags);
+vague	src/render/bxps2tex.h:155	int Swizzle8(int width, int height, char* buffer, char* data);
+vague	src/render/bxps2tex.h:158	int AddTexture(const char* data, unsigned int width, unsigned int height, unsigned int mipLevels, int texelFormat,
+vague	src/render/charmodel.h:41	void addPart(const tMdfModelHeader* header, const void* data);
+vague	src/render/dmautil.cpp:16	void sendGifDma(void* data, int qwc, int flags)
+vague	src/render/dmautil.cpp:16	void sendGifDma(void* data, int qwc, int flags)
+vague	src/render/dmautil.cpp:40	void sendVif0Dma(unsigned int madr, int qwc, int flags)
+vague	src/render/dmautil.cpp:62	void dmaSendVif1Normal(unsigned int madr, int qwc, int flags)
+vague	src/render/dmautil.cpp:84	void dmaRecvVif1Normal(unsigned int madr, int qwc, int flags)
+vague	src/render/dmautil.cpp:106	void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags)
+vague	src/render/dmautil.cpp:125	void dmaFromScratchpad(void* sadr, void* madr, int qwc, int flags)
+vague	src/render/dmautil.cpp:144	void sendVif1Chain(void* data, int flags)
+vague	src/render/dmautil.cpp:144	void sendVif1Chain(void* data, int flags)
+vague	src/render/dmautil.cpp:170	void sendGifChain(void* data, int flags)
+vague	src/render/dmautil.cpp:170	void sendGifChain(void* data, int flags)
+vague	src/render/dmautil.cpp:267	void FlattenChain(int data, int addrA, int addrB, int addrC)
+vague	src/render/dmautil.h:13	void sendGifDma(void* data, int qwc, int flags);
+vague	src/render/dmautil.h:13	void sendGifDma(void* data, int qwc, int flags);
+vague	src/render/dmautil.h:14	void sendVif0Dma(unsigned int madr, int qwc, int flags);
+vague	src/render/dmautil.h:15	void dmaSendVif1Normal(unsigned int madr, int qwc, int flags);
+vague	src/render/dmautil.h:16	void dmaRecvVif1Normal(unsigned int madr, int qwc, int flags); // from VIF1 to memory
+vague	src/render/dmautil.h:17	void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags);
+vague	src/render/dmautil.h:18	void dmaFromScratchpad(void* sadr, void* madr, int qwc, int flags);
+vague	src/render/dmautil.h:19	void sendVif1Chain(void* data, int flags);
+vague	src/render/dmautil.h:19	void sendVif1Chain(void* data, int flags);
+vague	src/render/dmautil.h:20	void sendGifChain(void* data, int flags);
+vague	src/render/dmautil.h:20	void sendGifChain(void* data, int flags);
+vague	src/render/dmautil.h:25	void FlattenChain(int data, int addrA, int addrB, int addrC);
+vague	src/render/dmautil.h:27	void PackChainCntBlocks(int data, int addrA, int addrB, int addrC);
+vague	src/render/fogman.cpp:27	static inline int floatBits(float value)
+vague	src/render/font.cpp:28	void cFont::linkFont(const char* data, int advance, int offsetY)
+vague	src/render/font.h:57	void linkFont(const char* data, int advance, int offsetY);
+vague	src/render/font.h:123	void setSound(int value) { TypingSound = value; }
+vague	src/render/fontload.cpp:44	char* data = static_cast<char*>(REAL__loadfileadr_(fileName, memFlags ? 0 : MEMF_FROMTOP));
+vague	src/render/graphicsman.h:321	virtual void InitTextures(int value) = 0;
+vague	src/render/graphicsman.h:325	virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height, unsigned int
+vague	src/render/graphicsman.h:329	virtual void SetNewTextureData(int textureId, const char* data, const char* clut) = 0;
+vague	src/render/graphicsman.h:340	virtual void SetDepthMask(int value) = 0;
+vague	src/render/graphicsman.h:341	virtual void SetPixelTest(int value, int value2, float f) = 0;
+vague	src/render/graphicsman.h:342	virtual void SetDrawLayer(int value) = 0;
+vague	src/render/graphicsman.h:344	virtual void SetBlendMode(int value) = 0;
+vague	src/render/graphicsman.h:345	virtual void SetAlphaSort(int value, int value2) = 0;
+vague	src/render/graphicsman.h:347	virtual void SetTextureClamp(int value, int selector) = 0;
+vague	src/render/graphicsman.h:353	virtual cGridMesh* CreateGridMesh(int width, int height, int flags) = 0;
+vague	src/render/graphicsman.h:381	virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+vague	src/render/graphicsman.h:392	virtual void SetLensFXCallBack(void (*callback)(void* data), void* data) = 0;
+vague	src/render/graphicsman.h:392	virtual void SetLensFXCallBack(void (*callback)(void* data), void* data) = 0;
+vague	src/render/lightman.h:32	float radius, int flags) = 0;
+vague	src/render/lightman.h:34	const t3Vector& direction, float innerAngle, float outerAngle, int flags, float radius) = 0;
+vague	src/render/pictureman.cpp:694	char* data = new ("dummy", MEMF_FROMTOP) char[128 * 128];
+vague	src/render/ps2bezierman.cpp:163	void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag)
+vague	src/render/ps2bezierman.cpp:216	void cPS2BezierMan::QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float 
+vague	src/render/ps2bezierman.h:31	virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag) = 0;
+vague	src/render/ps2bezierman.h:32	virtual void QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+vague	src/render/ps2bezierman.h:104	virtual void AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag);
+vague	src/render/ps2bezierman.h:106	virtual void QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+vague	src/render/ps2graphicsman.cpp:46	static inline int floatBits(float value)
+vague	src/render/ps2graphicsman.cpp:1049	cGridMesh* cPS2GraphicsMan::CreateGridMesh(int width, int height, int flags)
+vague	src/render/ps2graphicsman.cpp:1702	void cPS2GraphicsMan::InitTextures(int value)
+vague	src/render/ps2graphicsman.cpp:1753	int cPS2GraphicsMan::AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+vague	src/render/ps2graphicsman.cpp:1810	void cPS2GraphicsMan::SetNewTextureData(int textureId, const char* data, const char* clut)
+vague	src/render/ps2graphicsman.cpp:2104	const char* data = mesh->Contexts[0]->Data;
+vague	src/render/ps2graphicsman.cpp:2404	int GSInterruptHandler(int cause, void* arg, void* addr)
+vague	src/render/ps2graphicsman.cpp:2432	int DMAInterruptHandler(int channel, void* arg, void* addr)
+vague	src/render/ps2graphicsman.cpp:2485	int cPS2GraphicsMan::RenderThreadEntry(void* arg)
+vague	src/render/ps2graphicsman.cpp:2688	int x0 = left << 4;
+vague	src/render/ps2graphicsman.cpp:2689	int x1 = (FrameWidth + left) << 4;
+vague	src/render/ps2graphicsman.cpp:2706	int x0 = left << 4;
+vague	src/render/ps2graphicsman.cpp:2707	int x1 = (FrameWidth + left) << 4;
+vague	src/render/ps2graphicsman.cpp:2934	cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags)
+vague	src/render/ps2graphicsman.cpp:3220	static inline unsigned int VifUnpackCode(int addr, int num, int flg, unsigned int cmd)
+vague	src/render/ps2graphicsman.cpp:3321	void cPS2GraphicsMan::SetLensFXCallBack(void (*callback)(void* data), void* data)
+vague	src/render/ps2graphicsman.cpp:3321	void cPS2GraphicsMan::SetLensFXCallBack(void (*callback)(void* data), void* data)
+vague	src/render/ps2graphicsman.cpp:3410	void cPS2GraphicsMan::AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)
+vague	src/render/ps2graphicsman.cpp:3593	void cPS2GraphicsMan::PageFlip(bool flag)
+vague	src/render/ps2graphicsman.cpp:3623	void cPS2GraphicsMan::AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float 
+vague	src/render/ps2graphicsman.cpp:3632	void cPS2GraphicsMan::addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag)
+vague	src/render/ps2graphicsman.h:73	virtual void InitTextures(int value);
+vague	src/render/ps2graphicsman.h:77	virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+vague	src/render/ps2graphicsman.h:81	virtual void SetNewTextureData(int textureId, const char* data, const char* clut);
+vague	src/render/ps2graphicsman.h:93	virtual void SetDepthMask(int value);
+vague	src/render/ps2graphicsman.h:94	virtual void SetPixelTest(int value, int value2, float f);
+vague	src/render/ps2graphicsman.h:95	virtual void SetDrawLayer(int value);
+vague	src/render/ps2graphicsman.h:97	virtual void SetBlendMode(int value);
+vague	src/render/ps2graphicsman.h:98	virtual void SetAlphaSort(int value, int value2);
+vague	src/render/ps2graphicsman.h:100	virtual void SetTextureClamp(int value, int selector);
+vague	src/render/ps2graphicsman.h:106	virtual cGridMesh* CreateGridMesh(int width, int height, int flags);
+vague	src/render/ps2graphicsman.h:139	virtual void addPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag);
+vague	src/render/ps2graphicsman.h:140	virtual void AddProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
+vague	src/render/ps2graphicsman.h:153	virtual void SetLensFXCallBack(void (*callback)(void* data), void* data);
+vague	src/render/ps2graphicsman.h:153	virtual void SetLensFXCallBack(void (*callback)(void* data), void* data);
+vague	src/render/ps2graphicsman.h:163	void SetVu1Program(int value, int value2);
+vague	src/render/ps2graphicsman.h:174	void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag); // queues a packet with the current draw state
+vague	src/render/ps2graphicsman.h:193	void setModelSort(int value);
+vague	src/render/ps2graphicsman.h:194	void setEnvMapTexture(int value);
+vague	src/render/ps2graphicsman.h:195	void setEnvMapTexture2(int value);
+vague	src/render/ps2graphicsman.h:206	void PageFlip(bool flag);
+vague	src/render/ps2graphicsman.h:208	static int RenderThreadEntry(void* arg);
+vague	src/render/ps2graphicsman.h:209	void SetFixAlpha(unsigned char value, int selector);
+vague	src/render/ps2graphicsman.h:322	/* 0x1D88 */ void (*m_lensFxCallback)(void* data);
+vague	src/render/ps2graphicsman.h:343	int GSInterruptHandler(int cause, void* arg, void* addr);
+vague	src/render/ps2graphicsman.h:344	int DMAInterruptHandler(int channel, void* arg, void* addr);
+vague	src/render/ps2graphicsman.h:349	cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int flags);
+vague	src/render/ps2lightman.h:20	virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position, float radius, int flags) {}
+vague	src/render/ps2lightman.h:22	float innerAngle, float outerAngle, int flags, float radius) {}
+vague	src/render/ps2screentint.cpp:293	int cPS2TexMan::Swizzle8(int width, int height, char* buffer, char* data)
+vague	src/render/ps2screentint.cpp:408	void drawPictureSized(void* object, float x, float y, float width, float height, int flags)
+vague	src/render/ps2screentint.cpp:434	void drawPicture(void* object, float x, float y, int flags, float width, float height, const tARGB& colour0,
+vague	src/render/ps2screentint.cpp:487	void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
+vague	src/render/ps2screentint.cpp:594	void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, const tARGB& colour0,
+vague	src/render/ps2screentint.cpp:773	void drawPictureRotated(void* object, float angle, float x, float y, int flags, float width, float height)
+vague	src/render/ps2screentint.h:11	void drawPictureTiled(void* record, float x, float y, float width, float height, int flags, const tARGB& corner0,

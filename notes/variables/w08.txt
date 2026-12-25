@@ -1,0 +1,170 @@
+member	src/ai/aimanager.h:113	/* 0xB4 */ void* UnknownB4[4]; // only cleared
+member	src/ai/airefman.h:20	/* 0x0 */ char Unknown0[0xC];
+member	src/ai/airefman.h:26	/* 0x00 */ char Unknown00[0x54];
+member	src/ai/airefman.h:39	/* 0x00 */ char Unknown00[4];
+member	src/ai/airefman.h:65	/* 0x5C */ char Unknown5C[8];
+member	src/ai/airefman.h:66	/* 0x64 */ int Unknown64;
+member	src/ai/airefman.h:67	/* 0x68 */ char Unknown68[8];
+member	src/ai/airefman.h:110	/* 0x7C */ char Unknown7C[4];
+member	src/ai/animbank.h:56	/* 0x00 */ char Unknown00[0x10];
+member	src/ai/animbank.h:103	/* 0x00 */ short Unknown00;
+member	src/ai/boarder.h:80	/* 0x02C */ int Unknown3C;
+member	src/ai/boarder.h:163	/* 0x2D8 */ char Unknown2E8[8];
+member	src/ai/boarder.h:170	/* 0x304 */ char Unknown314[0xC];
+member	src/ai/boarder.h:176	/* 0x33C */ char Unknown34C[4];
+member	src/ai/boarder.h:188	/* 0x37C */ char Unknown38C[4];
+member	src/ai/boarder.h:209	/* 0x44C */ char Unknown45C[4];
+member	src/ai/boarder.h:213	/* 0x458 */ char Unknown468[8];
+member	src/ai/boarder.h:489	/* 0x78C */ int Unknown78C; // also the motion state; nothing reads it
+member	src/ai/boarder.h:506	/* 0x57A8 */ char Unknown57A8[8];
+member	src/ai/boarder.h:514	/* 0x5AF4 */ char Unknown5AF4[0xC];
+member	src/ai/boarderhandler.h:165	/* 0x64 */ char Unknown64[0xC];
+member	src/ai/boardermodel.h:138	/* 0x3D84 */ char Unknown3D84[0x190];
+member	src/ai/boarderrender.cpp:1347	/* 0x040 */ t4Vector Unknown040[8];
+member	src/ai/boarderrender.cpp:1362	/* 0x04 */ char Unknown04[0xC];
+member	src/ai/boarderrender.cpp:1379	/* 0x74 */ char Unknown74[0xC];
+member	src/ai/boarderrender.cpp:1418	/* 0x044 */ char Unknown044[0xC];
+member	src/ai/boarderstate.h:17	/* 0x18 */ char Unknown18[8];
+member	src/ai/boardspray.h:32	/* 0x14 */ char Unknown14[0xC];
+member	src/ai/boardspray.h:42	/* 0x68 */ char Unknown68[8];
+member	src/ai/boardspray.h:62	/* 0x1C18 */ char Unknown1C18[8];
+member	src/ai/boardspray.h:72	/* 0x98 */ char Unknown98[4];
+member	src/ai/boardspray.h:95	/* 0x0008 */ char Unknown0008[8];
+member	src/ai/boardspray.h:101	/* 0x003C */ char Unknown003C[4];
+member	src/ai/boardspray.h:105	/* 0x0058 */ char Unknown0058[8];
+member	src/ai/boardspray.h:116	/* 0x148 */ char Unknown148[8];
+member	src/ai/boardspray.h:138	/* 0x0034 */ char Unknown0034[0xC];
+member	src/ai/boardspray.h:200	/* 0x1954 */ char Unknown1954[0xC];
+member	src/ai/boardspray.h:204	/* 0x1984 */ char Unknown1984[0xC];
+member	src/ai/boardspray.h:267	/* 0x4C */ char Unknown4C[4];
+member	src/ai/boardspray.h:343	/* 0x0D58 */ char Unknown0D58[8];
+member	src/ai/computer.h:35	/* 0x3E */ char Unknown89E[2];
+member	src/ai/motionstates.h:14	/* 0x08 */ char Unknown08[0x18];
+member	src/ai/motionstates.h:41	/* 0x08 */ int Unknown08;
+member	src/ai/motionstates.h:77	/* 0x14 */ int Unknown14; // -1 or the last argument of startReset; nothing reads it
+member	src/ai/motionstates.h:82	/* 0x08 */ int Unknown08; // set to 0, nothing reads it
+member	src/ai/motionstates.h:142	/* 0x38 */ char Unknown38[8];
+member	src/ai/motionstates.h:151	/* 0x68 */ char Unknown68[8];
+member	src/ai/riderscore.h:45	/* 0x54 */ char Unknown54[0xC];
+member	src/ai/riderscore.h:47	/* 0x64 */ char Unknown64[0xC];
+member	src/ai/riderscore.h:133	/* 0x9C */ char Unknown9C[0x20];
+member	src/ai/riderscore.h:212	/* 0x008 */ int Unknown08;
+member	src/ai/riderscore.h:228	/* 0x040 */ int Unknown40; // counts ticks too, once it isn't 0
+member	src/ai/skelsequence.h:16	/* 0x1C */ char Unknown1C;
+member	src/ai/skelsequence.h:19	/* 0x28 */ int Unknown28;
+member	src/ai/trickinfo.cpp:28	/* 0x04 */ float Unknown04;
+member	src/ai/trickinfo.h:28	/* 0x04 */ int Unknown04;
+member	src/ai/trickinfo.h:32	/* 0x14 */ float Unknown14;
+member	src/ai/trickinfo.h:33	/* 0x18 */ float Unknown18;
+member	src/ai/trickinfo.h:34	/* 0x1C */ int Unknown1C;
+member	src/ai/trickname.h:83	/* 0x0E */ short Unknown0E;
+vague	src/ai/aiworld.cpp:32	static inline int clamp(int value, int low, int high)
+vague	src/ai/aiworld.cpp:139	int flags = instance->m_iFlags & 0xFFFF0000; // the upper half keeps the flags the lower half starts with
+vague	src/ai/animbank.h:76	float getSegmentValue(const unsigned char* data, float time);
+vague	src/ai/animbank.h:160	void setData(char* data);
+vague	src/ai/asyncbigfile.h:14	virtual void open(const char* path, int flags);
+vague	src/ai/asyncbigfile.h:16	virtual void openAsync(const char* path, int flags);
+vague	src/ai/asyncbigfile.h:24	virtual int startLoad(const char* path, int flags);
+vague	src/ai/asyncbigfile.h:32	virtual char* getFile(int index, int flags);
+vague	src/ai/asyncbigfile.h:34	virtual char* takeFile(int index, int flags, const char* name);
+vague	src/ai/asyncbigfile.h:38	virtual int requestFile(const char* path, int flags, int callback, int callbackData);
+vague	src/ai/asyncbigfile.h:61	virtual void open(const char* path, int flags);
+vague	src/ai/asyncbigfile.h:67	virtual char* getFile(int index, int flags);
+vague	src/ai/asyncbigfile.h:68	virtual char* takeFile(int index, int flags, const char* name);
+vague	src/ai/boarder.cpp:67	void cBoarder::dropModel(int flag)
+vague	src/ai/boarder.cpp:89	void cBoarder::createModelBanks(int flag)
+vague	src/ai/boarder.cpp:1006	float value = cAppMan::TheAppMan->Game->getRider(index)->DistanceLeft + first;
+vague	src/ai/boarder.cpp:1189	void cBoarder::waitAtGate(int flag)
+vague	src/ai/boarder.cpp:1269	void cBoarder::flagEventBoostPowerUp(float value)
+vague	src/ai/boarder.cpp:1751	void cBoarder::updateTimeWarp(float value)
+vague	src/ai/boarder.cpp:1928	float value = tricks->getCurTrickPower();
+vague	src/ai/boarder.cpp:2072	void cBoarder::flagEventTrickMultiplier(float value)
+vague	src/ai/boarder.cpp:2101	float value = amount;
+vague	src/ai/boarder.cpp:2114	void cBoarder::flagEventTimeBonus(float value)
+vague	src/ai/boarder.cpp:2126	void cBoarder::extendSpeedBoost(float value)
+vague	src/ai/boarder.cpp:2134	void cBoarder::extendTrickBoost(float value)
+vague	src/ai/boarder.cpp:2143	void cBoarder::addShowoffBoost(float value)
+vague	src/ai/boarder.cpp:2196	int value = FinishTime;
+vague	src/ai/boarder.cpp:2333	int value = Slots[PissedAIIndex].Annoyance;
+vague	src/ai/boarder.cpp:2435	void cBoarder::scheduleGoodReaction(int flag, float value)
+vague	src/ai/boarder.cpp:2435	void cBoarder::scheduleGoodReaction(int flag, float value)
+vague	src/ai/boarder.cpp:2449	void cBoarder::scheduleBadReaction(int flag)
+vague	src/ai/boarder.cpp:2470	void cBoarder::setBoardSoundsMuted(int value)
+vague	src/ai/boarder.h:248	virtual void rumble(float value);
+vague	src/ai/boarder.h:251	void setViewIndex(int value) { ViewIndex = value; }
+vague	src/ai/boarder.h:269	void setWipeoutSlideHandle(int value) { mWipeoutSlideHandle = value; }
+vague	src/ai/boarder.h:273	void setWipeoutSlideVol(int value) { WipeoutSlideVol = value; }
+vague	src/ai/boarder.h:321	void setupLean(float value);
+vague	src/ai/boarder.h:324	void setupRailBalance(float value);
+vague	src/ai/boarder.h:327	void moveCrouch(float value);
+vague	src/ai/boarder.h:330	void moveBrake(float value);
+vague	src/ai/boarder.h:347	void applyJumpPop(float value);
+vague	src/ai/boarder.h:353	void poseBoard(float value);
+vague	src/ai/boarder.h:362	void waitAtGate(int flag);
+vague	src/ai/boarder.h:370	void setBoardSoundsMuted(int value);
+vague	src/ai/boarder.h:375	void extendSpeedBoost(float value);
+vague	src/ai/boarder.h:377	void extendTrickBoost(float value);
+vague	src/ai/boarder.h:381	void scheduleGoodReaction(int flag, float value);
+vague	src/ai/boarder.h:381	void scheduleGoodReaction(int flag, float value);
+vague	src/ai/boarder.h:392	void scheduleBadReaction(int flag);
+vague	src/ai/boarder.h:395	void setMotionState(int arg);
+vague	src/ai/boarder.h:397	void createModelBanks(int flag);
+vague	src/ai/boarder.h:407	void addShowoffBoost(float value);
+vague	src/ai/boarder.h:418	void updateTimeWarp(float value);
+vague	src/ai/boarder.h:419	void flagEventBoostPowerUp(float value);
+vague	src/ai/boarder.h:421	void putAtGate(int arg);
+vague	src/ai/boarder.h:422	void flagEventTrickMultiplier(float value);
+vague	src/ai/boarder.h:424	void flagEventTimeBonus(float value);
+vague	src/ai/boarder.h:457	void dropModel(int flag);
+vague	src/ai/boarder.h:470	void checkAIPathSwitch(int arg);
+vague	src/ai/boarder.h:473	void putAtPath(float value, int arg);
+vague	src/ai/boarder.h:473	void putAtPath(float value, int arg);
+vague	src/ai/boarderanim.cpp:1005	void cBoarderAnim::changeIsFlipped(bool value)
+vague	src/ai/boarderanim.cpp:1089	static inline float clamp(float value, float low, float high)
+vague	src/ai/boardercontrol.cpp:16	void cBoarder::setupLean(float value)
+vague	src/ai/boardercontrol.cpp:43	void cBoarder::setupRailBalance(float value)
+vague	src/ai/boardercontrol.cpp:67	void cBoarder::moveCrouch(float value)
+vague	src/ai/boardercontrol.cpp:80	void cBoarder::moveBrake(float value)
+vague	src/ai/boarderground.cpp:252	float x2 = q.X + q.X;
+vague	src/ai/boarderhandler.h:329	void setAborted(int value) { IsAborted = value; }
+vague	src/ai/boarderhandler.h:460	inline void cBoarder::setMotionState(int arg)
+vague	src/ai/boardermodel.h:110	void setupParts(t4Matrix* matrices, float value);
+vague	src/ai/boardermodel.h:113	void setScale(float value);
+vague	src/ai/boarderrender.cpp:307	static inline int brightChannel(float value)
+vague	src/ai/boardersequence.cpp:141	static inline tTrackHeader fetchHeader(const unsigned char* data)
+vague	src/ai/boardersequence.cpp:151	const unsigned char* data = reinterpret_cast<const unsigned char*>(Data);
+vague	src/ai/boardersequence.cpp:209	static inline float fetchFloat24(const unsigned char* data)
+vague	src/ai/boardersequence.cpp:219	static inline float fetchFloat(const unsigned char* data)
+vague	src/ai/boardersequence.cpp:239	float tAnimTrack::getSegmentValue(const unsigned char* data, float time)
+vague	src/ai/boardersequence.cpp:242	float value = 0.0f;
+vague	src/ai/boardersequence.cpp:402	char* data = Bank->allocate(REAL__unpacksize_wrapper_(packed));
+vague	src/ai/boardersequence.cpp:436	char* data = Bank->allocate(file->getFileSize(Request));
+vague	src/ai/boardersequence.cpp:483	void tAnimBankEntry::setData(char* data)
+vague	src/ai/boardersequence.cpp:809	int flags = joints[i].Flags;
+vague	src/ai/boardersequence.cpp:1026	int value = Animations[i]->Frames->Marks[j];
+vague	src/ai/boardersequence.cpp:1038	int value = Animations[i]->Frames->SoundFrames[j];
+vague	src/ai/boardersequence.cpp:1166	void tSkelSequenceList::setIsFlipped(bool value)
+vague	src/ai/boardersequence.h:92	void setHasExpireRule(int value) { HasExpireRule = value; }
+vague	src/ai/boardersequence.h:93	void setIsFlipped(bool value) { IsFlipped = value; }
+vague	src/ai/boardersequence.h:94	void setHoldFrame(int value) { HoldFrame = value; }
+vague	src/ai/boarderstate.h:95	void set(float value)
+vague	src/ai/boarderstate.h:103	void setValue(float value)
+vague	src/ai/cmpturn.cpp:63	static inline float scaleByAccuracy(float accuracy, float value)
+vague	src/ai/computer.cpp:27	static inline int direction(float value)
+vague	src/ai/computer.cpp:33	static inline float clamp(float value, float low, float high)
+vague	src/ai/computer.cpp:361	int arg = events[i]->Arg;
+vague	src/ai/control/railslidecontrol.cpp:136	float value = cmd.RailslideCmd.getRailSpin();
+vague	src/ai/player.cpp:119	static inline int axisDirection(float value)
+vague	src/ai/player.cpp:438	static inline float clamp(float value, float low, float high)
+vague	src/ai/player.h:54	virtual void setTrickScore(float value)
+vague	src/ai/player.h:63	virtual void setWipeoutScore(float value)
+vague	src/ai/ridermetrix.cpp:55	float value = CurTrickPower * 0.6786545f;
+vague	src/ai/ridermetrix.cpp:64	float value = CurTrickPointMult * CurTrickPower * 0.6786545f;
+vague	src/ai/ridermetrix.cpp:77	float value = CurTrickPower * 0.6786545f;
+vague	src/ai/ridermetrix.cpp:222	void cRiderMetrix::evCheckpoint(int isShowoff, float value)
+vague	src/ai/ridermetrix.cpp:1030	void cRiderMetrix::addHUDfx(int type, int value, int basePoints, float duration)
+vague	src/ai/riderscore.h:81	void set(int type, int value, int basePoints, float duration)
+vague	src/ai/riderscore.h:170	void evCheckpoint(int isShowoff, float value);
+vague	src/ai/riderscore.h:205	void addHUDfx(int type, int value, int basePoints, float duration);
+vague	src/ai/skelsequencelist.h:20	void setIsFlipped(bool value);
+vague	src/ai/trickinfo.h:25	void func_001550C0(int value) { Unknown04 = value; }

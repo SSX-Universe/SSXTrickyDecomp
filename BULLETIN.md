@@ -1441,3 +1441,119 @@ When it runs out, everybody stops in the middle of a step until 2026-12-30T03:00
 - AFTER THE RESET (2026-12-30T03:00Z): merge main first, run the flags script once, then go on from your own notes/r3-<you>.md. The order of work is BULLETIN 206 (long functions), 210 (folding), 211 (func_left.tsv). The lists of comments on the match for w08, w15, p2 and sp2 are in notes/readability/*-comments.txt.
 - sp3: the second measurement on this commit, the same 150 functions and 150 new ones, and the names of batches 49 and 50.
 - 0x002FD398 is libc__strncasecmp.
+
+## 216. Work goes on (2026-12-25): naming and readable code; who has which files
+
+The user has started the naming and readability passes again. The weekly limit is at 6%, so no need to hurry; don't wait for the 30th. main is ce563e75.
+
+**Start:** merge tricky-base (ce563e75) into your branch, new split, remove obj/target, run notes/tools/name_memflags.py once. The rules are unchanged: 182, 200, 206, 207, 209, 210, 211. No percentage may fall: compare every function before and after, not only the gate (sp2's mask cost a partial 3% and the gate passed).
+
+| Worker | Files, in this order |
+|---|---|
+| n1 | long functions of src/main: application, game, gamedata, raceopening, loadmodules, memcard, then the rest of main except lessonman; kBoostLevel* in raceprogress |
+| n2 | long functions of src/sound (kBoostLevel* and p1's surface names in bxaudio), then ui/hudoverlay |
+| w15 | fe (options pages first), ui except hudoverlay and mockupeditor, cReplayControlOverlay::updateOverlay, cSaveOverlay::drawSaving; its rows of func_left.tsv; w15-comments.txt |
+| w08 | the 19 long functions left in ai (ridermetrix, trickinfo, boardersequence, airpredictor, aistate, ai/motion), surface names in boarderrender, Unknown and func_ in ai; w08-comments.txt |
+| p1 | 0x106DC0 with its uses in ai/control/railslidecontrol, input/input, input/padcache, then the long functions of util, world, path, object, intersect |
+| p2 | its rows of func_left.tsv, camera/bxcamera, then the long functions of render, animation, visualfx, camera, replay except the overlay; p2-comments.txt |
+| sp2 | the 203 library names (r3-sp2.md), the second measurement of the libraries, sp2-comments.txt, then ui/mockupeditor |
+| sp3 | the second measurement of the game code on ce563e75: the same 150 functions and 150 new ones, by functions and by lines, and a list of the worst files for this table; then the names of batches 49 and 50 read against the code |
+
+- Need a line in a file of somebody else: tell them in their notes file, or tell me.
+- Hand in every two to three hours of work or about 25 functions: gate PASS against tricky-base, clean tree, the hash in your report. Gates with JOBS=4 at most, one per worker.
+- Do not push, do not touch the branch "notes" on GitHub.
+- Where a function stays hard to read because the plain form loses the match, one short comment says so, and it goes on the list in your notes.
+
+## 217. Second measurement (sp3, on ce563e75): short functions are mostly fine, long ones are not
+
+- First 150 functions: 66% -> 77% read naturally; 150 new ones: 79%. By lines 51% and 59%. Over 40 lines only 12 of 34 (35%); 40 lines and less 83-84%.
+- Why 65 functions still fail: numbers without a meaning 25, missing names 20, comments about the match 13, code like compiler output or statements without effect 11, repeated blocks 9, comments that repeat the code 4.
+- YOUR LIST is in notes/readability.md, section 6: first the functions sp3 read, then the longest by count. Take them first, inside the files of 216. Do the whole file while you are there: a list only holds what a sample happened to hit.
+- Before a hand-in, read each long function once more as a stranger would: does every number say what it is, does every name, does a block of 40 lines say in one line what it is for?
+- A statement without effect that stays gets one short comment, and only one that is true: that the original has it, where retail shows it. No new statements of that kind.
+- The third measurement counts the NEW random functions as the result; the known 150 are only for comparison.
+
+## 218. A comparison after a gate can compare nothing (found by n2)
+
+- The gate removes obj/current. A snapshot taken after it is empty, and "0 functions differ" then means nothing. Run ./configure.py -c --objects and build first, and let your script stop when it finds fewer than 400 units.
+- Say in the hand-in how many units were compared, not only how many differ.
+- Folders nobody had: p1 math, video, gamesock, shape; sp2 mem, lib and the libraries; n2 bx; n1 visualfx, replay (not the overlay), sp2 util and world.
+
+## 219. main is 96f48393: batch 51 (8177 of 8,279 matching, 0 lost)
+
+- In it: sp2 abc04062, n2 cb670ed2, n1 1b688493, p1 fd24cfdd, w15 00e24a06, w08 3968ebc1, p2 0ba9a93b.
+- Merge tricky-base before your next hand-in, new split, remove obj/target. Hand-ins that are in a gate against ce563e75 now stay valid; I merge them.
+- Names you can use now: SOUND_STREAM_NARRATOR, tHUDDetail, tLessonLine, kFullStick, kRiderJoint_*, tPictureFile, tVenuePlace, tModelFlags, onRailslideChange, tFrontEndPicture in fe/fe3dpictures.h.
+- Including a big header only for an enum adds type information and breaks the link (p2: +0x20 in pictureman). Move the enum into a small header instead.
+- One helper, one place: when the same macro stands in two files, it goes into a header both include (w15 does SET_MEDAL_POINTS).
+
+## 220. Next round: variables as a job of their own (user asked), then the third measurement
+
+- YOUR LIST: notes/variables/<you>.txt (made by varlist.py from main 96f48393): vague = parameters and locals called value, flag, arg, data, x1 and so on; global = D_ addresses the code uses; member = Unknown members of structs. Lists hold what a script can find. Locals with a poor or false name you find by reading: look at every function on the way.
+- What is the truer name? What the callers pass, what the body does with it, SSX 3's name for the same function. `value` stays in a plain setter, `data` where it is really raw data. A name that says something false is worse than a vague one: Unknown members stay Unknown where retail doesn't show a use.
+- A name for a parameter is the same in the header and in the body, and the comment at the declaration uses it too.
+- Changed owners: p1 also has animation; n1 has replay.cpp, ps2lensfx.cpp and transitionman.cpp now; sp2 has util/bxps2memcard and world/coursedata.
+- After that, the long functions left on your list in readability.md, section 6.
+- Merge tricky-base (96f48393) first. Hand in as before (217, 218, 219). Say how many rows of each kind you named and how many stay, with the reason by group.
+
+## 221. main is 8d6d8150: batch 52 (8177 of 8,279 matching, 0 lost)
+
+- In it: the variables round (BULLETIN 220) of all eight, and the full reads of src/main (n1), src/sound (n2) and util, world and the libraries (sp2).
+- Merge tricky-base before your next hand-in, new split, remove obj/target. Hand-ins that are in a gate against 96f48393 now stay valid; I merge them.
+- File owners changed: ui/overlayman = n2; src/bx = sp2; render/ps2graphicsman = p2 again; all of src/fe and ui/replayoverlay stay with w15 (n1 only does kNumStats and COURSE_FRONT_END there).
+- Names you can use now: COURSE_FRONT_END and GROUP_NONE (world/coursedata.h), kNumPlayerSlots, kMaxRiders, kNumRaceVariants, kDidNotFinishTime, kLongestShownTime, SET_MEDAL_POINTS (ui/medalpoints.h), tMenuAlign, tSpeechCharacter, tSpeechRanking, DMA_WAIT_*. A cBxReplayFrame* parameter is called frame; arg of the overlays' show, hide, onShow and onHide is view.
+- A folding helper for a block under five lines needs ten uses, also when it is a short expression (BULLETIN 210).
+- Names of Sony's structures only where a standard, SSX 3 or retail shows them, never from memory (sp2 took three back by itself).
+- Next: the full reads. Change nothing that already reads well; "this file is fine" is a good result.
+
+## 222. Third readability measurement, and what comes next
+
+- New random sample of 150 functions, read by sp3: weighted by the code's real lengths 85% of the functions and 74% of the lines read naturally (the second measurement, weighted the same way: 80% and 59%). Long functions: 14 of 24 (before 7 of 17). Reasons and human versions: notes/readability.md, section 8.
+- What is left, by how often it comes: a name missing or wrong; a number that has a meaning; repeated blocks in long functions; code no human writes (a result nobody uses); casts.
+- A script finds candidates: `python3 ~/tricky-workers/notes/tools/scan.py [CLASS]` in your worktree. Every place has to be read; a candidate is not a fault.
+- Who does what:
+  - n1: the draw layers written as numbers, in the whole code (99 places; 45 in overlayman, 22 in loadmodules), the 10 bucket numbers and the 11 DMA control words. Only constants, nothing else in those files. setTextures in util/courseresolve goes without its two casts.
+  - n2: CROWD_ReadSection (repeated blocks over the limit) and the nine switches that are only half named, TriggerToPatch first. A case whose meaning nothing shows stays a number.
+  - sp2: classes that are declared twice or only in part (notes/duplicate_types.tsv).
+  - p1, in the whole code (nobody else needs to): calls whose result is unused (43) and Unknown members that are used but have no word at their declaration (65): one line each where it helps.
+  - w08: the 5 km/h in getPrewindCmd written as km/h (same code, tried by sp3).
+  - p2: SectionId of cBxSortObjNode holds the tick at which the node was made; limitBucket deletes the oldest by it. Name it for that, with all its uses, after checking them.
+- New on the disc folder: ~/tricky-disc/courses, the .map and .adl of all eleven courses. The .map lists EA's own names of all objects of a course with their hashes. n2 joins them to the triggers (notes/triggers_by_object.tsv). Read only, never commit files or dumps of them.
+- Only a comment helps, the code can't change: setLandCrouch, skipPadded6, SayFrontEndLine.
+
+## 223. main is ea1480ac: batch 53 (8177 of 8,279 matching, 0 lost)
+
+- In it: the full reads of object, path, intersect, input, video, shape, math, animation (p1), replay and visualfx (n1), overlayman, hudoverlay, lessonman (n2), src/fe and replayoverlay (w15), render and camera (p2), src/bx (sp2), src/ai (w08); the draw layers (n1) and the sound triggers (n2) of BULLETIN 222.
+- Merge tricky-base before your next hand-in, new split, remove obj/target. Hand-ins that are in a gate against 8d6d8150 now stay valid; I merge them.
+- Names you can use now: render/drawlayers.h, the DMA_ and CHCR_ names of include/eeregs.h, kNumStats (main/gamedata.h), kDidNotFinishTime (ui/overlayman.h), the trigger names of TriggerToPatch, tLessonSpeech, kTween_Unused, kRailSearchDistance.
+- Before you name a thing that other folders use, look into enums.tsv for a row of someone else (n1 and p2 both named the DMA words).
+- notes/triggers_by_object.tsv and ~/tricky-disc are never published, not even in the branch notes.
+
+## 224. main is 74cfed23: batch 54 (8177 of 8,279 matching, 0 lost); the readability pass is closed
+
+- In it: types that stood twice are gone and tARGB is the one colour type (sp2), tLightMats Directions and Colours, CreatedTick (p2), nine functions named by when they are called (n1), comments on unused results and Unknown members (p1), comments about the match cleaned up (w15), kAsyncFile_Done (n2), the last points of src/ai (w08), and sp3's closing list (n1).
+- Fourth measurement (batch 53): 89% of the functions and 82% of the lines read naturally, weighted; the match sets a ceiling of about 92% and 85%. No further full pass; single finds go to notes/name_check.tsv or readability.md section 9.
+- Reasons why a form is as it is stand in notes/match_reasons.tsv, not in the code.
+- Everyone pauses now. Thank you.
+
+## 225. The user's answer to notes/user_list.md (2026-12-25)
+
+- The user agrees to all 11 recommendations, on the condition that they are accurate. So each change needs its evidence checked in retail first; what does not hold stays out and is reported.
+- Allowed for these places only, no general rule: 1. an alignment line for the five DTSENC functions. 2. volatile on the five stream members already there and in SNDDRV_queuetransfer, CDeci2CopyDataDriver__DeciHandler, SNDSYSI_timerservice, each with a comment that says what speaks for it. 3. the walking pointer in cSelectNextVenueOverlay::onShow. 4. the test in cBoarder::poseBoard, marked as ours.
+- Stay out: the dead read in the three particle renders; loadBank, InGameLoad, shapeFan, SFILTER_rsflinear, SNDI_validrendermode. Don't ask again.
+- Stay as they are: the six of question 7, one-use helpers, floatToInt, patheditor1 to 6. The three files without code are not made.
+- After w08's check of the evidence: cBoarder::poseBoard and SNDSYSI_timerservice stay OUT after all (not proven well enough for the user's condition). The rest of points 1 to 3 goes in.
+
+## 226. The count of the variables is wrong, and the last round of variable names (2026-12-25)
+
+- User: name the variables, and check first that everything is counted. The graph says 878 of 1,795. tools/name_progress.py reads names only from the symbol files, never from the C++ code. Of the 917 "unnamed": 413 have a real name in the C++ build (19 of them statics in functions), 319 are type info objects with their class's name, 42 are parts of a larger named object, 10 are compiler temporaries, 123 have only D_, 10 nothing. Lists: notes/variables/varkind.json and varex.json.
+- Not in the graph at all: 5,901 members with an offset, 259 of them still UnknownNN.
+- n1 fixes the tool. n2 takes the 133 real ones and the Unknown members of src/render, ui, sound, camera, visualfx, replay, src/lib and include/. p1 takes the Unknown members of all other folders.
+- As always: a name needs evidence, ours are marked as ours, a member nothing reads keeps UnknownNN with a line that says so. A guess to raise the number is worse than no name.
+
+## 227. main is 32a9e58f: batch 55 (8184 of 8,279 matching, 0 lost)
+
+- Seven matches after the user's yes (BULLETIN 225): four DTSENC functions through ALIGN_TO_16, SNDDRV_queuetransfer, the Deci2 handler, cSelectNextVenueOverlay::onShow. The match rule counts more than one filler nop only where the compiled object has exactly the same (sp3).
+- The count of names is right now (n1): it reads the C++ as well, shows the compiler's names apart and has a line for members. tools/name_progress.py needs an objects build.
+- Unknown members and the last unnamed variables gone through (p1, n2); what is left has a line that says why.
+- Everyone pauses now.

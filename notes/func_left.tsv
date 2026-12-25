@@ -13,18 +13,18 @@
 #   c: library, no name in SSX 3: 203/207
 address	class	kind	name	owner	uses	unit	why
 0x218E20	a		OnGrabHeld	n1	3	ai/boardercontrol	EMPTY; updateTweak calls it every tick a grab is held
-0x16D0A8	a		setupNextRound	n2	3	main/raceprogress	EMPTY; nextRace's branch for a circuit's mode that isn't a race; KEPT func_ (n2): empty, only the place of the call is known; setupNextRound would be a guess
-0x17BDF0	a		initDebug	n2	3	main/application	EMPTY; one call in Init. Only the place shows it: weak; KEPT func_ (n2): empty, only the place of the call is known; initDebug would be a guess
+0x16D0A8	a		setupNextRound	n2	3	main/raceprogress	EMPTY; nextRace's branch for a circuit's mode that isn't a race; KEPT func_ (n2): empty, only the place of the call is known; setupNextRound would be a guess; DONE (n1, for batch 53 or 54): onNextShowoff, descriptive; nextRace, in the branch for a mode that is not kGameModeCircuitRace; its one caller lets only the two circuit modes in
+0x17BDF0	a		initDebug	n2	3	main/application	EMPTY; one call in Init. Only the place shows it: weak; KEPT func_ (n2): empty, only the place of the call is known; initDebug would be a guess; DONE (n1, for batch 53 or 54): onInitStart, descriptive; the first call of cApplication::Init, with this still in a0
 0x17C1D0	a		onTextLoaded	n2	4	main/application	EMPTY; gets the text table after the .loc file is loaded; DONE (n2, 5dca0d95)
-0x1843A0	a		purgeScreen	n2	4	main/loadscreens	EMPTY; loseFocus calls it before the font and textures are purged: weak; KEPT func_ (n2): empty, only the place of the call is known; purgeScreen would be a guess
+0x1843A0	a		purgeScreen	n2	4	main/loadscreens	EMPTY; loseFocus calls it before the font and textures are purged: weak; KEPT func_ (n2): empty, only the place of the call is known; purgeScreen would be a guess; DONE (n1, for batch 53 or 54): onLoseFocus, descriptive; called by cStartScreen::loseFocus once the screen is done
 0x2123C8	a		PlayLetterMove	n2	4	sound/bxaudio	sound 0x12; cFE3DSound::playSound plays it for kFESound_LetterMove; DONE (n2, 5dca0d95)
 0x2123F8	a		PlayLetterChosen	n2	4	sound/bxaudio	sound 0x32; playSound plays it for kFESound_LetterChosen; DONE (n2, 5dca0d95)
 0x21C930	a		PlaySongFadeSound	n2	4	sound/bxaudio	sound 1; played only when the song is faded out by func_00271400; DONE (n2, 5dca0d95)
 0x225FA0	a		nullCallback	n2	4	sound/ps2soundman	returns 0; SetMode gives it to the sound library (SSX 3's SetMode sets none); DONE by p1: nullSoundCallback
 0x235778	a		OnAnimStarted	n2	4	sound/ssxSpeech	EMPTY; cBoarderAnim::play gives it the category of the animation it starts; DONE (n2, 5dca0d95)
 0x106DC0	a		onRailTurn	p1	9	ai/control/railslidecontrol	EMPTY; the rider gets on a rail, turns on it or leaves it
-0x187AD0	a		updateItems	p1	4	util/debugmenu	EMPTY; called when the debug menu's items are added and when the game is ready: weak
-0x1C09C8	a		onFrameDrawn	p2	4	render/bxps2intc	EMPTY; DrawFrame's end. SSX 3 has the same function in the same class and no name either
+0x187AD0	a		updateItems	p1	4	util/debugmenu	EMPTY; called when the debug menu's items are added and when the game is ready: weak; KEPT func_ (n1): called at two moments, by the constructor and by cGame::finishInit, so no one name
+0x1C09C8	a		onFrameDrawn	p2	4	render/bxps2intc	EMPTY; DrawFrame's end. SSX 3 has the same function in the same class and no name either; DONE (n1, for batch 53 or 54): onFrameDrawn, descriptive; called near the end of cPS2GraphicsMan::DrawFrame
 0x1EA2E8	a		SetMorphWeights	p2	3	render/ps2graphicsman	EMPTY in cGraphicsMan; gets a model part and its MorphWeights
 0x17D1C8	a		toAnimObject	sp2	7	bx/bxobjnode	only casts the controller node to cAnimObjectNode
 0x2CD790	a		memNullCallback	sp2	5	mem/memclass	returns 0; MEM_initadr gives it to MEMCLASS_create, which only stores it. SSX 3's MEMCLASS_create has no such argument
@@ -32,7 +32,7 @@ address	class	kind	name	owner	uses	unit	why
 0x122FC8	a		getInputRecord	w08	3	ai/boarder	cPlayer::getControlCmd takes the result as the tBoarderInputRecord it fills; returns 0, so the recording is off in retail
 0x155CC8	a		evSpecialLanding	w08	5	ai/ridermetrix	EMPTY; evLand calls it for a landed trick with a rail or a late spin in it
 0x2391C8	a		assertTree	w08	27	intersect/bxtree	EMPTY; an assertion of the sphere tree: all 26 calls pass a condition that has to be true
-0x259028	a		purge	w08	4	intersect/worldconf	EMPTY; ~cGame calls it on the WorldConf: weak
+0x259028	a		purge	w08	4	intersect/worldconf	EMPTY; ~cGame calls it on the WorldConf: weak; DONE (n1, for batch 53 or 54): onDelete, descriptive; ~cGame calls it right before delete WorldConf
 0x21C928	a		PlayTransitionBack	w15	6	fe/fe3dsound	EMPTY; the else branch of all three play...Transition functions
 0x271400	a		fadeOutSong	w15	6	fe/fe3dsound	says no line, fades the song out and plays sound 1 (both classes)
 0x271460	a		playModeSelectTransition	w15	6	fe/fe3dsound	the twin of playTitleTransition(int on) with no sound for on; returnToTitle calls it with 0 (both classes)
@@ -996,8 +996,8 @@ address	class	kind	name	owner	uses	unit	why
 0x167D98	d			n1	2	ai/aggressionmanager	empty, no caller
 0x1682D8	d			n1	2	ai/aggressionmanager	empty, no caller
 0x164630	d			n2	1	main/gamedata	empty, no caller
-0x164EC0	d			n2	3	main/gamedata	gets Unknown08 of the player's setup; a pair with func_00164EF8
-0x164EF8	d			n2	3	main/gamedata	sets Unknown08 of the player's setup
+0x164EC0	d			n2	3	main/gamedata	gets Unknown08 of the player's setup; a pair with func_00164EF8; KEPT func_ (n1): Unknown08 is copied from Unknown30 of the rider record (0 to 7, then 7 for riders 8 to 11); nothing reads it but this
+0x164EF8	d			n2	3	main/gamedata	sets Unknown08 of the player's setup; KEPT func_ (n1): as 0x164EC0
 0x169638	d			n2	1	main/raceopening	empty, no caller
 0x17C2A8	d			n2	2	main/application	returns Unknown738
 0x17C2B0	d			n2	2	main/application	turns Unknown7C4 round
@@ -1075,14 +1075,14 @@ address	class	kind	name	owner	uses	unit	why
 0x1589B0	d			w08	3	ai/boardersequence	returns 0, no caller
 0x1A82E0	d			w15	1	ui/overlayman	empty, no caller
 0x1A9920	d			w15	1	ui/overlayman	empty, no caller
-0x1D41C8	d			w15	6	ui/mockupeditor	empty; Circle calls it for the current item, Square for all
-0x1D41D0	d			w15	5	ui/mockupeditor	empty; Triangle calls it for all items
-0x1D4D08	d			w15	4	ui/mockupeditor	calls func_001D41C8 for all items (Square)
-0x1D4D78	d			w15	4	ui/mockupeditor	calls func_001D41D0 for all items (Triangle)
+0x1D41C8	d			w15	6	ui/mockupeditor	empty; Circle calls it for the current item, Square for all; DONE (n1, for batch 53 or 54): onSquareOrCircle, descriptive; cMockupEditor calls it for all items on Square, for the current one on Circle
+0x1D41D0	d			w15	5	ui/mockupeditor	empty; Triangle calls it for all items; DONE (n1, for batch 53 or 54): onTriangle, descriptive; cMockupEditor calls it for all items on Triangle
+0x1D4D08	d			w15	4	ui/mockupeditor	calls func_001D41C8 for all items (Square); DONE (n1, for batch 53 or 54): onSquare, descriptive; cMockupEditor::update calls it when Square is pressed
+0x1D4D78	d			w15	4	ui/mockupeditor	calls func_001D41D0 for all items (Triangle); DONE (n1, for batch 53 or 54): onTriangle, descriptive; cMockupEditor::update calls it when Triangle is pressed
 0x2191B8	d			w15	3	fe/fe3dsound	empty; only func_00271480 calls it
-0x262730	d			w15	2	fe/fe3dscene	says front end line 0x2A, which nothing else says and the list of lines has no name for
+0x262730	d			w15	2	fe/fe3dscene	says front end line 0x2A, which nothing else says and the list of lines has no name for; KEPT func_ (n1): line 42 is in the sentence of the options (0x40, bit 0x20), next to stopLine, which the memory card page uses; not enough to call it that
 0x265C20	d			w15	2	fe/fe3dscene	empty, no caller
-0x271480	d			w15	5	fe/fe3dsound	only calls the empty func_002191B8; no caller
+0x271480	d			w15	5	fe/fe3dsound	only calls the empty func_002191B8; no caller; KEPT func_ (n1): both versions looked at again: nothing calls the slot
 0x275DC0	d			w15	4	fe/fe3dstate	returns 1 in cFE3DWTextEntry and cFE3DTextIcon; a class question like isTextEntry, which one isn't shown
 0x2763B8	d			w15	2	fe/fe3dstate	sets Unknown50, which nothing reads
 0x2B4DE8	d			w15	2	fe/fe3dwidgets	returns Unknown11C; goes with func_002B4DE0 (class a)

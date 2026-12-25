@@ -209,3 +209,115 @@ tStateMarker	replay/recordheader.h	kStateMarker_AirMotion 0xDEADBEF0 to kStateMa
 MEMF_ (flags of new and of loads)	include/realmemlib.h, include/realmem.h	MEMF_FROMTOP 0x10, MEMF_CLASSALIGN 0x40 and the others of memclass.h (moved), MEMF_MAYFAIL 0x20000000, MEMF_POOL 0x40000000, MEMF_ZERO 0x80000000, MEMF_LIBRARY 0x3FFFFFF (mask); 0x10000000 stays a number	descriptive; proof: operator new tests 0x40000000 (MemPool_Alloc) and 0x80000000 (fill 0), CreateGridMesh tests 0x20000000 (returns 0 without a block), _MEM_allocaligna reads 0x10 and 0x40; nothing reads 0x10000000; SSX 3 passes only 0 or 0x100 and has no names	07fb51b9 (n1, by notes/tools/name_memflags.py), gate passed on 41ed31c3
 tSpeechTrick	sound/speechevents.h	144 lines of the grabs and specials, 1 to 183	our names, after the trick each is spoken for in SayTrick; also tSpeechSpin, tSpeechRail, tSpeechSide, tSpeechFlip, tSpeechOffAxisFlip, tSpeechFlips
 tVu1Setup	render/bxps2tex.cpp	kVu1Setup_Program 0, kVu1Setup_View 1, kVu1Setup_Microprogram 2	our names; proof: SetupDrawState and WriteVu1ProgramSetup	done (p2), 7b901e41
+tDuckFor	sound/bxaudio.h	DUCK_FOR_SFX 0 to DUCK_FOR_NOTHING 5	descriptive; from what cBXAudio::UpdateDuck leaves at its volume; not tVolumeControl's numbers	8c7c850a (n2)
+tSpeaker	sound/bxaudio.h	SPEAKER_ANSWER 12, SPEAKER_HURT 13	descriptive; from PlayBumpSpeech, SayHurt, SayBumped	8c7c850a (n2)
+tLessonLine	sound/bxaudio.h	kLessonLine_Intro 0, Preview 1, Perform 2, TrickDone 4, TrickMissed 5	descriptive; from the callers in main/lessonman; nothing asks for 3, 6, 7	8c7c850a (n2)
+tSpeechResult, tSpeechIntroTrack, tSpeechNext, tSpeechBump	sound/speechevents.h	bits of the speech events	descriptive; from the code that sets them; the bits 0x100 and 0x200 of tSpeechResult are not understood	8c7c850a (n2)
+tSoundOutput	sound/ps2soundman.h	SOUND_OUTPUT_STEREO 1, SOUND_OUTPUT_DTS 2	descriptive; from SetMode	8c7c850a (n2)
+kHFX_Combo	ai/riderscore.h	14 of eHUDFXID	descriptive; the HUD writes kOvCombo for it, nothing raises it	8c7c850a (n2)
+tHUDLayout, tHUDLayer, tHUDMedal	ui/hudoverlay.h	HUD_LAYOUT_FULL 0, LEFT 1, RIGHT 2; HUD_LAYER_...; kHUDMedal_None 0 to Gold 3 (not tMedal's order)	descriptive; from cHUDOverlay	8c7c850a (n2)
+tHUDDetail	ui/overlayman_callees.h	HUD_DETAIL_HIGH 0, MEDIUM 1, LOW 2	descriptive; order of the pause menu's texts	8c7c850a (n2)
+SNDBANKADD_	include/snd2.h	SNDBANKADD_KEEPHEADER 7, SNDBANKADD_KEEPALL 8	our names; from the callers' use of SNDbankheadersize	8c7c850a (n2)
+tRankPoints	main/gamedata.h	kRankPoints_0 240 to kRankPoints_9 0	descriptive; proof: getRank returns 0 to 9 for them, getRankTextId kCharStatus0 to 9	6fe584f2 (n1), gate passed
+kNumCourses, kNumTrickBookPages, kNumBoards, kTopRankOutfit, kTrickBookBoard	main/gamedata.h	13, 6, 12, 6, 11	descriptive; proof: arrays by tVenue; isPageComplete 0 to 5; gBoardInfo; addPrizes opens outfit 6 for rank 0 and board 11 for the whole book	6fe584f2 (n1), gate passed
+tText, tTiming (in the four classes with rows of texts)	main/loadmodules.h	kText_ and kTiming_, by class	descriptive; proof: the text id kLOAD_ or the getter written to each, and the text drawn with each Timeline record	6fe584f2 (n1), gate passed
+tSpinnerSlotId	main/loadmodules.h	kSlot_Circuit 0, Map 1, MapMarker 2, Border 3, ProgressIcons 6, FrontEnd 16, Tutorial 20, BackdropLast 23, BackdropStep 24; the others are not named	descriptive; proof: what each screen draws with them (getMapX, drawBorder, drawBackdrop, drawProgressIcons)	6fe584f2 (n1), gate passed
+CHEAT_CHARACTER_, HEAD_FILE_, BODY_FILE_, SUIT_FILE_, BOARD_FILE_ in tEntryValue	main/raceopening.h	HIDDEN 0 and NONE 2; the files 12, 12, 84, 85, 144, 145	descriptive; proof: setupPlayer sets them with gCheatCharacters[0] or gCheatMallora	6fe584f2 (n1), gate passed
+tResolveFormat	main/courseresolve_common.h	Generic 0, PS2 1, XBox 2, NGC 3	retail texts; proof: ResolveDataHeader prints "Generic Format" and on	6fe584f2 (n1), gate passed
+PICTURE_START_	main/loadscreens.cpp	CIRCLE 0x4F, TRIANGLE 0x50, X 0x51, SQUARE 0x52	descriptive; proof: drawButton picks them by tStartButton, cStartScreenSingle::update tests the pad button	6fe584f2 (n1), gate passed
+tModelFlags, MAX_MODEL_MESHES	object/instancerecord.h	CROWD 1, OWN_LIGHT 2, SPLIT_CHAIN 0x10; 24	descriptive; proof: loadCrowdTextures, cMeshAnimNode::render, ResolveMeshContextDMA	p1, on p1-util
+INST_SPLIT_CHAIN, INST_START_SHIFT	object/instancerecord.h	0x2000, 16	descriptive; proof: loadCourseScripts sets the model's 0x10 by it	p1, on p1-util
+GRID_, FENCE_WAVE_TICKS, HIT_DELAY_TICKS, tFenceType, tMeshAnimType, crowd sizes, MAX_UV_SCROLL_MODELS, MAX_SWITCHED_RAILS, tRailFlags	object/railmannode.h	see the file	descriptive; array sizes and the loops over them	p1, on p1-util
+tScriptLimit, kScript_SignalUnchecked	object/scriptnode.h	AtMost 0, AtLeast 1; 9	descriptive; proof: cScriptNode::runCommand	p1, on p1-util
+kBucket_Emitters	bx/bxobjnode.h	4	descriptive; proof: only cEmitterNode and cCollideEmitterNode are made in it	p1, on p1-util
+NUM_ANIM_CHANNELS, NUM_DRAWN_POINTS, HALO_TEST_WIDTH/HEIGHT, NUM_DRAWN_BUCKETS	object/keyframeanim.h, spline3d.cpp, lensfx.cpp, objnodes.cpp	16, 10, 16 x 8, 13	descriptive	p1, on p1-util
+OVERLAP_ALL_AXES, MAX_BROAD_PHASE_BOXES, NUM_BOARDER_SPHERES	object/broadphasebox.h, intersect/worldboarder.h	7, 256, 18	descriptive	p1, on p1-util
+PE_Num	path/basepath.h	32	number of tPathEventType	p1, on p1-util
+KEY_REPEAT_DELAY, KEY_REPEAT_FRAMES	input/padcache.cpp	15, 8	descriptive	p1, on p1-util
+kMaxLessonChoices, LESSON_WHITE/YELLOW/GREY	main/lessonman.h, main/lessonman.cpp	7; the three colours	our names	c45627bf (n2)
+PICTURE_CONTROLLER	ui/overlaypictures.h	0x60	descriptive; proof: cLessonMan::drawController	c45627bf (n2)
+kChunkBufferSize, kPreloadSize, kSoundRequests, kSoundPackets	video/ps2videoplayer.cpp	200 KB, 400 KB, 1, 30	our names	c45627bf (n2)
+tPictureFile	render/picturefiles.h	kPictureFile_DVDMain 2 to kPictureFile_Loading 716	our names; proof: the paths in kPictureFiles	00e24a06 (w15), gate passed
+tVenuePlace	fe/fe3danim.h	kVenuePlace_Garibaldi 0 to kVenuePlace_Pipedream 9	our names; proof: kFrontEndVenueOrder	00e24a06 (w15), gate passed
+tTitleEntry	fe/fe3dstates_title.h	kTitleEntry_StartGame 0, kTitleEntry_DVDContent 1	our names; proof: the texts of the entries	00e24a06 (w15), gate passed
+tPausePage	ui/pausemenuoverlay.h	kPausePage_Main 0, kPausePage_Options 1	our names; proof: the set-up functions	00e24a06 (w15), gate passed
+tCamFollowPoint	camera/camera.h	kCamFollow_Board -1, kCamFollow_Root -2	our names; proof: tCamData::placeShot	p2, batch 8
+tCamLookPoint	camera/camera.h	kCamLook_Root -1, kCamLook_AboveBoard -2	our names; proof: tCamLook::aimShot	p2, batch 8
+tCamCueType (more)	camera/camdirector.h	kCue_KeepCamera 8, kCue_ReleaseCamera 9, kCue_UseCamera 0xC, kCue_UnusedValue 0x16, kCue_Blend2 0x1C	our names; proof: cBxCamera::updateScript	p2, batch 8
+tBdrModelFile, tBdrTextureFile	animation/bdrload.h	kBdrModel_Body 0, Head 1, Board 2; kBdrTexture_Head1 0, Head2 1, Suit1 2, Suit2 3, Board 4	our names; proof: cBdrLoad::loadBoarder	p2, batch 8
+tFrontEndTexture, tOverlayTexture, tLoadingTexture	render/pictureman.cpp	FE_TEXTURE_GENE 0 to DVD1 6, HUD_TEXTURE_MAP1 0 to HUD1 2, LOADING_TEXTURE_LOA1 0 to LCON 2	after the names of the shapes (retail strings)	p2, batch 8
+tCourseMask	main/gamedata.cpp	kCourses_None 0, kCourses_Tutorial 0x400, kCourses_TutorialUntracked 0x480, kCourses_TutorialUntrackedPipedream 0x4C0, kCourses_ToTokyoMegaplex 0x1FF	our names; proof: bits of tVenue, the array index is tGameMode	66bc63e0 (n1)
+(unnamed)	main/loadmodules.cpp	kHint_RiderRanking 3, kHint_TrickBook 4, kHint_Knockdowns 6, kHint_KnockdownsToo 15, kHint_TimeChallengeReward 17, kNumHints 19	our names; proof: the titles of the texts 0xCFF + 2 * hint on the disc	66bc63e0 (n1)
+(unnamed)	main/loadmodules.cpp	kPicture_MirroredBarEnd 0xC2 to kPicture_BarFilled 0xC7	our names; proof: setEndPicture, setEmptyPicture, setFilledPicture and setDirection in c2PTrackLoad::renderPictures	66bc63e0 (n1)
+tSpinnerSlotId	main/loadmodules.h	added: kSlot_BarFilled 17 to kSlot_BarEnd 19, kSlot_MirroredBarFilled 25 to kSlot_MirroredBarEnd 27	our names; copied to the pictures above	66bc63e0 (n1)
+(unnamed)	main/raceopening.h	kNumRaceLoadModes 15, kNumRaceLoadParts 6, kNumRaceRivals 5, kMaxRaceAnimBanks 90	our names; array sizes	66bc63e0 (n1)
+(unnamed)	main/gamedata.h	kOptionsSaveVersion 0x12300003	our name; the value of kReplaySaveVersion	66bc63e0 (n1)
+(unnamed)	path/pathsys.cpp, basepath.cpp	MAX_AI_PATHS 200, MAX_TRACK_PATHS 50, MAX_EVENTS_IN_RANGE 50	our names; array sizes	(p1), fd24cfdd gate PASS
+(unnamed)	intersect/aifwddiff.cpp	MAX_CACHE_HITS 2000000000	our name; countHit stops there, takeSlot starts there	(p1), fd24cfdd gate PASS
+(unnamed)	video/ps2videoplayer.cpp	kScreenHeight 448, kMacroblockSize 0x400	our names	(p1), fd24cfdd gate PASS
+t...Signal (all)	object/nodesignals.h	moved from railmannode.h, counternode.h, animobject.h, values unchanged	asked for by w15	(p1), fd24cfdd gate PASS
+SOUND_PITCH_NORMAL, SOUND_BEND_NONE	sound/soundsys.h	0x1000, 64
+eSOUNDDEF_MODE	sound/soundsys.h	value 3 is now keSOUNDDEF_MODE_DTS (was _Num)
+MAX_OPTS_LEVELS	sound/sndplayopts.h	4
+NUM_MONITORS	sound/monitor.h	48
+eCrowdIntensity	sound/crowdsys.h	keCrowdIntensity_Low 0, Medium 1, High 2 added
+tSpeechRecord, tSpeechRecordList	sound/speechevents.h	bits of addNewRecordEvent
+NUM_SPEECH_CHANNELS, MAX_SPEECH_BANKS	sound/speechsys.h	2, 300
+MAX_SONGS, MAX_ACTIVE_SONGS	sound/musicsys.h	32, 4
+tRaceBankSound, tBoardSound	sound/bxaudio.h	moved from bxaudio.cpp; PowderHit 0x40, TurboPress 0x48, TrickBoost 0x72, SpeedBoost 0x73 added
+SOUND_BANK_COUNT, SOUND_STREAM_COUNT	sound/bxaudio.h	14, 4
+tTunnelSound	sound/bxaudio.h	Tunnel 0, SmallRiver 1, Track 2
+MAX_AMBIENCE_BANKS, BANK_NAME_SIZE	sound/bxaudio.h	200, 0x40
+SCRIPT_, NARRATOR_CAN_STOP	sound/bxaudio.h	the numbers of script events; 1
+tLoadingSound, tSoundCurveId, VOLUME_STEPS, SOUND_REPEAT_DELAY	sound/bxaudio.cpp	see the file
+tRiderJoint (more)	ai/boardermodel.h	Spine1-3 1-3, Shoulder0 5, Shoulder1 9	descriptive; proof: their place between the hips, the head and the elbows, and the masks of the taunts and head checks	3968ebc1 (w08), gate passed
+kFullStick	ai/boardercmd.h	31	descriptive; proof: the getters of tControlCmd divide by it	3968ebc1 (w08), gate passed
+kMaxNamedSpins, kMaxNamedFlips, kNumSpinRows, kNumFlipColumns	ai/ridermetrix_data.inc	10, 3, 21, 7	descriptive; sizes of gKickerSpecial and gWallSpecial	3968ebc1 (w08), gate passed
+tLongestTime	main/gamedata.h	kLongestTime_Air 0, kLongestTime_Grab 1, kLongestTime_Rail 2	our names; proof: updateRiderRecords fills them from BiggestAirTime, BiggestGrabTime, BiggestRailTime	1b688493 (n1)
+(unnamed)	main/gamedata.h	added: kNumOutfits 7 beside kNumBoards	our name; proof: SET_RIDER_FILES sets seven for each rider	1b688493 (n1)
+kBlockHeaderSize	animation/boardermodel.cpp	0x30	descriptive; the bytes before the elements of each block of a model packet	p1 variables batch
+kRiderPart_*, NUM_RIDER_PARTS; kHeadPart_*, NUM_HEAD_PARTS	animation/bdrload_data.inc	0-2; 0-4	descriptive; columns of kRiderModelParts and kHeadModelParts, from the part names in them	p1 variables batch
+kPadInfo_*, kPadKind_*	input/ps2pad.cpp	1, 2; 4, 7	descriptive; what scePadInfoMode is asked and answers	p1 variables batch
+(unnamed)	replay/replay.h, replay/frame.h	kMaxReplayPlayers 4, kMaxHeldHighlights 4	our names; array sizes of cReplay and cHighlightRecorder	dc982604 (n1)
+(unnamed)	replay/replay.cpp	kNumReplayBuckets 4, kOverlapSortTicks 10	our names; the size of kReplayBuckets, the tick step between two sorts of the overlap lists	dc982604 (n1)
+kSqueezedOffset, kSqueezedScale	visualfx/transitionman.cpp	0.125f, 0.75f	our names; the targets that startSqueeze sets	dc982604 (n1)
+tMenuAlign	ui/menudrawing.h	MENU_UP_TO_X 1, MENU_UP_TO_Y 2, MENU_CENTRED_X 4, MENU_CENTRED_Y 8	descriptive; from drawMenu	128d4e46 (w15)
+tWrappedTextFlags	ui/menudrawing.h	WRAPPED_CENTRE_SHORT 1, WRAPPED_UP_TO_Y 2	descriptive; from drawWrappedText	128d4e46 (w15)
+kNumStats, kNumRanks	main/gamedata.h, fe/fe3dstates_character.h	4, 10	descriptive	128d4e46 (w15); kNumStats moved in 80a52d22 (n1)
+tNameEntrySound	fe/fe3dlistwidgets.h	Move 0, Select 1, Back 2	descriptive; from cFE3DWNameEntry::onInput	128d4e46 (w15)
+kFEPicture_DVDPulsing0-3	fe/fe3dpictures.h	0x31-0x34	descriptive; from the DVD screen	128d4e46 (w15)
+NUM_CHEAT_BUTTONS	fe/fe3dinput.h	12	descriptive; from readPad	128d4e46 (w15)
+tGSListType	render/bxps2tex.h	kGSList_Call 0, kGSList_Direct 1, kGSList_Unpack 2	our names; proof: the three cases of the list builder write a call, a direct or an unpack code; every caller passes 1	p2, batch 9
+(unnamed)	camera/bxcamera.h	kCamTarget_Landing 8	our name; proof: Targets[8] gets the place player 1 lands at	p2, batch 9
+tSpeechCharacter	sound/speechevents.h	kSpeechCharacter_, a bit each	descriptive; proof: GetRiderSpeakerBit and GetRiderSubjectBit map each RIDER_ to its bit (not the narrator's bits, tSpeechRider)	n2
+tSpeechRanking	sound/speechevents.h	kSpeechRanking_, bits by place	descriptive; proof: the cases of SetRankingBits	n2
+(unnamed)	main/gamedata.h	kNumPlayerSlots 4, kMaxRiders 6	our names; the sizes of cGameData::Slots and tRaceRoster::Entries	3cf60980 (n1)
+(unnamed)	main/courseresolve_common.h	kResolve_Ok 0, kResolve_Failed 1, kResolve_NoGroups 3, kResolve_NoFile 4, kResolve_TooManyModels 6; kMaxModels 4000, kMaxMaterialBlocks 4000, kMaxTextureFlips 1000	our names; the test before each return in ResolveData_, ResolveGrouplessData_ and ResolveDataDMA; the arrays given to RefMan	3cf60980 (n1)
+tSpinnerSlotId	main/loadmodules.h	added: kSlot_StickUpDown 21, kSlot_StickLeftRight 22; kNumProgressIcons 10	our names; inferred: they are drawn beside the texts kLD_DC_la_ud1 and kLD_DC_la_lr1, one is tall and one wide	3cf60980 (n1)
+(unnamed)	main/loadmodules.h, .cpp	kSoundStopStep 8, kDidNotFinishTime 50000, kLongestShownTime 359999	our names; StopLoadingSound; kOvDidNotFinish and the text 59:59.99 beside the tests	3cf60980 (n1)
+(unnamed)	main/raceopening.h	kNumRaceVariants 901	our name; the size of kRaceVariantSequences	3cf60980 (n1)
+kDeviceNameSize	main/memcard.h	33	our name; the size of sdevice::szName, given to GetDeviceName	3cf60980 (n1)
+(unnamed)	fe/fe3dscene.h	kNumFEVenues 10	our name; the size of the venue tables	979a166a (w15)
+(macro)	fe/fe3dstate.cpp	NUM_COMMAND_ICONS 17	our name; the size of kCommandIcons	979a166a (w15)
+(unnamed)	fe/fe3dstatemcoverlay.cpp	MAX_DEVICE_NAME 0x80, MAX_READ_SIZE 0x4000	our names; buffer sizes	979a166a (w15)
+(unnamed)	fe/fe3dstates_character.cpp	STATS_SHOWN_FRAMES 270, RANK_SHOWN_FRAMES 120	our names; the countdown of the character select	979a166a (w15)
+(unnamed)	fe/fe3dstates_options.h	NUM_DEFAULT_LABELS 7, NUM_PRO_LABELS 9, NUM_COMMON_LABELS 7	our names; the sizes of the label tables	979a166a (w15)
+tFrontEndPicture	fe/fe3dpictures.h	added: kFEPicture_PreviousArrow 3, kFEPicture_NextArrow 4	our names; showPreviousArrow, showNextArrow	979a166a (w15)
+(macro)	ui/replayoverlay.cpp	TIMELINE_WIDTH 409.6f	our name	979a166a (w15)
+tReplayPanelSize	ui/replayoverlay.h	kReplayPanel_Hidden 0, _Controls 1, _Full 2	our names; what the panel draws at each size	9c01486f (w15)
+(macros)	fe/fe3dwidgets.h, .cpp, fe/fe3ddialog.h	NO_BAR_LIMIT -9999.0f, MAX_LINE_ICON_SIZE 17.0f, COLOUR_PANEL	our names	9c01486f (w15)
+tCameraView	camera/bxcamera.h	added: kNumCameraViews 4	our name; changeView goes round from 3 to 0	p2, batch 10
+(unnamed)	include/eeregs.h	CHCR_FROM_MEMORY 0x1, CHCR_CHAIN 0x4, CHCR_SEND_TAGS 0x40, CHCR_TAG_INTERRUPT 0x80	our names for the bits of a DMA channel, beside DMA_BUSY	p2, batch 10
+(unnamed)	animation/boardermodel.h	kMaxBoarderTextures 60, kTextureNameLength 4	our names; the size of cBoarderTextures' table and the part of a texture's name that is compared	e769a700 (p1), batch 53
+kScriptCheck	object/scriptnode.h	kScriptCheck_IsIdle is now kScriptCheck_HasNoNode	our name; the check is true when the instance has no node	p1, read of src/object
+(unnamed)	input/ps2pad.cpp	kReadsUntilDone 5	our name; readings in a row before a pad request counts as done	p1, read of input
+tDrawLayer, tOverlayLayer, tSaveLayer, tReplayLayer, tLessonLayer, tLoadLayer	render/drawlayers.h	DRAW_LAYER_SKY 0 to DRAW_LAYER_TOP 19; OVERLAY_, FINISH_, RESULTS_, POINTS_, MENU_, MESSAGE_, SAVE_, SAVING_, REPLAY_, LESSON_, LOAD_LAYER_...	our names; proof: what is drawn in each layer; getSortKey counts down from 19	n1, for batch 53
+tAudioTrigger	sound/icepick/worldtriggermanager.h	added: 47 of the track bank's triggers, AUDIO_TRIGGER_WOOD_POLE 4 to AUDIO_TRIGGER_ENTRANCE_OR_FAN_BUTTON 181	our names; the objects that carry them in the course files, notes/triggers_by_object.tsv	n2, batch 54
+tPathEventType	path/basepath.h	added: PE_MusicStart 1	our name; flagEventPathEvent starts the course's music	n2, batch 54
+tFrontEndSound	ui/uidef.h	added: kFESound_UnusedMove 8, UnusedSelect 9, UnusedBack 10, UnusedRefused 11	our names; playSound plays the same four sounds, nothing asks for them	n2, batch 54
+tTweenKind	ui/uidef.h	added: kTween_Unused 6	our name; treated like a size, no caller	n2, batch 54
+tLessonSpeech	sound/bxaudio.h	kLessonSpeech_Intro 0x1, _BeforeTrick 0x2, _TrickDone 0x8, _TrickMissed 0x10	our names; the bits SayLessonLine gives addLessonLineEvent	n2, batch 54
+(unnamed)	input/ps2pad.cpp	added: kPadKind_None 0	our name	n2, batch 54
+(unnamed)	include/asyncfile.h	kAsyncFile_Loading 0, kAsyncFile_Done 1, kAsyncFile_NoRequest -1	our names; the answers of ASYNCFILE_getstatus. Used wherever it is asked	n2, batches 53 and 54
+(unnamed)	sound/speechsys.cpp	RELEASE_EARLY 30, SHORTEST_WAIT 300, SAME_TIME 40	our names; milliseconds in cSpeechInstance::FindBank	n2, batch 54
+kFlashStep	main/memcard.h	0.01667f, moved from main/memcard.cpp	our name; four files use it	8907e618 (w15)

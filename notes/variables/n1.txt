@@ -1,0 +1,117 @@
+global	src/main/loadmodules.cpp:2364	int D_00346408[2] = { 0 };
+global	src/main/riderstats.cpp:28	extern bool D_003352A8;
+global	src/main/riderstats.cpp:172	entry->Unknown7C = D_003352A8;
+global	src/main/riderstats_data.inc:522	bool D_003352A8 = false;
+member	src/main/courseresolve_ps2.h:53	/* 0x32 */ char Unknown32[2];
+member	src/main/courseresolve_ps2.h:100	/* 0x30 */ char Unknown30[2];
+member	src/main/courseresolve_ps2.h:150	/* 0x0C */ char Unknown0C[4];
+member	src/main/game.cpp:63	/* 0x00C */ char Unknown00C[0xB54];
+member	src/main/game.h:239	/* 0x7C */ char Unknown7C[4];
+member	src/main/game.h:242	/* 0x88 */ char Unknown88[8];
+member	src/main/gamedata.h:62	/* 0x1F */ char Unknown1F;
+member	src/main/gamedata.h:86	/* 0x66 */ signed char Unknown66;
+member	src/main/gamedata.h:87	/* 0x67 */ signed char Unknown67;
+member	src/main/gamedata.h:89	/* 0x69 */ char Unknown69[3];
+member	src/main/gamedata.h:97	/* 0x7C */ bool Unknown7C;
+member	src/main/gamedata.h:111	/* 0x21 */ char Unknown21[3];
+member	src/main/gamedata.h:115	/* 0x30 */ tEntryValue Unknown30;
+member	src/main/gamedata.h:117	/* 0x35 */ char Unknown35[3];
+member	src/main/gamedata.h:125	/* 0x08 */ tEntryValue Unknown08; // from the member at 0x30 of the rider's record
+member	src/main/gamedata.h:249	/* 0x4 */ int Unknown04; // a bit for each trick, too: isDone tests both
+member	src/main/gamedata.h:305	/* 0x44 */ int Unknown1694;
+member	src/main/gamedata.h:306	/* 0x48 */ int Unknown1698;
+member	src/main/gamedata.h:517	/* 0x91C */ int Unknown91C;
+member	src/main/gamedata.h:525	/* 0x01 */ char Unknown01[3];
+member	src/main/gamedata.h:602	/* 0x20 */ char Unknown20[0x28];
+member	src/main/gamedata.h:604	/* 0x4C */ char Unknown4C[4];
+member	src/main/gamedata.h:613	/* 0x70 */ char Unknown70[4];
+member	src/main/gamedata.h:616	/* 0x80 */ char Unknown80[4];
+member	src/main/gamedata.h:928	/* 0x18 */ int Unknown18;
+member	src/main/gamedatactor.cpp:10	/* 0x0 */ char Unknown0[8];
+member	src/main/loadmodules.h:195	/* 0x084 */ char Unknown84[0x4];
+member	src/main/memcard.h:376	/* 0x034 */ int Unknown34;
+member	src/main/memcard.h:388	/* 0x158 */ int Unknown158;
+member	src/main/memcard.h:397	/* 0x228 */ char Unknown228[0x128];
+member	src/main/memcard.h:398	/* 0x350 */ float Unknown350;
+member	src/main/memcard.h:399	/* 0x354 */ float Unknown354;
+member	src/main/memcard.h:400	/* 0x358 */ float Unknown358;
+member	src/main/memcard.h:401	/* 0x35C */ char Unknown35C[0x428 - 0x35C];
+member	src/main/raceopening.h:199	/* 0xCC */ char UnknownCC[4];
+member	src/main/riderstats.h:20	/* 0x4 */ int Unknown4;
+member	src/replay/replay.h:191	/* 0x30 */ char Unknown30[0x14];
+member	src/replay/replay.h:412	/* 0x44 */ int Unknown44;
+member	src/visualfx/snowfall.h:14	/* 0x04 */ float Unknown04;
+member	src/visualfx/snowfall.h:15	/* 0x08 */ float Unknown08;
+member	src/visualfx/snowfall.h:16	/* 0x0C */ char Unknown0C[4];
+member	src/visualfx/snowfall.h:23	/* 0x70 */ t4Vector Unknown70;
+member	src/visualfx/snowfall.h:24	/* 0x80 */ t4Vector Unknown80;
+vague	src/main/application.cpp:107	void cApplication::setBrightness(float value)
+vague	src/main/courseresolve_common.cpp:1352	int* data = Header->MaterialBlocks;
+vague	src/main/courseresolve_common.cpp:1368	int* data = Header->TextureFlips;
+vague	src/main/courseresolve_ps2.cpp:293	int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMesh* hierarchies, int flags)
+vague	src/main/courseresolve_ps2.cpp:316	int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int flags)
+vague	src/main/courseresolve_ps2.cpp:330	int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context, int flags)
+vague	src/main/courseresolve_ps2.h:212	int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMesh* hierarchies, int flags);
+vague	src/main/courseresolve_ps2.h:214	int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int flags);
+vague	src/main/courseresolve_ps2.h:216	int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context, int flags);
+vague	src/main/game.cpp:300	void cGame::setHUDDetail(int value)
+vague	src/main/game.cpp:319	void cGame::setSplitMode(bool value)
+vague	src/main/game.h:97	void setPaused(bool value) { AIPaused = value; }
+vague	src/main/game.h:133	void setSideBySide(bool value) { SideBySide = value; }
+vague	src/main/game.h:143	void setLastPicture(float value) { getCurrentView()->View.LastPicture = value; }
+vague	src/main/game.h:194	void setHUDDetail(int value);
+vague	src/main/game.h:196	void setSplitMode(bool value);
+vague	src/main/gamedata.cpp:331	tRecordTable* cGameData::getRecords(int which, int index)
+vague	src/main/gamedata.cpp:1209	void cGameData::func_00164EF8(int id, int value)
+vague	src/main/gamedata.cpp:1225	void cGameData::setGoofy(int id, bool value)
+vague	src/main/gamedata.h:579	int MEM_checksum(const void* data, int size); // a checksum of the bytes
+vague	src/main/gamedata.h:727	tRecordTable* getRecords(int which, int index);
+vague	src/main/gamedata.h:771	void func_00164EF8(int id, int value);
+vague	src/main/gamedata.h:773	void setGoofy(int id, bool value);
+vague	src/main/gamedatarecords.cpp:45	char* data = static_cast<char*>(ReplayFile) + sizeof(Roster);
+vague	src/main/gamedatarecords.cpp:72	tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* entry)
+vague	src/main/gamedatarecords.h:11	tRecordEntry* insertRecord(tRecordTable* part, int value, const tRecordEntry* entry);
+vague	src/main/loadmodules.cpp:196	void* data;
+vague	src/main/loadmodules.cpp:208	void* data;
+vague	src/main/loadmodules.cpp:223	void* data;
+vague	src/main/loadmodules.cpp:240	void* data = 0;
+vague	src/main/loadmodules.cpp:322	void* data = 0;
+vague	src/main/loadmodules.cpp:494	void cFlakeSpinnerLoad::drawFlake(float x, float value)
+vague	src/main/loadmodules.cpp:611	void* data;
+vague	src/main/loadmodules.h:183	void drawFlake(float x, float value);
+vague	src/main/memcard.cpp:115	void cMCOverlayManager::readFile(int file, char* data, int size)
+vague	src/main/memcard.cpp:1479	void cMCOverlayManager::WriteFile(const char* name, char* data, int size)
+vague	src/main/memcard.cpp:1489	void cMCOverlayManager::WriteFile(const unsigned short* name, char* data, int size)
+vague	src/main/memcard.cpp:1499	void cMCOverlayManager::WriteFile(int slot, char* data, int size)
+vague	src/main/memcard.cpp:1525	void cMCOverlayManager::WriteData(char* data, int size)
+vague	src/main/memcard.cpp:1546	void cMCOverlayManager::ReadData(char* data, int size)
+vague	src/main/memcard.h:44	virtual void StartFileSlotRead(int slot, char* data, int size) = 0;
+vague	src/main/memcard.h:45	virtual void ReadData(char* data, int size) = 0;
+vague	src/main/memcard.h:51	virtual void StartFileSlotWrite(const char* name, char* data, int size) = 0;
+vague	src/main/memcard.h:52	virtual void StartFileSlotWrite(const unsigned short* name, char* data, int size) = 0;
+vague	src/main/memcard.h:53	virtual void StartFileSlotWrite(int slot, char* data, int size) = 0;
+vague	src/main/memcard.h:55	virtual void WriteData(char* data, int size) = 0;
+vague	src/main/memcard.h:213	virtual void drawQuestion(const unsigned short* title, const unsigned short* text, const unsigned short* other, int flag
+vague	src/main/memcard.h:293	void readFile(int file, char* data, int size);
+vague	src/main/memcard.h:298	void WriteFile(const char* name, char* data, int size);
+vague	src/main/memcard.h:299	void WriteFile(const unsigned short* name, char* data, int size);
+vague	src/main/memcard.h:300	void WriteFile(int slot, char* data, int size);
+vague	src/main/memcard.h:303	void WriteData(char* data, int size);
+vague	src/main/memcard.h:304	void ReadData(char* data, int size);
+vague	src/main/riderstats.cpp:218	float value = record->Stats[index];
+vague	src/replay/replay.cpp:1804	void cBxReplayFrame::write(const char* data, int size)
+vague	src/replay/replay.cpp:1821	void cBxReplayFrame::read(char* data, int size)
+vague	src/replay/replay.cpp:1830	void cBxReplayFrame::peekReplayData(char* data, int size)
+vague	src/replay/replay.cpp:2493	void cReplay::writeSetup(char* data, int size)
+vague	src/replay/replay.cpp:2705	char* data = WriteTmp;
+vague	src/replay/replay.cpp:2798	char* data = WriteTmp;
+vague	src/replay/replay.h:344	void writeSetup(char* data, int size);
+vague	src/visualfx/ps2lensfx.cpp:22	static inline int floatBits(float value)
+vague	src/visualfx/ps2lensfx.cpp:49	cLensFXObjNode* createLensFX(int bucket, int flags)
+vague	src/visualfx/ps2lensfx.cpp:252	SET_SPRITE_CORNERS(halo->Quads[0], offsetX, offsetY, int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1);
+vague	src/visualfx/ps2lensfx.cpp:252	SET_SPRITE_CORNERS(halo->Quads[0], offsetX, offsetY, int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1);
+vague	src/visualfx/ps2lensfx.cpp:266	int x2 = (offsetX + static_cast<int>(halo->Corners[3].Vector.X)) << 4;
+vague	src/visualfx/ps2lensfx.cpp:268	int x3 = (offsetX + static_cast<int>(halo->Corners[2].Vector.X)) << 4;
+vague	src/visualfx/ps2lensfx.cpp:306	SET_SPRITE_CORNERS(sun->Quad, offsetX, offsetY, int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1);
+vague	src/visualfx/ps2lensfx.cpp:306	SET_SPRITE_CORNERS(sun->Quad, offsetX, offsetY, int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1);
+vague	src/visualfx/snowfall.cpp:157	inline int wrapIndex(int value, int range)

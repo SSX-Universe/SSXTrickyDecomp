@@ -1,0 +1,123 @@
+global	src/sound/banksys.cpp:131	int D_00342C50[2][128] = {
+global	src/sound/musicsys.cpp:472	int D_00343138 = 0;
+member	src/bx/appman.h:206	/* 0x738 */ int Unknown738;
+member	src/bx/appman.h:209	/* 0x7C0 */ bool Unknown7C0;
+member	src/bx/appman.h:210	/* 0x7C4 */ bool Unknown7C4;
+member	src/bx/appman.h:211	/* 0x7C8 */ int Unknown7C8;
+member	src/bx/blockman.h:19	/* 0x8 */ int Unknown08;
+member	src/bx/blockman.h:20	/* 0xC */ int Unknown0C;
+member	src/bx/ps2main.h:63	/* 0x0014 */ char Unknown14[0xC];
+member	src/bx/ps2main.h:68	/* 0x402C */ char Unknown402C[4];
+member	src/main/lessonman.h:29	/* 0x00 */ int Unknown00;
+member	src/main/lessonman.h:40	/* 0x08 */ char Unknown08[0x10];
+member	src/main/lessonman.h:129	/* 0x4 */ int Unknown04;
+member	src/main/lessonman.h:307	/* 0x4EC */ char Unknown4EC[0xC];
+member	src/main/lessonman.h:308	/* 0x4F8 */ int Unknown4F8;
+member	src/main/lessonman.h:309	/* 0x4FC */ char Unknown4FC[0x10];
+member	src/sound/bankmonitor.h:107	/* 0x6C */ char Unknown6C[0x4];
+member	src/sound/bxaudio.h:626	/* 0x3840 */ bool Unknown3840;
+member	src/sound/bxaudio.h:638	/* 0x38D8 */ void* Unknown38D8; // freed by StopAmbience
+member	src/sound/bxaudio.h:653	/* 0x6E4C */ int Unknown6E4C;
+member	src/sound/bxaudio.h:671	/* 0x741C */ char Unknown741C[0x4];
+member	src/sound/controller.h:18	/* 0x382C */ int Unknown382C; // cleared by the constructor
+member	src/sound/crowdsys.h:61	/* 0x0C */ char Unknown0C[0x4];
+member	src/sound/crowdsys.h:64	/* 0x24 */ char Unknown24[0xC];
+member	src/sound/crowdsys.h:102	/* 0x004 */ char Unknown004[0xC];
+member	src/sound/crowdsys.h:107	/* 0x0DC */ char Unknown0DC[0x4];
+member	src/sound/icepick/worldtriggermanager.h:139	/* 0x18 */ char Unknown18[8];
+member	src/sound/icepick/worldtriggermanager.h:146	/* 0x44 */ char Unknown44[0xC];
+member	src/sound/musicsys.cpp:317	int Unknown04[7];
+member	src/sound/ps2soundman.h:59	/* 0x314 */ char Unknown314[0x4];
+member	src/sound/speechsys.h:115	/* 0x008 */ char Unknown008[0x60];
+vague	src/ai/control/spincontrol.cpp:415	float value = rateslide(previous, adjustSpin, step);
+vague	src/ai/control/spincontrol.cpp:424	float value = rateslide(previous, -adjustFlip, step);
+vague	src/bx/appman.h:143	void setBrightness(float value);
+vague	src/bx/appman.h:151	int findModel(int value) { return ModelNames.findId(value); }
+vague	src/bx/asyncbigfile.cpp:53	void finishBigFileRequest(int handle, void* data, int size);
+vague	src/bx/asyncbigfile.cpp:85	bool cBigFile::open(const char* path, int flags)
+vague	src/bx/asyncbigfile.cpp:166	void cAsyncBigFile::open(const char* path, int flags)
+vague	src/bx/asyncbigfile.cpp:170	void cAsyncBigFile::openAsync(const char* path, int flags)
+vague	src/bx/asyncbigfile.cpp:187	void* data = 0;
+vague	src/bx/asyncbigfile.cpp:198	void finishBigFileRequest(int handle, void* data, int size)
+vague	src/bx/asyncbigfile.cpp:223	int cAsyncBigFile::startLoad(const char* path, int flags)
+vague	src/bx/asyncbigfile.cpp:297	int cAsyncBigFile::requestFile(const char* path, int flags, int callback, int callbackData)
+vague	src/bx/asyncbigfile.cpp:340	char* cAsyncBigFile::getFile(int index, int flags)
+vague	src/bx/asyncbigfile.cpp:343	char* data;
+vague	src/bx/asyncbigfile.cpp:364	char* cAsyncBigFile::takeFile(int index, int flags, const char* name)
+vague	src/bx/asyncbigfile.cpp:366	char* data;
+vague	src/bx/asyncbigfile.cpp:465	void cMemoryBigFile::open(const char* path, int flags)
+vague	src/bx/asyncbigfile.cpp:513	char* cMemoryBigFile::getFile(int index, int flags)
+vague	src/bx/asyncbigfile.cpp:516	char* data;
+vague	src/bx/asyncbigfile.cpp:538	char* cMemoryBigFile::takeFile(int index, int flags, const char* name)
+vague	src/bx/asyncbigfile.cpp:540	char* data = 0;
+vague	src/bx/asyncbigfile.h:14	bool open(const char* path, int flags); // mounts it
+vague	src/bx/blockman.cpp:71	void* MemPool_Alloc(tMemPool* pool, int size, int flags, const char* name, int arg5, int arg6)
+vague	src/bx/blockman.cpp:93	void MemPool_Free(tMemPool* pool, void* data)
+vague	src/bx/bxobjnode.h:24	void write(const char* data, int size);
+vague	src/bx/bxobjnode.h:25	void read(char* data, int size);
+vague	src/bx/bxobjnode.h:32	void peekReplayData(char* data, int size);
+vague	src/bx/math3d.cpp:23	float x2 = Q.X + Q.X;
+vague	src/bx/math3d.cpp:202	float x2 = angle * angle;
+vague	src/bx/math3d.cpp:249	float x2 = x * x;
+vague	src/bx/math3d.cpp:288	float x2 = x * x;
+vague	src/bx/math3d.cpp:370	float x2 = x * x;
+vague	src/bx/ps2main.cpp:40	int callWithFpuSaved(int cause, void* arg, void* addr)
+vague	src/bx/ps2main.cpp:148	void cPS2ExecutionMan::_timerThreadFunc(void* arg)
+vague	src/bx/ps2main.h:43	int callWithFpuSaved(int cause, void* arg, void* addr);
+vague	src/bx/ps2main.h:57	static void _timerThreadFunc(void* arg);
+vague	src/main/lessonman.h:243	void onEvent(int arg);
+vague	src/sound/asyncsys.cpp:24	int value = queue->Array[queue->Tail];
+vague	src/sound/asyncsys.h:34	void Push(int value)
+vague	src/sound/asyncsys.h:65	int value = Array[Tail];
+vague	src/sound/bankmanager.cpp:58	char* data = 0;
+vague	src/sound/bankmonitor.cpp:171	void cBankMonitorInstance::SetMIDI(char* data, int bank)
+vague	src/sound/bankmonitor.h:42	void SetMIDI(char* data, int bank);
+vague	src/sound/bankmonitor.h:65	void SetPtr(void* ptr) { mPtr = ptr; }
+vague	src/sound/bxaudio.cpp:348	int cBXAudio::PlayPositional(int stream, const char* name, int offset, t4vect* position, int priority, void* ptr,
+vague	src/sound/bxaudio.cpp:2795	static inline void emitInt(tBoardProg* program, int value)
+vague	src/sound/bxaudio.cpp:2892	int value = 0;
+vague	src/sound/bxaudio.cpp:2900	static inline void push(tBoardProg* program, int value)
+vague	src/sound/bxaudio.cpp:3517	int cBXAudio::ScaleByRatio(int value, int range, int newRange)
+vague	src/sound/bxaudio.h:232	void EnableScriptEvents(int value) { ScriptEventsOn = value; }
+vague	src/sound/bxaudio.h:238	virtual int PlayPositional(int stream, const char* name, int offset, t4vect* position, int priority, void* ptr,
+vague	src/sound/bxaudio.h:383	void SetRailSurface(int value) { RailSurface = static_cast<tRailSurface>(value); }
+vague	src/sound/bxaudio.h:391	void setMusicSection(int value)
+vague	src/sound/bxaudio.h:397	void setMusicInnerSection(int value) { MusicInnerSection = value; }
+vague	src/sound/bxaudio.h:491	int ScaleByRatio(int value, int range, int newRange);
+vague	src/sound/bxaudio.h:548	void SayShortcutComplete(cBoarder* rider, int value);
+vague	src/sound/crowdsys.cpp:42	char* data = static_cast<char*>(FILE_loadz(name, memFlags));
+vague	src/sound/crowdsys.cpp:233	char* data = gpCrowdSys->CrowdData[level].mAnticipate.GetRandom();
+vague	src/sound/fileparser.cpp:199	float value;
+vague	src/sound/fileparser.cpp:211	int value;
+vague	src/sound/fileparser.cpp:260	char* value = GetString();
+vague	src/sound/icepick/worldtriggermanager.h:128	void SetInUse(bool value) { m_bInUse = value; }
+vague	src/sound/icepick/worldtriggermanager.h:130	void Touch(bool value) { m_bTouch = value; }
+vague	src/sound/midisys.cpp:44	void cMidiSys::MIDI_Open(int bank, char* data)
+vague	src/sound/midisys.cpp:67	char* data = static_cast<char*>(mMidiBank[inst].mData);
+vague	src/sound/midisys.h:20	void MIDI_Open(int bank, char* data); // sets up a MIDI file to play on the bank (SSX 3's name)
+vague	src/sound/monitor.cpp:28	void cMonitorInstance::Create(int delayMs, tMonitorCallback callback, void* ptr, int data1, int data2, int data3,
+vague	src/sound/monitor.cpp:142	int cMonitor::MONITOR_Create(int time, tMonitorCallback callback, void* ptr, int data1, int data2, int data3,
+vague	src/sound/monitor.h:19	void Create(int delayMs, tMonitorCallback callback, void* ptr, int data1, int data2, int data3, int data4);
+vague	src/sound/monitor.h:65	int MONITOR_Create(int time, tMonitorCallback callback, void* ptr, int data1, int data2, int data3,
+vague	src/sound/musicsys.h:35	void SetVolume(signed char value) { mVolume = value; }
+vague	src/sound/musicsys.h:201	void setPhraseSection(int value) { PhraseSection = value; }
+vague	src/sound/sndplayopts.h:108	void OPTS_Ptr(void* ptr) { mPtr[mInst] = ptr; }
+vague	src/sound/speechsys.cpp:43	cSpeechBank* LoadSpeechBank(const char* name, void* data)
+vague	src/sound/speechsys.cpp:168	char* data = static_cast<char*>(mSlotData[mNumSlots]) + offset;
+vague	src/sound/speechsys.cpp:256	void cSpeechInstance::AddBank(const char* name, void* data)
+vague	src/sound/speechsys.h:25	cSpeechBank* LoadSpeechBank(const char* name, void* data);
+vague	src/sound/speechsys.h:44	virtual int PlayPositional(int stream, const char* name, int offset, t4vect* position, int priority, void* ptr,
+vague	src/sound/speechsys.h:99	void AddBank(const char* name, void* data);
+vague	src/sound/speechsys.h:107	void SetPosition(t4vect* position, void* ptr)
+vague	src/sound/ssxSpeech.cpp:799	int value = results->Records[entry].AttackPoints[player];
+vague	src/sound/ssxSpeech.cpp:2111	void SayScoreEvent(cBXAudio* audio, cBoarder* rider, int type, int value)
+vague	src/sound/ssxSpeech.h:26	inline void Push(cCircBuffer* buffer, int value)
+vague	src/sound/ssxSpeech.h:47	int value = buffer->Array[buffer->Tail];
+vague	src/sound/ssxSpeech.h:93	void SayScoreEvent(cBXAudio* audio, cBoarder* rider, int type, int value);
+vague	src/sound/ssxSpeech.h:102	void SayGoodReaction(cBXAudio* audio, cBoarder* rider, float value);
+vague	src/ui/hudoverlay.cpp:545	void cHUDOverlay::onShow(int arg)
+vague	src/ui/hudoverlay.cpp:553	void cHUDOverlay::onHide(int arg)
+vague	src/ui/hudoverlay.cpp:1687	int flag;
+vague	src/ui/hudoverlay.cpp:1734	int value = event.getValue();
+vague	src/ui/hudoverlay.h:242	virtual void onShow(int arg);
+vague	src/ui/hudoverlay.h:244	virtual void onHide(int arg);
