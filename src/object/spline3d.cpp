@@ -158,24 +158,24 @@ float cSplineCursor::calcLength()
 
 INCLUDE_ASM("object/spline3d", writeToReplayFrame__13cSplineCursorP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cSplineCursor::writeToReplayFrame(cBxReplayFrame* data)
+void cSplineCursor::writeToReplayFrame(cBxReplayFrame* frame)
 {
     StateMarker = kStateMarker_SplineCursor;
     StateSize = SPLINE_CURSOR_REPLAY_SIZE;
-    data->write(reinterpret_cast<const char*>(this), SPLINE_CURSOR_REPLAY_SIZE);
+    frame->write(reinterpret_cast<const char*>(this), SPLINE_CURSOR_REPLAY_SIZE);
     // The segment is saved as its offset from the splines.
     int offset = reinterpret_cast<int>(Segment) - reinterpret_cast<int>(gCourseData.Resolver.getSplines());
-    data->write(reinterpret_cast<const char*>(&offset), sizeof(offset));
+    frame->write(reinterpret_cast<const char*>(&offset), sizeof(offset));
 }
 #endif
 
 INCLUDE_ASM("object/spline3d", readFromReplayFrame__13cSplineCursorP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cSplineCursor::readFromReplayFrame(cBxReplayFrame* data)
+void cSplineCursor::readFromReplayFrame(cBxReplayFrame* frame)
 {
     int offset;
-    data->read(reinterpret_cast<char*>(this), SPLINE_CURSOR_REPLAY_SIZE);
-    data->read(reinterpret_cast<char*>(&offset), sizeof(offset));
+    frame->read(reinterpret_cast<char*>(this), SPLINE_CURSOR_REPLAY_SIZE);
+    frame->read(reinterpret_cast<char*>(&offset), sizeof(offset));
     Segment = reinterpret_cast<cSplineSegment*>(reinterpret_cast<int>(gCourseData.Resolver.getSplines()) + offset);
     Length = calcLength();
 }

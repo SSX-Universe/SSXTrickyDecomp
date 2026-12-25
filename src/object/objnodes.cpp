@@ -176,7 +176,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
             break;
         }
     }
-    Data = static_cast<tModelRecord*>(gCourseResolver.getLoadedModel(index));
+    Model = static_cast<tModelRecord*>(gCourseResolver.getLoadedModel(index));
 }
 #endif
 
@@ -192,7 +192,7 @@ INCLUDE_ASM("object/objnodes", render__14cSkyBoxObjNode);
 // Draws the sky box around the current view, in full ambient light and behind everything else.
 void cSkyBoxObjNode::render()
 {
-    if (Data == 0) {
+    if (Model == 0) {
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -212,7 +212,7 @@ void cSkyBoxObjNode::render()
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
-    graphics->RenderModel(Data, Data->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
+    graphics->RenderModel(Model, Model->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
     graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);

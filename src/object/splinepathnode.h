@@ -44,8 +44,8 @@ public:
     int isVisible(); // whether its box is in view
     void draw(const tARGB* colour); // draws the path
     float calcLength(); // the length of the whole path
-    void writeToReplayFrame(cBxReplayFrame* data);
-    void readFromReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
+    void readFromReplayFrame(cBxReplayFrame* frame);
     float getLength() const { return Length; }
     int getIndex() const { return Index; }
 
@@ -96,11 +96,11 @@ struct tSplinePathData : tMakeNodeData {
 class cSplinePathNode : public cBxSortObjNode, private cSplinePathNodeState {
 public:
     cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplinePathData* data);
-    cSplinePathNode(int bucket, cBxReplayFrame* data);
+    cSplinePathNode(int bucket, cBxReplayFrame* frame);
     virtual ~cSplinePathNode();
     virtual void update();
     virtual void render();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
     // Descriptive name: puts every copy at its place on the path.
     void updatePoses(t4Vector* direction);
     // Descriptive name: puts one copy at a distance along the path.
@@ -119,6 +119,6 @@ public:
     /* 0x90 */ t4Vector BoxMax;
 };
 
-tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* data); // reads a reference back
+tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxReplayFrame* frame); // reads a reference back
 
 #endif /* OBJECT_SPLINEPATHNODE_H */

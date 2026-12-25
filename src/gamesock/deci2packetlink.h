@@ -22,7 +22,7 @@ extern char* gCommPacketBuffer; // the packet being sent or received; descriptiv
 // Size 0x1F4.
 class cDeci2PacketLink {
 public:
-    cDeci2PacketLink(int size);
+    cDeci2PacketLink(int dataSize);
     ~cDeci2PacketLink();
     static int acceptData(int, void*, int, void*);
     int isOpen();

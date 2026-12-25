@@ -37,13 +37,13 @@ int cPath::initPath(char* data)
         populateData(data, type, size);
         data += size;
     }
-    int value;
-    pathREAD_tInt32(&value, data);
+    int count;
+    pathREAD_tInt32(&count, data);
     data += sizeof(int);
-    NumNodes = value;
-    pathREAD_tInt32(&value, data);
+    NumNodes = count;
+    pathREAD_tInt32(&count, data);
     data += sizeof(int);
-    NumEvents = value;
+    NumEvents = count;
     pathREAD_t3Vector(&Start, data);
     data += sizeof(t3Vector);
     pathREAD_t3Vector(&MinBound, data);
@@ -268,24 +268,24 @@ float cPath::getProximity(const t4vect& position) const
 
 INCLUDE_ASM("path/basepath", getEventsInRange__5cPathffPPP14tPathEventNodePii);
 #ifdef SKIP_ASM
-int cPath::getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index)
+int cPath::getEventsInRange(float start, float end, tPathEventNode*** list, int* typeMask, int index)
 {
-    if (h < l) {
+    if (end < start) {
         return 0;
     }
     *list = &gEventsInRange[index];
-    int n = 0;
+    int count = 0;
     for (int i = 0; i < NumEvents; i++) {
-        if (h < Events[i].ParamStart || Events[i].ParamEnd < l) {
+        if (end < Events[i].ParamStart || Events[i].ParamEnd < start) {
             continue;
         }
-        if (l < Events[i].ParamStart || h < Events[i].ParamEnd) {
+        if (start < Events[i].ParamStart || end < Events[i].ParamEnd) {
             *typeMask |= 1 << Events[i].Type;
         }
-        (*list)[n++] = &Events[i];
+        (*list)[count++] = &Events[i];
     }
     *list = gEventsInRange;
-    return n;
+    return count;
 }
 #endif
 
@@ -329,10 +329,10 @@ float cPath::getLength() const
 
 INCLUDE_ASM("path/basepath", isForkInPath__5cPathff);
 #ifdef SKIP_ASM
-bool cPath::isForkInPath(float l, float h)
+bool cPath::isForkInPath(float start, float end)
 {
     for (int i = 0; i < NumEvents; i++) {
-        if (!(h < Events[i].ParamStart) && !(Events[i].ParamEnd < l)) {
+        if (!(end < Events[i].ParamStart) && !(Events[i].ParamEnd < start)) {
             if (Events[i].Type == PE_Fork) {
                 return true;
             }

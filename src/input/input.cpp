@@ -65,25 +65,25 @@ INCLUDE_ASM("input/input", readAxis__6cInputi);
 float cInput::readAxis(int index)
 {
     unsigned int inputs = Axes[index].Inputs;
-    float value = 0.0f;
+    float position = 0.0f;
     const float kDeadZone = 0.38046828f; // descriptive name
 
     if (inputs & ANALOG_PAD_ALL) {
-        value = -((inputs & ANALOG_ALL_X) ? Pad->DirectionX : Pad->DirectionY);
+        position = -((inputs & ANALOG_ALL_X) ? Pad->DirectionX : Pad->DirectionY);
     }
-    if (value == 0.0f && (inputs & ANALOG_JOY_L_ALL)) {
-        value = -((inputs & ANALOG_ALL_X) ? Pad->LeftStickX : Pad->LeftStickY);
+    if (position == 0.0f && (inputs & ANALOG_JOY_L_ALL)) {
+        position = -((inputs & ANALOG_ALL_X) ? Pad->LeftStickX : Pad->LeftStickY);
     }
-    if (value == 0.0f && (inputs & ANALOG_JOY_R_ALL)) {
-        value = -((inputs & ANALOG_ALL_X) ? Pad->RightStickX : Pad->RightStickY);
+    if (position == 0.0f && (inputs & ANALOG_JOY_R_ALL)) {
+        position = -((inputs & ANALOG_ALL_X) ? Pad->RightStickX : Pad->RightStickY);
     }
-    if (((inputs & ANALOG_ALL_POS) && value < 0.0f) || ((inputs & ANALOG_ALL_NEG) && value > 0.0f)
-        || kDeadZone > EA::Math::fAbs(value)) {
-        value = 0.0f;
+    if (((inputs & ANALOG_ALL_POS) && position < 0.0f) || ((inputs & ANALOG_ALL_NEG) && position > 0.0f)
+        || kDeadZone > EA::Math::fAbs(position)) {
+        position = 0.0f;
     } else if (Axes[index].Inverted) {
-        value = -value;
+        position = -position;
     }
-    return value;
+    return position;
 }
 #endif
 

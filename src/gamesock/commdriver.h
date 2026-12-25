@@ -32,8 +32,8 @@ public:
     // Passes a data packet to the handler and returns its answer.
     virtual int handleData(int* data, int size);
     // Takes the status that the newest waitForStatus waits for.
-    virtual void handleStatus(int* value, int size);
-    virtual void sendStatus(int value) = 0;
+    virtual void handleStatus(int* status, int size);
+    virtual void sendStatus(int status) = 0;
     virtual bool waitForStatus();
     virtual int getTime() = 0;
     virtual int getTimeout() { return 5; }
@@ -60,7 +60,7 @@ public:
         return 0;
     }
     // Calls the start callback, the step callback as long as isRunning says so, and the end callback.
-    virtual int run(int value);
+    virtual int run(int startValue); // hands startValue to the start callback
     virtual void setValue(const CString& name, const CString& value);
     virtual CString* getValue(const CString& name);
     cBoolStack* getAnswered() { return &Answered; }

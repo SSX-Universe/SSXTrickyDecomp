@@ -11,10 +11,10 @@
 // Event paths measure positions from the other end of the course. Size 0x3C.
 class cEventPath : public cPath {
 public:
-    virtual int getEventsInRange(float l, float h, tPathEventNode*** list, int* typeMask, int index);
-    virtual bool isForkInPath(float l, float h);
+    virtual int getEventsInRange(float start, float end, tPathEventNode*** list, int* typeMask, int index);
+    virtual bool isForkInPath(float start, float end);
     virtual void populateDataWithDefaults();
-    virtual void populateData(char* p, int id, int size);
+    virtual void populateData(char* data, int type, int size);
 
     float getBaseDistanceLeft() const { return BaseDistanceLeft; } // SSX 3's cTrackPath has it
 

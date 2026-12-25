@@ -32,7 +32,7 @@ public:
     void ApplyTransform(const t4Matrix& matrix);
     void GetBoundBox(tBoundBox& box) const; // around every sphere
     void GetMaskBoundBox(t4Vector& min, t4Vector& max) const; // around the active spheres
-    bool IsRiderCollision(const cBoarderSphereTree& other, t4Vector& direction, t4Vector& position);
+    bool IsRiderCollision(const cBoarderSphereTree& other, t4Vector& overlap, t4Vector& position);
     // Tests against the active spheres; they fill in the overlap and the contact position (SSX 3 names).
     bool IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n, t4Vector& overlap,
                         t4Vector& ipos);
@@ -79,7 +79,7 @@ public:
         HasIgnoredNormal = true;
         IgnoredNormal = vector;
     }
-    void setFrontOnly(int value) { FrontOnly = value; }
+    void setFrontOnly(int frontOnly) { FrontOnly = frontOnly; }
 
     /* 0x50 */ cBoarderSphereTree* st;
     /* 0x54 */ cBoarderSphereTree* origSt;

@@ -70,8 +70,8 @@ public:
     cMeshAnimFrame() { init(); }
     cMeshAnimFrame(const tAnimRecord* record, float time);
     void transform(const t4Matrix& matrix);
-    void writeToReplayFrame(class cBxReplayFrame* data);
-    void readFromReplayFrame(class cBxReplayFrame* data);
+    void writeToReplayFrame(class cBxReplayFrame* frame);
+    void readFromReplayFrame(class cBxReplayFrame* frame);
     virtual ~cMeshAnimFrame() {}
     virtual void update(float time);
     void init() { FrameMatrix = t4Matrix::Identity; }

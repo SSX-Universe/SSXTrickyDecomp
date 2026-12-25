@@ -44,10 +44,10 @@ void cBdrLoad::createTextures(cBoarder* rider, int hasShadow)
 
 INCLUDE_ASM("animation/bdrload", addPart__8cBdrLoadPCcP10tCharModelP11cMdfArchive);
 #ifdef SKIP_ASM
-void cBdrLoad::addPart(const char* name, tCharModel* model, cMdfArchive* file)
+void cBdrLoad::addPart(const char* name, tCharModel* model, cMdfArchive* archive)
 {
-    if (name && file) {
-        file->addModelPart(name, model);
+    if (name && archive) {
+        archive->addModelPart(name, model);
     }
 }
 #endif
@@ -77,6 +77,7 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
         head.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Head]));
         body.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Body]));
         board.linkArchive(reinterpret_cast<tMdfArchive*>(slot->ModelData[kBdrModel_Board]));
+        // A model for each version that was loaded.
         int count = 0;
         for (int i = 0; i < NUM_LODS; i++) {
             if (slot->Flags.Lods >> i & 1) {
@@ -86,17 +87,18 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
         rider->Model.allocModels(count);
         for (int i = 0; i < count; i++) {
             int lod = lods[i];
+            // How many parts this version has.
             const char* boardName = kBoardModelParts[lod == LOD_SHADOW][entry->IsGoofy][entry->BoardKind];
             int numParts = 0;
             if (boardName) {
                 numParts++;
             }
-            for (int j = 0; j < 5; j++) {
+            for (int j = 0; j < NUM_HEAD_PARTS; j++) {
                 if (kHeadModelParts[entry->HeadModel][lod][j]) {
                     numParts++;
                 }
             }
-            for (int j = 0; j < 3; j++) {
+            for (int j = 0; j < NUM_RIDER_PARTS; j++) {
                 if (kRiderModelParts[entry->BodyModel][lod][j]) {
                     numParts++;
                 }
@@ -107,15 +109,15 @@ void cBdrLoad::buildBoarder(tBdrLoadSlot* slot)
                 setShadowModel(rider->Model, model);
             }
             // The order of the parts in the model.
-            addPart(kRiderModelParts[entry->BodyModel][lod][0], model, &body);
+            addPart(kRiderModelParts[entry->BodyModel][lod][kRiderPart_Body], model, &body);
             addPart(boardName, model, &board);
-            addPart(kHeadModelParts[entry->HeadModel][lod][2], model, &head);
-            addPart(kRiderModelParts[entry->BodyModel][lod][2], model, &body);
-            addPart(kHeadModelParts[entry->HeadModel][lod][3], model, &head);
-            addPart(kHeadModelParts[entry->HeadModel][lod][4], model, &head);
-            addPart(kHeadModelParts[entry->HeadModel][lod][0], model, &head);
-            addPart(kHeadModelParts[entry->HeadModel][lod][1], model, &head);
-            addPart(kRiderModelParts[entry->BodyModel][lod][1], model, &body);
+            addPart(kHeadModelParts[entry->HeadModel][lod][kHeadPart_Head], model, &head);
+            addPart(kRiderModelParts[entry->BodyModel][lod][kRiderPart_Unused], model, &body);
+            addPart(kHeadModelParts[entry->HeadModel][lod][kHeadPart_Face], model, &head);
+            addPart(kHeadModelParts[entry->HeadModel][lod][kHeadPart_Eyes], model, &head);
+            addPart(kHeadModelParts[entry->HeadModel][lod][kHeadPart_Goggles], model, &head);
+            addPart(kHeadModelParts[entry->HeadModel][lod][kHeadPart_Hair], model, &head);
+            addPart(kRiderModelParts[entry->BodyModel][lod][kRiderPart_Pack], model, &body);
         }
     } else if (slot->Flags.hasBoardModel()) {
         cMdfArchive board;
@@ -177,8 +179,8 @@ INCLUDE_ASM("animation/bdrload", loadBoarder__8cBdrLoadP8cBoarderiG17tBoarderLoa
 void cBdrLoad::loadBoarder(cBoarder* rider, int replacesTextures, tBoarderLoadFlags flags)
 {
     tRosterEntry* entry = rider->Entry;
-    tBdrLoadSlot data;
-    tBdrLoadSlot* slot = &data;
+    tBdrLoadSlot ownSlot;
+    tBdrLoadSlot* slot = &ownSlot;
     MEM_copy(&slot->Flags, &flags, sizeof(flags));
     for (int i = 0; i < NUM_BDR_MODEL_FILES; i++) {
         slot->ModelData[i] = 0;
