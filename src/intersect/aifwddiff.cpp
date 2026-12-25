@@ -101,7 +101,7 @@ char* cBxCache::takeSlot()
     if (i >= NumSlots) {
         i = leastUsed;
     }
-    slots[i].Hits = 2;
+    slots[i].Hits = 2; // enough to stay in use through the next ageHits
     return i * SlotSize + Data;
 }
 #endif
@@ -179,7 +179,7 @@ INCLUDE_ASM("intersect/aifwddiff", InitializeCache__15cAIFwdDiffCacheP10tAIFwdDi
 void cAIFwdDiffCache::InitializeCache(tAIFwdDiff* diff)
 {
     tAIFwdInfo* info = &diff->mInfo[0][0];
-    int n = 80;
+    int n = 80; // the loops run once more than n: 9 by 9 cells, then 3 by 3
     do {
         info->mNorm0.Vector.X = 1.0e10f;
         info->mNorm1.Vector.X = 1.0e10f;

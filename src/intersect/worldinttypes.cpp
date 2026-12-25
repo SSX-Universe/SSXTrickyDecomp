@@ -46,6 +46,7 @@ inline void gGenPatchNormal(t4Vector& normal, const t4Vector& a, const t4Vector&
 bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff, t4Vector& point, t4Vector& normal,
                                      float& t, tIntHint* hint)
 {
+    // At low precision a cell takes in 3 by 3 of the patch's 9 by 9 cells, whose corners are in rows of 10.
     int rowStep;
     int step;
     int cells;
@@ -70,6 +71,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
         uvOffset = 1.0f / 18.0f;
         cell = &diff->mInfo[0][0];
     }
+    // The triangle that was hit the last time comes first.
     if (hint && hint->mPatch == patch && hint->mPrecision == Precision) {
         tAIFwdInfo* cachedCell;
         if (hint->mPrecision == kIntPrecision_Low) {
@@ -103,6 +105,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
         }
         hint->Clear();
     }
+    // Then every cell whose box the test touches, each as two triangles.
     const t4Vector* v00 = &diff->mVertex[0][0];
     for (int i = 0; i < cells; i++) {
         const t4Vector* v10 = v00 + step * 10;
@@ -161,7 +164,7 @@ bool cWorldIntersectType::IsMeshInt(const tPolyModelMesh* mesh, bool is2Sided, t
     t4Vector hitDir;
     float t;
     float ideal = GetIdealParam();
-    float best = 1.0e30f;
+    float best = 1.0e30f; // no hit yet
     for (int i = 0; i < mesh->NumFaces; i++) {
         const t4Vector& normal = mesh->Normal[i];
         const t4Vector& v0 = mesh->Vertex[mesh->Face[i][0]];
@@ -182,7 +185,7 @@ bool cWorldIntersectType::IsMeshInt(const tPolyModelMesh* mesh, bool is2Sided, t
                     return true;
                 }
             }
-            best = t;
+            best = t; // the original does this for every hit, not only for a better one
         }
     }
     return best != 1.0e30f;

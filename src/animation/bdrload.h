@@ -76,7 +76,7 @@ public:
     // Descriptive name: makes room for the textures of a rider.
     void createTextures(cBoarder* rider, int hasShadow);
     // Descriptive name: adds a part to the model by its name, if there are both.
-    void addPart(const char* name, tCharModel* model, cMdfArchive* file);
+    void addPart(const char* name, tCharModel* model, cMdfArchive* archive);
     // Descriptive name: gives a rider what was loaded.
     void buildBoarder(tBdrLoadSlot* slot);
     // Descriptive name: sets whether to wait for the drawing before a rider's models change.

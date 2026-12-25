@@ -15,7 +15,7 @@ struct tCollideInfo {
     /* 0x30 */ float Vel; // the speed: all of it or the part along the normal, which can be negative
 };
 
-// What a line hit. Descriptive name: ANIMATED.
+// What a test hit. Descriptive name: ANIMATED.
 enum eHitType {
     kHITTYPE_TERRAIN = 0, // the terrain, or an instance with a surface type
     kHITTYPE_MODEL = 1, // an instance without a surface type

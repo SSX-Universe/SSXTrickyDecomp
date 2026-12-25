@@ -17,14 +17,8 @@ struct tPS2INode;
 struct tPS2TGroup;
 class bxSphereTree;
 
-// Descriptive name: the collision trees of one model.
-struct tModelTrees {
-    /* 0x0 */ bxSphereTree* Trees;
-    /* 0x4 */ int Count;
-};
-
-// Descriptive name: the collision meshes of one model.
 struct tPolyModelMesh;
+// Descriptive name: the collision meshes of one model.
 struct tPolyModelMeshList {
     tPolyModelMeshList()
     {
@@ -56,7 +50,6 @@ public:
 };
 
 // Descriptive name: the sphere trees of one model.
-class bxSphereTree;
 struct tSphereTreeList {
     tSphereTreeList()
     {

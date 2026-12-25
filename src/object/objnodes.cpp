@@ -58,6 +58,7 @@ static inline float clamp(float value, float low, float high)
 void renderGame(cGame* game)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
+    // The frame rate, smoothed.
     if (game->FrameRate < 0.0f) {
         game->FrameRate = 0.0f;
     }
@@ -68,6 +69,8 @@ void renderGame(cGame* game)
     if (ticks > 0) {
         game->FrameRate = game->FrameRate * (5.0f / 6.0f) + 60.0f / ticks * (1.0f / 6.0f);
     }
+    // How far it is drawn: as far as the course says, but at least 300 m in a playback and before the race. Two views have a
+    // limit of their own.
     float farZ = 30000.0f;
     if (cAppMan::TheAppMan->Game->Replay != 0 && cAppMan::TheAppMan->Game->Replay->isPlayback()) {
         if (!(game->CourseConf->FarClip < farZ)) {
@@ -109,6 +112,7 @@ void renderGame(cGame* game)
             lastPicture = game->Views[game->CurrentView].View.LastPicture;
         }
     }
+    // The last picture shines through as much as the view that asks for the most of it, but not in a pause.
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
         graphics->SetLastPictureWeight(0.0f);
     } else {
@@ -177,7 +181,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
             break;
         }
     }
-    Data = static_cast<tModelRecord*>(gCourseResolver.getLoadedModel(index));
+    Model = static_cast<tModelRecord*>(gCourseResolver.getLoadedModel(index));
 }
 #endif
 
@@ -193,7 +197,7 @@ INCLUDE_ASM("object/objnodes", render__14cSkyBoxObjNode);
 // Draws the sky box around the current view, in full ambient light and behind everything else.
 void cSkyBoxObjNode::render()
 {
-    if (Data == 0) {
+    if (Model == 0) {
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -213,7 +217,7 @@ void cSkyBoxObjNode::render()
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
-    graphics->RenderModel(Data, Data->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
+    graphics->RenderModel(Model, Model->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
     graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);

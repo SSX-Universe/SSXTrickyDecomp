@@ -3,7 +3,7 @@
 
 #include "intersect/worldinttypes.h"
 
-// A sphere test (SSX 3 name and layout, as far as Tricky's code shows it). Size 0x80.
+// A sphere test (SSX 3 name and layout, as far as Tricky's code shows it). Size 0x90.
 class cWorldSphere : public cWorldIntersectType {
 public:
     cWorldSphere(const t4Vector& center, float radius);

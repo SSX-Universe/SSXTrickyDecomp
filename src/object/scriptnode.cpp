@@ -296,7 +296,7 @@ int cScriptNode::runCommand()
                 return -1;
             }
             break;
-        case kScriptCheck_IsIdle:
+        case kScriptCheck_HasNoNode:
             if (Instance->m_pActiveNode) {
                 return -1;
             }

@@ -74,6 +74,7 @@ public:
     // They fill in the way out of the overlap and the contact point (SSX 3 has the names in cRiderSphereTree).
     bool IsSphereCollision(const t4Vector& center, float radius, t4Vector& overlap, t4Vector& ipos);
     bool IsTreeCollision(SphereTree& other, t4Vector& overlap, t4Vector& ipos);
+    // plane is the first of two vectors: the normal, then one whose x is the plane's distance along it.
     bool IsPlaneCollision(const t4Vector& plane, t4Vector& overlap, t4Vector& ipos);
     bool IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
                         t4Vector& overlap, t4Vector& ipos);
@@ -103,8 +104,8 @@ public:
     /* 0x10 */ t4Vector axis[8];
     /* 0x90 */ t4Vector transCenter;
     /* 0xA0 */ tSphTreeInfo* treeInfo;
-    /* 0xA4 */ float worstCase;
-    /* 0xA8 */ int sortAxis[8];
+    /* 0xA4 */ float worstCase; // the deepest overlap that the current test has found, as a number below 0
+    /* 0xA8 */ int sortAxis[8]; // the axes in the order in which their children are tested
 };
 
 #include "intersect/bxtree.h"
