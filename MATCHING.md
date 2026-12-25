@@ -956,7 +956,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cSnowBursts::addLanding(cBoarder *, float)` | Matching | 100.00% | 584 |
 | `cSnowStrips::addLanding(cBoarder *, float)` | Matching | 100.00% | 1088 |
 | `cBoarderHandler::addLanding(float)` | Matching | 100.00% | 16 |
-| `cCarveSpray::addParticle(tBoarderRenderVector const &, bool)` | Matching | 100.00% | 568 |
+| `cCarveSpray::addParticle(tARGB const &, bool)` | Matching | 100.00% | 568 |
 | `cBoardSpray::addTrail(cBoarder *, t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 16 |
 | `cSnowBursts::addTrail(cBoarder *, t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 224 |
 | `cSnowStrips::addTrail(cBoarder *, t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 100.00% | 1256 |
@@ -1019,7 +1019,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cBoardEmitters::render` | Partial | 99.80% | 448 |
 | `cSnowPuffs::render` | Partial | 99.28% | 680 |
 | `cSnowStrips::shapeFan(tSnowStrip &, float, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float, float, float)` | Partial | 97.86% | 784 |
-| `cSnowBursts::addParticle(tBoarderRenderVector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Partial | 97.72% | 952 |
+| `cSnowBursts::addParticle(tARGB const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Partial | 97.72% | 952 |
 
 ### `ai/boardersequence` (descriptive)
 
@@ -1857,9 +1857,9 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `func_0017DFB0(void*)` | Matching (inline copy) | 100.00% | 64 |
 | `func_0017E0B8` | Matching | 100.00% | 64 |
 | `getAnimObjectNode(cControllerNode&)` | Matching | 100.00% | 8 |
+| `cBxObjNode::getCreatedTick` | Matching | 100.00% | 8 |
+| `cBxSortObjNode::getCreatedTick` | Matching | 100.00% | 8 |
 | `cBxTypeObjNode::getInstance` | Matching | 100.00% | 8 |
-| `cBxObjNode::getSectionId` | Matching | 100.00% | 8 |
-| `cBxSortObjNode::getSectionId` | Matching | 100.00% | 8 |
 | `cBxObjNode::getSortIndex(void) const` | Matching | 100.00% | 8 |
 | `cBxSortObjNode::getSortIndex(void) const` | Matching | 100.00% | 8 |
 | `cBucketMan::init(int)` | Matching | 100.00% | 336 |
@@ -4229,12 +4229,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `getGroundHeight(cCourseData*, const t4Vector&, float*, int*, t4Vector*)` | Matching | 100.00% | 768 |
 | `hitsSolid(cCourseData*, cWorldIntersectType*, tIntersectInfo*)` | Matching | 100.00% | 192 |
 | `instanceIntersect(cCourseData*, cWorldIntersectType*, tIntersectInfo*, tInstanceRecord*)` | Matching | 100.00% | 1864 |
-| `keepBrightestLights(float*, tBoarderRenderVector*, t4Vector*, const t4Vector*, const tBoarderRenderVector*)` | Matching | 100.00% | 312 |
-| `replaceDimmestLight(float*, const tBoarderRenderVector*)` | Matching | 100.00% | 136 |
+| `keepBrightestLights(float*, tARGB*, t4Vector*, const t4Vector*, const tARGB*)` | Matching | 100.00% | 312 |
+| `replaceDimmestLight(float*, const tARGB*)` | Matching | 100.00% | 136 |
 | `splineIntersect(cCourseData *, t4Vector const &, t4Vector const &, tIntersectInfo *)` | Matching | 100.00% | 3320 |
 | `staticObjectIntersect(cCourseData*, cWorldIntersectType*, tIntersectInfo*)` | Matching | 100.00% | 1744 |
 | `terrainIntersect(cCourseData*, cWorldIntersectType*, tIntersectInfo*, tIntHint*)` | Matching | 100.00% | 2176 |
-| `getLightsAt(cCourseData *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | Partial | 99.09% | 3600 |
+| `getLightsAt(cCourseData *, t4vect const *, tARGB *, tARGB *, t4Vector *)` | Partial | 99.09% | 3600 |
 
 ### `intersect/overlapman` (descriptive)
 
@@ -4395,8 +4395,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cWorldConf::func_00259028` | Matching | 100.00% | 8 |
 | `cWorldConf::initConfigs` | Matching | 100.00% | 4712 |
+| `cWorldConf::onDelete` | Matching | 100.00% | 8 |
 
 ### `intersect/worldinttypes`
 
@@ -4706,7 +4706,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cApplication::findModel(int)` | Matching | 100.00% | 32 |
 | `cApplication::freeEffects` | Matching | 100.00% | 56 |
 | `cApplication::freeTextTable` | Matching | 100.00% | 56 |
-| `cApplication::func_0017BDF0` | Matching | 100.00% | 8 |
 | `cApplication::func_0017C2A8` | Matching | 100.00% | 8 |
 | `cApplication::func_0017C2B0` | Matching | 100.00% | 16 |
 | `cApplication::func_0017C2C0` | Matching | 100.00% | 8 |
@@ -4730,6 +4729,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cApplication::hasFE3D` | Matching | 100.00% | 16 |
 | `cApplication::hasGame` | Matching | 100.00% | 16 |
 | `cApplication::loadEffects` | Matching | 100.00% | 144 |
+| `cApplication::onInitStart` | Matching | 100.00% | 8 |
 | `onTextLoaded(void*)` | Matching | 100.00% | 8 |
 | `cApplication::openCourseArchive(int)` | Matching | 100.00% | 96 |
 | `cApplication::setBrightness(float)` | Matching | 100.00% | 208 |
@@ -5114,7 +5114,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cGameData::resetTrickBooks` | Matching | 100.00% | 64 |
 | `cGameData::setSinglePad(int)` | Matching | 100.00% | 272 |
 | `cGameData::setupStatPoints` | Matching | 100.00% | 536 |
-| `cGameData::updateRiderRecords(int, tRiderResult, int)` | Matching | 100.00% | 752 |
+| `cGameData::updateRiderRecords(int, tRiderStats, int)` | Matching | 100.00% | 752 |
 | `cGameData::useReplayRoster` | Matching | 100.00% | 48 |
 
 ### `main/gamerender`
@@ -5278,12 +5278,12 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `c2PFELoad type_info function` | Matching | 100.00% | 80 |
 | `cFlakeSpinnerLoad::closePictures` | Matching | 100.00% | 128 |
 | `cFlakeSpinnerLoad::continueLoad` | Matching | 100.00% | 912 |
-| `cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot *)` | Matching | 100.00% | 1488 |
-| `cFlakeSpinnerLoad::drawBorder(tSpinnerSlot *)` | Matching | 100.00% | 296 |
+| `cFlakeSpinnerLoad::drawBackdrop(tOverlayPicture *)` | Matching | 100.00% | 1488 |
+| `cFlakeSpinnerLoad::drawBorder(tOverlayPicture *)` | Matching | 100.00% | 296 |
 | `c2PTrackLoad::drawFadingLine(float, float, float, float)` | Matching | 100.00% | 400 |
 | `cFlakeSpinnerLoad::drawFlake(float, float)` | Matching | 100.00% | 224 |
-| `cFlakeSpinnerLoad::drawPanel(tSpinnerSlot *, int, float, float, unsigned short const *, float, float, int)` | Matching | 100.00% | 592 |
-| `cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot *, int)` | Matching | 100.00% | 616 |
+| `cFlakeSpinnerLoad::drawPanel(tOverlayPicture *, int, float, float, unsigned short const *, float, float, int)` | Matching | 100.00% | 592 |
+| `cFlakeSpinnerLoad::drawProgressIcons(tOverlayPicture *, int)` | Matching | 100.00% | 616 |
 | `cFirstLoad::finishLoad` | Matching | 100.00% | 168 |
 | `c1PTrackLoad::finishLoad` | Matching | 100.00% | 2112 |
 | `c2PTrackLoad::finishLoad` | Matching | 100.00% | 2208 |
@@ -5375,7 +5375,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cStartScreen::drawButton(float, float, int, unsigned short const *)` | Matching | 100.00% | 312 |
 | `cStartScreen::drawCardWarning` | Matching | 100.00% | 296 |
 | `cStartScreen::drawText(unsigned short const *, int, int)` | Matching | 100.00% | 296 |
-| `cStartScreen::func_001843A0` | Matching | 100.00% | 8 |
 | `func_001843E0(void*, float, float, int, float, float)` | Matching (inline copy) | 100.00% | 24 |
 | `func_001844A0` | Matching (inline copy) | 100.00% | 40 |
 | `func_001844C8` | Matching | 100.00% | 64 |
@@ -5390,6 +5389,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cStartScreen::getText(int)` | Matching | 100.00% | 112 |
 | `cStartScreen::isRunning` | Matching | 100.00% | 8 |
 | `cStartScreen::loseFocus` | Matching | 100.00% | 776 |
+| `cStartScreen::onLoseFocus` | Matching | 100.00% | 8 |
 | `cStartScreen::render` | Matching | 100.00% | 720 |
 | `cStartScreen::drawButtons(int, int)` | Partial | 96.34% | 1672 |
 
@@ -5589,7 +5589,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cWorldCircuit::endRace` | Matching | 100.00% | 856 |
 | `findRaceOrder(int, int*)` | Matching | 100.00% | 72 |
 | `findShowoffOrder(int, int*)` | Matching | 100.00% | 72 |
-| `cWorldCircuit::func_0016D0A8` | Matching | 100.00% | 8 |
 | `getRaceMedal(int)` | Matching | 100.00% | 24 |
 | `getRaceVenue(int)` | Matching | 100.00% | 40 |
 | `getShowoffMedal(int, int)` | Matching | 100.00% | 176 |
@@ -5601,6 +5600,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cWorldCircuit::isLastCourse` | Matching | 100.00% | 96 |
 | `keepRelations(cWorldCircuit*, int, tRosterEntry*)` | Matching | 100.00% | 256 |
 | `cWorldCircuit::nextRace` | Matching | 100.00% | 112 |
+| `cWorldCircuit::onNextShowoff` | Matching | 100.00% | 8 |
 | `cWorldCircuit::resetRivalRace` | Matching | 100.00% | 8 |
 | `cWorldCircuit::restartHeats` | Matching | 100.00% | 8 |
 | `cWorldCircuit::saveRelations` | Matching | 100.00% | 136 |
@@ -6978,8 +6978,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2IntC::addHandlers` | Matching | 100.00% | 72 |
-| `cPS2IntC::func_001C09C8` | Matching | 100.00% | 8 |
 | `cPS2IntC::init` | Matching | 100.00% | 56 |
+| `cPS2IntC::onFrameDrawn` | Matching | 100.00% | 8 |
 | `cPS2IntC::purge` | Matching | 100.00% | 56 |
 | `cPS2IntC::removeHandlers` | Matching | 100.00% | 48 |
 | `cPS2IntC::resetCounters` | Matching | 100.00% | 56 |
@@ -7174,7 +7174,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `clearLightMats(tLightMats*)` | Matching | 100.00% | 152 |
 | `func_001CE450` | Matching (inline copy) | 100.00% | 64 |
 | `cLightMan::getTheLightMan` | Matching | 100.00% | 16 |
-| `setLightMats(tLightMats *, t4Vector const *, t4Vector const *, t4Vector const *, t4Vector const *, t4Vector const *, t4Vector const *, t4Vector const *)` | Matching | 100.00% | 312 |
+| `setLightMats(tLightMats *, tARGB const *, t4Vector const *, tARGB const *, t4Vector const *, tARGB const *, t4Vector const *, tARGB const *)` | Matching | 100.00% | 312 |
 | `turnLightMats(tLightMats*, const t4Matrix*)` | Matching | 100.00% | 208 |
 
 ### `render/particle`
@@ -10060,10 +10060,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMockupItem::clear` | Matching | 100.00% | 80 |
 | `cMockupEditor::clear` | Matching | 100.00% | 72 |
 | `cMockupItem::decreaseField` | Matching | 100.00% | 240 |
-| `cMockupItem::func_001D41C8(float, float)` | Matching | 100.00% | 8 |
-| `cMockupItem::func_001D41D0(float, float)` | Matching | 100.00% | 8 |
-| `cMockupEditor::func_001D4D08` | Matching | 100.00% | 112 |
-| `cMockupEditor::func_001D4D78` | Matching | 100.00% | 112 |
 | `c2DRender::func_001D5028(tARGB const &)` | Matching (inline copy) | 100.00% | 24 |
 | `func_001D5040(void*, float, float, int, float, float)` | Matching (inline copy) | 100.00% | 24 |
 | `func_001D5058(void*)` | Matching (inline copy) | 100.00% | 64 |
@@ -10073,6 +10069,10 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cMockupEditor::makeTestPage(int)` | Matching | 100.00% | 408 |
 | `cMockupItem::nextField` | Matching | 100.00% | 208 |
 | `cMockupEditor::nextItem` | Matching | 100.00% | 48 |
+| `cMockupItem::onSquareOrCircle(float, float)` | Matching | 100.00% | 8 |
+| `cMockupEditor::onSquare` | Matching | 100.00% | 112 |
+| `cMockupItem::onTriangle(float, float)` | Matching | 100.00% | 8 |
+| `cMockupEditor::onTriangle` | Matching | 100.00% | 112 |
 | `cMockupItem::previousField` | Matching | 100.00% | 208 |
 | `cMockupEditor::previousItem` | Matching | 100.00% | 48 |
 | `cMockupItem::render(int)` | Matching | 100.00% | 576 |
