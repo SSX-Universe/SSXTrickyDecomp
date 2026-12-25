@@ -93,7 +93,7 @@ def main():
         print("functions your build defines:", ", ".join(names))
         sys.exit(1)
 
-    matched, pct, notes = match_rules.compare(left, right)
+    matched, pct, notes = match_rules.compare(left, right, data["right"]["symbols"])
     # A MATCH can still hide a wrong string literal: data names aren't compared, so check the bytes.
     secs = check_strings.sections(unit["base_path"])
     retail = open(check_strings.ELF, "rb").read()
@@ -156,7 +156,7 @@ def check_unit(data, unit):
         if not r.get("instructions"):
             continue
         total += 1
-        matched, pct, _ = match_rules.compare(left, r)
+        matched, pct, _ = match_rules.compare(left, r, data["right"]["symbols"])
         if matched and check_strings.wrong_literals(left, r, secs, retail):
             matched = False
             print(f"WRONG STRING LITERAL in {left['name']} (see check_strings.py)")

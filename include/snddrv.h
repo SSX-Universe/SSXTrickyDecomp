@@ -126,7 +126,8 @@ struct SNDPLATFORMSTATE {
     /* 0x154 */ SNDVOICETABLE* pvoicetable;
     /* 0x158 */ unsigned int* ppackethdr; // the packet buffer's header; [0] gets servertick
     /* 0x15C */ unsigned int* ppackettail; // the PACKET_TAIL block, which gets it as well
-    /* 0x160 */ int lasttransferid;
+    // Volatile as retail loads it again right after storing it (0x2DE160); SSX 3 has it so too.
+    /* 0x160 */ volatile int lasttransferid;
     /* 0x164 */ volatile unsigned char numtransfers;
     /* 0x165 */ volatile unsigned char nexttransfer; // the transfer SNDDRV_startnexttransfer picked
     // Volatile as the SIF interrupt and the game thread use it. Interrupt: SNDDRV_transferdone clears it

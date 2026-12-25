@@ -1559,7 +1559,7 @@ def functions_of(unit):
     diff = check_strings.diff_unit(unit["name"])
     right = {s["name"]: s for s in diff["right"]["symbols"] if s.get("kind") == "SYMBOL_FUNCTION"}
     pairs = ((left, right.get(left["name"])) for left in diff["left"]["symbols"] if left.get("kind") == "SYMBOL_FUNCTION")
-    return [(unit, left["name"], match_rules.compare(left, r)[0], left.get("match_percent") or 0.0)
+    return [(unit, left["name"], match_rules.compare(left, r, diff["right"]["symbols"])[0], left.get("match_percent") or 0.0)
             for left, r in pairs if r is not None and r.get("instructions")]
 
 

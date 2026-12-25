@@ -1,21 +1,21 @@
 # Do the partials do the same as retail?
 
 A partial is a function whose code isn't equal to retail's yet. This list says for each one whether what our version does is equal
-all the same. The PC port runs these versions. State: ea1480ac, 102 partials.
+all the same. The PC port runs these versions. State: 2026-12-25, 95 partials.
 
 - **same**: only registers, the order of independent instructions, stack slots, the form of branches or alignment differ. Every load,
   store, call, constant and condition has its counterpart, or a remark says why the extra one has no effect.
 - **different**: something is missing, extra, or has another value, order, sign, width or condition.
 - **not sure**: neither could be shown.
 
-Result: 102 same, 0 different, 0 not sure.
+Result: 95 same, 0 different, 0 not sure.
 
 ## How it was checked
 
 `tools/partials_check.py` runs retail's code and ours side by side with symbols in place of values and compares conditions, calls with
 their arguments, loads, stores (address, width, value, and their order where two could touch the same place), constants, jump tables
 and results. Its docstring says what it takes for granted; what one function needed of that is in the remarks. It clears
-72 of the 102. The other 30 were read side by side by hand; their remark gives the place that stopped the script (retail's
+67 of the 95. The other 28 were read side by side by hand; their remark gives the place that stopped the script (retail's
 address / offset in our function) and why it doesn't matter. "Left-over register" is an argument register that the called function
 doesn't take and that holds something else from earlier code.
 
@@ -40,7 +40,7 @@ places and percentages over.
 | Unit | Function | Retail | Match | Result | Checked | Remark |
 |---|---|---|---|---|---|---|
 | ai/aistate | `UpdateRankingPlacement__12cRaceHandlerR3cAI` | 0x00115100 | 99.52% | same | script |  |
-| ai/boarderground | `poseBoard__8cBoarderf` | 0x0012AE18 | 97.20% | same | script |  |
+| ai/boarderground | `poseBoard__8cBoarderf` | 0x0012AE18 | 97.20% | same | script | trials below |
 | ai/boarderrender | `shapeFan__11cSnowStripsR10tSnowStripfRC8t4VectorT3T3T3fff` | 0x0012C4D0 | 97.86% | same | by hand | 0x0012C754 / +284: a multiplication and a subtraction stand before a call instead of after it, their result in the same kept register; same operations on the same values |
 | ai/boarderrender | `addParticle__11cSnowBurstsRC5tARGBRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |
 | ai/boarderrender | `render__10cSnowPuffs` | 0x0012F178 | 99.28% | same | script |  |
@@ -66,7 +66,6 @@ places and percentages over.
 | ui/overlayman | `onShow__16cUnlockedOverlayi` | 0x001B5EF8 | 99.40% | same | by hand | 0x001B61C8 / +2D0: left-over registers at addUnlockLine, which passes them on as printf does, for texts without arguments; else only registers |
 | ui/overlayman | `showNextRecord__21cHiScoreRecordOverlay` | 0x001B81B8 | 96.50% | same | script |  |
 | ui/overlayman | `drawQuestion__12cSaveOverlayPCUsT1T1i` | 0x001B9530 | 98.89% | same | script |  |
-| ui/overlayman | `onShow__23cSelectNextVenueOverlayi` | 0x001BB678 | 91.43% | same | by hand | 0x001BB94C / +2D0: the loop that sets the name pointers has an index instead of two pointers and a counter; same entries, same values |
 | render/bxps2tex | `SelectDrawState__16cPS2DrawStateMani` | 0x001C4468 | 97.29% | same | script | the object's members and the state's entry in the list are taken for different places |
 | render/bxps2tex | `WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl` | 0x001C5C88 | 93.07% | same | by hand | 0x001C5FAC / +324 and three like it: left-over registers at a virtual call that only takes `this`; the packet has the same words at the same offsets, the packet pointer is moved on before the last words instead of after them |
 | object/lensfx | `placeSun__14cLensFXObjNode` | 0x001CD040 | 99.78% | same | by hand | 0x001CD90C / +8CC: retail has an unused local of 64 bytes; all 133 stack offsets compared, each differs by exactly 64 |
@@ -102,7 +101,6 @@ places and percentages over.
 | fe/fe3dstates_options | `showGameOptions__17cFE3DStateOptions` | 0x0029F5F0 | 94.39% | same | script |  |
 | fe/fe3dstates_options | `createMemoryCardPage__17cFE3DStateOptions` | 0x002A7FD8 | 92.13% | same | script |  |
 | gamesock/deci2copydatacommdriver | `receivePacket__24CDeci2CopydataCommDriverP12tDeci2Packet` | 0x002B7550 | 99.50% | same | script | stack frame 0x4F0, ours 0x10 |
-| gamesock/deci2copydatacommdriver | `CDeci2CopyDataDriver__DeciHandler` | 0x002B7590 | 90.41% | same | by hand | 0x002B76F4 / +15C: only $v0 at the end differs, and the function returns nothing |
 | gamesock/deci2packetlink | `open__16cDeci2PacketLink` | 0x002B7B78 | 98.46% | same | script |  |
 | gamesock/deci2packetlink | `sendPacket__16cDeci2PacketLinkP11tCommPacketPCvi` | 0x002B7C50 | 95.36% | same | script |  |
 | gamesock/string_ | `GetLine__7CStringR7CStringb` | 0x002B99F8 | 89.25% | same | script, by hand | stack frame 0x90, ours 0xA0 |
@@ -128,19 +126,32 @@ places and percentages over.
 | snd/cmn/sst | `SNDSTRMI_create` | 0x002D24E0 | 83.44% | same | by hand | 0x002D2568 / +74, 0x002D2584 / +98: whether the search found a free entry is decided by comparing the index with the number of entries again; same outcome in both cases |
 | snd/cmn/seffect | `SNDI_fxrestore` | 0x002D3548 | 97.02% | same | script |  |
 | snd/cmn/stagpat | `SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS` | 0x002D5E18 | 98.80% | same | by hand | 0x002D5F80 / +164: ours tests the result for a failure once more after the loop; without effect, the number of voices is 0 then |
-| snd/ps2/dtsencoder | `DTSENC_window4` | 0x002D95F0 | 96.43% | same | script |  |
-| snd/ps2/dtsencoder | `DTSENC_window8` | 0x002D97E0 | 97.62% | same | script |  |
-| snd/ps2/dtsencoder | `DTSENC_transform2` | 0x002D9A00 | 91.67% | same | script |  |
 | snd/ps2/dtsencoder | `DTSENC_transform7` | 0x002D9E90 | 94.44% | same | script |  |
-| snd/ps2/dtsencoder | `DTSENC_bandpeaks` | 0x002DA510 | 95.59% | same | script |  |
 | snd/ps2/dtsencoder | `DTSENC_quantize10bit` | 0x002DA694 | 93.55% | same | script |  |
 | snd/ps2/snddrv | `SNDPLATFORM_init__Fv` | 0x002DBC10 | 98.31% | same | by hand | 0x002DC1B8 / +5A8: a byte is loaded again instead of kept; nothing writes it in between |
-| snd/ps2/snddrv | `SNDDRV_queuetransfer` | 0x002DE108 | 87.86% | same | script, by hand |  |
 | snd/ps2/snddrv | `SNDPLATFORM_memalloc` | 0x002DE640 | 69.40% | same | by hand | 0x002DE744 / +F4, 0x002DE83C / +22C: the entry's byte offset is counted along with the index instead of worked out from it; the stores into the new entry stand on two paths in ours; same loads and stores on each path |
 | snd/cmn/srender | `SNDI_validrendermode__FPiP15SNDIPATCHHEADER` | 0x002DEF00 | 97.16% | same | by hand | 0x002DEF90 / +90, 0x002DEFD8 / +D8: the branch at +54 is turned round, so that values meet in other registers; same tests and values on each path |
 | snd/cmn/spktplay | `SNDPKTPLAY_create` | 0x002DF278 | 68.72% | same | by hand | 0x002DF2F8 / +74, 0x002DF300 / +90: found or not found is decided by comparing the index with the number of players again; same outcome in both cases |
 | snd/mix/smixptch | `MIX_setpitch` | 0x002E1078 | 92.50% | same | script, by hand |  |
 | snd/mix/sfrsf | `SFILTER_rsflinear` | 0x002E45A0 | 99.73% | same | script |  |
+
+### `poseBoard__8cBoarderf`: what was tried
+
+Retail loads 1.0 and 0.0 at 0x12AE58 to 0x12AE64, before it tests MotionState, and never compares them; both are used further down.
+Several sources give that, so none is used.
+
+| Source | Result |
+| --- | --- |
+| as in the repo | 97.2% |
+| a local `align = 1.0f`, tested (`> 0` or `!= 0`) before MotionState | match |
+| the parameter set to 1.0f and tested the same way | match |
+| the same, with the turns multiplied by the parameter, as SSX 3 does with BoardAlign | match |
+| the same, with the chatter multiplied as well | no match |
+| tested behind MotionState | no match |
+| `const`, `static const` or a literal in place of the local | 97.2% |
+| `MotionState == MS_Ground ? 1.0f : 0.0f` | 95.3% |
+| the parameter as it comes in, tested | 93.8% |
+| GroundAmount tested | 95.0% |
 
 ## Where the script stops
 
@@ -156,7 +167,6 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `setupCircuitRaceResults__19cRaceResultsOverlay`: 001AFDA8 argument r4
 - `setFreerideStats__19cRaceResultsOverlayP13tResultsRideri`: 001B1354 stores differ; 001B1370 stores differ; 001B1388 stores differ
 - `onShow__16cUnlockedOverlayi`: 001B61C8 argument r10, argument r11, argument r8, argument r9
-- `onShow__23cSelectNextVenueOverlayi`: 001BB94C condition
 - `WriteVu1ProgramSetup__16cPS2DrawStateManiiiRPUl`: 001C5E38 r10?, r5?, r6?, r7?, r8?; 001C5FAC r10?, r5?, r6?, r7?, r8?; 001C6118 r10?, r5?, r6?, r7?, r8?; 001C628C r10?, r5?, r6?, r7?, r8?
 - `placeSun__14cLensFXObjNode`: 001CD90C condition
 - `DrawCharShadowModel__15cPS2GraphicsManiiPC13cBoarderModelRC5tARGB`: 001E010C condition; 001E0134 condition; 001E0170 r11?, stores differ; 001E0214 r7?
@@ -170,7 +180,6 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `loadCourse__FP11cCourseDatai`: 0025F3C4 condition
 - `markGroupActive__FP13cCourseRefManPv`: 00260084 condition; 002600F4 condition
 - `onCreateScreen__25cFE3DStateCharacterSelect`: 00276FE0 r6?; 00277DE4 r6?
-- `CDeci2CopyDataDriver__DeciHandler`: 002B76F4 r2 at the end
 - `iSPCH_ChooseSentence`: 002BDEAC stores differ; 002BE010 condition; 002BE084 condition; 002BE134 stores before this point differed already
 - `SNDSTRMI_create`: 002D2568 condition; 002D2584 retail has a call 0x002FB468
 - `SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS`: 002D5F80 condition

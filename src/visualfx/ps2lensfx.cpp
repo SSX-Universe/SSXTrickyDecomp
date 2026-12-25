@@ -19,11 +19,6 @@
 #define QUAD_REGISTERS 0x5353535310
 #define RAY_REGISTERS 0x515151
 
-static inline int floatBits(float value)
-{
-    return *reinterpret_cast<int*>(&value);
-}
-
 // Descriptive names, for the next three: the GS registers of the packets below, packed into one doubleword each.
 static inline unsigned long packUV(int u, int v)
 {

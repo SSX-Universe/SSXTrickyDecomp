@@ -11,8 +11,8 @@ Snapshot as of 2026-12-25.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 8,177 | 98.77% |
-| Partial | 102 | 1.23% |
+| Matching | 8,184 | 98.85% |
+| Partial | 95 | 1.15% |
 | Not started | 0 | 0.00% |
 | **Total** | **8,279** | |
 
@@ -20,11 +20,11 @@ Of the matching functions, 485 are type info: the compiler writes them from the 
 
 **Copies the compiler wrote:** another 493 of the matching functions (24,184 bytes) are further copies of inline functions, which GCC writes into every object file that needs one. They come from the one body in the header (`tools/inline_copies.py` has the rule) and are marked `Matching (inline copy)` below.
 
-**Hand-written asm:** 30 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
+**Hand-written asm:** 34 of the matching functions are the game's own hand-written assembly, kept as assembly because no compiler output gives it (each has a row in [doc/evidence/handwritten_asm.tsv](doc/evidence/handwritten_asm.tsv) with the signs). They are marked `Matching (hand-written asm)` below.
 
-**Decompiled:** that leaves 7,169 matching functions written as C++ by hand.
+**Decompiled:** that leaves 7,172 matching functions written as C++ by hand.
 
-Code matched: 1,853,684 of 1,987,712 bytes (93.26%).
+Code matched: 1,856,572 of 1,987,712 bytes (93.40%).
 
 **Not counted:** code that EA didn't write and that stays assembly: 285 functions (60,936 bytes) of Sony's SDK and 179 functions (24,200 bytes) of the compiler's runtime and the C library, in 41 files (listed at the end), and 448 more functions (87,536 bytes) of both kinds in asm segments with no source file. `tools/not_counted.py` has the borders, `doc/evidence/libsplit_2CFEB0_end.md` the evidence. The data, name and file figures leave the same code out. The data figure also leaves out 644 bytes that the linker writes: its lists of the functions that run at startup and at exit, and the table of exception-frame tables in front of them.
 
@@ -36,7 +36,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 
 | File | Name | Matching | Partial | Not started | Total |
 |---|---|---|---|---|---|
-| `ui/overlayman` | descriptive | 296 | 9 | 0 | 305 |
+| `ui/overlayman` | descriptive | 297 | 8 | 0 | 305 |
 | `object/railmannode` |  | 282 | 1 | 0 | 283 |
 | `fe/fe3dwidgets` | descriptive | 261 | 0 | 0 | 261 |
 | `ai/boarder` | descriptive | 222 | 0 | 0 | 222 |
@@ -72,7 +72,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `animation/boardermodel` | descriptive | 66 | 2 | 0 | 68 |
 | `gamesock/string_` |  | 65 | 1 | 0 | 66 |
 | `fe/fe3dstatemcoverlay` | descriptive | 58 | 1 | 0 | 59 |
-| `snd/ps2/snddrv` |  | 56 | 3 | 0 | 59 |
+| `snd/ps2/snddrv` |  | 57 | 2 | 0 | 59 |
 | `object/animobject` |  | 56 | 0 | 0 | 56 |
 | `sound/streamsys` |  | 56 | 0 | 0 | 56 |
 | `object/counternode` |  | 54 | 0 | 0 | 54 |
@@ -95,7 +95,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `realcore/file/cmn/stream` |  | 36 | 0 | 0 | 36 |
 | `fe/fe3dcharacter` | descriptive | 35 | 0 | 0 | 35 |
 | `render/ps2bezierman` |  | 35 | 0 | 0 | 35 |
-| `snd/ps2/dtsencoder` |  | 29 | 6 | 0 | 35 |
+| `snd/ps2/dtsencoder` |  | 33 | 2 | 0 | 35 |
 | `sound/icepick/worldtriggermanager` |  | 35 | 0 | 0 | 35 |
 | `ai/player` |  | 34 | 0 | 0 | 34 |
 | `fe/fe3dwlist` | descriptive | 34 | 0 | 0 | 34 |
@@ -139,7 +139,7 @@ Only files with at least one Matching or Partial function are listed; the full b
 | `realcore/file/cmn/hlafile` |  | 20 | 0 | 0 | 20 |
 | `sound/fileparser` |  | 20 | 0 | 0 | 20 |
 | `ai/aiworld` | descriptive | 18 | 0 | 0 | 18 |
-| `gamesock/deci2copydatacommdriver` | descriptive | 16 | 2 | 0 | 18 |
+| `gamesock/deci2copydatacommdriver` | descriptive | 17 | 1 | 0 | 18 |
 | `util/courseresolve` | descriptive | 18 | 0 | 0 | 18 |
 | `ai/boarderground` | descriptive | 16 | 1 | 0 | 17 |
 | `gamesock/deci2packetlink` | descriptive | 15 | 2 | 0 | 17 |
@@ -3934,10 +3934,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `gamesock/deci2copydatacommdriver` (descriptive)
 
-16 matching, 2 partial, 0 not started (18 total)
+17 matching, 1 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `CDeci2CopyDataDriver__DeciHandler` | Matching | 100.00% | 368 |
 | `CDeci2CopydataCommDriver::~CDeci2CopydataCommDriver(void)` | Matching | 100.00% | 24 |
 | `CDeci2CopydataCommDriver::CDeci2CopydataCommDriver(void)` | Matching | 100.00% | 200 |
 | `CDeci2CopydataCommDriver type_info function` | Matching | 100.00% | 80 |
@@ -3955,7 +3956,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `CDeci2CopydataCommDriver::send(void const *, int)` | Matching | 100.00% | 256 |
 | `CDeci2CopydataCommDriver::waitForStatus` | Matching | 100.00% | 160 |
 | `CDeci2CopydataCommDriver::receivePacket(tDeci2Packet *)` | Partial | 99.50% | 32 |
-| `CDeci2CopyDataDriver__DeciHandler` | Partial | 90.41% | 368 |
 
 ### `gamesock/deci2packetlink` (descriptive)
 
@@ -8793,10 +8793,11 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/ps2/dtsencoder`
 
-29 matching, 6 partial, 0 not started (35 total)
+33 matching, 2 partial, 0 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `DTSENC_bandpeaks` | Matching (hand-written asm) | 100.00% | 272 |
 | `DTSENC_copyblock` | Matching (hand-written asm) | 100.00% | 96 |
 | `DTSENC_decimatelfe` | Matching (hand-written asm) | 100.00% | 248 |
 | `DTSENC_dmafromspr` | Matching | 100.00% | 128 |
@@ -8817,21 +8818,20 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `DTSENC_s16tofloat` | Matching (hand-written asm) | 100.00% | 128 |
 | `DTSENC_transform1` | Matching (hand-written asm) | 100.00% | 208 |
 | `DTSENC_transform10` | Matching (hand-written asm) | 100.00% | 576 |
+| `DTSENC_transform2` | Matching (hand-written asm) | 100.00% | 144 |
 | `DTSENC_transform3` | Matching (hand-written asm) | 100.00% | 352 |
 | `DTSENC_transform4` | Matching (hand-written asm) | 100.00% | 208 |
 | `DTSENC_transform5` | Matching (hand-written asm) | 100.00% | 192 |
 | `DTSENC_transform6` | Matching | 100.00% | 272 |
 | `DTSENC_transform8` | Matching | 100.00% | 288 |
 | `DTSENC_transform9` | Matching (hand-written asm) | 100.00% | 512 |
+| `DTSENC_window4` | Matching (hand-written asm) | 100.00% | 224 |
 | `DTSENC_window6` | Matching (hand-written asm) | 100.00% | 272 |
+| `DTSENC_window8` | Matching (hand-written asm) | 100.00% | 336 |
 | `DTSENC_writeheader` | Matching | 100.00% | 1240 |
 | `SNDSYS_linkdtsencoder` | Matching | 100.00% | 56 |
-| `DTSENC_window8` | Partial | 97.62% | 336 |
-| `DTSENC_window4` | Partial | 96.43% | 224 |
-| `DTSENC_bandpeaks` | Partial | 95.59% | 272 |
 | `DTSENC_transform7` | Partial | 94.44% | 288 |
 | `DTSENC_quantize10bit` | Partial | 93.55% | 124 |
-| `DTSENC_transform2` | Partial | 91.67% | 144 |
 
 ### `snd/ps2/smemcpy` (descriptive)
 
@@ -8843,7 +8843,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `snd/ps2/snddrv`
 
-56 matching, 3 partial, 0 not started (59 total)
+57 matching, 2 partial, 0 not started (59 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -8859,6 +8859,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `SNDDRV_memlargest` | Matching | 100.00% | 416 |
 | `SNDDRV_mirrorgains` | Matching | 100.00% | 344 |
 | `SNDDRV_queuedownload` | Matching | 100.00% | 272 |
+| `SNDDRV_queuetransfer` | Matching | 100.00% | 336 |
 | `SNDDRV_resetfx` | Matching | 100.00% | 104 |
 | `SNDDRV_reverbmode` | Matching | 100.00% | 240 |
 | `SNDDRV_sendblock` | Matching | 100.00% | 144 |
@@ -8904,7 +8905,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `SNDPLATFORM_timemult(int, int)` | Matching | 100.00% | 184 |
 | `iSNDserve()` | Matching | 100.00% | 8 |
 | `SNDPLATFORM_init()` | Partial | 98.31% | 1504 |
-| `SNDDRV_queuetransfer` | Partial | 87.86% | 336 |
 | `SNDPLATFORM_memalloc` | Partial | 69.40% | 520 |
 
 ### `snd/ps2/snddrv_tail`
@@ -10084,7 +10084,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 
 ### `ui/overlayman` (descriptive)
 
-296 matching, 9 partial, 0 not started (305 total)
+297 matching, 8 partial, 0 not started (305 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10278,6 +10278,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cViewHiScoresOverlay::onShow(int)` | Matching | 100.00% | 1072 |
 | `cHiScoreRecordOverlay::onShow(int)` | Matching | 100.00% | 776 |
 | `cSelectNextEventOverlay::onShow(int)` | Matching | 100.00% | 504 |
+| `cSelectNextVenueOverlay::onShow(int)` | Matching | 100.00% | 1208 |
 | `cPointDistributionOverlay::onShow(int)` | Matching | 100.00% | 232 |
 | `cScreenOverlay::pausesGame(void) const` | Matching | 100.00% | 32 |
 | `cScreenOverlay::playBackSound` | Matching | 100.00% | 16 |
@@ -10391,7 +10392,6 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cHiScoreRecordOverlay::showNextRecord` | Partial | 96.50% | 912 |
 | `cRaceResultsOverlay::setupShowoffResults` | Partial | 96.04% | 1728 |
 | `cRaceResultsOverlay::setupCircuitRaceResults` | Partial | 95.45% | 2104 |
-| `cSelectNextVenueOverlay::onShow(int)` | Partial | 91.43% | 1208 |
 | `cRaceResultsOverlay::setFreerideStats(tResultsRider *, int)` | Partial | 84.94% | 1144 |
 
 ### `ui/replayoverlay` (descriptive)
