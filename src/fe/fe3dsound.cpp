@@ -206,16 +206,16 @@ void cFE3DSound::playSound(int sound)
     case kFESound_Refused:
         gpBXAudio->PlayFrontEndRefused();
         break;
-    case 8:
+    case kFESound_UnusedMove:
         gpBXAudio->PlayFrontEndMove();
         break;
-    case 9:
+    case kFESound_UnusedSelect:
         gpBXAudio->PlayFrontEndSelect();
         break;
-    case 10:
+    case kFESound_UnusedBack:
         gpBXAudio->PlayFrontEndBack();
         break;
-    case 11:
+    case kFESound_UnusedRefused:
         gpBXAudio->PlayFrontEndRefused();
         break;
     case kFESound_LetterMove:
@@ -224,7 +224,7 @@ void cFE3DSound::playSound(int sound)
     case kFESound_LetterChosen:
         gpBXAudio->PlayLetterChosen();
         break;
-    case 15:
+    case 15: // nothing plays it
         gpBXAudio->PlayFrontEndSelect();
         break;
     case kFESound_SoundPreset:
@@ -236,7 +236,7 @@ void cFE3DSound::playSound(int sound)
     case kFESound_MCSpeechVolume:
         gpBXAudio->PlayVolumeSample(keVolumeControl_PA);
         break;
-    case 20:
+    case 20: // nothing plays it
         gpBXAudio->PlayFrontEndMove();
         break;
     case kFESound_CharacterSpeechVolume:

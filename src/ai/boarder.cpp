@@ -1088,10 +1088,10 @@ void cBoarder::flagEventPathEvent(tPathEventNode* event)
             }
             if (cAppMan::TheAppMan->Game->isFocusRider(AIIndex)) {
                 switch (event->Type) {
-                case 1:
+                case PE_MusicStart:
                     gpBXAudio->MUSIC_Event(RACE_MUSIC_START);
                     break;
-                case 9:
+                case 9: // not known, nor is the music's event 9
                     gpBXAudio->MUSIC_Event(9);
                     break;
                 case PE_FinishCheer:
