@@ -292,6 +292,7 @@ INCLUDE_ASM("ui/hudoverlay", __11cHUDOverlay);
 #ifdef SKIP_ASM
 cHUDOverlay::cHUDOverlay()
 {
+    // The parts of the boost meter from the bottom: 18 from one to the next, 28 where the colour changes.
     gHUDMeterParts[0].Picture = PICTURE_METER_YELLOW;
     gHUDMeterParts[0].Y = 288.0f;
     float position = 1.0f / 14.0f;
@@ -374,7 +375,8 @@ cHUDOverlay::cHUDOverlay()
     gHUDLayouts[HUD_LAYOUT_FULL].Entries[50] = (tHUDEntry){390.0f, 140.0f, 0x60, 2.0f, 2.0f};
     gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_TIME_TO_BEAT] = (tHUDEntry){247.0f, 120.0f, 0x0, 1.2f, 1.2f};
     gHUDLayouts[HUD_LAYOUT_FULL].Entries[HUD_AT_TRICK_GOAL] = (tHUDEntry){110.0f, 365.0f, 0x0, 0.6f, 0.6f};
-    for (int i = 0; i < 53; i++) {
+    // Two views side by side: the same, but for the parts below.
+    for (int i = 0; i < NUM_HUD_PLACES; i++) {
         gHUDLayouts[HUD_LAYOUT_LEFT].Entries[i] = gHUDLayouts[HUD_LAYOUT_FULL].Entries[i];
         gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[i] = gHUDLayouts[HUD_LAYOUT_FULL].Entries[i];
     }
@@ -451,6 +453,7 @@ cHUDOverlay::cHUDOverlay()
     gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[49] = (tHUDEntry){445.0f, 140.0f, 0x60, 1.0f, 1.0f};
     gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[50] = (tHUDEntry){515.0f, 140.0f, 0x60, 1.0f, 1.0f};
     gHUDLayouts[HUD_LAYOUT_RIGHT].Entries[HUD_AT_TRICK_GOAL] = (tHUDEntry){351.0f, 372.0f, 0x0, 0.47f, 0.47f};
+    // The points for the medals. Pipedream needs more than any other course.
     int course = gGameData.getRoster()->getCourse();
     int mode = gGameData.getRoster()->getMode();
     if (mode == kGameModePracticeShowoff && course == kVenuePipedream) {
@@ -467,6 +470,8 @@ cHUDOverlay::cHUDOverlay()
         SET_MEDAL_POINTS(MedalPoints, course, kVenueAlohaIceJam, 175000, 115000, 75000)
         SET_MEDAL_POINTS(MedalPoints, course, kVenueAlaska, 500000, 300000, 150000)
     }
+    // What each detail of the HUD shows: the same everywhere at first, then by the course, the number of riders and
+    // the kind of event.
     int raceCourse = gGameData.getRoster()->getCourse();
     MediumParts = HUD_METER | HUD_UBER_ICON | HUD_UBER_LETTERS;
     // Nothing reads 0x40.
@@ -558,9 +563,13 @@ void cHUDOverlay::findTrackMarkers()
         MarkerPositions[i] = 0.0f;
         MarkerTypes[i] = MARKER_NONE;
     }
-    MarkerTypes[0] = NumMarkers = 1;
+    // A marker's position is the distance left there, so the finish is at 0.
+    NumMarkers = 1;
+    MarkerTypes[0] = MARKER_FINISH;
     MarkerPositions[0] = 0.0f;
     int count = 1;
+    // The checkpoints and laps from the events of all paths. Tokyo Megaplex has three laps, so its markers come again
+    // in each of them.
     for (int i = 0; i < gPaths.getNumTrackPaths(); i++) {
         cEventPath* path = &gPaths.TrackPaths[i];
         float length = path->BaseDistanceLeft;
@@ -611,6 +620,7 @@ void cHUDOverlay::findTrackMarkers()
         }
     }
     NumMarkers = count;
+    // Nothing is shown yet for the riders.
     for (int i = 0; i < 4; i++) {
         tHUDRider* rider = &Riders[i];
         cBoarder* boarder = (&cAppMan::TheAppMan->Game->Views[i])->Boarder;
@@ -688,6 +698,7 @@ void cHUDOverlay::updateOverlay()
         cScreenOverlay::updateOverlay();
         return;
     }
+    // A showoff counts its last ten seconds with a beep each, as long as somebody is still riding.
     switch (gGameData.Roster.Mode) {
     case kGameModePracticeFreeride:
     case kGameModePracticeRace:
@@ -722,6 +733,7 @@ void cHUDOverlay::updateOverlay()
         if (boarder) {
             tHUDRider* rider = &Riders[i];
             eControlState state = boarder->ControlState;
+            // Whether the rider is down.
             rider->WipeoutFrames = (rider->WipeoutFrames + 1) % 54;
             rider->WipeoutBlink = 0;
             rider->IsFakie = false;
@@ -733,6 +745,7 @@ void cHUDOverlay::updateOverlay()
                 rider->WipeoutFrames = 0;
             }
             cRiderMetrix& score = boarder->RiderMetrix;
+            // The trick's points count up, with a sound at every hundred.
             int points = score.getCurTrickPointsWithMult();
             if (points > 0 && points >= rider->CountedPoints) {
                 float previous = rider->CountedPoints;
@@ -747,6 +760,7 @@ void cHUDOverlay::updateOverlay()
                 rider->CountedPoints = 0;
                 rider->TrickPoints = 0;
             }
+            // The meter follows the boost slowly. In a lesson about uber tricks it is there at once.
             rider->Boost = rateslide(rider->Boost, boarder->BoostPowerBar, 0.3f * (1.0f / 60.0f));
             rider->TrickPower = rateslide(rider->TrickPower, score.getCurTrickPower(), 0.3f * (1.0f / 60.0f));
             if (gGameData.getRoster()->getMode() == kGameModeLesson &&
@@ -776,6 +790,7 @@ void cHUDOverlay::updateOverlay()
                     (1.0f - part) * gHUDMeterParts[j].EmptyScale;
                 boostLeft -= 1.0f / 14.0f;
             }
+            // After a landing the points and the meter bounce.
             rider->PointsScale = 1.0f;
             rider->LandingTime = 0.0f;
             for (int j = 0; j < cRiderMetrix::kNumHUDfx; j++) {
@@ -785,6 +800,7 @@ void cHUDOverlay::updateOverlay()
                     rider->LandingTime = event.Time / event.Duration;
                 }
             }
+            // The speed bounces when it gets over 119.5 km/h.
             if (rider->SpeedBounceTime > 0.0f) {
                 rider->SpeedBounceTime += 1.0f / 120.0f;
                 if (rider->SpeedBounceTime > 1.0f) {
@@ -799,6 +815,7 @@ void cHUDOverlay::updateOverlay()
             } else {
                 rider->IsFast = false;
             }
+            // How far the others and the markers are from this rider. The bar follows them slowly.
             float position = boarder->getDistanceLeft();
             if (boarder->FinishTime >= 0) {
                 position = 0.0f;
@@ -823,6 +840,7 @@ void cHUDOverlay::updateOverlay()
             if (boarder->IsRidingFakie != boarder->Entry->IsGoofy) {
                 rider->IsFakie = true;
             }
+            // The medal so far goes up one at a time, with a bounce for each.
             if (gGameData.getRoster()->getMode() == kGameModePracticeShowoff ||
                 gGameData.getRoster()->getMode() == kGameModeCircuitShowoff) {
                 const tRiderStats& totals = boarder->RiderMetrix.Totals;
@@ -951,6 +969,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         float x = meter.X + left;
         float y = meter.Y + top;
         graphics->SetDrawLayer(HUD_LAYER_METER);
+        // The parts of the meter. The lit ones are larger right after a landing.
         int topLitPart = -1;
         for (int i = 0; i < NUM_HUD_METER_PARTS; i++) {
             float size = rider->MeterParts[i].Scale;
@@ -978,6 +997,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             float entryY = y + entry.Y;
             float time = boarder->UberStateSec;
             if (time > 0.0f) {
+                // In the 20 seconds of the uber time the picture jumps up, spins and sinks back.
                 float elapsed = 20.0f - time;
                 float part;
                 if (elapsed < 0.7f) {
@@ -1020,6 +1040,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             float entryY = y + letters.Y + icon.Y - rider->UberIconHeight;
             gShapeRenderer.setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
             gShapeRenderer.Colour.A *= alpha;
+            // A letter is lit for each uber trick that was done.
             int count = boarder->RiderMetrix.Totals.NumUberTricks;
             for (int i = 0; i < 6; i++) {
                 const tHUDEntry& entry = *getEntry(kHUDLetters[i].Entry);
@@ -1078,6 +1099,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
     }
     if (ShownParts & HUD_PROGRESS) {
         int layer = graphics->GetDrawLayer();
+        // The bar shows 20000 units ahead and behind, 150 on the screen each. What is far away fades.
         float length = gPaths.getMainPath()->BaseDistanceLeft;
         const tHUDEntry& bar = *getEntry(HUD_AT_PROGRESS);
         const tHUDEntry& track = *getEntry(HUD_AT_PROGRESS_BAR);
@@ -1094,6 +1116,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             cBoarder* other = cAppMan::TheAppMan->Game->getRider(i);
             if (other != boarder && length > 0.0f) {
                 float distance = rider->RiderDistances[i] / 20000.0f;
+                // A rider in the finish isn't on the bar until this one gets there.
                 if (other->DistanceLeft < 0.0f) {
                     distance = boarder->getDistanceLeft();
                 }
@@ -1145,6 +1168,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                     fade = (1.0f - fade) * alpha;
                 }
                 gShapeRenderer.setColour(fade, 1.0f, 1.0f, 1.0f);
+                // The finish stays at the middle once the rider is past it.
                 int shape = 0;
                 switch (MarkerTypes[i]) {
                 case MARKER_FINISH:
@@ -1179,6 +1203,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         graphics->SetPixelTest(GM_DEPTHTEST_GEQUAL, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDrawLayer(layer);
         gShapeRenderer.setColour(alpha, 1.0f, 1.0f, 1.0f);
+        // The frame: two ends and a middle. The right view has none, it is between the two.
         const tHUDEntry& topEnd = *getEntry(HUD_AT_PROGRESS_TOP);
         if (topEnd.ScaleX > 0.0f) {
             const tHUDEntry& bottomEnd = *getEntry(HUD_AT_PROGRESS_BOTTOM);
@@ -1346,7 +1371,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                 graphics->SetDrawLayer(layer);
                 gShapeRenderer.setColour(alpha * colour.A, colour.R, colour.G, colour.B);
                 float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
-                float endWidth = static_cast<tOverlayPicture*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->Width +
+                float endWidth = getOverlayPicture(PICTURE_NUMBER_BOX_LEFT)->Width +
                     boxHeight * 0.37f;
                 y -= scale * 7.0f;
                 drawPictureTiled(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight,
@@ -1362,6 +1387,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         } else {
             rider->PointsColour = -1;
         }
+        // What became of the last trick: points earned, lost, or a trick that joins a combo.
         if (boarder->FinishTime < 0) {
             for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
                 const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
@@ -1392,7 +1418,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
                         gShapeRenderer.setColour(fade * colour.A, colour.R, colour.G, colour.B);
                         float boxHeight = getFont()->MaxCharHeight * scale + scale * 14.0f;
                         float endWidth =
-                            static_cast<tOverlayPicture*>(getPicture(Pictures, PICTURE_NUMBER_BOX_LEFT))->Width +
+                            getOverlayPicture(PICTURE_NUMBER_BOX_LEFT)->Width +
                             boxHeight * 0.37f;
                         y -= scale * 7.0f;
                         drawPictureSized(getOverlayPicture(PICTURE_NUMBER_BOX_MIDDLE), x, y, textWidth, boxHeight,
@@ -1422,6 +1448,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
         for (int i = 0; i < cRiderMetrix::kNumHUDfx; i++) {
             const tRiderScoreEvent& event = boarder->RiderMetrix.getEvent(i);
             const tHUDEntry& entry = *getEntry(HUD_AT_CHECKPOINT);
+            // The first half of the time only says what it is; drawText writes the number in the second half.
             if (event.Type == kHFX_CheckpointTime) {
                 float time = event.Time / event.Duration * 2.0f;
                 float x = left + entry.X;
@@ -1446,6 +1473,7 @@ void cHUDOverlay::drawPictures(int index, float top, float left, float width, fl
             float time = cAppMan::TheAppMan->Game->AI->EventTimer;
             if (time < 11.0f && time > 1.0f) {
                 const tHUDEntry& entry = *getEntry(HUD_AT_LAST_SECONDS);
+                // Each second grows and fades.
                 int seconds = EA::Math::floatToInt(time);
                 float part = time - seconds;
                 gShapeRenderer.setColour(part * alpha, 230.0f / 255.0f, 24.0f / 255.0f, 24.0f / 255.0f);
@@ -1482,6 +1510,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         int position = boarder->RaceRanking;
         int suffixes[4] = {kOvFirst, kOvSecond, kOvThird, kOvFourth};
         int place = position + 1;
+        // The first place is yellow.
         if (position == 0) {
             gShapeRenderer.setColour(alpha, 243.0f / 255.0f, 186.0f / 255.0f, 27.0f / 255.0f);
         } else {
@@ -1501,6 +1530,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             if (entry.ScaleX > 0.0f) {
                 float fade = alpha;
                 int time = boarder->getRaceTime();
+                // Two players have one clock, which runs until both are in the finish.
                 if (boarder->FinishTime >= 0 && layout == HUD_LAYOUT_LEFT) {
                     cBoarder* other = cAppMan::TheAppMan->Game->Views[1].Boarder;
                     if (other->FinishTime < 0 && !cAppMan::TheAppMan->Game->OverlayMan->isInputBlocked()) {
@@ -1534,6 +1564,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     if (ShownParts & HUD_TIME_TO_BEAT) {
         const tHUDEntry& entry = *getEntry(HUD_AT_TIME_TO_BEAT);
         if (entry.ScaleX > 0.0f && (layout == HUD_LAYOUT_FULL || layout == HUD_LAYOUT_LEFT)) {
+            // How much is left of the time to beat: green, and red below zero. The last ten seconds pulse.
             int target = gGameData.Roster.TimeToBeat;
             cBoarder* first = cAppMan::TheAppMan->Game->Views[0].Boarder;
             cBoarder* second = cAppMan::TheAppMan->Game->Views[1].Boarder;
@@ -1587,6 +1618,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
     if (ShownParts & HUD_SPEED) {
         char speedText[16];
         char unit[16];
+        // The speed is in cm/s.
         float speed = ~static_cast<const t4Vector&>(boarder->Velocity);
         if (gGameData.Options.Settings.UseMph) {
             sprintf(speedText, "%d", static_cast<int>(speed * 0.0223693624f));
@@ -1646,6 +1678,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         if (entry.Flags & PICTURE_FROM_RIGHT) {
             x -= font->textExtent(text, 0, scale);
         }
+        // Green for a moment after a landing.
         if (rider->PointsScale != 1.0f) {
             gShapeRenderer.setColour(alpha, 0.0f, 1.0f, 0.0f);
         } else {
@@ -1686,6 +1719,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 entry.Flags);
         } else if (!cAppMan::TheAppMan->Game->LessonMan && boarder->UberStateSec > 0.0f &&
                    gGameData.getRank(boarder->Entry->SlotId) >= 8 && boarder->FinishTime < 0) {
+            // In the uber time the two lowest ranks are shown how an uber trick is done, below a title that blinks.
             cPlayer* player = cAppMan::TheAppMan->Game->AI->getPlayerByPad(boarder->Entry->SlotId);
             float part = boarder->UberStateSec / 5.0f;
             if (part > 1.0f) {
@@ -1702,10 +1736,10 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
                 titleY = height - height * 0.2f;
                 trickY = height - height * 0.14f;
             }
-            int trick = boarder->NextUberTrick + 0x19;
+            int trick = boarder->NextUberTrick + 25; // the trick book's last page has the uber tricks
             if (cAppMan::TheAppMan->Game->AI->Tick & 0x20) {
                 gShapeRenderer.setColour(titleColour);
-                cFont* titleFont = reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont);
+                cFont* titleFont = cAppMan::TheAppMan->MenuFont;
                 titleFont->textCentred(entry.ScaleX, left + entry.X, top + titleY, appText(kHUD_ubertrick));
             }
             cPauseMenuOverlay* overlay = cAppMan::TheAppMan->Game->OverlayMan->getPauseMenuOverlay();
@@ -1720,6 +1754,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             cRiderMetrix& score = boarder->RiderMetrix;
             const tRiderScoreEvent& event = score.Events[i];
             unsigned short text[32];
+            // The bonus in seconds, or the time ahead of or behind the others.
             if (event.Type == kHFX_CheckpointTime) {
                 const tHUDEntry& entry = *getEntry(HUD_AT_CHECKPOINT);
                 float time = event.Time / event.Duration * 2.0f;
@@ -1763,6 +1798,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
         const tHUDEntry& bar = *getEntry(HUD_AT_PROGRESS);
         const tHUDEntry& track = *getEntry(HUD_AT_PROGRESS_BAR);
         for (int i = 0; i < NumMarkers; i++) {
+            // The names beside the marks that drawPictures draws; they move and fade alike.
             float distance = rider->MarkerDistances[i];
             distance /= 20000.0f;
             if (distance > -1.0f && distance < 1.0f) {
@@ -1823,6 +1859,7 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             unsigned short points[32];
             unsigned short name[32];
             unsigned short title[32];
+            // The medal so far right after it is won, else what the next one takes.
             formatText(title, appText(kHUD_medal));
             switch (rider->Medal) {
             case kHUDMedal_Gold:
@@ -1858,9 +1895,10 @@ void cHUDOverlay::drawText(int index, float top, float left, float width, float 
             }
         }
     }
+    // Says for a while that the race is too long for the replay.
     cReplay* replay = cAppMan::TheAppMan->Game->Replay;
     if (replay && replay->ReplayError && replay->State == kGameRecording) {
-        cFont* errorFont = reinterpret_cast<cFont*>(cAppMan::TheAppMan->MenuFont);
+        cFont* errorFont = cAppMan::TheAppMan->MenuFont;
         if (replay->ShowError > 0) {
             float scale = 1.0f;
             float textWidth = errorFont->textExtent(appText(kOVReplayFull), 0, scale);
