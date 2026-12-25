@@ -141,7 +141,7 @@ public:
 
     // Descriptive name: the points to give away when the screen was shown.
     /* 0x438 */ int PointsAtStart;
-    /* 0x43C */ int Unknown43C;
+    /* 0x43C */ int Unknown43C; // the same as PointsAtStart; nothing reads it
     // Descriptive name: The selected stat, 0 to 3.
     /* 0x440 */ int SelectedStat;
     // Descriptive name: whether the screen shows the rank the player has reached.

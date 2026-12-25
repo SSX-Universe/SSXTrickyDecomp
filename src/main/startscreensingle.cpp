@@ -526,7 +526,7 @@ void cStartScreenSingle::renderMessage()
         break;
     case kStart_CheckFreeEntries:
         if (!NumSettingsFiles && !NumReplayFiles) {
-            MemCard->GetFreeDirEntries();
+            MemCard->GetFreeDirEntries(); // the original asks and doesn't use the answer
         }
         break;
     case kStart_Done:

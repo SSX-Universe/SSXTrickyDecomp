@@ -20,8 +20,8 @@ struct tSnowBoxData {
     /* 0x40 */ t4Vector AxisY;
     /* 0x50 */ t4Vector AxisZ;
     /* 0x60 */ t4Vector Color;
-    /* 0x70 */ t4Vector Unknown70;
-    /* 0x80 */ t4Vector Unknown80;
+    /* 0x70 */ t4Vector Unknown70; // always (0, 0, 0, 0)
+    /* 0x80 */ t4Vector Unknown80; // always (1, 1, 0, 0)
 };
 
 // The falling snow: eight boxes of flakes, repeated in all directions around the view (RTTI name). Size 0x4D0.

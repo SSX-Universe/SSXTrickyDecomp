@@ -219,7 +219,7 @@ void cFE3DState::createFrame(int titleId, int commands, int duration)
     float barHeight = getOverlayPicture(9)->Height;
     float cornerHeight = getOverlayPicture(kFEPicture_TopPanelEdgeLeft)->Height;
     float sideHeight = getOverlayPicture(kFEPicture_TopPanelLeft)->Height;
-    getOverlayPicture(kFEPicture_TopPanelEdgeLeft);
+    getOverlayPicture(kFEPicture_TopPanelEdgeLeft); // the original looks this up and doesn't use it
     // The panel at the top: the title on its bar, the area behind and the edge below.
     cFE3DWGroup* group = new ("f3wgrp", 0) cFE3DWGroup(this, 0);
     cFE3DIcon* icon;

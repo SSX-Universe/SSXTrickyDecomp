@@ -141,7 +141,7 @@ struct tModelHotSpot {
 };
 // Descriptive name: a block of the model's data.
 struct tModelDataBlock {
-    /* 0x0 */ int Unknown0;
+    /* 0x0 */ int Unknown0; // from the file; only getDataBlock hands it out, and nothing calls that
     /* 0x4 */ int Offset;
 };
 // The header of a model in its file. The offsets count from the start of its data.

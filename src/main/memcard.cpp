@@ -1354,7 +1354,7 @@ void cMCOverlayManager::UpdateDeleteConfirm()
             return;
         }
         if (mpMemCard->DidErrorOccur()) {
-            getInput();
+            getInput(); // the original doesn't use the buttons
             SetState(kMCOverlay_DeleteFailed);
             return;
         }
@@ -1455,7 +1455,7 @@ void cMCOverlayManager::UpdateOverwriteConfirm()
             return;
         }
         if (mpMemCard->DidErrorOccur()) {
-            getInput();
+            getInput(); // the original doesn't use the buttons
             SetState(kMCOverlay_SaveFailed);
             return;
         }

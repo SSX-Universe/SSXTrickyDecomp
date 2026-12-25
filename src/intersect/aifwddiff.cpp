@@ -167,7 +167,7 @@ void cAIFwdDiffCache::GetFwdDiff(const tPatchRecord* patch, tAIFwdDiff** diff)
     entry->mPatch = patch;
     gPatchTessellator.LoadBasis(&patch->m_fBm0);
     InitializeCache(entry);
-    gPatchTessellator.GetVi1();
+    gPatchTessellator.GetVi1(); // only to wait until the VU0 is done
     gPatchTessellator.ReadResults(entry->mVertex[0]);
     *diff = entry;
 }

@@ -240,7 +240,7 @@ void cFE3DStateCharacterSelect::onGainFocus(cFE3DState* other)
         for (int i = 0; i < RIDER_COUNT; i++) {
             scene->Characters[i]->takeLooks(UserNum);
         }
-        getChosenCharacter(scene, player);
+        getChosenCharacter(scene, player); // the original looks this up and doesn't use it
     }
     for (int i = 0; i < RIDER_COUNT; i++) {
         if (cAppMan::TheAppMan->FE3D->goesToRiderSetup() && i == selected) {
@@ -765,6 +765,7 @@ void cFE3DStateCharacterAccept::onSelect(cFE3DWidget* widget)
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int player = UserNum;
+    // The original looks these two up and uses neither.
     gGameData.getSlotIdPointer(player);
     getChosenCharacter(scene, player);
     if (UserNum == scene->NumPlayers - 1) {
@@ -1939,7 +1940,7 @@ INCLUDE_ASM("fe/fe3dstates_character", createNextState__22cFE3DStateRiderProfile
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateRiderProfile::createNextState()
 {
-    getButton(kCommand_PlayVideo);
+    getButton(kCommand_PlayVideo); // the original looks this up and doesn't use it
     cFE3DStateVideo* next = new ("f3rdrRNKVideo", 0) cFE3DStateVideo;
     int rider = gGameData.getRiderId(*gGameData.getSlotIdPointer(UserNum));
     char path[0x100];
@@ -2111,7 +2112,7 @@ void cFE3DStateCustomBoard::onCreateScreen()
 {
     int player = UserNum;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    gGameData.getSlotIdPointer(player);
+    gGameData.getSlotIdPointer(player); // the original looks this up and doesn't use it
     cFE3DCharacter* character = getChosenCharacter(scene, player);
     createScreen(105.0f, kFETitleCustomizeBoard, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = Menu;
@@ -2207,7 +2208,7 @@ void cFE3DStateCustomBoard::onBack(cFE3DWidget* widget)
 {
     int player = UserNum;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    gGameData.getSlotIdPointer(player);
+    gGameData.getSlotIdPointer(player); // the original looks this up and doesn't use it
     getChosenCharacter(scene, player)->setBoard(PreviousBoard);
     cFE3DState::onBack(widget);
 }
@@ -2296,7 +2297,7 @@ void cFE3DStateCustomBody::onCreateScreen()
 {
     int player = UserNum;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    gGameData.getSlotIdPointer(player);
+    gGameData.getSlotIdPointer(player); // the original looks this up and doesn't use it
     cFE3DCharacter* character = getChosenCharacter(scene, player);
     createScreen(105.0f, kFETitleCustomizeOutfit, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = Menu;
@@ -2323,7 +2324,7 @@ void cFE3DStateCustomBody::onGainFocus(cFE3DState* other)
 {
     int player = UserNum;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
-    gGameData.getSlotIdPointer(player);
+    gGameData.getSlotIdPointer(player); // the original looks this up and doesn't use it
     cFE3DCharacter* character = getChosenCharacter(scene, player);
     Menu->setSelectedByIndex(character->getOutfit());
     showBodyText(Menu->Selected);
@@ -2361,7 +2362,7 @@ void cFE3DStateCustomBody::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
     if (previous) {
         int player = UserNum;
         cFE3D* scene = cAppMan::TheAppMan->FE3D;
-        gGameData.getSlotIdPointer(player);
+        gGameData.getSlotIdPointer(player); // the original looks this up and doesn't use it
         getChosenCharacter(scene, player)->setOutfit(next->ID);
     }
     showBodyText(next);

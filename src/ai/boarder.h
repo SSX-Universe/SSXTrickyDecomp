@@ -77,7 +77,7 @@ public:
     /* 0x020 */ int BadReactionTick;
     /* 0x024 */ float GoodReactionAmount; // descriptive name: how good the reason was
     /* 0x028 */ int ViewIndex;
-    /* 0x02C */ int Unknown3C;
+    /* 0x02C */ int Unknown3C; // set to 0 when the rider is made; nothing reads it
     /* 0x030 */ tOpponentInfo Slots[6];
     /* 0x0F0 */ int CheckID; // the rider whose distance sets this one's speed, -1 for none (SSX 3 name)
     /* 0x0F4 */ float LoCheckOffset; // how far ahead of the rider in CheckID this one should at least be; below 0 is behind

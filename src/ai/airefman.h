@@ -63,7 +63,7 @@ struct tParticleInstanceRecord {
     /* 0x44 */ t3Vector m_fvMin; // the bounds, in the world
     /* 0x50 */ t3Vector m_fvMax;
     /* 0x5C */ char Unknown5C[8];
-    /* 0x64 */ int Unknown64;
+    /* 0x64 */ int Unknown64; // set to 0 when the course is loaded; nothing reads it
     /* 0x68 */ char Unknown68[8];
 };
 class cSplineSegment;

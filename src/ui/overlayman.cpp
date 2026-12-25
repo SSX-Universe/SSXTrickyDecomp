@@ -2658,7 +2658,7 @@ void cPopFinishOverlay::renderFront()
         gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
         TitleFont->textRight(1.05f, 305.0f, 220.0f, score);
-        gGameData.getRecords(kRecordList_TimedRace, roster->Course);
+        gGameData.getRecords(kRecordList_TimedRace, roster->Course); // the original looks this up and doesn't use it
         int difference = times[view] - roster->TimeToBeat;
         unsigned short text[24];
         formatSignedTime(difference, text);
@@ -5121,7 +5121,7 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
         text.setLineHeight(text.LineHeight + 4.0f);
     }
     text.setAlign(TEXT_CENTRE);
-    text.getNumLines();
+    text.getNumLines(); // the original counts them and doesn't use the number
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     graphics->SetDrawLayer(DRAW_LAYER_TOP);
     graphics->SetBlendMode(GM_BLEND_SCALE);
@@ -5199,7 +5199,7 @@ void cSaveOverlay::drawMessage(const unsigned short* message)
         text.addText(message);
         text.setLineHeight(text.LineHeight + 4.0f);
     }
-    text.getNumLines();
+    text.getNumLines(); // the original counts them and doesn't use the number
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     text.draw(-1, 0);
 }
@@ -5471,7 +5471,7 @@ void cPointDistributionOverlay::updateOverlay()
     if (done) {
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayPointDistribution, -1);
         if (gGameData.HasNewRank == 1) {
-            gGameData.getRank(gGameData.getSlotId(0));
+            gGameData.getRank(gGameData.getSlotId(0)); // the original looks this up and doesn't use it
             tRiderRecord* rider = &gRiderRecords[gGameData.getRiderId(gGameData.getSlotId(0))];
             cAppMan::TheAppMan->Game->AI->endRaceGoOn();
             gGameData.NextScreen = static_cast<tNextScreen>(NEXT_RIDER_SETUP | NEXT_VIDEO);
@@ -6184,7 +6184,7 @@ INCLUDE_ASM("ui/overlayman", renderFront__16cHelpRaceOverlay);
 void cHelpRaceOverlay::renderFront()
 {
     float left = 160.0f;
-    getOverlayPicture(PICTURE_PANEL_CORNER);
+    getOverlayPicture(PICTURE_PANEL_CORNER); // the original looks this up and doesn't use it
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(MENU_LAYER_HELP_TEXT);
     if (cAppMan::TheAppMan->Language == kLanguageGerman) {
         left = 115.0f;

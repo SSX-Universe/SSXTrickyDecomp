@@ -743,7 +743,7 @@ void cAI::updateModelLoad()
     if (animations != 0 && idle && sounds) {
         cAppMan::TheAppMan->Game->OverlayMan->hideOverlay(kOverlayPopAsyncLoad, -1);
         if (busy && LoadingSlot >= 0) {
-            BoarderLoad.isLoaded(LoadingSlot);
+            BoarderLoad.isLoaded(LoadingSlot); // the original asks and doesn't use the answer
             BoarderLoad.finishLoad(LoadingSlot);
             BoarderLoad.cancel(LoadingSlot);
             LoadingSlot = -1;

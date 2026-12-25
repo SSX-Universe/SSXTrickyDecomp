@@ -261,7 +261,8 @@ void cPS2VideoPlayer::play(const char* name, int canSkip)
 
 INCLUDE_ASM("video/ps2videoplayer", showNextPicture__15cPS2VideoPlayeri);
 #ifdef SKIP_ASM
-// Shows the next picture, or finishes once the pictures and the sound are over.
+// Shows the next picture, or finishes once the pictures and the sound are over. A mistake of the original: a film without
+// sound never finishes by itself, only when it is skipped.
 void cPS2VideoPlayer::showNextPicture(int)
 {
     if (!LastPictureShown && sceMpegIsEnd(&Mpeg)) {

@@ -88,7 +88,7 @@ public:
     /* 0x64 */ unsigned char Speaker;
     // Descriptive name: The id of the player's slot, negative for a computer rider.
     /* 0x65 */ signed char SlotId;
-    /* 0x66 */ signed char Unknown66;
+    /* 0x66 */ signed char Unknown66; // this and the next are always -1; only func_0011CAC0 of cBoarder asks for it
     /* 0x67 */ signed char Unknown67;
     /* 0x68 */ signed char Slot; // descriptive name: the number of the player's slot, -1 for none
     /* 0x69 */ char Unknown69[3];
@@ -99,7 +99,7 @@ public:
     // Descriptive name: the player's rank, 0 to 9. getTrickGrade picks its thresholds by it.
     /* 0x74 */ int Rank;
     /* 0x78 */ bool WalksWithoutBoard;
-    /* 0x7C */ bool Unknown7C;
+    /* 0x7C */ bool Unknown7C; // copied from D_003352A8, which nothing sets; nothing reads it
     /* 0x80 */ tEntryValue CheatCharacter;
 };
 
@@ -120,7 +120,7 @@ public:
     /* 0x24 */ float Scale;
     /* 0x28 */ bool IsGoofy;
     /* 0x2C */ int TrickSet;
-    /* 0x30 */ tEntryValue Unknown30;
+    /* 0x30 */ tEntryValue Unknown30; // the number of the rider up to Elise, 7 for all after her; copied to tRiderSetup
     /* 0x34 */ unsigned char Speaker;
     /* 0x35 */ char Unknown35[3];
 };
@@ -307,7 +307,7 @@ struct tGameSettings {
     /* 0x30 */ int SplitMode;
     // Descriptive name: the number of the button map file of each player.
     /* 0x34 */ int PadConfigs[4];
-    /* 0x44 */ int Unknown1694;
+    /* 0x44 */ int Unknown1694; // this and the next are 0 in new settings; nothing reads them
     /* 0x48 */ int Unknown1698;
     /* 0x4C */ int AutoLoad;
     // Descriptive name: the number of the camera each view uses.
@@ -518,7 +518,7 @@ public:
     /* 0x338 */ int Difficulty;
     /* 0x33C */ tRaceLoadMode Modes[15];
     /* 0x918 */ int OpeningEntry; // an index into Entries, -1 for none
-    /* 0x91C */ int Unknown91C;
+    /* 0x91C */ int Unknown91C; // set to 0 when the race opening is chosen; nothing reads it
 };
 
 // One of the four slots at 0x30FC (0x44 bytes each).

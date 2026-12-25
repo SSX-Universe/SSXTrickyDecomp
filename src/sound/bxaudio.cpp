@@ -2161,7 +2161,7 @@ void cBXAudio::func_002168F8(tInstanceRecord* inst)
 {
     cControllerNode* node = inst->m_pActiveNode;
     if (node) {
-        node->getBounds();
+        node->getBounds(); // the original asks and doesn't use the answer
     }
 }
 #endif
