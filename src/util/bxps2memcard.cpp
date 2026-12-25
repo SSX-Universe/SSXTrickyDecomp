@@ -1109,7 +1109,7 @@ void cPS2MemCard::Update()
     case kMC_LoadListIcon:
     case kMC_LoadCopyIcon:
     case kMC_LoadDeleteIcon:
-        if (ASYNCFILE_getstatus(LoadHandle) != 1) { // still loading
+        if (ASYNCFILE_getstatus(LoadHandle) != kAsyncFile_Done) {
             return;
         }
         LoadBuffer = 0;
