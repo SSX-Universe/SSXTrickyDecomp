@@ -82,6 +82,7 @@ enum tHUDPlace {
     HUD_AT_COMBO = 41,
     HUD_AT_TIME_TO_BEAT = 51,
     HUD_AT_TRICK_GOAL = 52,
+    NUM_HUD_PLACES = 53,
 };
 
 // Descriptive names: the tables of gHUDLayouts. The screen is one view, or two side by side.
@@ -126,7 +127,7 @@ enum tHUDMarker {
 struct tHUDEntry {
     /* 0x00 */ float X;
     /* 0x04 */ float Y;
-    /* 0x08 */ int Flags; // ePictureFlags
+    /* 0x08 */ int Flags; // ePictureFlags; for HUD_AT_TRICK_NAME tWrappedTextFlags
     /* 0x0C */ float ScaleX;
     /* 0x10 */ float ScaleY;
 };
@@ -146,7 +147,7 @@ extern tScoreColour kScoreColours[6];
 class cFont;
 
 struct tHUDTable {
-    /* 0x000 */ tHUDEntry Entries[53];
+    /* 0x000 */ tHUDEntry Entries[NUM_HUD_PLACES];
 };
 // Descriptive name: The places of the HUD's parts, one table for each layout.
 extern tHUDTable gHUDLayouts[];
@@ -193,7 +194,7 @@ struct tHUDRider {
     /* 0x084 */ float PointsScale;
     // Descriptive name: how far the show of a landing is, 0 to 1.
     /* 0x088 */ float LandingTime;
-    // Descriptive name: whether the rider goes at 3319 units a second or more.
+    // Descriptive name: whether the rider goes at 119.5 km/h or more.
     /* 0x08C */ bool IsFast;
     // Descriptive name: how far the bounce of the speed is, 0 to 1.
     /* 0x090 */ float SpeedBounceTime;
