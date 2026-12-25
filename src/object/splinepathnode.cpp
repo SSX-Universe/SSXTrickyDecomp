@@ -261,7 +261,7 @@ void cSplinePathNode::render()
             } else {
                 tLightMats lights;
                 clearLightMats(&lights);
-                graphics->RenderModel(model, Instance->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
+                graphics->RenderModel(model, Instance->m_MaterialBlock, transform, lights.getMatrices(), 0, 0);
             }
         }
     }

@@ -90,7 +90,7 @@ public:
 class cBxSortObjNodeState : public cReplayRecordHeader {
 public:
     /* 0x08 */ unsigned int SortIndex;
-    /* 0x0C */ unsigned int SectionId;
+    /* 0x0C */ unsigned int CreatedTick; // descriptive name: the tick of the AI in which the node was made, 0 without a game
 };
 
 // Something that is updated and drawn in each frame: a node of one of the buckets below (SSX 3's cObjNode). Size 0xC.
@@ -110,7 +110,8 @@ public:
     virtual bool compare(cBxObjNode* node) const { return false; }
     virtual bool equal(cBxObjNode* node) const { return false; }
     virtual unsigned int getSortIndex() const { return 0; }
-    virtual unsigned int getSectionId() { return 0; }
+    // Descriptive name: when the node was made, if it keeps that.
+    virtual unsigned int getCreatedTick() { return 0; }
     virtual void writeToReplayFrame(cBxReplayFrame* frame) {}
     virtual void readFromReplayFrame(cBxReplayFrame* frame) {}
 
@@ -174,7 +175,7 @@ public:
     void moveToBucket(cBxObjNode* node, int bucket);
     // Descriptive name: moves every node of one bucket to another.
     void moveBucket(int bucket, int fromBucket);
-    // Descriptive name: deletes the nodes with the lowest section ids until fewer than the limit are left.
+    // Descriptive name: deletes the oldest nodes until fewer than the limit are left. Nothing calls it.
     void limitBucket(int bucket, int limit);
     void purge();
 
@@ -214,7 +215,7 @@ public:
     virtual bool compare(cBxObjNode* node) const { return SortIndex <= node->getSortIndex(); }
     virtual bool equal(cBxObjNode* node) const { return SortIndex == node->getSortIndex(); }
     virtual unsigned int getSortIndex() const { return SortIndex; }
-    virtual unsigned int getSectionId() { return SectionId; }
+    virtual unsigned int getCreatedTick() { return CreatedTick; }
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
     static void init()

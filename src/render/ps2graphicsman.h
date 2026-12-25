@@ -126,7 +126,7 @@ public:
     // Descriptive name: Tests a box against the guard band.
     virtual int ClipBoxToGuardBand(const t4Vector& min, const t4Vector& max);
     // draws the model's meshes.
-    // lightMats are the two matrices of a tLightMats, animMats the meshes' own if they're animated; uvOffset scrolls the UVs.
+    // lightMats are both matrices of a tLightMats, animMats the meshes' own if they're animated; uvOffset scrolls the UVs.
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, const t4Matrix* lightMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset);

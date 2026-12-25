@@ -78,7 +78,7 @@ void renderInstance(cCourseData* courseData, tInstanceRecord* inst, const t4Matr
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     bool hidden = !(inst->m_iFlags & INST_VISIBLE);
     if (!hidden) {
-        graphics->RenderModel(model, model->m_MaterialBlock, *transform, &lights->Matrix0, 0, 0);
+        graphics->RenderModel(model, model->m_MaterialBlock, *transform, lights->getMatrices(), 0, 0);
     }
 }
 #endif

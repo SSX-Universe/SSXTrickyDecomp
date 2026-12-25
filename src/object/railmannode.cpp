@@ -2860,7 +2860,7 @@ void cMeshAnimNode::render()
         setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
             &colours[2]);
         turnLightMats(&lights, &Instance->m_fmTransform);
-        graphics->RenderModel(model, Instance->m_MaterialBlock, t4Matrix::Identity, &lights.Matrix0, matrices, 0);
+        graphics->RenderModel(model, Instance->m_MaterialBlock, t4Matrix::Identity, lights.getMatrices(), matrices, 0);
     }
 }
 #endif

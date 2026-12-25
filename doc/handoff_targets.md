@@ -45,8 +45,8 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `bx/bxobjnode` | `render__10cBxObjNode` | 0x8 |
 | `bx/bxobjnode` | `render__14cBxSortObjNode` | 0x8 |
 | `bx/bxobjnode` | `render__14cBxTypeObjNode` | 0x8 |
-| `bx/bxobjnode` | `getSectionId__10cBxObjNode` | 0x8 |
-| `bx/bxobjnode` | `getSectionId__14cBxSortObjNode` | 0x8 |
+| `bx/bxobjnode` | `getCreatedTick__10cBxObjNode` | 0x8 |
+| `bx/bxobjnode` | `getCreatedTick__14cBxSortObjNode` | 0x8 |
 | `bx/bxobjnode` | `getSortIndex__C10cBxObjNode` | 0x8 |
 | `bx/bxobjnode` | `getSortIndex__C14cBxSortObjNode` | 0x8 |
 | `bx/bxobjnode` | `init__14cBxSortObjNode` | 0x18 |
