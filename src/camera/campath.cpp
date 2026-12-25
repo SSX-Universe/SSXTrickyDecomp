@@ -22,7 +22,6 @@ CamPath::CamPath(const char* name)
 
 INCLUDE_ASM("camera/campath", hermite__Ffffff);
 #ifdef SKIP_ASM
-// A cubic between two values with a slope at each.
 // Descriptive name: a cubic between two values with a slope at each.
 float hermite(float from, float to, float fromSlope, float toSlope, float amount)
 {
@@ -55,40 +54,40 @@ INCLUDE_ASM("camera/campath", getPosition__7CamPathRC8tCamShotT1T1T1fPfT6);
 // The position between two cameras of the path. The slopes come from the cameras beside them, scaled by the ratio of the
 // distances, which it hands back.
 t3Vector CamPath::getPosition(const tCamShot& before, const tCamShot& from, const tCamShot& to, const tCamShot& after,
-                                float amount, float* first, float* last)
+                                float amount, float* fromScale, float* toScale)
 {
     t3Vector position;
-    float fromX;
-    float fromY;
-    float fromZ;
-    float toX;
-    float toY;
-    float toZ;
+    float fromXSlope;
+    float fromYSlope;
+    float fromZSlope;
+    float toXSlope;
+    float toYSlope;
+    float toZSlope;
     if (Index == 0) {
-        fromX = to.Position.Vector.X - from.Position.Vector.X;
-        fromY = to.Position.Vector.Y - from.Position.Vector.Y;
-        fromZ = to.Position.Vector.Z - from.Position.Vector.Z;
+        fromXSlope = to.Position.Vector.X - from.Position.Vector.X;
+        fromYSlope = to.Position.Vector.Y - from.Position.Vector.Y;
+        fromZSlope = to.Position.Vector.Z - from.Position.Vector.Z;
     } else {
         float ratio = ~(to.Position - from.Position) / ~(to.Position - before.Position);
-        *first = ratio;
-        fromX = (to.Position.Vector.X - before.Position.Vector.X) * ratio;
-        fromY = (to.Position.Vector.Y - before.Position.Vector.Y) * ratio;
-        fromZ = (to.Position.Vector.Z - before.Position.Vector.Z) * ratio;
+        *fromScale = ratio;
+        fromXSlope = (to.Position.Vector.X - before.Position.Vector.X) * ratio;
+        fromYSlope = (to.Position.Vector.Y - before.Position.Vector.Y) * ratio;
+        fromZSlope = (to.Position.Vector.Z - before.Position.Vector.Z) * ratio;
     }
     if (Index >= Data->Count - 2) {
-        toX = to.Position.Vector.X - from.Position.Vector.X;
-        toY = to.Position.Vector.Y - from.Position.Vector.Y;
-        toZ = to.Position.Vector.Z - from.Position.Vector.Z;
+        toXSlope = to.Position.Vector.X - from.Position.Vector.X;
+        toYSlope = to.Position.Vector.Y - from.Position.Vector.Y;
+        toZSlope = to.Position.Vector.Z - from.Position.Vector.Z;
     } else {
         float ratio = ~(to.Position - from.Position) / ~(after.Position - from.Position);
-        *last = ratio;
-        toX = (after.Position.Vector.X - from.Position.Vector.X) * ratio;
-        toY = (after.Position.Vector.Y - from.Position.Vector.Y) * ratio;
-        toZ = (after.Position.Vector.Z - from.Position.Vector.Z) * ratio;
+        *toScale = ratio;
+        toXSlope = (after.Position.Vector.X - from.Position.Vector.X) * ratio;
+        toYSlope = (after.Position.Vector.Y - from.Position.Vector.Y) * ratio;
+        toZSlope = (after.Position.Vector.Z - from.Position.Vector.Z) * ratio;
     }
-    position.Vector.X = hermite(from.Position.Vector.X, to.Position.Vector.X, fromX, toX, amount);
-    position.Vector.Y = hermite(from.Position.Vector.Y, to.Position.Vector.Y, fromY, toY, amount);
-    position.Vector.Z = hermite(from.Position.Vector.Z, to.Position.Vector.Z, fromZ, toZ, amount);
+    position.Vector.X = hermite(from.Position.Vector.X, to.Position.Vector.X, fromXSlope, toXSlope, amount);
+    position.Vector.Y = hermite(from.Position.Vector.Y, to.Position.Vector.Y, fromYSlope, toYSlope, amount);
+    position.Vector.Z = hermite(from.Position.Vector.Z, to.Position.Vector.Z, fromZSlope, toZSlope, amount);
     return position;
 }
 #endif
@@ -100,46 +99,46 @@ tCamShot CamPath::getShot(const tCamShot& before, const tCamShot& from, const tC
                                 float amount)
 {
     tCamShot shot;
-    float first;
-    float last;
-    shot.Position = getPosition(before, from, to, after, amount, &first, &last);
-    float from0C;
-    float from10;
-    float from14;
-    float from18;
-    float to0C;
-    float to10;
-    float to14;
-    float to18;
+    float fromScale;
+    float toScale;
+    shot.Position = getPosition(before, from, to, after, amount, &fromScale, &toScale);
+    float fromYawSlope;
+    float fromPitchSlope;
+    float fromRollSlope;
+    float fromFieldOfViewSlope;
+    float toYawSlope;
+    float toPitchSlope;
+    float toRollSlope;
+    float toFieldOfViewSlope;
     if (Index == 0) {
-        from0C = angleDifference(to.Yaw, from.Yaw);
-        from10 = angleDifference(to.Pitch, from.Pitch);
-        from14 = angleDifference(to.Roll, from.Roll);
-        from18 = to.FieldOfView - from.FieldOfView;
+        fromYawSlope = angleDifference(to.Yaw, from.Yaw);
+        fromPitchSlope = angleDifference(to.Pitch, from.Pitch);
+        fromRollSlope = angleDifference(to.Roll, from.Roll);
+        fromFieldOfViewSlope = to.FieldOfView - from.FieldOfView;
     } else {
-        from0C = angleDifference(to.Yaw, before.Yaw) * first;
-        from10 = angleDifference(to.Pitch, before.Pitch) * first;
-        from14 = angleDifference(to.Roll, before.Roll) * first;
-        from18 = to.FieldOfView - before.FieldOfView;
+        fromYawSlope = angleDifference(to.Yaw, before.Yaw) * fromScale;
+        fromPitchSlope = angleDifference(to.Pitch, before.Pitch) * fromScale;
+        fromRollSlope = angleDifference(to.Roll, before.Roll) * fromScale;
+        fromFieldOfViewSlope = to.FieldOfView - before.FieldOfView;
     }
     if (Index >= Data->Count - 2) {
-        to0C = angleDifference(to.Yaw, from.Yaw);
-        to10 = angleDifference(to.Pitch, from.Pitch);
-        to14 = angleDifference(to.Roll, from.Roll);
-        to18 = to.FieldOfView - from.FieldOfView;
+        toYawSlope = angleDifference(to.Yaw, from.Yaw);
+        toPitchSlope = angleDifference(to.Pitch, from.Pitch);
+        toRollSlope = angleDifference(to.Roll, from.Roll);
+        toFieldOfViewSlope = to.FieldOfView - from.FieldOfView;
     } else {
-        to0C = angleDifference(after.Yaw, from.Yaw) * last;
-        to10 = angleDifference(after.Pitch, from.Pitch) * last;
-        to14 = angleDifference(after.Roll, from.Roll) * last;
-        to18 = after.FieldOfView - from.FieldOfView;
+        toYawSlope = angleDifference(after.Yaw, from.Yaw) * toScale;
+        toPitchSlope = angleDifference(after.Pitch, from.Pitch) * toScale;
+        toRollSlope = angleDifference(after.Roll, from.Roll) * toScale;
+        toFieldOfViewSlope = after.FieldOfView - from.FieldOfView;
     }
-    shot.Yaw = hermite(from.Yaw, from.Yaw + angleDifference(to.Yaw, from.Yaw), from0C,
-                                    to0C, amount);
-    shot.Pitch = hermite(from.Pitch, from.Pitch + angleDifference(to.Pitch, from.Pitch), from10,
-                                    to10, amount);
-    shot.Roll = hermite(from.Roll, from.Roll + angleDifference(to.Roll, from.Roll), from14,
-                                    to14, amount);
-    shot.FieldOfView = hermite(from.FieldOfView, to.FieldOfView, from18, to18, amount);
+    shot.Yaw = hermite(from.Yaw, from.Yaw + angleDifference(to.Yaw, from.Yaw), fromYawSlope,
+                                    toYawSlope, amount);
+    shot.Pitch = hermite(from.Pitch, from.Pitch + angleDifference(to.Pitch, from.Pitch), fromPitchSlope,
+                                    toPitchSlope, amount);
+    shot.Roll = hermite(from.Roll, from.Roll + angleDifference(to.Roll, from.Roll), fromRollSlope,
+                                    toRollSlope, amount);
+    shot.FieldOfView = hermite(from.FieldOfView, to.FieldOfView, fromFieldOfViewSlope, toFieldOfViewSlope, amount);
     return shot;
 }
 #endif

@@ -141,7 +141,7 @@ int MEM_largestunused(void)
     if (found) {
         size = found->size;
     }
-    // Matches only with this: a macro that is empty in this build, as in SSX 3.
+    // A macro that is empty in this build, as in SSX 3.
     do {
     } while (0);
     return size;
@@ -170,7 +170,7 @@ int MEMCLASS_largestunused(int classID)
     if (found) {
         size = found->size;
     }
-    // Matches only with this: a macro that is empty in this build, as in SSX 3.
+    // A macro that is empty in this build, as in SSX 3.
     do {
     } while (0);
     return size;
@@ -185,7 +185,7 @@ int MEM_totalunused(void)
     FREEBLOCK* block = memclass[mb_default & MEMF_CLASS]->freehead.nextfree;
     int total;
     for (total = 0; block->signature != MEMSIG_SENTINEL; block = block->nextfree) {
-        // Matches only with this: a macro that is empty in this build, as in SSX 3.
+        // A macro that is empty in this build, as in SSX 3.
         do {
         } while (0);
         total += block->size - MEMBLOCKSIZE;

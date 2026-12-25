@@ -94,7 +94,7 @@ void cGameData::setupStatPoints()
         if (Slots[i].Id >= 0) {
             tRiderProgress* progress = Slots[i].Progress;
             PointScale[i] = progress->ScaledPoints;
-            AvailablePoints[i] = SHOWN_POINTS(PointScale[i]);
+            AvailablePoints[i] = static_cast<int>(PointScale[i] * kShownShare + 0.5f);
             MaxPoints[i] = AvailablePoints[i];
             if (gCheatMaxAttrib) {
                 AvailablePoints[i] = 0;
@@ -105,7 +105,7 @@ void cGameData::setupStatPoints()
             for (int j = 0; j < 4; j++) {
                 MinStats[i][j] = progress->Stats[j];
                 CurrentStats[i][j] = MinStats[i][j];
-                MaxStats[i][j] = SHOWN_POINTS(gRiderRecords[Slots[i].Info->Rider].StatScale[j]);
+                MaxStats[i][j] = static_cast<int>(gRiderRecords[Slots[i].Info->Rider].StatScale[j] * kShownShare + 0.5f);
                 if (gCheatMaxAttrib) {
                     CurrentStats[i][j] = MaxStats[i][j];
                     MinStats[i][j] = MaxStats[i][j];

@@ -264,11 +264,11 @@ INCLUDE_ASM("render/dmautil", FlattenChain__Fiiii);
 // quadword, turns the ref tags that point at addrA or addrB into calls of the two VU1 microprograms and the one at
 // addrC into a fixed quadword, copies the ret tag and its data last and writes the quadword count into the first tag.
 // Other tag ids do not advance the walk (such a chain never ends).
-void FlattenChain(int data, int addrA, int addrB, int addrC)
+void FlattenChain(int chain, int firstProgramRef, int secondProgramRef, int uvOffsetRef)
 {
-    char* buf = reinterpret_cast<char*>(data);
-    unsigned int programA = reinterpret_cast<unsigned int>(D_130) >> 3;
-    unsigned int programB = reinterpret_cast<unsigned int>(D_1E0) >> 3;
+    char* buf = reinterpret_cast<char*>(chain);
+    unsigned int firstProgram = reinterpret_cast<unsigned int>(D_130) >> 3;
+    unsigned int secondProgram = reinterpret_cast<unsigned int>(D_1E0) >> 3;
     char* dst = buf + 16;
     char* src = buf;
     int count = 0;
@@ -298,11 +298,11 @@ void FlattenChain(int data, int addrA, int addrB, int addrC)
             break;
         }
         case DMA_ID_REF:
-            if (addr == addrA) {
-                ADD_PROGRAM_CALL(dst, src, count, programA);
-            } else if (addr == addrB) {
-                ADD_PROGRAM_CALL(dst, src, count, programB);
-            } else if (addr == addrC) {
+            if (addr == firstProgramRef) {
+                ADD_PROGRAM_CALL(dst, src, count, firstProgram);
+            } else if (addr == secondProgramRef) {
+                ADD_PROGRAM_CALL(dst, src, count, secondProgram);
+            } else if (addr == uvOffsetRef) {
                 *reinterpret_cast<unsigned long*>(dst) = VIF_CODES(VIF_STMOD(1), VIF_STROW);
                 count++;
                 src += 16;
@@ -332,11 +332,11 @@ INCLUDE_ASM("render/dmautil", PackChainCntBlocks__Fiiii);
 // Rewrites a DMA chain in place as cnt blocks: copies the cnt payloads, turns the ref
 // tags that point at addrA or addrB into calls of the two VU1 microprograms, and closes the block at the ref to addrC
 // (rebased onto the buffer) to open a new one; at the ret tag it closes the open block and copies the tag with its data.
-void PackChainCntBlocks(int chain, int addrA, int addrB, int addrC)
+void PackChainCntBlocks(int chain, int firstProgramRef, int secondProgramRef, int uvOffsetRef)
 {
     char* buf = reinterpret_cast<char*>(chain);
-    unsigned int programA = reinterpret_cast<unsigned int>(D_130) >> 3;
-    unsigned int programB = reinterpret_cast<unsigned int>(D_1E0) >> 3;
+    unsigned int firstProgram = reinterpret_cast<unsigned int>(D_130) >> 3;
+    unsigned int secondProgram = reinterpret_cast<unsigned int>(D_1E0) >> 3;
     char* src = buf;
     char* dst = buf;
     int count = 0;
@@ -369,11 +369,11 @@ void PackChainCntBlocks(int chain, int addrA, int addrB, int addrC)
             break;
         }
         case DMA_ID_REF:
-            if (addr == addrA) {
-                ADD_PROGRAM_CALL(dst, src, count, programA);
-            } else if (addr == addrB) {
-                ADD_PROGRAM_CALL(dst, src, count, programB);
-            } else if (addr == addrC) {
+            if (addr == firstProgramRef) {
+                ADD_PROGRAM_CALL(dst, src, count, firstProgram);
+            } else if (addr == secondProgramRef) {
+                ADD_PROGRAM_CALL(dst, src, count, secondProgram);
+            } else if (addr == uvOffsetRef) {
                 hdr[0] = DMA_CNT(count);
                 hdr[1] = 0;
                 count = 0;

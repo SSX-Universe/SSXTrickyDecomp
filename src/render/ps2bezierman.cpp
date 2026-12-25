@@ -78,14 +78,14 @@ static inline void writePatch(unsigned long* packet, int at, const tPatchEntry* 
 // Descriptive name: a queued entry's second matrix.
 static inline void writeQueuedMatrix(unsigned long* packet, int at, const tQueuedEntry* queued)
 {
-    packet[at] = reinterpret_cast<const unsigned long*>(&queued->Second)[0];
-    packet[at + 1] = reinterpret_cast<const unsigned long*>(&queued->Second)[1];
-    packet[at + 2] = reinterpret_cast<const unsigned long*>(&queued->Second)[2];
-    packet[at + 3] = reinterpret_cast<const unsigned long*>(&queued->Second)[3];
-    packet[at + 4] = reinterpret_cast<const unsigned long*>(&queued->Second)[4];
-    packet[at + 5] = reinterpret_cast<const unsigned long*>(&queued->Second)[5];
-    packet[at + 6] = reinterpret_cast<const unsigned long*>(&queued->Second)[6];
-    packet[at + 7] = reinterpret_cast<const unsigned long*>(&queued->Second)[7];
+    packet[at] = reinterpret_cast<const unsigned long*>(&queued->UVMatrix)[0];
+    packet[at + 1] = reinterpret_cast<const unsigned long*>(&queued->UVMatrix)[1];
+    packet[at + 2] = reinterpret_cast<const unsigned long*>(&queued->UVMatrix)[2];
+    packet[at + 3] = reinterpret_cast<const unsigned long*>(&queued->UVMatrix)[3];
+    packet[at + 4] = reinterpret_cast<const unsigned long*>(&queued->UVMatrix)[4];
+    packet[at + 5] = reinterpret_cast<const unsigned long*>(&queued->UVMatrix)[5];
+    packet[at + 6] = reinterpret_cast<const unsigned long*>(&queued->UVMatrix)[6];
+    packet[at + 7] = reinterpret_cast<const unsigned long*>(&queued->UVMatrix)[7];
 }
 
 // Descriptive name: the four levels of detail, a word each.
@@ -160,10 +160,10 @@ void cPS2BezierMan::ClearPatches()
 
 INCLUDE_ASM("render/ps2bezierman", AddPatch__13cPS2BezierManP12tPatchRecordPCUcPC14tPatchCacheRefb);
 #ifdef SKIP_ASM
-void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool flag)
+void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, const tPatchCacheRef* cache, bool clipped)
 {
     tPatchEntry* entry = &mPatchPool[mNumPatches++];
-    if (flag) {
+    if (clipped) {
         entry->FirstProgram = 3;
     } else {
         entry->FirstProgram = 0;
@@ -213,14 +213,14 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
 
 INCLUDE_ASM("render/ps2bezierman", QueueProjectiveTexture__13cPS2BezierManPC8t4VectorPC8t4MatrixT2fi);
 #ifdef SKIP_ASM
-void cPS2BezierMan::QueueProjectiveTexture(const t4Vector* vector, const t4Matrix* first, const t4Matrix* second, float value,
-                                  int index)
+void cPS2BezierMan::QueueProjectiveTexture(const t4Vector* position, const t4Matrix* clipMatrix, const t4Matrix* uvMatrix,
+                                           float unusedValue, int texture)
 {
-    mQueued[mNumQueued].Vector = *vector;
-    mQueued[mNumQueued].First = *first;
-    mQueued[mNumQueued].Second = *second;
-    mQueued[mNumQueued].Value = value;
-    mQueued[mNumQueued].Index = index;
+    mQueued[mNumQueued].Position = *position;
+    mQueued[mNumQueued].ClipMatrix = *clipMatrix;
+    mQueued[mNumQueued].UVMatrix = *uvMatrix;
+    mQueued[mNumQueued].UnusedValue = unusedValue;
+    mQueued[mNumQueued].Texture = texture;
     mNumQueued++;
 }
 #endif
@@ -355,7 +355,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                 numHits = 0;
                 for (j = 0; j < mNumQueued; j++) {
                     if (gfxMan->ClipBoundBox(t4Vector(entry->Patch->m_fvMin, 1.0f), t4Vector(entry->Patch->m_fvMax, 1.0f),
-                                             mQueued[j].First) != 1) {
+                                             mQueued[j].ClipMatrix) != 1) {
                         hits[numHits++] = j;
                     }
                 }
@@ -392,9 +392,9 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                         packet[19] = 0;
                         vifPtr = packet + 22;
                         end = packet + 20;
-                        if (mQueued[hits[j]].Index != lightMap) {
-                            gfxMan->SetTexture(mQueued[hits[j]].Index, 1);
-                            lightMap = mQueued[hits[j]].Index;
+                        if (mQueued[hits[j]].Texture != lightMap) {
+                            gfxMan->SetTexture(mQueued[hits[j]].Texture, 1);
+                            lightMap = mQueued[hits[j]].Texture;
                         }
                         gfxMan->AddDMAToWorld(packet, end, true);
                     }
@@ -418,7 +418,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
             numHits = 0;
             for (j = 0; j < mNumQueued; j++) {
                 if (gfxMan->ClipBoundBox(t4Vector(entry->Patch->m_fvMin, 1.0f), t4Vector(entry->Patch->m_fvMax, 1.0f),
-                                         mQueued[j].First) != 1) {
+                                         mQueued[j].ClipMatrix) != 1) {
                     hits[numHits++] = j;
                 }
             }
@@ -459,9 +459,9 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                     packet[21] = VIF_CODES(0, VIF_FLUSHE);
                     vifPtr = packet + 24;
                     unsigned long* passEnd = packet + 22;
-                    if (mQueued[hits[j]].Index != lightMap) {
-                        gfxMan->SetTexture(mQueued[hits[j]].Index, 1);
-                        lightMap = mQueued[hits[j]].Index;
+                    if (mQueued[hits[j]].Texture != lightMap) {
+                        gfxMan->SetTexture(mQueued[hits[j]].Texture, 1);
+                        lightMap = mQueued[hits[j]].Texture;
                     }
                     gfxMan->AddDMAToWorld(packet, passEnd, true);
                 }
@@ -539,33 +539,33 @@ void cPS2BezierMan::InitTables()
     Tables[PATCHLIST_8X8] = reinterpret_cast<unsigned int>(block);
     block += (8 + 6 + 4 + 8 * 8) * sizeof(t4Vector);
     Tables[PATCHLIST_MIXED] = reinterpret_cast<unsigned int>(block);
-    float* p;
+    float* next;
     float step;
     float s;
     int i;
     FillBasisTable(table);
-    p = table;
+    next = table;
     step = LightMapSize * (1.0f / 128.0f) * (1.0f / 3.0f);
     s = 0.0f;
-    FILL_LIGHT_MAP_POINTS(p, s, step, i, 4, 0.0f);
+    FILL_LIGHT_MAP_POINTS(next, s, step, i, 4, 0.0f);
     table = reinterpret_cast<float*>(Tables[PATCHLIST_6X6]);
     FillBasisTable(table);
-    p = table;
+    next = table;
     step = LightMapSize * (1.0f / 128.0f) * (1.0f / 5.0f);
     s = 0.0f;
-    FILL_LIGHT_MAP_POINTS(p, s, step, i, 6, 0.0f);
+    FILL_LIGHT_MAP_POINTS(next, s, step, i, 6, 0.0f);
     table = reinterpret_cast<float*>(Tables[PATCHLIST_8X8]);
     FillBasisTable(table);
-    p = table;
+    next = table;
     step = LightMapSize * (1.0f / 128.0f) * (1.0f / 7.0f);
     s = 0.0f;
-    FILL_LIGHT_MAP_POINTS(p, s, step, i, 8, 0.0f);
+    FILL_LIGHT_MAP_POINTS(next, s, step, i, 8, 0.0f);
     table = reinterpret_cast<float*>(Tables[PATCHLIST_MIXED]);
     FillBasisTable(table);
-    p = table;
+    next = table;
     step = LightMapSize * (1.0f / 128.0f) * (1.0f / 7.0f);
     s = step;
-    FILL_LIGHT_MAP_POINTS(p, s, step, i, 6, step);
+    FILL_LIGHT_MAP_POINTS(next, s, step, i, 6, step);
 }
 #endif
 
@@ -584,36 +584,36 @@ INCLUDE_ASM("render/ps2bezierman", FillBasisTable__13cPS2BezierManRPf);
 #ifdef SKIP_ASM
 void cPS2BezierMan::FillBasisTable(float*& table)
 {
-    float* p = table;
+    float* next = table;
     float step = 1.0f / 7.0f;
     float t = 0.0f;
     int i;
     for (i = 0; i < 8; i++) {
         float t2 = t * t;
-        *p++ = t2 * t;
-        *p++ = t2;
-        *p++ = t;
-        *p++ = 1.0f;
+        *next++ = t2 * t;
+        *next++ = t2;
+        *next++ = t;
+        *next++ = 1.0f;
         t += step;
     }
     step = 1.0f / 5.0f;
     t = 0.0f;
     for (i = 0; i < 6; i++) {
         float t2 = t * t;
-        *p++ = t2 * t;
-        *p++ = t2;
-        *p++ = t;
-        *p++ = 1.0f;
+        *next++ = t2 * t;
+        *next++ = t2;
+        *next++ = t;
+        *next++ = 1.0f;
         t += step;
     }
     step = 1.0f / 3.0f;
     t = 0.0f;
     for (i = 0; i < 4; i++) {
         float t2 = t * t;
-        *p++ = t2 * t;
-        *p++ = t2;
-        *p++ = t;
-        *p++ = 1.0f;
+        *next++ = t2 * t;
+        *next++ = t2;
+        *next++ = t;
+        *next++ = 1.0f;
         t += step;
     }
     table += (8 + 6 + 4) * 4;

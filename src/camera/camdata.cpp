@@ -93,8 +93,8 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
         }
         if (Values->TipsWithBone && Values->FollowsTarget && targets[Values->Target].Boarder &&
             Values->Bone != kCamFollow_Board && Values->Bone != kCamFollow_Root) {
-            cBoarderModelPart* set = targets[Values->Target].Boarder->Model.Parts[0];
-            t4Matrix* bones = set ? set->Matrices : 0;
+            cBoarderModelPart* part = targets[Values->Target].Boarder->Model.Parts[0];
+            t4Matrix* bones = part ? part->Matrices : 0;
             t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
             direction = bones[Values->Bone] * direction;
             pitch += EA::Math::fATan2(direction.Vector.Z, EA::Math::fSqrt(direction.Vector.X * direction.Vector.X +
@@ -131,8 +131,8 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
         }
         if (Values->TurnsWithBone && Values->FollowsTarget && targets[Values->Target].Boarder &&
             Values->Bone != kCamFollow_Board && Values->Bone != kCamFollow_Root) {
-            cBoarderModelPart* set = targets[Values->Target].Boarder->Model.Parts[0];
-            t4Matrix* bones = set ? set->Matrices : 0;
+            cBoarderModelPart* part = targets[Values->Target].Boarder->Model.Parts[0];
+            t4Matrix* bones = part ? part->Matrices : 0;
             t4Vector direction(0.0f, 100.0f, 0.0f, 0.0f);
             direction = bones[Values->Bone] * direction;
             yaw -= EA::Math::fATan2(direction.Vector.X, direction.Vector.Y);
@@ -161,8 +161,8 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
         if (Values->FollowsBone && targets[Values->Target].Boarder) {
             cBoarder* boarder = targets[Values->Target].Boarder;
             if (Values->Bone != kCamFollow_Board && Values->Bone != kCamFollow_Root) {
-                cBoarderModelPart* set = boarder->Model.Parts[0];
-                t4Matrix* bones = set ? set->Matrices : 0;
+                cBoarderModelPart* part = boarder->Model.Parts[0];
+                t4Matrix* bones = part ? part->Matrices : 0;
                 offset += asVector3(bones[Values->Bone].getOffset());
                 offset -= targets[Values->Target].Position;
             } else if (Values->Bone == kCamFollow_Board) {
@@ -170,8 +170,8 @@ int tCamData::placeShot(tCamShot* shot, tCamTarget* targets, int snap, float* an
                               static_cast<const t4Vector&>(boarder->BoardMatrix.getOffset())) -
                           targets[Values->Target].Position;
             } else {
-                cBoarderModelPart* set = boarder->Model.Parts[1];
-                t4Matrix* bones = set ? set->Matrices : 0;
+                cBoarderModelPart* part = boarder->Model.Parts[1];
+                t4Matrix* bones = part ? part->Matrices : 0;
                 offset += asVector3(bones->getOffset());
                 offset -= targets[Values->Target].Position;
             }

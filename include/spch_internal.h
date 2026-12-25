@@ -4,7 +4,6 @@
 #include "spch.h"
 #include "lib/spch/spchpriv.h"
 
-struct RuleTable;
 struct FollowList;
 struct BankRef;
 
@@ -71,7 +70,8 @@ void iSPCH_ShufflePicks(unsigned char* order, int count); // descriptive name
 int iSPCH_IterateChoice(VoxSentence* sentence, PhrasePickInfo* entries);
 void iSPCH_InitSentencePickInfo(SentencePickInfo* pickInfo);
 void iSPCH_InitSentenceChoice(void);
-void iSPCH_SaveChosenSentence(SentencePickInfo* pickInfo, int channel, int event, VoxSentence* sentence, int index, int* data);
+void iSPCH_SaveChosenSentence(SentencePickInfo* pickInfo, int channel, VoxEvent* event, VoxSentence* sentence, int index,
+                              int* data);
 int iSPCH_ParmFitsContext(unsigned int context, unsigned int value, int parm); // descriptive name
 void SPCH_SetPreLoadTicks(int ticks);
 unsigned int iSPCH_EACrandom(void);
@@ -80,7 +80,7 @@ void iSPCH_SeedRandom(unsigned int seed);
 int iSPCH_FindRecentRand(unsigned short value, int count, unsigned short tag);
 void iSPCH_AddRecentRand(unsigned short value, unsigned short tag);
 void iSPCH_InitRandom(unsigned int seed);
-int iSPCH_GetRuleID(RuleTable* table, unsigned int index);
+int iSPCH_GetRuleID(VoxEvent* rec, unsigned int index);
 int iSPCH_TestRuleBits(unsigned char bits, unsigned char ignore, EventSpec* key);
 void iSPCH_InitSampleRequest(SampleRequest* sample);
 int iSPCH_GetSampleSizeData(VOXBANKHDR* bank, int index, SampleRequest* out);
@@ -103,7 +103,7 @@ void iSPCH_RandomizeSentencePicks(VoxSentence* sentence, SentencePickInfo* pickI
 int iSPCH_ChooseSentenceIteratively(VoxSentence* sentence, SentencePickInfo* pickInfo, int limit);
 int iSPCH_PickPhraseSample(SentencePickInfo* pickInfo, VoxPhrase* phrase, PhrasePickInfo* pick);
 int iSPCH_SentenceMakeChoice(SentencePickInfo* pickInfo, VoxSentence* sentence, int mode, int limit);
-void iSPCH_ConstantRuleSet(EventKey* key, RuleTable* table, VoxSentence* sentence, int first);
+void iSPCH_ConstantRuleSet(EventKey* key, VoxEvent* rec, VoxSentence* sentence, int first);
 int iSPCH_MakeSampleRequests(VoxSentence* sentence, EventKey* key, int first);
 int iSPCH_ChooseSentence(int* data);
 }

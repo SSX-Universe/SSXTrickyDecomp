@@ -15,9 +15,9 @@
 // A save's icon.sys file (libmc's format). Size 0x3C4.
 struct tMemCardIconSys {
     /* 0x000 */ char Head[4];
-    /* 0x004 */ unsigned short Reserved1;
+    /* 0x004 */ unsigned short Unknown004;
     /* 0x006 */ unsigned short LineFeed;
-    /* 0x008 */ unsigned int Reserved2;
+    /* 0x008 */ unsigned int Unknown008;
     /* 0x00C */ unsigned int Transparency;
     /* 0x010 */ int Background[4][4];
     /* 0x050 */ float LightDirection[3][4];
@@ -27,7 +27,7 @@ struct tMemCardIconSys {
     /* 0x104 */ char ListIcon[0x40];
     /* 0x144 */ char CopyIcon[0x40];
     /* 0x184 */ char DeleteIcon[0x40];
-    /* 0x1C4 */ char Reserved3[0x200];
+    /* 0x1C4 */ char Unknown1C4[0x200];
 };
 // Descriptive names, from here to the end of the declarations, as SSX 3 has them.
 extern tMemCardIconSys gMemCardIconSys;
@@ -682,6 +682,7 @@ bool cPS2MemCard::IsBusy()
 
 INCLUDE_ASM("util/bxps2memcard", DidFormatFail__11cPS2MemCard);
 #ifdef SKIP_ASM
+// The numbers without a name here and below are results of the memory card library whose meaning the game doesn't show.
 bool cPS2MemCard::DidFormatFail()
 {
     switch (Devices[Device].Result) {
@@ -700,6 +701,7 @@ bool cPS2MemCard::DidFormatFail()
 
 INCLUDE_ASM("util/bxps2memcard", GetResult__11cPS2MemCardi);
 #ifdef SKIP_ASM
+// What the library last answered for a card, with kMCResult_SystemError for everything the game doesn't tell apart.
 int cPS2MemCard::GetResult(int device)
 {
     switch (Devices[device].Result) {
@@ -1059,6 +1061,7 @@ void cPS2MemCard::Update()
             SetBrokenFile(FileSlot);
             SetState(kMC_NextFile);
         }
+        // Also for a broken save: nothing returns above.
         SetState(kMC_FindListIcon);
         return;
     case kMC_FindListIcon:
@@ -1227,6 +1230,7 @@ void cPS2MemCard::GetTitleString(int slot, unsigned short* title)
 
 INCLUDE_ASM("util/bxps2memcard", DisableFullSlots__11cPS2MemCard);
 #ifdef SKIP_ASM
+// Marks the empty places that the card has no room for.
 void cPS2MemCard::DisableFullSlots()
 {
     int freeSpace = GetFreeSpace();
@@ -1345,9 +1349,10 @@ int cPS2MemCard::GetTotalSpace()
 
 INCLUDE_ASM("util/bxps2memcard", SpaceRequired__11cPS2MemCardi);
 #ifdef SKIP_ASM
+// In KB: the save's data, rounded up, and 131 for the rest of its folder (the icon alone takes 126).
 int cPS2MemCard::SpaceRequired(int size)
 {
-    return (size + 0x3FF) / 1024 + 0x83;
+    return (size + 1023) / 1024 + 131;
 }
 #endif
 

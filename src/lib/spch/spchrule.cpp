@@ -3,11 +3,6 @@
 #ifdef SKIP_ASM
 #include "spch_internal.h"
 
-// The start of a VoxEvent.
-struct RuleTable {
-    char Unknown00[6];
-    unsigned char numsentences;
-};
 #endif
 
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_SentenceUsesParm);
@@ -40,17 +35,18 @@ int iSPCH_SentenceUsesParm(VoxSentence* sentence, int id)
 
 INCLUDE_ASM("lib/spch/spchrule", iSPCH_GetRuleID);
 #ifdef SKIP_ASM
-int iSPCH_GetRuleID(RuleTable* table, unsigned int index)
+// The id of one of an event's rules, or -1.
+int iSPCH_GetRuleID(VoxEvent* rec, unsigned int index)
 {
     int result = -1;
-    RuleValues entry;
-    unsigned char* base = reinterpret_cast<unsigned char*>(table) + (((table->numsentences * 2 + 3) & 0x3FC) + 0xC);
+    RuleValues rule;
+    RuleEntry* rules = eventRules(rec);
 
     if (index < 8) {
-        entry.id = reinterpret_cast<RuleEntry*>(base)[index].id;
-        entry.parm = reinterpret_cast<RuleEntry*>(base)[index].parm;
-        entry.kind = reinterpret_cast<RuleEntry*>(base)[index].kind;
-        result = entry.id;
+        rule.id = rules[index].id;
+        rule.parm = rules[index].parm;
+        rule.kind = rules[index].kind;
+        result = rule.id;
     }
     return result;
 }
@@ -72,7 +68,7 @@ void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int sentenceIndex, int* args)
     }
     iSPCH_GetDatID(key, &datId);
     numrules = rec->numrules;
-    sentence = reinterpret_cast<VoxSentence*>(reinterpret_cast<char*>(rec) + rec->index[sentenceIndex] * 4);
+    sentence = sentenceAt(rec, sentenceIndex);
     rules = eventRules(rec);
     for (i = 0; i < numrules; i++) {
         RuleValues rule;
@@ -82,6 +78,7 @@ void iSPCH_RuleSet(EventKey* key, VoxEvent* rec, int sentenceIndex, int* args)
         rule.kind = rules[i].kind;
         int id = rule.id;
         int parm = rule.parm;
+        // The game is told of the rules of kind 0 and 3 only.
         switch (rule.kind) {
         case 0:
         case 3:

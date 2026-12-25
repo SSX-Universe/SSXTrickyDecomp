@@ -34,8 +34,12 @@ enum tCameraView {
     kCameraView_ChaseOverHead = 3,
 };
 
-// Descriptive name. The riders in order, 8 the place player 1 lands at, and from 10 on as in tCamActorKind.
+// Descriptive names. The targets are the riders in order, the place player 1 lands at, and from 10 on those of tCamActorKind.
 #define NUM_CAMERA_TARGETS 26
+enum { kCamTarget_Landing = 8 };
+
+// Descriptive name: from how many frames on a camera that stands still only turns.
+#define MAX_STILL_FRAMES 3
 
 // The camera in each player view.
 class cBxCamera {
@@ -64,7 +68,7 @@ public:
     // Descriptive name: puts a script at its first cue.
     void setScript(const char* name);
     // Descriptive name: stops the script, its scene and its path.
-    void stopScript(int arg);
+    void stopScript(int stopsNarrator);
     // Descriptive name: uses a camera for this frame.
     void useCamera(const char* name);
     // Descriptive name: moves the script on by a frame and does what its cues say.
@@ -75,8 +79,8 @@ public:
     void stopScene();
     // Descriptive name: moves the animations of the scene's riders on.
     void updateScene();
-    // Descriptive name: starts a script of the camera.
-    void startScript(const char* name, int arg);
+    // Descriptive name: starts a script of the camera, unless enabled is 0.
+    void startScript(const char* name, int enabled);
     // Descriptive name: whether a script holds the camera.
     int isScriptPlaying();
     // Descriptive name: puts the view at the start of the course's first path.
@@ -96,7 +100,7 @@ public:
     // Descriptive name: goes to the next or the previous of the player's four views.
     void changeView(int back);
     // Descriptive name: goes to one of the player's four views.
-    void setView(int value);
+    void setView(int view);
     // Descriptive name: goes to the mode of the view the player chose.
     void applyView();
     // Descriptive name: the number of a target's rider.
@@ -104,7 +108,7 @@ public:
     // Descriptive name: sets the mode.
     void setMode(int mode);
     // Descriptive name: goes to the view through the rider's eyes, or back to the mode before it.
-    void setEyesView(int value);
+    void setEyesView(int on);
     // Descriptive name: keeps the targets of the last frame and makes the targets follow their riders.
     void updateTargets();
     // Descriptive name: moves the view towards where the camera wants it, or puts it there.
@@ -119,12 +123,13 @@ public:
     void useCameraIfFree(const char* name);
     // Descriptive name: moves the view from one camera to another.
     int blendCameras(const char* from, const char* to, float amount);
-    // Descriptive name: moves the view between two cameras by blending their values, round either side.
-    int blendValues(const char* from, const char* to, int arg, float amount);
-    // Descriptive name: moves the view from one camera to another between two times, with one of four curves.
-    int blendTimed(const char* from, const char* to, float start, float time, float end, int type, int flag, int arg);
+    // Descriptive name: moves the view between two cameras by blending their values, the short or the long way round.
+    int blendValues(const char* from, const char* to, int longWayRound, float amount);
+    // Descriptive name: moves the view from one camera to another between two times; type is a tCamEase.
+    int blendTimed(const char* from, const char* to, float start, float time, float end, int type, int blendsValues,
+                   int longWayRound);
     // Descriptive name: starts a path of cameras.
-    void startPath(const char* name, float value, int arg);
+    void startPath(const char* name, float speed, int easeMode);
     // Descriptive name: moves the view along the path of cameras, and stops at its end.
     void updatePath();
     // Descriptive name: goes to the next or the previous mode the player can choose.
@@ -135,7 +140,7 @@ public:
     /* 0x000 */ int View; // the player's choice, a tCameraView
     /* 0x004 */ int Restart; // whether the view jumps to its new place instead of moving
     /* 0x008 */ int RestartTwice; // whether it does so in the next frame too
-    /* 0x00C */ int StillFrames; // how long a camera that stands still has been used, 3 at most
+    /* 0x00C */ int StillFrames; // how long a camera that stands still has been used, up to MAX_STILL_FRAMES
     /* 0x010 */ float SinceLanding; // seconds
     /* 0x014 */ int PreviousMode;
     /* 0x018 */ int HasBlended; // whether a blend has just ended

@@ -53,26 +53,26 @@ INCLUDE_ASM("render/ps2screentint", Swizzle4Block__10cPS2TexManPUcT1);
 // second half), two nibbles per output byte.
 int cPS2TexMan::Swizzle4Block(unsigned char* src, unsigned char* dst)
 {
-    unsigned int n = 0;
+    unsigned int written = 0;
     unsigned int i;
     unsigned char* block = src;
     for (i = 0; i < 4; i++) {
-        unsigned int k = (i & 1) << 7;
+        unsigned int next = (i & 1) << 7;
         unsigned int j;
         for (j = 0; j < 16; j++) {
-            unsigned int m;
-            for (m = 0; m < 4; m++) {
-                unsigned int index = kSwizzle4Order[k++];
+            unsigned int pair;
+            for (pair = 0; pair < 4; pair++) {
+                unsigned int index = kSwizzle4Order[next++];
                 int loShift = (index & 1) * 4;
                 unsigned int byte = index >> 1;
                 unsigned char* loSrc = &block[byte];
-                index = kSwizzle4Order[k++];
+                index = kSwizzle4Order[next++];
                 int hiShift = (index & 1) * 4;
                 byte = index >> 1;
                 int lo = (*loSrc & (0xF << loShift)) >> loShift;
                 unsigned char hi = (block[byte] & (0xF << hiShift)) >> hiShift;
-                dst[n] = lo | ((hi * 0x10) & ~0xF);
-                n++;
+                dst[written] = lo | ((hi * 0x10) & ~0xF);
+                written++;
             }
         }
         block += 0x40;
@@ -86,12 +86,12 @@ INCLUDE_ASM("render/ps2screentint", Swizzle8Block__10cPS2TexManPUcT1);
 // Swizzles four 64-byte blocks through the kSwizzle8Order byte order (the odd blocks use its second half).
 int cPS2TexMan::Swizzle8Block(unsigned char* src, unsigned char* dst)
 {
-    int n = 0;
+    int written = 0;
     for (unsigned int i = 0; i < 4; i++) {
-        unsigned int k = (i & 1) * 64;
+        unsigned int next = (i & 1) * 64;
         for (unsigned int j = 0; j < 16; j++) {
-            for (unsigned int m = 0; m < 4; m++) {
-                dst[n++] = src[kSwizzle8Order[k++]];
+            for (unsigned int column = 0; column < 4; column++) {
+                dst[written++] = src[kSwizzle8Order[next++]];
             }
         }
         src += 64;
@@ -104,11 +104,11 @@ INCLUDE_ASM("render/ps2screentint", Swizzle4Tile__10cPS2TexManiiPUcT3);
 #ifdef SKIP_ASM
 // A row of a swizzle block, copied whole.
 struct tSwizzleRow16 {
-    unsigned char b[16];
+    unsigned char Bytes[16];
 };
 
 struct tTexRow32 {
-    unsigned char b[32];
+    unsigned char Bytes[32];
 };
 
 // Rearranges a 4-bit texture tile block by block: block (x, y) of the source goes through Swizzle4Block and lands in
@@ -119,13 +119,13 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
     int slotY[32];
     unsigned char block[0x100];
     unsigned char out[0x100];
-    int n = 0;
+    int next = 0;
     int i;
     int j;
     int k;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            int slot = kSwizzleColumnOrderA[n++];
+            int slot = kSwizzleColumnOrderA[next++];
             slotX[slot] = j;
             slotY[slot] = i;
         }
@@ -138,7 +138,7 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
     memset(out, 0, 0x100);
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
-            int id = kSwizzleBlockOrderA[i * blocksX + j];
+            int slotIndex = kSwizzleBlockOrderA[i * blocksX + j];
             tSwizzleRow16* srcRow = reinterpret_cast<tSwizzleRow16*>(src + (i * 16) * srcPitch + j * 16);
             tSwizzleRow16* blockRow = reinterpret_cast<tSwizzleRow16*>(block);
             for (k = 0; k < 16; k++) {
@@ -148,7 +148,7 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
             }
             Swizzle4Block(block, out);
             tTexRow32* outRow = reinterpret_cast<tTexRow32*>(out);
-            tTexRow32* dstRow = reinterpret_cast<tTexRow32*>(dst + (slotY[id] * 8) * dstPitch + slotX[id] * 32);
+            tTexRow32* dstRow = reinterpret_cast<tTexRow32*>(dst + (slotY[slotIndex] * 8) * dstPitch + slotX[slotIndex] * 32);
             for (k = 0; k < 8; k++) {
                 *dstRow = *outRow;
                 outRow++;
@@ -170,13 +170,13 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
     int slotY[32];
     unsigned char block[0x100];
     unsigned char out[0x100];
-    int n = 0;
+    int next = 0;
     int i;
     int j;
     int k;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            int slot = kSwizzleColumnOrderB[n++];
+            int slot = kSwizzleColumnOrderB[next++];
             slotX[slot] = j;
             slotY[slot] = i;
         }
@@ -189,7 +189,7 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
     memset(out, 0, 0x100);
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
-            int id = kSwizzleBlockOrderB[i * blocksX + j];
+            int slotIndex = kSwizzleBlockOrderB[i * blocksX + j];
             tSwizzleRow16* srcRow = reinterpret_cast<tSwizzleRow16*>(src + (i * 16) * srcPitch + j * 16);
             tSwizzleRow16* blockRow = reinterpret_cast<tSwizzleRow16*>(block);
             for (k = 0; k < 16; k++) {
@@ -199,7 +199,7 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
             }
             Swizzle8Block(block, out);
             tTexRow32* outRow = reinterpret_cast<tTexRow32*>(out);
-            tTexRow32* dstRow = reinterpret_cast<tTexRow32*>(dst + (slotY[id] * 8) * dstPitch + slotX[id] * 32);
+            tTexRow32* dstRow = reinterpret_cast<tTexRow32*>(dst + (slotY[slotIndex] * 8) * dstPitch + slotX[slotIndex] * 32);
             for (k = 0; k < 8; k++) {
                 *dstRow = *outRow;
                 outRow++;
@@ -290,12 +290,12 @@ INCLUDE_ASM("render/ps2screentint", Swizzle8__10cPS2TexManiiPcT3);
 #ifdef SKIP_ASM
 // Rearranges a whole 8-bit texture in 128x64 tiles through Swizzle8Tile. Returns -1 when a side is
 // not a power of two up to 1024.
-int cPS2TexMan::Swizzle8(int width, int height, char* buffer, char* data)
+int cPS2TexMan::Swizzle8(int width, int height, char* source, char* dest)
 {
     unsigned char tile[0x2000];
     unsigned char out[0x2000];
-    unsigned char* src = reinterpret_cast<unsigned char*>(buffer);
-    unsigned char* dst = reinterpret_cast<unsigned char*>(data);
+    unsigned char* src = reinterpret_cast<unsigned char*>(source);
+    unsigned char* dst = reinterpret_cast<unsigned char*>(dest);
     int i;
     int j;
     int k;
@@ -405,17 +405,17 @@ INCLUDE_ASM("render/ps2screentint", drawPictureSized__FPvffffi);
     }
 
 // Draws a picture; flags are ePictureFlags.
-void drawPictureSized(void* object, float x, float y, float width, float height, int flags)
+void drawPictureSized(void* picture, float x, float y, float width, float height, int flags)
 {
-    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
+    tOverlayPicture* entry = static_cast<tOverlayPicture*>(picture);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetTexture(record->TextureId, 0);
+    graphics->SetTexture(entry->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->TexTop;
-    float left = record->TexLeft;
-    float bottom = record->TexBottom;
-    float right = record->TexRight;
+    float top = entry->TexTop;
+    float left = entry->TexLeft;
+    float bottom = entry->TexBottom;
+    float right = entry->TexRight;
     float oldTop = top;
     float oldLeft = left;
     FLIP_PICTURE(flags, left, top, right, bottom, oldLeft, oldTop);
@@ -431,24 +431,24 @@ void drawPictureSized(void* object, float x, float y, float width, float height,
 INCLUDE_ASM("render/ps2screentint", drawPicture__FPvffiffRC5tARGBT6T6T6);
 #ifdef SKIP_ASM
 // Descriptive name: the same with a colour for each corner.
-void drawPicture(void* object, float x, float y, int flags, float width, float height, const tARGB& colour0,
-                   const tARGB& colour1, const tARGB& colour2, const tARGB& colour3)
+void drawPicture(void* picture, float x, float y, int flags, float width, float height, const tARGB& topLeftColour,
+                   const tARGB& topRightColour, const tARGB& bottomLeftColour, const tARGB& bottomRightColour)
 {
-    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
+    tOverlayPicture* entry = static_cast<tOverlayPicture*>(picture);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetTexture(record->TextureId, 0);
+    graphics->SetTexture(entry->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->TexTop;
-    float left = record->TexLeft;
-    float bottom = record->TexBottom;
-    float right = record->TexRight;
+    float top = entry->TexTop;
+    float left = entry->TexLeft;
+    float bottom = entry->TexBottom;
+    float right = entry->TexRight;
     float oldTop = top;
     float oldLeft = left;
-    tARGB topLeft = colour0;
-    tARGB topRight = colour1;
-    tARGB bottomLeft = colour2;
-    tARGB bottomRight = colour3;
+    tARGB topLeft = topLeftColour;
+    tARGB topRight = topRightColour;
+    tARGB bottomLeft = bottomLeftColour;
+    tARGB bottomRight = bottomRightColour;
     if (flags & PICTURE_MIRRORED) {
         left = right;
         right = oldLeft;
@@ -484,17 +484,17 @@ INCLUDE_ASM("render/ps2screentint", drawPictureTiled__FPvffffiff);
 #ifdef SKIP_ASM
 // Fills a rectangle with tiles of a texture, tilesX by tilesY of them; the last ones are cut off. The flags are
 // drawPictureSized's.
-void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
+void drawPictureTiled(void* picture, float x, float y, float width, float height, int flags, float tilesX, float tilesY)
 {
-    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
+    tOverlayPicture* entry = static_cast<tOverlayPicture*>(picture);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetTexture(record->TextureId, 0);
+    graphics->SetTexture(entry->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->TexTop;
-    float left = record->TexLeft;
-    float bottom = record->TexBottom;
-    float right = record->TexRight;
+    float top = entry->TexTop;
+    float left = entry->TexLeft;
+    float bottom = entry->TexBottom;
+    float right = entry->TexRight;
     float oldTop = top;
     float oldLeft = left;
     if (tilesX <= 0.0f || tilesY <= 0.0f) {
@@ -591,24 +591,25 @@ INCLUDE_ASM("render/ps2screentint", drawPictureTiled__FPvffffiRC5tARGBT6T6T6ff);
     }
 
 // Descriptive name: the same with a colour for each corner of the rectangle; the tiles' corners get colours in between.
-void drawPictureTiled(void* object, float x, float y, float width, float height, int flags, const tARGB& colour0,
-                   const tARGB& colour1, const tARGB& colour2, const tARGB& colour3, float tilesX, float tilesY)
+void drawPictureTiled(void* picture, float x, float y, float width, float height, int flags, const tARGB& topLeftColour,
+                      const tARGB& topRightColour, const tARGB& bottomLeftColour, const tARGB& bottomRightColour,
+                      float tilesX, float tilesY)
 {
-    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
+    tOverlayPicture* entry = static_cast<tOverlayPicture*>(picture);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetTexture(record->TextureId, 0);
+    graphics->SetTexture(entry->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->TexTop;
-    float left = record->TexLeft;
-    float bottom = record->TexBottom;
-    float right = record->TexRight;
+    float top = entry->TexTop;
+    float left = entry->TexLeft;
+    float bottom = entry->TexBottom;
+    float right = entry->TexRight;
     float oldTop = top;
     float oldLeft = left;
-    tARGB topLeft = colour0;
-    tARGB topRight = colour1;
-    tARGB bottomLeft = colour2;
-    tARGB bottomRight = colour3;
+    tARGB topLeft = topLeftColour;
+    tARGB topRight = topRightColour;
+    tARGB bottomLeft = bottomLeftColour;
+    tARGB bottomRight = bottomRightColour;
     if (tilesX <= 0.0f || tilesY <= 0.0f) {
         return;
     }
@@ -770,17 +771,17 @@ void drawPictureTiled(void* object, float x, float y, float width, float height,
 INCLUDE_ASM("render/ps2screentint", drawPictureRotated__FPvfffiff);
 #ifdef SKIP_ASM
 // Descriptive name: drawPictureSized turned by an angle.
-void drawPictureRotated(void* object, float angle, float x, float y, int flags, float width, float height)
+void drawPictureRotated(void* picture, float angle, float x, float y, int flags, float width, float height)
 {
-    tOverlayPicture* record = static_cast<tOverlayPicture*>(object);
+    tOverlayPicture* entry = static_cast<tOverlayPicture*>(picture);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetTexture(record->TextureId, 0);
+    graphics->SetTexture(entry->TextureId, 0);
     float drawX = x;
     float drawY = y;
-    float top = record->TexTop;
-    float left = record->TexLeft;
-    float bottom = record->TexBottom;
-    float right = record->TexRight;
+    float top = entry->TexTop;
+    float left = entry->TexLeft;
+    float bottom = entry->TexBottom;
+    float right = entry->TexRight;
     float oldTop = top;
     float oldLeft = left;
     FLIP_PICTURE(flags, left, top, right, bottom, oldLeft, oldTop);

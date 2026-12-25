@@ -20,9 +20,9 @@ static char snddrvsifdata[0x30];                              // the data passed
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0setmacflags);
 #ifdef SKIP_ASM
-// Hand-written asm in part in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 // Recreates saved VU0 MAC flags with one vector multiply that sets them: each lane's operands are picked by its zero
 // and overflow or underflow bits, and the second one is negated for the sign bit.
+// Hand-written asm in part in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 void SNDDRV_vu0setmacflags(int flags)
 {
     float lhs[4] __attribute__((aligned(16)));
@@ -115,8 +115,8 @@ void SNDDRV_vu0save(void* buf)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_vu0restore);
 #ifdef SKIP_ASM
-// Hand-written asm in part in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 // Puts the VU0 registers SNDDRV_vu0save saved back.
+// Hand-written asm in part in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 void SNDDRV_vu0restore(void* buf)
 {
     __asm__ __volatile__(".set push\n"
@@ -1574,7 +1574,7 @@ int SNDDRV_queuetransfer(int type, int src, int dst, int size, int priority)
 
     if (size & 63) {
         size += 64;
-        size &= 0xFFFFFFC0; // the match needs it unsigned
+        size &= ~63u;
     }
     do {
         EE_DI();

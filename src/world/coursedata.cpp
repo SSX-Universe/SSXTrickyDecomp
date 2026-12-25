@@ -410,6 +410,7 @@ void loadCourseScripts(cCourseData* obj, const char* name)
         return;
     }
     obj->Scripts = static_cast<tCourseScripts*>(FILE_loadpack(name, 0));
+    // Not a file of this course and this version of the format.
     if (obj->Scripts->Version != 0x1500 || obj->Scripts->NumInstances != obj->Resolver.RefMan.Header->NumInstances) {
         delete[] reinterpret_cast<char*>(obj->Scripts);
         obj->Scripts = 0;
@@ -796,6 +797,7 @@ void loadCourseTextures(cCourseRefMan* man, const char* name)
     for (int n = 0; n < patches; n++) {
         tPatchRecord* patch = man->getPatch(n);
         for (int m = 0; m < 4; m++) {
+            // The flags have three bits for each texture that say what it is.
             if (patch->m_sTextures[m] >= 0 && ((patch->m_iFlags >> (m * 3)) & 7) == PATCH_TEXTURE_BASE) {
                 patch->m_sTextures[m] = textures[patch->m_sTextures[m]];
             }
@@ -865,7 +867,7 @@ int loadShapeTextures(cCourseRefMan* man, const char* name, int** textures)
         SHAPE_name(file, i, shapeName);
         SHAPE* shape = static_cast<SHAPE*>(SHAPE_pointer(file, i));
         if (shape) {
-            ids[i] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "wrld", static_cast<eGMTexLockType>(0));
+            ids[i] = cAppMan::TheAppMan->GraphicsMan->AddTexture(shape, "wrld", GM_TEXTYPE_DYNAMIC);
         }
     }
     REAL__MEM_free(file);
