@@ -33,6 +33,8 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+if __name__ == "__main__" and not (Path(__file__).resolve().parent.parent / "obj" / "current").exists():
+    sys.exit("obj/current is missing: run ./configure.py -c --objects && ninja -j3")
 import check_addresses
 import check_bytes
 import not_counted
@@ -244,8 +246,6 @@ def unnamed(name):
 
 def variables():
     """{address: (name or None, whether it is created, whether the compiler makes it)} of all variables that count."""
-    if not OBJDIFF_JSON.exists() or not (ROOT / "obj" / "current").exists():
-        sys.exit("obj/current or objdiff.json is missing: run ./configure.py -c --objects && ninja -j3")
     descriptive = descriptive_names()
     names, by_name, extents = defaultdict(list), {}, []
     for line in symbol_lines():
