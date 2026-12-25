@@ -656,7 +656,7 @@ void cPS2GraphicsMan::DrawFrame()
     SetDefaultDrawState();
     mDrawStateMan->Clear();
     mTexMan->UpdateTextures();
-    gPS2IntC.func_001C09C8();
+    gPS2IntC.onFrameDrawn();
     DeleteQueuedObjects(0);
 }
 #endif

@@ -107,7 +107,7 @@ int cStartScreen::loseFocus()
         if (!HasLoadedSettings) {
             gGameData.resetPlayerNames();
         }
-        func_001843A0();
+        onLoseFocus();
         Font.purge();
         graphics->PurgeTextures();
         HasFocus = 0;
@@ -411,9 +411,9 @@ cStartScreenSingle* createStartScreen()
 }
 #endif
 
-INCLUDE_ASM("main/loadscreens", func_001843A0__12cStartScreen);
+INCLUDE_ASM("main/loadscreens", onLoseFocus__12cStartScreen);
 #ifdef SKIP_ASM
-void cStartScreen::func_001843A0()
+void cStartScreen::onLoseFocus()
 {
 }
 #endif

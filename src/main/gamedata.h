@@ -410,7 +410,8 @@ public:
     void saveRelations();
     // Descriptive name: goes to the next heat when the player got through, otherwise back to the first.
     tNextScreen nextRace();
-    void func_0016D0A8();
+    // Descriptive name: empty; nextRace calls it after an event of the showoff circuit.
+    void onNextShowoff();
     // Descriptive name: whether the player got into the next heat. The place decides the boost they start it with.
     bool checkQualified();
     // Descriptive name: adds the points of a medal to all rivals, whose stats rise with them.
@@ -765,14 +766,14 @@ public:
     int getOutfit(int id);
     // Descriptive name: the player's board.
     int getBoard(int id);
-    int func_00164EC0(int id);
+    int func_00164EC0(int id); // gets Unknown08 of the player's setup; nothing calls it
     // Descriptive name: whether the player's rider stands goofy.
     bool isGoofy(int id);
     // Descriptive name: sets the outfit of a player's rider.
     void setOutfit(int id, int outfit);
     // Descriptive name: sets the board of a player's rider.
     void setBoard(int id, int board);
-    void func_00164EF8(int id, int value);
+    void func_00164EF8(int id, int value); // sets Unknown08 of the player's setup; nothing calls it
     // Descriptive name: sets whether the player's rider stands goofy.
     void setGoofy(int id, bool value);
     // Descriptive name: the texture file of the board that a player chose.

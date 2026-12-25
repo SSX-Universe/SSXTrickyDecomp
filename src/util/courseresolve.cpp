@@ -150,6 +150,7 @@ void* cCourseResolvers::getLoadedModel(int slot)
 
 INCLUDE_ASM("util/courseresolve", func_00185DB8__Fv);
 #ifdef SKIP_ASM
+// Nothing calls it.
 int func_00185DB8()
 {
     return -1;

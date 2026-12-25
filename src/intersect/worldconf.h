@@ -48,7 +48,8 @@ public:
 
     // Descriptive name: fills in the values of each course.
     void initConfigs();
-    void func_00259028(); // empty
+    // Descriptive name: empty; ~cGame calls it right before it deletes this.
+    void onDelete();
 
     /* 0x000 */ cCourseConf Configs[kNumConfigs]; // descriptive name: one per course
 };

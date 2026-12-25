@@ -45,7 +45,8 @@ public:
     void drawButtons(int buttons, int centred);
     // Descriptive name: a text of the game without the quotation marks round it.
     const unsigned short* getText(int id);
-    void func_001843A0(); // empty
+    // Descriptive name: empty; loseFocus calls it when the screen is done.
+    void onLoseFocus();
 
     /* 0x0004 */ cMemCard* MemCard;
     /* 0x0008 */ cFont Font;

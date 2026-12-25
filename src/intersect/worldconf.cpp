@@ -188,9 +188,9 @@ void cWorldConf::initConfigs()
 }
 #endif
 
-INCLUDE_ASM("intersect/worldconf", func_00259028__10cWorldConf);
+INCLUDE_ASM("intersect/worldconf", onDelete__10cWorldConf);
 #ifdef SKIP_ASM
-void cWorldConf::func_00259028()
+void cWorldConf::onDelete()
 {
 }
 #endif

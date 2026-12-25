@@ -155,7 +155,7 @@ public:
     virtual tMIR onCommand(cMenuItem* item, int command);
     virtual void onGainFocus(cMenuSys* menuSys);
     virtual void onLoseFocus();
-    void func_00187AD0(); // empty
+    void func_00187AD0(); // empty; called when the menu is made and by finishInit of cGame
     // Descriptive name: the menu of the sound volumes.
     cSoundVolumeMenu* getSoundMenu() { return &SoundMenu; }
 

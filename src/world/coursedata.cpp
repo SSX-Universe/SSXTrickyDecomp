@@ -832,12 +832,14 @@ void loadLightmaps(cCourseRefMan* man, const char* name)
 }
 #endif
 
+// Empty; nothing calls it.
 void func_002609A0()
 {
 }
 
 INCLUDE_ASM("world/coursedata", func_002609A8__Fv);
 #ifdef SKIP_ASM
+// Nothing calls it.
 int func_002609A8()
 {
     return 0;
@@ -936,6 +938,7 @@ tPatchRecord* getGroupPatch(cCourseRefMan* man, int group, int node, int patch)
 
 INCLUDE_ASM("world/coursedata", func_00260D00__Fv);
 #ifdef SKIP_ASM
+// Nothing calls it.
 int func_00260D00()
 {
     return 0;

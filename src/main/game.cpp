@@ -244,7 +244,7 @@ cGame::~cGame()
     SnowCache->purge();
     delete SnowCache;
     CourseConf = 0;
-    WorldConf->func_00259028();
+    WorldConf->onDelete();
     delete WorldConf;
     WorldConf = 0;
     delete PostAI;

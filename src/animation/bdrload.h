@@ -15,12 +15,12 @@ enum tModelLod { LOD_HIGH = 0, LOD_MEDIUM = 1, LOD_LOW = 2, LOD_SHADOW = 3, NUM_
 struct tBoarderLoadFlags {
     // Descriptive name: everything, the models only in the most detailed version.
     void setForFrontEnd();
-    // Everything in all versions, like setForRace.
+    // Everything in all versions, like setForRace; nothing calls these two.
     void func_00201A58();
     void func_00201A78();
     // Descriptive name: everything in all versions.
     void setForRace();
-    void func_00201AB8(); // the same again
+    void func_00201AB8(); // the same again; nothing calls it
     // Descriptive name: another board.
     void setForNewBoard();
     void setForNewSuit(); // descriptive name; only another suit

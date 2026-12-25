@@ -69,9 +69,9 @@ void cPS2IntC::resetCounters()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2intc", func_001C09C8__8cPS2IntC);
+INCLUDE_ASM("render/bxps2intc", onFrameDrawn__8cPS2IntC);
 #ifdef SKIP_ASM
-void cPS2IntC::func_001C09C8()
+void cPS2IntC::onFrameDrawn()
 {
 }
 #endif

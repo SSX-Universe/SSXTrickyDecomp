@@ -82,6 +82,7 @@ bool CamAnimation::isDone()
 }
 #endif
 
+// Empty; nothing calls it.
 void func_0016DBE0()
 {
 }

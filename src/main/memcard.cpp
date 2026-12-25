@@ -1915,10 +1915,12 @@ void cMCOverlayManager::GetDeviceDisplayString(int device, unsigned short* pStri
 }
 #endif
 
+// Empty; nothing calls it.
 void func_001D2F50()
 {
 }
 
+// Empty; nothing calls it.
 void func_001D2F58()
 {
 }
@@ -1931,6 +1933,7 @@ void getProductCode(char* dest, int size)
 }
 #endif
 
+// Empty; nothing calls it.
 void func_001D2F98()
 {
 }
@@ -1943,6 +1946,7 @@ void copyReplayFileName(char* dest, int size)
 }
 #endif
 
+// Empty; nothing calls it.
 void func_001D2FC0()
 {
 }
