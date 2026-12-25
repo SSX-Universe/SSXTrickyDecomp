@@ -44,6 +44,12 @@
 // Bits of them: a DMA channel is running, VIF1 has something left to do, the GS has nothing left to read, and the vertical
 // blank has started (written to clear it).
 #define DMA_BUSY 0x100
+// What a channel is set to with its CHCR (our names).
+#define DMACHCR_FROM_MEMORY 0x1 // not for the channels that only go one way
+#define DMACHCR_CHAIN 0x4 // goes from tag to tag; without it one block is sent
+#define DMACHCR_SEND_TAGS 0x40 // the second half of each tag, too
+#define DMACHCR_TAG_INTERRUPT 0x80 // stops with an interrupt at the tags that ask for one
+#define DMACHCR_START 0x100
 #define VIF1_BUSY 0x1F000003
 #define VIF1_FROM_GS 0x800000 // the FIFO brings data back from the GS
 #define VIF1_STALLED 0x400 // by an interrupt bit in a VIF code

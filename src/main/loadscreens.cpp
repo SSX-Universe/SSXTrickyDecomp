@@ -17,6 +17,7 @@
 #include "main/textids.h"
 #include "realmem.h"
 #include "render/bxps2tex.h"
+#include "render/drawlayers.h"
 #include "render/font.h"
 #include "input/padcache.h"
 #endif
@@ -90,7 +91,7 @@ int cStartScreen::loseFocus()
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
         graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
-        graphics->SetDrawLayer(6);
+        graphics->SetDrawLayer(DRAW_LAYER_BLACK_SCREEN);
         gShapeRenderer.Depth = 0.01f;
         graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetTexture(-1, 0);
@@ -128,7 +129,7 @@ int cStartScreen::render()
     graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
     graphics->IdentityView();
     graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
-    graphics->SetDrawLayer(6);
+    graphics->SetDrawLayer(DRAW_LAYER_BLACK_SCREEN);
     gShapeRenderer.Depth = 0.01f;
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTexture(-1, 0);

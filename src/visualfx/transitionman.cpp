@@ -3,6 +3,7 @@
 #include "visualfx/transitionman.h"
 #include "bx/appman.h"
 #include "render/graphicsman.h"
+#include "render/drawlayers.h"
 #include "render/2drender.h"
 #endif
 
@@ -111,7 +112,7 @@ void cTransitionMan::renderFade()
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
-        graphics->SetDrawLayer(0x13);
+        graphics->SetDrawLayer(DRAW_LAYER_TOP);
         graphics->SetDepthMask(1);
         graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetBlendMode(BlendMode);

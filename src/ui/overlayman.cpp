@@ -36,6 +36,7 @@
 #include "util/menu.h"
 #include "render/bxps2tex.h"
 #include "render/graphicsman.h"
+#include "render/drawlayers.h"
 #include "realmem.h"
 #include "render/2drender.h"
 #include "ui/overlayrecord.h"
@@ -344,11 +345,11 @@ void cOverlayMan::render()
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_GREATER, 0.08f);
     for (int i = 0; i < kNumOverlays; i++) {
-        graphics->SetDrawLayer(4);
+        graphics->SetDrawLayer(OVERLAY_LAYER_BACK);
         Items[i]->renderBackForView();
     }
     for (int i = 0; i < kNumOverlays; i++) {
-        graphics->SetDrawLayer(9);
+        graphics->SetDrawLayer(OVERLAY_LAYER_FRONT);
         Items[i]->renderFrontForView();
     }
     graphics->PopViewport();
@@ -1078,7 +1079,7 @@ void cBackdropOverlay::drawChangeBar(float x, float y, float from, float to, flo
     int layer = cAppMan::TheAppMan->GraphicsMan->GetDrawLayer();
     cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
     gShapeRenderer.setColour(COLOUR_BLACK);
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(RESULTS_LAYER_CHANGE_BAR_BACK);
     gShapeRenderer.drawRect(x, y, 70.0f, 13.0f);
     gShapeRenderer.setColour(base);
     // The part both values have, then the difference: red for more, green for less.
@@ -1088,7 +1089,7 @@ void cBackdropOverlay::drawChangeBar(float x, float y, float from, float to, flo
     } else {
         width = to * 70.0f / 100.0f;
     }
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x11);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(RESULTS_LAYER_CHANGE_BAR);
     gShapeRenderer.drawRect(x, y, width, 13.0f);
     if (difference >= 0.0f) {
         gShapeRenderer.setColour(more);
@@ -1290,8 +1291,8 @@ void cBackdropOverlay::drawPromptMessage()
     graphics->SetDrawLayer(0x12);
     float left = 320.0f - MessageWidth * 0.5f;
     float top = 240.0f - MessageHeight * 0.5f;
-    drawBackdrop(165.0f, 0x11);
-    graphics->SetDrawLayer(0x13);
+    drawBackdrop(165.0f, PROMPT_LAYER_PANEL);
+    graphics->SetDrawLayer(DRAW_LAYER_TOP);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     // The message's lines.
     float y = top + 20.0f;
@@ -1489,8 +1490,8 @@ INCLUDE_ASM("ui/overlayman", drawHeader__15cResultsOverlayf);
 void cResultsOverlay::drawHeader(float y)
 {
     float top = (480.0f - y) * 0.5f + getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
-    drawBackdrop(y, 5);
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(7);
+    drawBackdrop(y, RESULTS_LAYER_PANEL);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(RESULTS_LAYER_TEXT);
     gShapeRenderer.setColour(tARGB(1.0f, 0.537f, 0.773f, 0.827f));
     gShapeRenderer.scaleAlpha(TextAlpha);
     top += 7.0f;
@@ -1505,7 +1506,7 @@ INCLUDE_ASM("ui/overlayman", drawColumnDivider__15cResultsOverlay);
 void cResultsOverlay::drawColumnDivider()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(5);
+    graphics->SetDrawLayer(RESULTS_LAYER_DIVIDER);
     gShapeRenderer.setColour(COLOUR_WHITE);
     graphics->SetTexture(-1, 0);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
@@ -1538,7 +1539,7 @@ INCLUDE_ASM("ui/overlayman", renderFront__15cResultsOverlay);
 void cResultsOverlay::renderFront()
 {
     float top = (480.0f - PanelHeight) * 0.5f + getOverlayPicture(PICTURE_PANEL_CORNER)->Height;
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(7);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(RESULTS_LAYER_TEXT);
     gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.scaleAlpha(TextAlpha);
     float titleScale = 1.0f;
@@ -1751,8 +1752,8 @@ void cPauseMenuOverlay::renderBack()
     if (TrickBookOpen) {
         height += 120.0f;
     }
-    drawBackdrop(height, 0xE);
-    graphics->SetDrawLayer(0x10);
+    drawBackdrop(height, MENU_LAYER_PANEL);
+    graphics->SetDrawLayer(MENU_LAYER_CONTENTS);
     if (page->DrawBack) {
         (this->*page->DrawBack)();
     }
@@ -1931,7 +1932,7 @@ void cPauseMenuOverlay::drawMainPage()
         texts[i] = page->Entries[i].Text;
         enabled[i] = true;
     }
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(MENU_LAYER_CONTENTS);
     float top = (480.0f - PanelHeight) * 0.5f;
     if (TrickBookOpen) {
         int id = cAppMan::TheAppMan->Game->OverlayMan->ActivePad;
@@ -1944,7 +1945,7 @@ void cPauseMenuOverlay::drawMainPage()
         int rider = gGameData.getRiderId(id);
         drawMenu(233.0f, top + 95.0f, MENU_CENTRED_Y, 0, 0.92f, texts, page->NumLines, page->SelectedLine, -1, 1, 0,
             enabled);
-        drawTitle(page->Title, 0x10, top + -8.0f);
+        drawTitle(page->Title, MENU_LAYER_CONTENTS, top + -8.0f);
         // The rider, the page and the number of the trick.
         gShapeRenderer.setColour(COLOUR_YELLOW);
         TitleFont->textShadowed(0.9f, 40.0f, 242.0f, (gRiderRecords + rider)->Name);
@@ -1981,7 +1982,7 @@ void cPauseMenuOverlay::drawMainPage()
     } else {
         drawMenu(233.0f, 240.0f, MENU_CENTRED_Y, 0, 0.92f, texts, page->NumLines, page->SelectedLine, PICTURE_X, 1, 1,
             enabled);
-        drawTitle(page->Title, 0x10, top + -8.0f);
+        drawTitle(page->Title, MENU_LAYER_CONTENTS, top + -8.0f);
     }
 }
 #endif
@@ -2147,8 +2148,8 @@ void cPauseMenuOverlay::drawOptionsPage()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
-    graphics->SetDrawLayer(0x10);
-    drawTitle(page->Title, 0x10, (480.0f - PanelHeight) * 0.5f - 8.0f);
+    graphics->SetDrawLayer(MENU_LAYER_CONTENTS);
+    drawTitle(page->Title, MENU_LAYER_CONTENTS, (480.0f - PanelHeight) * 0.5f - 8.0f);
     float lineHeight = MenuFont->MaxCharHeight * 0.8f + 6.0f;
     float barHeight = getOverlayPicture(PICTURE_BAR_EMPTY)->Height;
     float barWidth = getOverlayPicture(PICTURE_BAR_EMPTY)->Width;
@@ -2200,9 +2201,9 @@ void cPauseMenuOverlay::drawOptionsPage()
         if (!entry->IsChoice) {
             float filled = static_cast<float>(entry->Value) / entry->NumValues;
             gShapeRenderer.setColour(COLOUR_WHITE);
-            graphics->SetDrawLayer(0x10);
+            graphics->SetDrawLayer(MENU_LAYER_BAR_EMPTY);
             drawPicture(PICTURE_BAR_EMPTY, x, y + inset, 0, 135.0f / barWidth, 0.55f);
-            graphics->SetDrawLayer(0x11);
+            graphics->SetDrawLayer(MENU_LAYER_BAR_FILLED);
             void* bar = getOverlayPicture(PICTURE_BAR_FILLED);
             drawPictureTiled(bar, x, y + inset, filled * 135.0f, barHeight * 0.55f, 0, filled, 1.0f);
         }
@@ -2408,7 +2409,7 @@ void cCountdownOverlay::renderBack()
     if (getHUDDetail(cAppMan::TheAppMan->Game) == HUD_DETAIL_LOW) {
         return;
     }
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(DRAW_LAYER_TOP);
     if (Number == 0) {
         float alpha = 1.0f;
         if (Progress > 0.5f) {
@@ -2437,7 +2438,7 @@ INCLUDE_ASM("ui/overlayman", renderBack__20cPopAsyncLoadOverlay);
 #ifdef SKIP_ASM
 void cPopAsyncLoadOverlay::renderBack()
 {
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(DRAW_LAYER_TOP);
     cFont* font = cAppMan::TheAppMan->MenuFont;
     float width = 600.0f -
         font->textExtent(LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVLoading), 0,
@@ -2598,7 +2599,7 @@ void cPopFinishOverlay::renderBack()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.0f);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
-    graphics->SetDrawLayer(0xD);
+    graphics->SetDrawLayer(FINISH_LAYER_MEDAL);
     if (Entries[view].ShowsPlace) {
         gShapeRenderer.setColour(COLOUR_WHITE);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
@@ -2647,7 +2648,7 @@ void cPopFinishOverlay::renderFront()
         gShapeRenderer.setColour(COLOUR_YELLOW);
         gShapeRenderer.scaleAlpha(Entries[view].Alpha);
         if (Entries[view].Alpha != 0.0f) {
-            cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(7);
+            cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(FINISH_LAYER_TIME);
         }
         TitleFont->textCentred(2.1f, 320.0f, 158.0f, appText(kOvFinish));
         times[view] =
@@ -2718,7 +2719,7 @@ void cBlackFadeOverlay::renderBack()
         cReplay* replay = game->Replay;
         if (!replay || !replay->isPlayback() || replay->isCameraTarget(rider)) {
             cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-            graphics->SetDrawLayer(0xB);
+            graphics->SetDrawLayer(FADE_LAYER);
             graphics->SetTexture(-1, 0);
             graphics->SetBlendMode(GM_BLEND_ALPHA);
             gShapeRenderer.setColour(rider->FadeAlpha, 1.0f, 1.0f, 1.0f);
@@ -3340,7 +3341,7 @@ void cRaceResultsOverlay::renderBack()
             drawColumnDivider();
             // A blinking medal over the column of each winner.
             if (NumWinners) {
-                graphics->SetDrawLayer(7);
+                graphics->SetDrawLayer(RESULTS_LAYER_MEDAL);
                 gShapeRenderer.setColour(COLOUR_WHITE);
                 if (BlinkOn) {
                     gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
@@ -3355,7 +3356,7 @@ void cRaceResultsOverlay::renderBack()
         }
         // The medal won blinks.
         if (Medal != kMedalNone) {
-            graphics->SetDrawLayer(7);
+            graphics->SetDrawLayer(RESULTS_LAYER_MEDAL);
             gShapeRenderer.setColour(COLOUR_WHITE);
             if (BlinkOn) {
                 gShapeRenderer.scaleAlpha(cBackdropOverlay::TextAlpha);
@@ -3366,7 +3367,7 @@ void cRaceResultsOverlay::renderBack()
         }
     } else if (ShowsMedalList) {
         // The medal won blinks beside its row of the table.
-        graphics->SetDrawLayer(0xF);
+        graphics->SetDrawLayer(RESULTS_LAYER_LIST_MEDAL);
         float y = 130.0f;
         for (int i = 0; i < 3; i++) {
             if (Medal == i) {
@@ -4563,7 +4564,7 @@ void cHiScoreRecordOverlay::renderBack()
         drawHeader(460.0f);
     }
     graphics->SetBlendMode(GM_BLEND_ALPHA);
-    graphics->SetDrawLayer(7);
+    graphics->SetDrawLayer(RESULTS_LAYER_LETTER_CURSOR);
     char text[2];
     text[0] = gNameEntryCharacters[CursorRow][CursorColumn];
     text[1] = 0;
@@ -4673,7 +4674,7 @@ void cHiScoreRecordOverlay::renderFront()
         // Below them the name, as far as it is entered.
         TitleFont->textCentred(0.7f, 320.0f, 260.0f, appText(kHSNameEntryMessageLine2));
         if (Name[0]) {
-            cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
+            cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(DRAW_LAYER_TOP);
             gShapeRenderer.setColour(COLOUR_YELLOW);
             gShapeRenderer.scaleAlpha(TextAlpha);
             MenuFont->textCentred(1.0f, 320.0f, 290.0f, Name);
@@ -4911,17 +4912,17 @@ void cSaveOverlay::drawSaving()
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTexture(-1, 0);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
-    drawBackdrop(290.0f, 0xE);
+    drawBackdrop(290.0f, SAVING_LAYER_PANEL);
     // the empty bar, in the middle of the screen
     float height = getOverlayPicture(PICTURE_BOX_FILLING)->Height * 0.8f;
     float top = 240.0f - height * 0.5f;
-    graphics->SetDrawLayer(0xF);
+    graphics->SetDrawLayer(SAVING_LAYER_BAR_EMPTY);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     float bottom = top + height;
     float left = 104.0f;
     float step = 412.0f / 15.0f; // the bar has 15 parts
     drawBox(BOX_FILLING, left, top, 412.0f, height);
-    graphics->SetDrawLayer(0x10);
+    graphics->SetDrawLayer(SAVING_LAYER_BAR_LINES);
     graphics->SetTexture(-1, 0);
     gShapeRenderer.setColour(1.0f, 0.0f, 0.0f, 0.0f);
     // the lines between its parts
@@ -4929,14 +4930,14 @@ void cSaveOverlay::drawSaving()
     for (int i = 0; i < 14; i++, x += step) {
         gShapeRenderer.drawLine(x, top + 0.5f, x, bottom - 1.0f);
     }
-    graphics->SetDrawLayer(0x11);
+    graphics->SetDrawLayer(SAVING_LAYER_BAR_FILLED);
     // the part that is done
     if (mProgress > 0.0f) {
         float filled = step * 14.0f * mProgress + step;
         gShapeRenderer.setColour(0.8f, 0.0f, 0.9f, 0.0f);
         drawBox(BOX_FILLING, left - 1.0f, top, filled, height);
     }
-    graphics->SetDrawLayer(0x12);
+    graphics->SetDrawLayer(SAVING_LAYER_BAR_FRAME);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     drawBox(BOX_FRAME, 104.0f, top - 0.5f, 412.0f, height);
     cFont* font = cAppMan::TheAppMan->MenuFont;
@@ -4976,7 +4977,7 @@ void cSaveOverlay::drawCardWarning()
     } else {
         message = LOCALE_getstr(cAppMan::TheAppMan->TextTable, kOVDontTurnOffPower);
     }
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x13);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(DRAW_LAYER_TOP);
     cTextBlock text;
     text.setFont(cAppMan::TheAppMan->MenuFont);
     text.setAlign(TEXT_CENTRE);
@@ -4991,8 +4992,8 @@ INCLUDE_ASM("ui/overlayman", drawSaveScreen__12cSaveOverlay);
 #ifdef SKIP_ASM
 void cSaveOverlay::drawSaveScreen()
 {
-    drawBackdrop(420.0f, 5);
-    drawTitle(appText(TitleText), 0xE, 25.0f);
+    drawBackdrop(420.0f, SAVE_LAYER_PANEL);
+    drawTitle(appText(TitleText), SAVE_LAYER_TITLE, 25.0f);
     tARGB on(1.0f, 1.0f, 1.0f, 1.0f);
     tARGB off(0.5f, 1.0f, 1.0f, 1.0f);
     tARGB selected(1.0f, 1.0f, 0.8203125f, 0.0f);
@@ -5011,7 +5012,7 @@ void cSaveOverlay::drawSaveScreen()
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetTexture(-1, 0);
-    graphics->SetDrawLayer(0xD);
+    graphics->SetDrawLayer(SAVE_LAYER_CARD);
     gShapeRenderer.setColour(on);
     unsigned short line[0x80];
     // The memory card's name, with its status below.
@@ -5028,18 +5029,18 @@ void cSaveOverlay::drawSaveScreen()
     text.addText(line);
     text.setAlign(TEXT_CENTRE);
     text.draw(-1, 0);
-    graphics->SetDrawLayer(0xE);
+    graphics->SetDrawLayer(SAVE_LAYER_LIST);
     // The files, with a bar behind the selected one. For the settings there is only one.
     y = 168.0f;
     for (int i = 0; i < mpMemCard->GetMaxFiles(); i++) {
         unsigned short title[0x100];
         mpMemCard->GetTitleString(i, title);
         if (i == mFileCursor && textLength(title)) {
-            graphics->SetDrawLayer(0xA);
+            graphics->SetDrawLayer(SAVE_LAYER_SELECTION);
             graphics->SetTexture(-1, 0);
             gShapeRenderer.setColour(bar);
             gShapeRenderer.drawRect(192.0f, y - 480.0f * 0.022f, 640.0f * 0.58f, 36.0f);
-            graphics->SetDrawLayer(0xE);
+            graphics->SetDrawLayer(SAVE_LAYER_LIST);
             gShapeRenderer.setColour(selected); // no effect: the next line sets another colour
         }
         gShapeRenderer.setColour(on);
@@ -5095,7 +5096,7 @@ INCLUDE_ASM("ui/overlayman", drawQuestion__12cSaveOverlayPCUsT1T1i);
 void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned short* yes,
                                 const unsigned short* no, int crossIsYes)
 {
-    drawBackdrop(300.0f, 0x10);
+    drawBackdrop(300.0f, MESSAGE_LAYER_PANEL);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     graphics->SetDrawLayer(0x12);
     cFont* font = cAppMan::TheAppMan->MenuFont;
@@ -5122,7 +5123,7 @@ void cSaveOverlay::drawQuestion(const unsigned short* title, const unsigned shor
     text.setAlign(TEXT_CENTRE);
     text.getNumLines();
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
-    graphics->SetDrawLayer(0x13);
+    graphics->SetDrawLayer(DRAW_LAYER_TOP);
     graphics->SetBlendMode(GM_BLEND_SCALE);
     text.draw(-1, 0);
     // Which button means yes.
@@ -5169,8 +5170,8 @@ INCLUDE_ASM("ui/overlayman", drawMessage__12cSaveOverlayPCUs);
 void cSaveOverlay::drawMessage(const unsigned short* message)
 {
     float width = 0.0f;
-    drawBackdrop(300.0f, 0x10);
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x12);
+    drawBackdrop(300.0f, MESSAGE_LAYER_PANEL);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(MESSAGE_LAYER_TEXT);
     cFont* font = cAppMan::TheAppMan->MenuFont;
     if (message) {
         width += font->textExtent(message, 0, 1.0f);
@@ -5210,11 +5211,11 @@ void cSaveOverlay::drawDeviceSelect()
 {
     unsigned short name[0x100];
     tARGB bar(0.7f, 0.15625f, 0.29296875f, 0.78125f);
-    drawBackdrop(380.0f, 5);
+    drawBackdrop(380.0f, SAVE_LAYER_PANEL);
     float y = 96.0f;
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     cFont* font = cAppMan::TheAppMan->MenuFont;
-    graphics->SetDrawLayer(0xB);
+    graphics->SetDrawLayer(SAVE_LAYER_DEVICES);
     graphics->SetBlendMode(GM_BLEND_ALPHA);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetTexture(-1, 0);
@@ -5222,12 +5223,12 @@ void cSaveOverlay::drawDeviceSelect()
     // The memory cards, with a bar behind the selected one. Those that can't be used are grey.
     for (int i = 0; i < mpMemCard->GetMaxDevices(); i++) {
         if (i == mSelectedDevice) {
-            graphics->SetDrawLayer(0xA);
+            graphics->SetDrawLayer(SAVE_LAYER_SELECTION);
             graphics->SetTexture(-1, 0);
             gShapeRenderer.setColour(bar);
             // a bar in the middle of the screen
             gShapeRenderer.drawRect((640.0f - 640.0f * 0.82f) * 0.5f, y - 3.0f, 640.0f * 0.82f, 480.0f * 0.06f);
-            graphics->SetDrawLayer(0xE);
+            graphics->SetDrawLayer(SAVE_LAYER_LIST);
             // No effect: the colour of the name is set again below.
             gShapeRenderer.setColour(tARGB(0.7f, 0.15625f, 0.29296875f, 0.78125f));
         }
@@ -5500,8 +5501,8 @@ void cPointDistributionOverlay::renderFront()
     }
     // Once the points are given out: the old and the new rank.
     if (ShowsNewRank) {
-        drawBackdrop(300.0f, 12);
-        cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0xF);
+        drawBackdrop(300.0f, POINTS_LAYER_PANEL);
+        cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(POINTS_LAYER_CONTENTS);
         // The ranks' texts go from the highest to the lowest, so the one behind is the old rank.
         int level = gGameData.getRankTextId(gGameData.getSlotId(0));
         gShapeRenderer.setColour(COLOUR_WHITE);
@@ -5518,10 +5519,10 @@ void cPointDistributionOverlay::renderFront()
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    drawBackdrop(460.0f, 12);
+    drawBackdrop(460.0f, POINTS_LAYER_PANEL);
     gShapeRenderer.setColour(COLOUR_WHITE);
     TitleFont->textShadowed(0.77f, 115.0f, 48.0f, appText(kPDistTitle));
-    graphics->SetDrawLayer(0xF);
+    graphics->SetDrawLayer(POINTS_LAYER_CONTENTS);
     cFE3DProgressBar bar(0, 0);
     bar.setEmptyPicture(PICTURE_STAT_BAR_EMPTY);
     bar.setFilledPicture(PICTURE_STAT_BAR_FILLED);
@@ -5816,7 +5817,7 @@ void cSelectNextVenueOverlay::renderFront()
         return;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
-    drawBackdrop(460.0f, 0xE);
+    drawBackdrop(460.0f, MENU_LAYER_PANEL);
     float top = getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 10.0f;
     gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.scaleAlpha(TextAlpha);
@@ -6085,7 +6086,7 @@ void cSelectNextEventOverlay::renderFront()
         return;
     }
     cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x10);
-    drawBackdrop(300.0f, 0xE);
+    drawBackdrop(300.0f, MENU_LAYER_PANEL);
     float top = getOverlayPicture(PICTURE_PANEL_CORNER)->Height + 90.0f;
     gShapeRenderer.setColour(COLOUR_WHITE);
     gShapeRenderer.scaleAlpha(TextAlpha);
@@ -6173,7 +6174,7 @@ void cHelpRaceOverlay::renderBack()
 {
     float saved = cBackdropOverlay::PanelAlpha;
     cBackdropOverlay::PanelAlpha = 0.8f;
-    drawBackdrop(420.0f, 0xE);
+    drawBackdrop(420.0f, MENU_LAYER_PANEL);
     cBackdropOverlay::PanelAlpha = saved;
 }
 #endif
@@ -6184,7 +6185,7 @@ void cHelpRaceOverlay::renderFront()
 {
     float left = 160.0f;
     getOverlayPicture(PICTURE_PANEL_CORNER);
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(0x11);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(MENU_LAYER_HELP_TEXT);
     if (cAppMan::TheAppMan->Language == kLanguageGerman) {
         left = 115.0f;
     } else if (cAppMan::TheAppMan->Language == kLanguageFrench) {

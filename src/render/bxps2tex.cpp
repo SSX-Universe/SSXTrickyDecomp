@@ -10,6 +10,7 @@
 #include "math.h"
 #include "render/bxps2tex.h"
 #include "render/ps2drawstateman.h"
+#include "render/drawlayers.h"
 #include "render/gsregs.h"
 #include "eeregs.h"
 #include "render/dmautil.h"
@@ -1350,7 +1351,7 @@ INCLUDE_ASM("render/bxps2tex", SetDefaultState__16cPS2DrawStateManP13tPS2DrawSta
 #ifdef SKIP_ASM
 void cPS2DrawStateMan::SetDefaultState(tPS2DrawState* state)
 {
-    state->DrawLayer = 3;
+    state->DrawLayer = DRAW_LAYER_OBJECTS;
     state->DepthTest = GM_DEPTHTEST_GEQUAL;
     state->AlphaTest = GM_ALPHATEST_GREATER;
     state->AlphaReference = 12;
@@ -2315,7 +2316,7 @@ INCLUDE_ASM("render/bxps2tex", getSortKey__16cPS2DrawStateMan);
 // The biggest key is drawn first: by layer, then the alpha sort, the shader, the texture and the view.
 inline int cPS2DrawStateMan::getSortKey()
 {
-    int layer = 19 - CurrentDrawState->State.DrawLayer;
+    int layer = DRAW_LAYER_TOP - CurrentDrawState->State.DrawLayer;
     int alphaSort;
     switch (static_cast<int>(CurrentDrawState->State.AlphaSort)) {
     case GM_ALPHASORT_FIRST:

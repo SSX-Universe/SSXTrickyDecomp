@@ -35,6 +35,7 @@
 #include "main/gamedata.h"
 #include "main/textids.h"
 #include "render/graphicsman.h"
+#include "render/drawlayers.h"
 #include "ui/backdropoverlay.h"
 #include "ui/menudrawing.h"
 #include <stdio.h>
@@ -442,7 +443,7 @@ INCLUDE_ASM("main/lessonman", drawController__10cLessonMan);
 void cLessonMan::drawController()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(8);
+    graphics->SetDrawLayer(LESSON_LAYER_CONTROLLER);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     drawPictureScaled(getPicture(cAppMan::TheAppMan->Pictures, PICTURE_CONTROLLER), ControllerX, ControllerY, 0, 1.0f,
                       1.0f);
@@ -450,7 +451,7 @@ void cLessonMan::drawController()
         return;
     }
     cPlayer* player = cAppMan::TheAppMan->Game->AI->Players[0];
-    graphics->SetDrawLayer(9);
+    graphics->SetDrawLayer(LESSON_LAYER_BUTTONS);
     gShapeRenderer.setColour(1.0f, 1.0f, 1.0f, 1.0f);
     tLessonFrame frame = Recording->Frames[Recording->Current - 1];
     // The buttons that the frame's actions and grabs are mapped to.
@@ -535,7 +536,7 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
     }
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->hasMessage()) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-        graphics->SetDrawLayer(8);
+        graphics->SetDrawLayer(LESSON_LAYER_DIMMING);
         graphics->SetBlendMode(GM_BLEND_ALPHA);
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(0.8f, 0.1f, 0.1f, 0.1f);
@@ -578,9 +579,9 @@ INCLUDE_ASM("main/lessonman", drawTrickMenu__FP10cLessonManP14cScreenOverlay);
 void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
 {
     cGameData& data = gGameData;
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, LESSON_LAYER_PANEL);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(6);
+    graphics->SetDrawLayer(LESSON_LAYER_TRICKS);
     // The title, the page and the trick's number.
     unsigned short title[56];
     formatText(title,
@@ -630,7 +631,7 @@ void drawTrickMenu(cLessonMan* man, cScreenOverlay* overlay)
         } else {
             gShapeRenderer.setColour(LESSON_GREY);
         }
-        graphics->SetDrawLayer(6);
+        graphics->SetDrawLayer(LESSON_LAYER_TRICKS);
         graphics->SetTexture(man->TrickTextures[man->FirstPicture + i], 0);
         if (i == man->ChosenPicture) {
             gShapeRenderer.drawRect(centres[i] * 640.0f - widths[i] * 0.5f, y, widths[i], heights[i]);
@@ -726,7 +727,7 @@ INCLUDE_ASM("main/lessonman", drawPreviewEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void drawPreviewEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, LESSON_LAYER_PANEL);
     char name[256];
     gGenTrickName(name, &getTrickDef(man->Rider, man->Trick)->Name);
     unsigned short title[16];
@@ -744,7 +745,7 @@ INCLUDE_ASM("main/lessonman", drawPracticeEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void drawPracticeEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, LESSON_LAYER_PANEL);
     cRiderMetrix* score = &cAppMan::TheAppMan->Game->getView(0)->Boarder->RiderMetrix;
     char name[256];
     libc__strcpy_newlib_(name, score->getTrickName());
@@ -767,7 +768,7 @@ INCLUDE_ASM("main/lessonman", drawLessonEnd__FP10cLessonManP14cScreenOverlay);
 #ifdef SKIP_ASM
 void drawLessonEnd(cLessonMan* man, cScreenOverlay* overlay)
 {
-    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, 4);
+    static_cast<cBackdropOverlay*>(overlay)->drawBackdrop(man->BackdropHeight, LESSON_LAYER_PANEL);
     cTextBlock text;
     text.setFont(overlay->MenuFont);
     text.init();
@@ -804,7 +805,7 @@ void cLessonMan::drawMenu(int animate)
     if (static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->MessageLines[0]) {
         return;
     }
-    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(16);
+    cAppMan::TheAppMan->GraphicsMan->SetDrawLayer(LESSON_LAYER_MENU);
     float y = (BackdropHeight + 480.0f) * 0.5f - 40.0f;
     static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())->drawMenu(
         600.0f, y, MENU_UP_TO_X | MENU_UP_TO_Y, 0, 0.73f, Choices, NumChoices, Selected, PICTURE_X, 1, animate,

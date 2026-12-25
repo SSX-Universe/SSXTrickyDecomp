@@ -315,7 +315,7 @@ cFE3DCameraScripted::cFE3DCameraScripted()
     data.End = -1.0f;
     data.Speed = 30.0f;
     data.Reverse = 0;
-    Node = new ("camnode", MEMF_POOL) cCameraNode(3, &data);
+    Node = new ("camnode", MEMF_POOL) cCameraNode(kBucket_Objects, &data);
 }
 
 // In retail its strings follow the constructor's.
@@ -566,7 +566,7 @@ void cFE3DCameraScripted::startScript(int index)
         if (Node) {
             delete Node;
         }
-        Node = new ("camnode", MEMF_POOL) cCameraNode(3, &data);
+        Node = new ("camnode", MEMF_POOL) cCameraNode(kBucket_Objects, &data);
         Node->startAnimation(&data);
         Script = index;
     }

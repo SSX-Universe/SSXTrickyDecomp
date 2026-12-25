@@ -25,7 +25,7 @@ void cPatchTessellator::UploadProgramChainA()
     }
     *D0_TADR = reinterpret_cast<unsigned int>(gVu0ProgramChainA);
     *D0_QWC = 0;
-    *D0_CHCR = 0x104; // start a chain
+    *D0_CHCR = DMACHCR_START | DMACHCR_CHAIN;
     while (*D0_CHCR & DMA_BUSY) {
     }
     FlushCache(0);
@@ -40,7 +40,7 @@ void cPatchTessellator::UploadProgramChainB()
     }
     *D0_TADR = reinterpret_cast<unsigned int>(gVu0ProgramChainB);
     *D0_QWC = 0;
-    *D0_CHCR = 0x104; // start a chain
+    *D0_CHCR = DMACHCR_START | DMACHCR_CHAIN;
     while (*D0_CHCR & DMA_BUSY) {
     }
     FlushCache(0);

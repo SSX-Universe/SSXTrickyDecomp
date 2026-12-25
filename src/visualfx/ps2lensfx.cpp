@@ -115,7 +115,7 @@ float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, fl
     *D1_MADR = reinterpret_cast<unsigned int>(ZSamples);
     int columnSize = sampleRect.H * 3;
     *D1_QWC = (sampleRect.W * columnSize) >> 4;
-    *D1_CHCR = 0x100; // start, towards the memory
+    *D1_CHCR = DMACHCR_START; // towards the memory
     while (*D1_CHCR & DMA_BUSY) {
     }
     *VIF1_STAT = 0;
