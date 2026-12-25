@@ -69,12 +69,13 @@ cPS2LensFXObjNode::~cPS2LensFXObjNode()
 INCLUDE_ASM("visualfx/ps2lensfx", sampleZBuffer__17cPS2LensFXObjNodeR9tLensRectT1f);
 #ifdef SKIP_ASM
 // Reads the z buffer under sampleRect back from the GS, through the VIF1 channel, and returns how much
-// of the box is visible: the share of its samples no further than z, or when part of the box is off screen, how far
+// of the box is visible: the share of its samples no nearer than z, or when part of the box is off screen, how far
 // that share is above a half (0 at worst).
 float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, float z)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
     tDisplayMode* mode = &graphics->DisplayModes[graphics->CurrentDisplayMode];
+    // The two packets: one makes the GS say when it is done, the other makes it send the samples.
     FinishPacket[0] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
     FinishPacket[1] = GIF_ADDRESS_DATA;
     FinishPacket[2] = 0;
@@ -91,6 +92,7 @@ float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, fl
     ReadPacket[7] = SCE_GS_TRXREG;
     ReadPacket[8] = 1; // from the GS
     ReadPacket[9] = SCE_GS_TRXDIR;
+    // Waits until nothing is on its way to the GS any more, and all is drawn.
     FlushCache(0);
     while (*D1_CHCR & DMA_BUSY) {
     }
@@ -106,6 +108,7 @@ float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, fl
     while (!(*GS_CSR & GS_CSR_FINISH)) {
     }
     *GS_CSR = GS_CSR_FINISH;
+    // Turns the way to the GS around, takes the samples in, and turns it back.
     sendGifDma(ReadPacket, 5, DMA_WAIT_END | DMA_WAIT_IDLE);
     *VIF1_STAT = VIF1_FROM_GS;
     *GS_BUSDIR = 1;
@@ -118,6 +121,7 @@ float cPS2LensFXObjNode::sampleZBuffer(tLensRect& sampleRect, tLensRect& box, fl
     *VIF1_STAT = 0;
     *GS_BUSDIR = 0;
     sceGsSyncPath(0, 0);
+    // Counts the samples inside the box, and those of them that nothing nearer covers.
     unsigned int depth = static_cast<unsigned int>(z);
     int visible = 0;
     int samples = 0;
@@ -248,6 +252,7 @@ void cPS2LensFXObjNode::drawHalo(tLensHalo* halo)
         int green = static_cast<int>(halo->Green * 128.0f);
         int blue = static_cast<int>(halo->Blue * 128.0f);
         int z = static_cast<int>(halo->Depth);
+        // The first two parts are upright sprites.
         int alpha = static_cast<int>(level * HaloAlphas[0] * 128.0f);
         SET_SPRITE_CORNERS(halo->Quads[0], offsetX, offsetY, int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1);
         Packet[PacketSize] = DMA_CNT(15);
@@ -258,6 +263,7 @@ void cPS2LensFXObjNode::drawHalo(tLensHalo* halo)
         alpha = static_cast<int>(level * HaloAlphas[1] * 128.0f);
         SET_SPRITE_CORNERS(halo->Quads[1], offsetX, offsetY, x0, y0, x1, y1, u0, v0, u1, v1);
         ADD_SPRITE(12, red, green, blue, alpha, x0, y0, x1, y1, z, u0, v0, u1, v1);
+        // The third is a rectangle that may be turned, drawn as a strip: the last two corners change places.
         alpha = static_cast<int>(level * HaloAlphas[2] * 128.0f);
         x0 = (offsetX + static_cast<int>(halo->Corners[0].Vector.X)) << 4;
         y0 = (offsetY + static_cast<int>(halo->Corners[0].Vector.Y)) << 4;
@@ -303,6 +309,7 @@ void cPS2LensFXObjNode::drawSun(tLensSun* sun)
         int blue = static_cast<int>(sun->Blue * 128.0f);
         int alpha = static_cast<int>(sun->Visibility * SunAlpha * 128.0f);
         int z = static_cast<int>(sun->Depth);
+        // The sprite.
         SET_SPRITE_CORNERS(sun->Quad, offsetX, offsetY, int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1);
         Packet[PacketSize] = DMA_CNT(5);
         Packet[PacketSize + 1] = 0;
@@ -310,6 +317,7 @@ void cPS2LensFXObjNode::drawSun(tLensSun* sun)
         Packet[PacketSize + 3] = VIF_CODES(0, VIF_DIRECT(4));
         ADD_SPRITE(4, red, green, blue, alpha, x0, y0, x1, y1, z, u0, v0, u1, v1);
         PacketSize += 12;
+        // The rays: a triangle for each two neighbouring points of the ring, with the centre.
         int numRays = sun->NumPoints - 1;
         Packet[PacketSize] = DMA_CNT(numRays * 3 + 4);
         Packet[PacketSize + 1] = 0;

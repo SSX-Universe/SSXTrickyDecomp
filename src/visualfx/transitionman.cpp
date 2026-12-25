@@ -132,6 +132,7 @@ static const float kSqueezedScale = 0.75f;
 
 void startSqueeze(cTransitionMan* transitions, float time)
 {
+    // While the picture goes back it can turn around, but one that is squeezed already stays as it is.
     int restoring = 0;
     if (transitions->Squeezed) {
         if (!transitions->Active || transitions->Type != kTransition_Restore) {
