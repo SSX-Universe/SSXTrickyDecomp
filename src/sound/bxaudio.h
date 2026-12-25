@@ -632,7 +632,7 @@ public:
     /* 0x3834 */ int mPreset; // SSX 3's name
     /* 0x3838 */ int mAudioMode; // SSX 3's name
     /* 0x383C */ float SpeechAmount; // how much the announcer talks, 0 to 1 (the option "MC verbosity")
-    /* 0x3840 */ bool Unknown3840;
+    /* 0x3840 */ bool Unknown3840; // set to true by the constructor; nothing reads it
     /* 0x3844 */ tArcadeSFX mArcadeSFX; // the option for arcade sounds (SSX 3's name)
     /* 0x3848 */ tSoundVolume mSoundVolume[keVolumeControl_Num];
     /* 0x389C */ float BeatVolume; // the volume control of the music's beats
@@ -659,7 +659,7 @@ public:
     /* 0x6E40 */ tRailSurface RailSurface; // what the rail under a rider is made of
     /* 0x6E44 */ int NextAmbiencePiece; // the next piece of the track's stream
     /* 0x6E48 */ int MenuSoundHandle;
-    /* 0x6E4C */ int Unknown6E4C;
+    /* 0x6E4C */ int Unknown6E4C; // a sound that func_00212378 stops; it is always -1, and nothing calls that
     /* 0x6E50 */ int MusicSection; // the section (1 to 3) whose music plays, 0 for none
     /* 0x6E54 */ int MusicInnerSection; // the section whose inner part was reached
     /* 0x6E58 */ cBoarder* MusicSectionRider;
