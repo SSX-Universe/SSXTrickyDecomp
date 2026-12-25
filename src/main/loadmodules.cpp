@@ -139,9 +139,6 @@ INCLUDE_RODATA("main/loadmodules", D_003A4B30);
 
 INCLUDE_ASM("main/loadmodules", formatLoadTime__FiPUs);
 #ifdef SKIP_ASM
-// Descriptive names: the time of a rider who didn't finish, and the longest one that is written, 59:59.99.
-enum { kDidNotFinishTime = 50000, kLongestShownTime = 359999 };
-
 // Descriptive name: writes a time in hundredths of a second as text, as formatRaceTime (ui/overlayman) does.
 void formatLoadTime(int time, unsigned short* out)
 {
