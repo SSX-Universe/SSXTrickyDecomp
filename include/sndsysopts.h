@@ -14,7 +14,7 @@ typedef struct SNDSYSSET {
     /* 0x0B */ unsigned char voicesiopcpu;
     /* 0x0C */ unsigned char voicesspu;
     /* 0x0D */ char Unknown0D[5];
-    /* 0x12 */ unsigned char Unknown12;
+    /* 0x12 */ unsigned char Unknown12; // this and 0x14 are 0 in the default settings
     /* 0x13 */ unsigned char loadiopmodules;
     /* 0x14 */ unsigned char Unknown14;
     /* 0x15 */ unsigned char resamplequality;
@@ -46,7 +46,7 @@ typedef struct SNDSYSCAP {
     /* 0x07 */ unsigned char voicesiopcpumax;
     /* 0x08 */ unsigned char voicesspumax;
     /* 0x09 */ char Unknown09[3];
-    /* 0x0C */ unsigned char Unknown0C;
+    /* 0x0C */ unsigned char Unknown0C; // SNDPLATFORM_outputcaps sets it to 0
     /* 0x0D */ char Unknown0D[6];
     /* 0x13 */ unsigned char numrendermodes;
     /* 0x14 */ unsigned short rendermode[6];

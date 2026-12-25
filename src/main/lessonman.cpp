@@ -541,7 +541,7 @@ void cLessonMan::drawOverlay(cScreenOverlay* overlay)
         graphics->SetTexture(-1, 0);
         gShapeRenderer.setColour(0.8f, 0.1f, 0.1f, 0.1f);
         gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
-        graphics->SetDrawLayer(9);
+        graphics->SetDrawLayer(9); // nothing is drawn in it: drawPromptMessage sets its own
         static_cast<cBackdropOverlay*>(cAppMan::TheAppMan->Game->OverlayMan->getLessonOverlay())
             ->drawPromptMessage();
     }

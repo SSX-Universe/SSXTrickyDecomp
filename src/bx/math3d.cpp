@@ -313,33 +313,31 @@ float fCos(float angle)
 
 INCLUDE_ASM("bx/math3d", fASin__Q22EA4Mathf);
 #ifdef SKIP_ASM
-// Beyond 1/sqrt(2) in magnitude it works from sqrt(1 - x*x) and measures from a quarter turn.
-float EA::Math::fASin(float x)
+// Descriptive name: the polynomial for the arc sine, asin(x) / x - 1 with t = x * x.
+static inline float asinSeries(float t)
 {
-    if (x < -0.70710677f) {
-        float c0 = kASinCoeff[0];
-        float c1 = kASinCoeff[1];
-        float c2 = kASinCoeff[2];
-        float c3 = kASinCoeff[3];
-        float t = 1.0f - x * x;
-        x = fSqrt(t);
-        return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
-    }
-    if (x > 0.70710677f) {
-        float c0 = kASinCoeff[0];
-        float c1 = kASinCoeff[1];
-        float c2 = kASinCoeff[2];
-        float c3 = kASinCoeff[3];
-        float t = 1.0f - x * x;
-        x = fSqrt(t);
-        return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
-    }
     float c0 = kASinCoeff[0];
     float c1 = kASinCoeff[1];
     float c2 = kASinCoeff[2];
     float c3 = kASinCoeff[3];
+    return t * (c0 + t * (c1 + t * (c2 + t * c3)));
+}
+
+// Beyond 1/sqrt(2) in magnitude it works from sqrt(1 - x*x) and measures from a quarter turn.
+float EA::Math::fASin(float x)
+{
+    if (x < -0.70710677f) {
+        float t = 1.0f - x * x;
+        x = fSqrt(t);
+        return x * (asinSeries(t) + 1.0f) + -kPi / 2.0f;
+    }
+    if (x > 0.70710677f) {
+        float t = 1.0f - x * x;
+        x = fSqrt(t);
+        return kPi / 2.0f - x * (asinSeries(t) + 1.0f);
+    }
     float t = x * x;
-    return t * (c0 + t * (c1 + t * (c2 + t * c3))) * x + x;
+    return asinSeries(t) * x + x;
 }
 #endif
 
@@ -350,31 +348,19 @@ INCLUDE_ASM("bx/math3d", fATan__Q22EA4Mathf);
 float EA::Math::fATan(float x)
 {
     if (x < -1.0f) {
-        float c0 = kASinCoeff[0];
-        float c1 = kASinCoeff[1];
-        float c2 = kASinCoeff[2];
-        float c3 = kASinCoeff[3];
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
-        return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
+        return x * (asinSeries(t) + 1.0f) + -kPi / 2.0f;
     }
     if (x > 1.0f) {
-        float c0 = kASinCoeff[0];
-        float c1 = kASinCoeff[1];
-        float c2 = kASinCoeff[2];
-        float c3 = kASinCoeff[3];
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
-        return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
+        return kPi / 2.0f - x * (asinSeries(t) + 1.0f);
     }
-    float c0 = kASinCoeff[0];
-    float c1 = kASinCoeff[1];
-    float c2 = kASinCoeff[2];
-    float c3 = kASinCoeff[3];
     float xSq = x * x;
     float t = xSq / (xSq + 1.0f);
     float root = fSqrt(t);
-    float result = root * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
+    float result = root * (asinSeries(t) + 1.0f);
     if (x < 0.0f) {
         result = -result;
     }

@@ -66,7 +66,7 @@ struct tCharModel {
     /* 0x50 */ int NumBlendedMatrices;
     /* 0x0054 */ tMdfBlendedMatrix BlendedMatrices[256];
     /* 0x0C60 */ t4Matrix Unknown0C60[256];
-    /* 0x4C60 */ int Unknown4C60;
+    /* 0x4C60 */ int Unknown4C60; // 1 in a new one; nothing reads it
     /* 0x4C70 */ t4Matrix InverseStartMatrices[kMaxBones]; // see cBoarderModelPart
     /* 0x58F0 */ int Unknown58F0; // set to 0 by drawFullDetail; nothing reads it
     /* 0x58F4 */ cMdfMemBank* Bank; // the rider's two memory banks

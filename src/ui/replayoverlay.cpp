@@ -763,7 +763,7 @@ void cReplayControlOverlay::drawStateText()
                 text = kOVCameraChaseNear;
                 break;
             }
-            gShapeRenderer.setColour(white);
+            gShapeRenderer.setColour(white); // no effect: yellow follows
             float scale = 0.63f;
             float top = PanelTop + -47.0f;
             gShapeRenderer.setColour(yellow);
@@ -780,7 +780,7 @@ void cReplayControlOverlay::drawStateText()
             int rider = 0;
             getReplayCamera(&yaw, &pitch, &distance, &fieldOfView, &rider);
             const char* name = gGameData.getRoster()->Entries[rider].Name;
-            TitleFont->textExtent(name, 0, scale);
+            TitleFont->textExtent(name, 0, scale); // the width isn't used
             TitleFont->textCentred(scale, 320.0f, top, name);
         }
         // That yaw highlight is being marked.
@@ -803,13 +803,9 @@ void cReplayControlOverlay::drawStateText()
         if (!PanelMoving) {
             gShapeRenderer.setColour(yellow);
             if (PanelSize == MaxPanelSize) {
-                float x = PanelRight - 20.0f;
-                float y = PanelTop - 49.0f;
-                MessageFont->textRight(1.0f, x, y, appText(kOVHelpOff));
+                MessageFont->textRight(1.0f, PanelRight - 20.0f, PanelTop - 49.0f, appText(kOVHelpOff));
             } else {
-                float x = PanelRight - 20.0f;
-                float y = PanelTop - 49.0f;
-                MessageFont->textRight(1.0f, x, y, appText(kOVHelpOn));
+                MessageFont->textRight(1.0f, PanelRight - 20.0f, PanelTop - 49.0f, appText(kOVHelpOn));
             }
         }
     }

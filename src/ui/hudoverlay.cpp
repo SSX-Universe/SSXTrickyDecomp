@@ -911,7 +911,7 @@ void cHUDOverlay::renderFront()
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    graphics->SetDrawLayer(5);
+    graphics->SetDrawLayer(5); // nothing is drawn in it: drawText sets HUD_LAYER_TEXT
     float scaleX = 640.0f / graphics->GetScreenWidth();
     float scaleY = 480.0f / graphics->GetScreenHeight();
     for (int i = 0; i < cAppMan::TheAppMan->Game->NumViews; i++) {

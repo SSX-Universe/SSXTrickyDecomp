@@ -257,14 +257,6 @@ void cBoarder::expireAnimation()
 }
 #endif
 
-// The matrix's third row (a member of t4Matrix in SSX 3).
-static inline t4Vector getZAxis(const t4Matrix& matrix)
-{
-    t4Vector axis;
-    axis.Quad = matrix.Rows[2].Quad;
-    return axis;
-}
-
 INCLUDE_ASM("ai/boarder", update__8cBoarder);
 #ifdef SKIP_ASM
 void cBoarder::update()
@@ -298,7 +290,7 @@ void cBoarder::update()
         RideHeight = rateslide(RideHeight, target, 100.0f / 60.0f);
         float angle = 0.0f;
         if (BoardKind != kBoard_Alpine && MotionState != MS_Static) {
-            angle = EA::Math::fATan2(getZAxis(BoardMatrix) * Side, getZAxis(BoardMatrix) * Forward);
+            angle = EA::Math::fATan2(BoardMatrix.getZAxis() * Side, BoardMatrix.getZAxis() * Forward);
         }
         WalkTurn = rateslide(WalkTurn, angle, deg2rad(3));
         PowderDepth1G = rateslide(PowderDepth1G, surface->PowderDepth1G, 100.0f / 60.0f);

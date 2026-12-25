@@ -1320,14 +1320,6 @@ inline t4Vector operator*(const t4Vector& v, const t4Matrix& m)
                         v.Vector.Z * m.Rows[3].Vector.Z + v.Vector.W * m.Rows[3].Vector.W);
 }
 
-// The matrix's third row (a member of t4Matrix in SSX 3).
-static inline t4Vector getZAxis(const t4Matrix& matrix)
-{
-    t4Vector axis;
-    axis.Quad = matrix.Rows[2].Quad;
-    return axis;
-}
-
 // The beam of light over a player's rider (the game allocates it as "PlayerIndicator").
 class cPlayerIndicator {
 public:
@@ -2041,7 +2033,7 @@ void cVisualAnger::update(cBoarder* boarder)
         }
         Entries[i].LastAnnoyance = boarder->Slots[players[i]].Annoyance;
         t4Matrix* bones = boarder->Model.Parts[kModelPart_Body] ? boarder->Model.Parts[kModelPart_Body]->Matrices : 0;
-        Entries[i].Position = bones[kRiderJoint_Head].getOffset() + getZAxis(boarder->RiderMatrix) * 95.90865f;
+        Entries[i].Position = bones[kRiderJoint_Head].getOffset() + boarder->RiderMatrix.getZAxis() * 95.90865f;
     }
 }
 #endif

@@ -270,6 +270,7 @@ void cRollerNode::collide()
             }
         }
     }
+    // The same for the instances, except that a slow node bounces off them too and that Life stays.
     {
         tIntersectInfo hit;
         cWorldSphTree shape(&SphTree, true);

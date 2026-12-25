@@ -296,16 +296,16 @@ INCLUDE_RODATA("main/application", _vt$7cAppMan);
 
 INCLUDE_ASM("main/application", AlsoInitLocale___12cApplicationi);
 #ifdef SKIP_ASM
-// Loads the text of a language (0 American, 1 British) and makes it the current one.
+// Loads the text of a language (a tLanguage) and makes it the current one.
 void cApplication::AlsoInitLocale_(int language)
 {
     InitLocale();
     Language = static_cast<tLanguage>(language);
     switch (language) {
-    case 1:
+    case kLanguageBritish:
         FILE_loadat("data/lang/british.loc", TextTable, TextTableSize);
         break;
-    case 0:
+    case kLanguageAmerican:
         FILE_loadat("data/lang/american.loc", TextTable, TextTableSize);
         break;
     }
