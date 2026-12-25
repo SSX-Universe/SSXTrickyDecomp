@@ -261,6 +261,7 @@ int cPS2TexMan::AddTexture(const char* data, unsigned int width, unsigned int he
 
 INCLUDE_ASM("render/bxps2tex", AddLockedFrameTexture__10cPS2TexManiii);
 #ifdef SKIP_ASM
+// The two formats differ in the bytes of a texel, 2 and 4, and in what the GS calls them.
 int cPS2TexMan::AddLockedFrameTexture(int width, int height, int texelFormat)
 {
     switch (texelFormat) {
@@ -2005,6 +2006,17 @@ static inline void addVectors(unsigned long*& packet, const void* vectors, int c
         packet = p + 15; \
     }
 
+// Descriptive name: the call of a shader's program and the tags for that many quadwords of its data; these go from p[5] on.
+#define BEGIN_PROGRAM_PACKET(p, program, quadwords) \
+    { \
+        *p++ = DMA_TAG(DMA_CALL(0), program); \
+        p[0] = 0; \
+        p[1] = DMA_CNT((quadwords) + 1); \
+        p[2] = 0; \
+        p[3] = 0; \
+        p[4] = VIF_CODES(0, VIF_UNPACK(quadwords, 0)); \
+    }
+
 // Descriptive name: a patch shader's program, its constants, and its table of that many quadwords.
 #define ADD_PATCH_PROGRAM(packet, constants, program, quadwords, table) \
     { \
@@ -2057,6 +2069,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
     switch (shader) {
     case SHADER_NONE:
         break;
+    // The four patch shaders differ in their program and its table.
     case SHADER_PATCH_4X4:
         switch (stage) {
         case kVu1Setup_Program:
@@ -2109,12 +2122,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case kVu1Setup_Program: {
             unsigned long* p = packet;
-            *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader5Program);
-            p[0] = 0;
-            p[1] = DMA_CNT(7);
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = VIF_CODES(0, VIF_UNPACK(6, 0));
+            BEGIN_PROGRAM_PACKET(p, gVu1Shader5Program, 6);
             SET_VIEW_CONSTANTS(p, 5, constants);
             SET_FAN_TAGS(p, 17, FAN_TEXTURE_0);
             packet = p + 27;
@@ -2127,16 +2135,12 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             break;
         }
         break;
+    // Particles and snow differ in their program only.
     case SHADER_PARTICLES:
         switch (stage) {
         case kVu1Setup_Program: {
             unsigned long* p = packet;
-            *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader6Program);
-            p[0] = 0;
-            p[1] = DMA_CNT(8);
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = VIF_CODES(0, VIF_UNPACK(7, 0));
+            BEGIN_PROGRAM_PACKET(p, gVu1Shader6Program, 7);
             packet = p + 5;
             ADD_PARTICLE_CONSTANTS(packet, view);
             break;
@@ -2159,12 +2163,7 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
         switch (stage) {
         case kVu1Setup_Program: {
             unsigned long* p = packet;
-            *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader7Program);
-            p[0] = 0;
-            p[1] = DMA_CNT(8);
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = VIF_CODES(0, VIF_UNPACK(7, 0));
+            BEGIN_PROGRAM_PACKET(p, gVu1Shader7Program, 7);
             packet = p + 5;
             ADD_PARTICLE_CONSTANTS(packet, view);
             break;
@@ -2183,16 +2182,12 @@ void cPS2DrawStateMan::WriteVu1ProgramSetup(int shader, int stage, int microprog
             break;
         }
         break;
+    // A new view needs the same as a new program, but for the program and its fan tags.
     case SHADER_CHARACTER:
         switch (stage) {
         case kVu1Setup_Program: {
             unsigned long* p = packet;
-            *p++ = DMA_TAG(DMA_CALL(0), gVu1Shader8Program);
-            p[0] = 0;
-            p[1] = DMA_CNT(7);
-            p[2] = 0;
-            p[3] = 0;
-            p[4] = VIF_CODES(0, VIF_UNPACK(6, 0));
+            BEGIN_PROGRAM_PACKET(p, gVu1Shader8Program, 6);
             SET_VIEW_CONSTANTS(p, 5, constants);
             SET_FAN_TAGS(p, 17, OPAQUE_FAN);
             p[27] = DMA_CNT(5);

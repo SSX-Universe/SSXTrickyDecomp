@@ -215,6 +215,7 @@ void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float u, float v, 
     float dux = vPowers * SubPatchColumn(rows, 0);
     float duy = vPowers * SubPatchColumn(rows, 1);
     float duz = vPowers * SubPatchColumn(rows, 2);
+    // Each step ends with all of the above again, at its new u and v.
     for (int i = 0; i < 4; i++) {
         t3Vector offset = asVector3(p0 - surface);
         t3Matrix jacobian(dux, dvx, -asVector3(dp).Vector.X, duy, dvy, -asVector3(dp).Vector.Y, duz, dvz,

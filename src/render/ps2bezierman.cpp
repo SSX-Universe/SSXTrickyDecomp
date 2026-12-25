@@ -345,7 +345,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
     gfxMan->SetTextureClamp(GM_CLAMP_NONE, 1);
     gfxMan->ComputeNetMatrix();
     // A patch that one of the projected textures falls on is drawn here, first without them, then once for each, and leaves its
-    // list. The mixed list needs other packets.
+    // list.
     for (i = 0; i < PATCHLIST_MIXED; i++) {
         tPatchList* list = &mLists[i];
         if (list->NumPatches) {
@@ -410,6 +410,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
             }
         }
     }
+    // The same for the mixed list, with each patch's levels of detail in front in every packet.
     tPatchList* list = &mLists[PATCHLIST_MIXED];
     if (list->NumPatches) {
         setShader(gfxMan, list->Shader);
