@@ -127,12 +127,12 @@ void cFE3DMovieGeometry::render(int matrix)
                 static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getMaterial(Stream);
             graphics->SetBlendMode(GM_BLEND_ALPHA);
             tLightMats lights;
-            t4Vector ambient(1.0f, 0.5f, 0.5f, 0.5f);
+            tARGB ambient(1.0f, 0.5f, 0.5f, 0.5f);
             t4Vector direction(0.0f, 0.0f, 0.0f, 1.0f);
-            t4Vector colour(0.0f, 0.0f, 0.0f, 0.0f);
+            tARGB colour(0.0f, 0.0f, 0.0f, 0.0f);
             setLightMats(&lights, &ambient, &direction, &colour, &direction, &colour, &direction, &colour);
             graphics->RenderModel(Instance->m_Model, reinterpret_cast<const tMaterialBlockRecord*>(material),
-                                  Instance->m_fmTransform, &lights.Matrix0, 0, 0);
+                                  Instance->m_fmTransform, lights.getMatrices(), 0, 0);
         } else {
             cFE3DGeometry::render(matrix);
         }

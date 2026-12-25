@@ -6,7 +6,7 @@
 #include "render/lightrecord.h"
 
 struct tARGB;
-struct tLightMats; // render/ps2graphicsman.h
+struct tLightMats; // render/graphicsman.h
 struct t4Matrix;
 class cLightInst;
 
@@ -41,8 +41,8 @@ public:
 
 // Fills the matrices from an ambient colour and three lights, each a direction and a colour. The colours are scaled by 128.
 // Descriptive name: fills in the light matrices from an ambient colour and three lights.
-void setLightMats(tLightMats* mats, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
-                   const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2, const t4Vector* colour2);
+void setLightMats(tLightMats* mats, const tARGB* ambient, const t4Vector* direction0, const tARGB* colour0,
+                   const t4Vector* direction1, const tARGB* colour1, const t4Vector* direction2, const tARGB* colour2);
 // Descriptive name: fills in light matrices without lights and with full ambient light.
 void clearLightMats(tLightMats* mats); // no lights, full ambient
 

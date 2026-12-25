@@ -260,12 +260,12 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
 }
 #endif
 
-INCLUDE_ASM("intersect/intersect", keepBrightestLights__FPfP20tBoarderRenderVectorP8t4VectorPC8t4VectorPC20tBoarderRenderVector);
+INCLUDE_ASM("intersect/intersect", keepBrightestLights__FPfP5tARGBP8t4VectorPC8t4VectorPC5tARGB);
 #ifdef SKIP_ASM
-void keepBrightestLights(float* brightnesses, tBoarderRenderVector* colours, t4Vector* directions,
-                         const t4Vector* direction, const tBoarderRenderVector* colour)
+void keepBrightestLights(float* brightnesses, tARGB* colours, t4Vector* directions,
+                         const t4Vector* direction, const tARGB* colour)
 {
-    float brightness = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
+    float brightness = EA::Math::fAbs(colour->R + colour->G + colour->B);
     if (brightnesses[0] < brightness) {
         if (brightnesses[1] < brightness) {
             brightnesses[0] = brightnesses[1];
@@ -292,7 +292,7 @@ void keepBrightestLights(float* brightnesses, tBoarderRenderVector* colours, t4V
 }
 #endif
 
-INCLUDE_ASM("intersect/intersect", getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2);
+INCLUDE_ASM("intersect/intersect", getLightsAt__FP11cCourseDataPC6t4vectP5tARGBT2P8t4Vector);
 #ifdef SKIP_ASM
 
 // Descriptive name: how much of a light is left at a distance. From 100 on it falls with the distance, its square or its cube.
@@ -348,33 +348,31 @@ inline float clampUnit(float x)
     return (x < 0.0f ? 0.0f : x) > 1.0f ? 1.0f : (x < 0.0f ? 0.0f : x);
 }
 // Descriptive name: a colour times another, part by part.
-inline void tintLight(tBoarderRenderVector& colour, const tBoarderRenderVector& tint)
+inline void tintLight(tARGB& colour, const tARGB& tint)
 {
-    colour.Values[0] *= tint.Values[0];
-    colour.Values[1] *= tint.Values[1];
-    colour.Values[2] *= tint.Values[2];
-    colour.Values[3] *= tint.Values[3];
+    colour.A *= tint.A;
+    colour.R *= tint.R;
+    colour.G *= tint.G;
+    colour.B *= tint.B;
 }
 // Descriptive name: adds a light's colour, scaled.
-inline void addLight(tBoarderRenderVector& colour, const tLightRecord* light, float scale)
+inline void addLight(tARGB& colour, const tLightRecord* light, float scale)
 {
-    colour.Values[1] += light->Colour.Vector.X * scale;
-    colour.Values[2] += light->Colour.Vector.Y * scale;
-    colour.Values[3] += light->Colour.Vector.Z * scale;
+    colour.R += light->Colour.Vector.X * scale;
+    colour.G += light->Colour.Vector.Y * scale;
+    colour.B += light->Colour.Vector.Z * scale;
 }
 
 // 99.1%, see doc/problematic_functions.md
 // The course's light at a point: the ambient colour, and the colours and directions of the three brightest lights.
-void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient,
-                   tBoarderRenderVector* colours, tBoarderRenderVector* directions)
+void getLightsAt(cCourseData* table, const t4vect* position, tARGB* ambient, tARGB* colours, t4Vector* directions)
 {
-    *ambient = tBoarderRenderVector(1.0f, 0.0f, 0.0f, 0.0f);
-    t4Vector* lightDirections = reinterpret_cast<t4Vector*>(directions);
+    *ambient = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     float brightnesses[3];
     int i;
     for (i = 0; i < 3; i++) {
-        colours[i] = tBoarderRenderVector(0.0f, 0.0f, 0.0f, 0.0f);
-        lightDirections[i] = t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
+        colours[i] = tARGB(0.0f, 0.0f, 0.0f, 0.0f);
+        directions[i] = t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
         brightnesses[i] = 0.0f;
     }
     // The inode that the point is in has the list of lights that reach it.
@@ -399,16 +397,16 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
         table->getINodeInGroup(group, x - centre.Vector.X, y - centre.Vector.Y);
     const tLightRef* lights = node->LightsCrossing;
     bool tinted = false;
-    tBoarderRenderVector tint;
+    tARGB tint;
     {
         t3Vector black;
         black.Vector.X = 0.0f;
         black.Vector.Y = 0.0f;
         black.Vector.Z = 0.0f;
-        tint.Values[0] = 1.0f;
-        tint.Values[1] = black.Vector.X;
-        tint.Values[2] = black.Vector.Y;
-        tint.Values[3] = black.Vector.Z;
+        tint.A = 1.0f;
+        tint.R = black.Vector.X;
+        tint.G = black.Vector.Y;
+        tint.B = black.Vector.Z;
     }
     // First the lights that only change the colour of the others: they add up to the tint.
     for (i = 0; i < node->NumLightsCrossing; i++) {
@@ -439,9 +437,9 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
         }
     }
     if (tinted) {
-        tint.Values[1] = clampUnit(tint.Values[1] + 1.0f);
-        tint.Values[2] = clampUnit(tint.Values[2] + 1.0f);
-        tint.Values[3] = clampUnit(tint.Values[3] + 1.0f);
+        tint.R = clampUnit(tint.R + 1.0f);
+        tint.G = clampUnit(tint.G + 1.0f);
+        tint.B = clampUnit(tint.B + 1.0f);
     }
     // Then the lights themselves.
     for (i = 0; i < node->NumLightsCrossing; i++) {
@@ -453,31 +451,29 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
                 float distance = ~direction;
                 direction /= distance;
                 float intensity = lightFalloff(light->DecayRate, distance);
-                tBoarderRenderVector colour(0.0f, light->Colour.Vector.X * intensity,
-                                            light->Colour.Vector.Y * intensity,
-                                            light->Colour.Vector.Z * intensity);
+                tARGB colour(0.0f, light->Colour.Vector.X * intensity, light->Colour.Vector.Y * intensity,
+                             light->Colour.Vector.Z * intensity);
                 if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                     tintLight(colour, tint);
                 }
-                keepBrightestLights(brightnesses, colours, lightDirections, &direction, &colour);
+                keepBrightestLights(brightnesses, colours, directions, &direction, &colour);
                 break;
             }
             case eNEWLight_Ambient:
-                ambient->Values[1] += light->Colour.Vector.X;
-                ambient->Values[2] += light->Colour.Vector.Y;
-                ambient->Values[3] += light->Colour.Vector.Z;
+                ambient->R += light->Colour.Vector.X;
+                ambient->G += light->Colour.Vector.Y;
+                ambient->B += light->Colour.Vector.Z;
                 if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                     tintLight(*ambient, tint);
                 }
                 break;
             case eNEWLight_Directional: {
-                tBoarderRenderVector colour(0.0f, light->Colour.Vector.X, light->Colour.Vector.Y,
-                                            light->Colour.Vector.Z);
+                tARGB colour(0.0f, light->Colour.Vector.X, light->Colour.Vector.Y, light->Colour.Vector.Z);
                 if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                     tintLight(colour, tint);
                 }
                 t4Vector direction = -1.0f * t4Vector(light->m_fvDirection, 0.0f);
-                keepBrightestLights(brightnesses, colours, lightDirections, &direction, &colour);
+                keepBrightestLights(brightnesses, colours, directions, &direction, &colour);
                 break;
             }
             case eNEWLight_Spot: {
@@ -488,13 +484,12 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
                 if (light->SpotCosine < cosine) {
                     float intensity = lightFalloff(light->DecayRate, distance);
                     intensity *= power(cosine, static_cast<int>(light->SpotFalloff));
-                    tBoarderRenderVector colour(0.0f, intensity * light->Colour.Vector.X,
-                                                intensity * light->Colour.Vector.Y,
-                                                intensity * light->Colour.Vector.Z);
+                    tARGB colour(0.0f, intensity * light->Colour.Vector.X, intensity * light->Colour.Vector.Y,
+                                 intensity * light->Colour.Vector.Z);
                     if (tinted && !(light->m_iFlags & LIGHT_NOT_TINTED)) {
                         tintLight(colour, tint);
                     }
-                    keepBrightestLights(brightnesses, colours, lightDirections, &direction, &colour);
+                    keepBrightestLights(brightnesses, colours, directions, &direction, &colour);
                 }
                 break;
             }
@@ -504,11 +499,11 @@ void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVecto
 }
 #endif
 
-INCLUDE_ASM("intersect/intersect", replaceDimmestLight__FPfPC20tBoarderRenderVector);
+INCLUDE_ASM("intersect/intersect", replaceDimmestLight__FPfPC5tARGB);
 #ifdef SKIP_ASM
-int replaceDimmestLight(float* brightnesses, const tBoarderRenderVector* colour)
+int replaceDimmestLight(float* brightnesses, const tARGB* colour)
 {
-    float brightness = EA::Math::fAbs(colour->Values[1] + colour->Values[2] + colour->Values[3]);
+    float brightness = EA::Math::fAbs(colour->R + colour->G + colour->B);
     int lowest = 0;
     for (int i = 1; i < 4; i++) {
         if (brightnesses[i] < brightnesses[lowest]) {

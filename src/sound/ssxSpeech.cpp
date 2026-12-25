@@ -566,7 +566,7 @@ int GetResultBits(cBXAudio* audio, int id)
     tRaceResults* results = &gGameData.Results;
     for (int i = 0; i < roster->Count; i++) {
         if (roster->Entries[i].SlotId == id) {
-            tRiderResult* record = &results->Records[i];
+            tRiderStats* record = &results->Records[i];
             int quick = 0;
             int slow = 0;
             int resets = 0;

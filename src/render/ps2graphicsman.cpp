@@ -3708,8 +3708,8 @@ INCLUDE_ASM("render/ps2graphicsman", SetLightMats__15cPS2GraphicsManRC10tLightMa
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetLightMats(const tLightMats& mats)
 {
-    LightDirections = mats.Matrix0;
-    LightColours = mats.Matrix1;
+    LightDirections = mats.Directions;
+    LightColours = mats.Colours;
 }
 #endif
 

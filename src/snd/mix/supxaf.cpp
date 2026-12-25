@@ -379,8 +379,9 @@ INCLUDE_ASM("snd/mix/supxaf", SNDI_decodexa);
 #ifdef SKIP_ASM
 extern int kXaPredictors[]; // descriptive name
 
-// Decodes EA-XA blocks, 28 samples in 15 bytes, until the frames asked for are done: a block's first byte has the
-// predictor and the shift, and each other one two samples. The last two samples and the pointers are kept in pxa.
+// Decodes EA-XA blocks, 28 samples in 15 bytes, until the frames asked for are done. The high nibble of a block's first
+// byte is the predictor and the low one, plus 8, the shift; each other byte is two samples, the high nibble first. The last
+// two samples and the pointers are kept in pxa.
 void SNDI_decodexa(XADECODE* pxa)
 {
     int left;

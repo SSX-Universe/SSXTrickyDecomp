@@ -3035,7 +3035,7 @@ int cRaceResultsOverlay::setShowoffStats(tResultsRider* rider)
     cGameData* table = &gGameData;
     int entry = table->findEntry(rider->Slot);
     int index = table->Roster.Entries[entry].Index;
-    tRiderResult* stats = &table->getResults()->Records[index];
+    tRiderStats* stats = &table->getResults()->Records[index];
     // The names in the rider's first column, the values in the one beside it.
     setColumnText(group, 0, appText(kResultScore));
     setColumnText(group, 1, appText(kResult180s));
@@ -3093,7 +3093,7 @@ void cRaceResultsOverlay::setupShowoffResults()
         ADD_MENU_LINE(RESULTS_HI_SCORES, kOvOptionViewHiScores);
     }
     for (i = 0; i < roster->Count; i++) {
-        const tRiderResult& stats = *gGameData.Results.getRecord(roster->Entries[gGameData.findEntry(i)].Index);
+        const tRiderStats& stats = *gGameData.Results.getRecord(roster->Entries[gGameData.findEntry(i)].Index);
         gGenTrickName(gResultsRiders[i].TrickName, &stats.BestTrick);
     }
     NumColumns = roster->Count * 3;
@@ -3111,7 +3111,7 @@ void cRaceResultsOverlay::setupShowoffResults()
         setRowLayout(140.0f, 3.0f);
         setColumnX(0, 20.0f);
         for (i = 0; i < roster->Count; i++) {
-            const tRiderResult& stats =
+            const tRiderStats& stats =
                 *gGameData.Results.getRecord(roster->Entries[gGameData.findEntry(i)].Index);
             if (stats.TotalPoints > best) {
                 Winners[0] = i;
@@ -3182,7 +3182,7 @@ int cRaceResultsOverlay::setFreerideStats(tResultsRider* rider, int line)
     int group = rider->Column;
     int first = line;
     int entry = gGameData.findEntry(rider->Slot);
-    tRiderResult* stats = gGameData.Results.getRecord(gGameData.Roster.Entries[entry].Index);
+    tRiderStats* stats = gGameData.Results.getRecord(gGameData.Roster.Entries[entry].Index);
     // The names in the rider's first column, the values in the one beside it.
     setColumnText(group, line++, appText(kResultsStylePoints));
     setColumnText(group, line++, appText(kResultAvgSpeed));

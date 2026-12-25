@@ -42,7 +42,7 @@ places and percentages over.
 | ai/aistate | `UpdateRankingPlacement__12cRaceHandlerR3cAI` | 0x00115100 | 99.52% | same | script |  |
 | ai/boarderground | `poseBoard__8cBoarderf` | 0x0012AE18 | 97.20% | same | script |  |
 | ai/boarderrender | `shapeFan__11cSnowStripsR10tSnowStripfRC8t4VectorT3T3T3fff` | 0x0012C4D0 | 97.86% | same | by hand | 0x0012C754 / +284: a multiplication and a subtraction stand before a call instead of after it, their result in the same kept register; same operations on the same values |
-| ai/boarderrender | `addParticle__11cSnowBurstsRC20tBoarderRenderVectorRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |
+| ai/boarderrender | `addParticle__11cSnowBurstsRC5tARGBRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |
 | ai/boarderrender | `render__10cSnowPuffs` | 0x0012F178 | 99.28% | same | script |  |
 | ai/boarderrender | `render__12cPowderPuffs` | 0x0012FB40 | 99.89% | same | script |  |
 | ai/boarderrender | `update__14cBoardEmittersP8cBoarder` | 0x001311B0 | 99.97% | same | script |  |
@@ -87,7 +87,7 @@ places and percentages over.
 | util/huffread | `HUFF_decompress__FPUcT0` | 0x00240EF8 | 98.60% | same | script, by hand | the output and the tables on the stack are taken for different places; also read by hand; locals at other places in the frame (0x4CC in ours is 0x4D4, 0x4D0 in ours is 0x4CC in retail) |
 | main/loadmodules | `setupTexts__9c1PFELoad` | 0x0024A188 | 98.93% | same | script |  |
 | main/loadmodules | `setupTexts__9c2PFELoad` | 0x0024BBD0 | 99.59% | same | script |  |
-| intersect/intersect | `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2` | 0x0025A160 | 99.09% | same | by hand | 0x0025A3C8 / +268: stores to different stack slots in another order; a minimum is chosen with movz instead of movn |
+| intersect/intersect | `getLightsAt__FP11cCourseDataPC6t4vectP5tARGBT2P8t4Vector` | 0x0025A160 | 99.09% | same | by hand | 0x0025A3C8 / +268: stores to different stack slots in another order; a minimum is chosen with movz instead of movn |
 | intersect/worldinttypes | `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint` | 0x0025C7C8 | 98.81% | same | by hand | 0x0025CFD0 / +804, 0x0025D000 / +834: two addresses in the object are worked out behind the two paths instead of on each; same addresses, same floats compared |
 | world/coursedata | `loadCourse__FP11cCourseDatai` | 0x0025EDF0 | 98.34% | same | by hand | 0x0025F3C4 / +5CC: stack slots of the path buffers swapped throughout; the last loop keeps its pointer in another register |
 | world/coursedata | `markGroupActive__FP13cCourseRefManPv` | 0x00260060 | 56.26% | same | by hand | 0x002600F4 / +9C: the number of groups is loaded again only after the inner loop, retail loads it every time round; nothing else could change it |
@@ -165,7 +165,7 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `SayNextRace__8cBXAudio`: 00232174 condition
 - `SayTrick__8cBXAudioP8cBoarderPC13tTrickNameDefi`: 00232540 retail has a branch on lt
 - `shiftJISToAscii__Fi`: 0023D88C r2 at the end; 0023D8A4 condition
-- `getLightsAt__FP11cCourseDataPC6t4vectP20tBoarderRenderVectorT2T2`: 0025A3C8 condition
+- `getLightsAt__FP11cCourseDataPC6t4vectP5tARGBT2P8t4Vector`: 0025A3C8 condition
 - `IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfP8tIntHint`: 0025CFD0 condition; 0025D000 condition
 - `loadCourse__FP11cCourseDatai`: 0025F3C4 condition
 - `markGroupActive__FP13cCourseRefManPv`: 00260084 condition; 002600F4 condition

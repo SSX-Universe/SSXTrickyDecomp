@@ -369,13 +369,11 @@ void cRollerNode::render()
         }
         tLightMats lights;
         t4Matrix matrix = getBodyPose().toMatrix();
-        t4Vector ambient;
-        t4Vector colours[3];
+        tARGB ambient;
+        tARGB colours[3];
         t4Vector directions[3];
         t4Vector position = getMatrixPosition(matrix);
-        getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
-                      reinterpret_cast<tBoarderRenderVector*>(colours),
-                      reinterpret_cast<tBoarderRenderVector*>(directions));
+        getLightsAt(&gCourseData, &position, &ambient, colours, directions);
         setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
                       &colours[2]);
         turnLightMats(&lights, &matrix);
@@ -2849,22 +2847,20 @@ void cMeshAnimNode::render()
         graphics->RenderModel(model, Instance->m_MaterialBlock, t4Matrix::Identity, Instance->LightMats, matrices, 0);
     } else {
         tLightMats lights;
-        t4Vector colours[3];
+        tARGB colours[3];
         t4Vector directions[3];
-        t4Vector ambient;
+        tARGB ambient;
         if (LightPlace) {
             t4Vector position = getMatrixPosition(*LightPlace);
-            getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
-                reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
+            getLightsAt(&gCourseData, &position, &ambient, colours, directions);
         } else {
             t4Vector position = getMatrixPosition(Instance->m_fmTransform);
-            getLightsAt(&gCourseData, &position, reinterpret_cast<tBoarderRenderVector*>(&ambient),
-                reinterpret_cast<tBoarderRenderVector*>(colours), reinterpret_cast<tBoarderRenderVector*>(directions));
+            getLightsAt(&gCourseData, &position, &ambient, colours, directions);
         }
         setLightMats(&lights, &ambient, &directions[0], &colours[0], &directions[1], &colours[1], &directions[2],
             &colours[2]);
         turnLightMats(&lights, &Instance->m_fmTransform);
-        graphics->RenderModel(model, Instance->m_MaterialBlock, t4Matrix::Identity, &lights.Matrix0, matrices, 0);
+        graphics->RenderModel(model, Instance->m_MaterialBlock, t4Matrix::Identity, lights.getMatrices(), matrices, 0);
     }
 }
 #endif

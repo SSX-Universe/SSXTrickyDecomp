@@ -31,6 +31,7 @@
 #include "render/font.h"
 #include "render/fogman.h"
 #include "render/2drender.h"
+#include "render/particleman.h"
 #include "realmem.h"
 #include "replay/replay.h"
 #include "sound/bxaudio.h"
@@ -53,16 +54,6 @@ extern int kUpdateBuckets[11];
 extern int kPausedUpdateBuckets[3];
 // Descriptive name: The buckets the game merges.
 extern int kMergeBuckets[1];
-
-// The particle manager (RTTI name, in render/particleman). Size 0xB60; only what the game uses is declared.
-class cParticleMan : public cBxObjNode {
-public:
-    cParticleMan(int bucket);
-    virtual ~cParticleMan();
-    virtual void update();
-
-    /* 0x00C */ char Unknown00C[0xB54];
-};
 #endif
 
 INCLUDE_ASM("main/game", __5cGame);

@@ -419,8 +419,7 @@ void cAI::rankRiders(int place)
     for (i = 0; i < NumberOfRidersAllocated; i++) {
         int score = 50000; // the time in hundredths of a second
         cBoarder* rider = Boarders[i];
-        // The same record, by two names.
-        tRiderResult& stats = reinterpret_cast<tRiderResult&>(rider->RiderMetrix.Totals);
+        tRiderStats& stats = rider->RiderMetrix.Totals;
         if (place >= 0) {
             int times[6] = {30000, 32000, 34000, 36000, 38000, 40000};
             tRaceRoster* roster = gGameData.getRoster();

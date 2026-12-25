@@ -48,21 +48,21 @@ static inline t4Vector throwVelocity(const t4Vector& flat, const t4Vector& norma
 }
 
 // Descriptive name: moves the colour part of the way to the grey of the same brightness.
-static inline void greyOut(tBoarderRenderVector& colour, float amount)
+static inline void greyOut(tARGB& colour, float amount)
 {
-    float average = (colour.Values[1] + colour.Values[2] + colour.Values[3]) * (1.0f / 3.0f);
-    colour.Values[1] += amount * (average - colour.Values[1]);
-    colour.Values[2] += amount * (average - colour.Values[2]);
-    colour.Values[3] += amount * (average - colour.Values[3]);
+    float average = (colour.R + colour.G + colour.B) * (1.0f / 3.0f);
+    colour.R += amount * (average - colour.R);
+    colour.G += amount * (average - colour.G);
+    colour.B += amount * (average - colour.B);
 }
 
 // Descriptive name: keeps every channel of the colour inside the range.
-static inline void clampColour(tBoarderRenderVector& colour, float lo, float hi)
+static inline void clampColour(tARGB& colour, float lo, float hi)
 {
-    colour.Values[1] = bracket(lo, colour.Values[1], hi);
-    colour.Values[2] = bracket(lo, colour.Values[2], hi);
-    colour.Values[3] = bracket(lo, colour.Values[3], hi);
-    colour.Values[0] = bracket(lo, colour.Values[0], hi);
+    colour.R = bracket(lo, colour.R, hi);
+    colour.G = bracket(lo, colour.G, hi);
+    colour.B = bracket(lo, colour.B, hi);
+    colour.A = bracket(lo, colour.A, hi);
 }
 #endif
 
@@ -343,11 +343,11 @@ void cSnowStrips::render()
             if (graphics->ClipBoxToView(min, max) == GM_CLIPCODE_OUTSIDE) {
                 continue;
             }
-            tBoarderRenderVector colour = strip.Colour;
+            tARGB colour = strip.Colour;
             greyOut(colour, 0.75041556f);
-            int red = brightChannel(colour.Values[1]);
-            int green = brightChannel(colour.Values[2]);
-            int blue = brightChannel(colour.Values[3]);
+            int red = brightChannel(colour.R);
+            int green = brightChannel(colour.G);
+            int blue = brightChannel(colour.B);
             float nearV = 0.0f; // the texture row of the band's near edge
             t4Vector previous[tSnowStrip::kMaxPoints]; // where each point of the far edge of the last band was
             for (int k = 0; k < strip.NumPoints; k++) {
@@ -430,7 +430,7 @@ void cSnowBursts::addLanding(cBoarder* boarder, float speed)
     if (boarder->HitType == kHITTYPE_ANIMATED) {
         return;
     }
-    const tBoarderRenderVector& light = boarder->Handler->TotalLight;
+    const tARGB& light = boarder->Handler->TotalLight;
     int count = static_cast<int>(speed * -0.00090000004f);
     count = clampInt(count, 2, 8);
     float spread = (0.2f - speed * 0.00051428576f) * 1.5f;
@@ -445,11 +445,11 @@ void cSnowBursts::addLanding(cBoarder* boarder, float speed)
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", addParticle__11cSnowBurstsRC20tBoarderRenderVectorRC8t4VectorT2T2f);
+INCLUDE_ASM("ai/boarderrender", addParticle__11cSnowBurstsRC5tARGBRC8t4VectorT2T2f);
 #ifdef SKIP_ASM
 // Adds one burst of the light's colour, half greyed, moving over the surface.
 // Partial: see doc/problematic_functions.md.
-void cSnowBursts::addParticle(const tBoarderRenderVector& colour, const t4Vector& position,
+void cSnowBursts::addParticle(const tARGB& colour, const t4Vector& position,
                                          const t4Vector& normal, const t4Vector& velocity, float amount)
 {
     if (NumBursts == kMaxBursts) {
@@ -469,7 +469,7 @@ void cSnowBursts::addParticle(const tBoarderRenderVector& colour, const t4Vector
     burst.MaxAlpha = amount;
     burst.Colour = colour;
     greyOut(burst.Colour, 0.5f);
-    burst.Colour.Values[0] = 0.0f;
+    burst.Colour.A = 0.0f;
     clampColour(burst.Colour, 0.0f, 1.0f);
     RecentBursts += 1.0f;
 }
@@ -522,16 +522,16 @@ void cSnowBursts::render()
         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + burst.Texture], 0);
         float size;
         if (burst.Age < 0.2f) {
-            burst.Colour.Values[0] = burst.Age * burst.MaxAlpha / 0.2f;
+            burst.Colour.A = burst.Age * burst.MaxAlpha / 0.2f;
             size = burst.Age * 120.0f / 0.2f;
         } else {
             float left = (2.0f - burst.Age) * (1.0f / 1.8f); // the share of its life left after fading in
             size = (burst.Age - 0.2f) * 130.0f / 1.8f + 120.0f;
-            burst.Colour.Values[0] = left * (left * 0.4f + 0.6f) * burst.MaxAlpha;
+            burst.Colour.A = left * (left * 0.4f + 0.6f) * burst.MaxAlpha;
         }
         t4Vector position = burst.Position + (size * 0.9f) * burst.Direction;
         graphics->DrawSprite(position, t2Vector(size, size), burst.TexCorners[0], burst.TexCorners[1],
-                             reinterpret_cast<const tARGB&>(burst.Colour));
+                             burst.Colour);
     }
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
@@ -610,7 +610,7 @@ void cSnowPuffs::update(cBoarder* boarder)
         puff.MaxAlpha = amount * 0.2f;
         puff.Colour = boarder->Handler->TotalLight;
         greyOut(puff.Colour, 0.5f);
-        puff.Colour.Values[0] = 0.0f;
+        puff.Colour.A = 0.0f;
         clampColour(puff.Colour, 0.0f, 1.0f);
         puff.FadeInTime = isPowder ? 0.0f : 0.2f;
         puff.Life = 2.0f;
@@ -638,14 +638,14 @@ void cSnowPuffs::render()
         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + puff.Texture], 0);
         float size = puff.getSize();
         if (puff.Age < puff.FadeInTime) {
-            puff.Colour.Values[0] = puff.MaxAlpha * puff.Age / puff.FadeInTime;
+            puff.Colour.A = puff.MaxAlpha * puff.Age / puff.FadeInTime;
         } else {
-            puff.Colour.Values[0] = (puff.Life - puff.Age) * puff.MaxAlpha /
+            puff.Colour.A = (puff.Life - puff.Age) * puff.MaxAlpha /
                                    (puff.Life - puff.FadeInTime);
         }
         t4Vector position = puff.Position + (size * 0.5f) * puff.Direction;
         graphics->DrawSprite(position, t2Vector(size, size), puff.TexCorners[0], puff.TexCorners[1],
-                             reinterpret_cast<const tARGB&>(puff.Colour));
+                             puff.Colour);
     }
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
@@ -695,7 +695,7 @@ void cPowderPuffs::update(cBoarder* boarder)
     }
     Colour = boarder->Handler->TotalLight;
     greyOut(Colour, 0.5f);
-    Colour.Values[0] = 0.0f;
+    Colour.A = 0.0f;
     clampColour(Colour, 0.0f, 0.7f);
     if (boarder->MotionState == MS_Ground) {
         Centre = boarder->SurfacePos;
@@ -755,15 +755,15 @@ void cPowderPuffs::render()
         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_EX06 + puff.Texture], 0);
         float size = puff.getSize();
         if (puff.Age < puff.FadeInTime) {
-            Colour.Values[0] = puff.MaxAlpha * puff.Age / puff.FadeInTime;
+            Colour.A = puff.MaxAlpha * puff.Age / puff.FadeInTime;
         } else {
-            Colour.Values[0] = (puff.Life - puff.Age) * puff.MaxAlpha /
+            Colour.A = (puff.Life - puff.Age) * puff.MaxAlpha /
                             (puff.Life - puff.FadeInTime);
         }
         t4Vector position = Centre + (puff.Along - puff.Age * 200.0f) * Forward +
                             puff.Across * Side + (size * 0.5f) * Up;
         graphics->DrawSprite(position, t2Vector(size, size), puff.TexCorners[0], puff.TexCorners[1],
-                             reinterpret_cast<const tARGB&>(Colour));
+                             Colour);
     }
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
@@ -884,7 +884,7 @@ void cCarveSpray::placeNewest(const t4Vector& position, const t4Vector& across, 
 {
     tCarvePoint& point = Points[NewestPoint];
     float size = width * (Jitter + 1.0f);
-    point.Colour.Values[0] = alpha * (Jitter * 1.2f + 1.0f);
+    point.Colour.A = alpha * (Jitter * 1.2f + 1.0f);
     point.Age = 0.0f;
     clampColour(point.Colour, 0.0f, 1.0f);
     float scale = 100.0f / ~velocity;
@@ -896,10 +896,10 @@ void cCarveSpray::placeNewest(const t4Vector& position, const t4Vector& across, 
 }
 #endif
 
-INCLUDE_ASM("ai/boarderrender", addParticle__11cCarveSprayRC20tBoarderRenderVectorb);
+INCLUDE_ASM("ai/boarderrender", addParticle__11cCarveSprayRC5tARGBb);
 #ifdef SKIP_ASM
 // Adds a point of about this colour at the start of the trail.
-void cCarveSpray::addParticle(const tBoarderRenderVector& colour, bool isEnd)
+void cCarveSpray::addParticle(const tARGB& colour, bool isEnd)
 {
     Jitter += frand(-0.13333334f, 0.13333334f);
     if (Jitter > 0.3f) {
@@ -938,10 +938,10 @@ void cCarveSpray::render()
         const tCarvePoint& newest = Points[NewestPoint];
         float fade = (0.9f - newest.Age) * (1.0f / 0.9f); // the share of its life the newest has left
         // the newest point's colour as the GS takes it
-        int red = static_cast<int>(newest.Colour.Values[1] * 128.0f);
-        int green = static_cast<int>(newest.Colour.Values[2] * 128.0f);
-        int blue = static_cast<int>(newest.Colour.Values[3] * 128.0f);
-        int alpha = static_cast<int>(newest.Colour.Values[0] * fade * 128.0f);
+        int red = static_cast<int>(newest.Colour.R * 128.0f);
+        int green = static_cast<int>(newest.Colour.G * 128.0f);
+        int blue = static_cast<int>(newest.Colour.B * 128.0f);
+        int alpha = static_cast<int>(newest.Colour.A * fade * 128.0f);
         int count = 0;
         tBxVertex fan[8];
         for (int i = 0; i < 4; i++) {
@@ -956,10 +956,10 @@ void cCarveSpray::render()
                 const tCarvePoint* point = &Points[(NewestPoint + i) % kMaxPoints];
                 float left = (0.9f - point->Age) * (1.0f / 0.9f); // the share of its life left
                 // its colour as the GS takes it
-                int red = static_cast<int>(point->Colour.Values[1] * 128.0f);
-                int green = static_cast<int>(point->Colour.Values[2] * 128.0f);
-                int blue = static_cast<int>(point->Colour.Values[3] * 128.0f);
-                int alpha = static_cast<int>(point->Colour.Values[0] * left * 128.0f);
+                int red = static_cast<int>(point->Colour.R * 128.0f);
+                int green = static_cast<int>(point->Colour.G * 128.0f);
+                int blue = static_cast<int>(point->Colour.B * 128.0f);
+                int alpha = static_cast<int>(point->Colour.A * left * 128.0f);
                 ADD_SPRAY_VERTEX(vertices, count, point->TexU, 0.98f - (band - 1) * 0.32f, red, green, blue, alpha,
                                  point->Positions[band - 1]);
                 ADD_SPRAY_VERTEX(vertices, count, point->TexU, 0.98f - band * 0.32f, red, green, blue, alpha,
@@ -999,7 +999,7 @@ void cBoardEmitters::reset()
     OldestEmitter = 0;
     IsInAir = false;
     IsSparking = false;
-    GlowLight = tBoarderRenderVector(0.0f, 0.0f, 0.0f, 0.0f);
+    GlowLight = tARGB(0.0f, 0.0f, 0.0f, 0.0f);
 }
 #endif
 
@@ -1120,18 +1120,18 @@ void cBoardEmitters::update(cBoarder* boarder)
         } else {
             position = boarder->SurfacePos;
         }
-        tBoarderRenderVector colour = boarder->Handler->TotalLight;
+        tARGB colour = boarder->Handler->TotalLight;
         greyOut(colour, grey);
-        colour.Values[1] += lighten;
-        colour.Values[2] += lighten;
-        colour.Values[3] += lighten;
+        colour.R += lighten;
+        colour.G += lighten;
+        colour.B += lighten;
         clampColour(colour, 0.0f, 1.0f);
         t4Vector start;
-        start.x() = colour.Values[1] * 128.0f;
-        start.y() = colour.Values[2] * 128.0f;
-        start.z() = colour.Values[3] * 128.0f;
+        start.x() = colour.R * 128.0f;
+        start.y() = colour.G * 128.0f;
+        start.z() = colour.B * 128.0f;
         start.w() = opacity * 128.0f;
-        t4Vector end(colour.Values[1] * 128.0f, colour.Values[2] * 128.0f, colour.Values[3] * 128.0f, 0.0f);
+        t4Vector end(colour.R * 128.0f, colour.G * 128.0f, colour.B * 128.0f, 0.0f);
         Emitters[index].Emitter.init(count, 1, 0.025f, 0.005f, t4Vector(0.0f, 0.0f, -100.0f, 0.0f), 5.0f);
         Emitters[index].Emitter.randomize();
         Emitters[index].Emitter.setSize(minSize, maxSize);
@@ -1156,7 +1156,7 @@ void cBoardEmitters::update(cBoarder* boarder)
         }
         boarder->Handler->HandGlow.update();
         float glow = boarder->Handler->HandGlow.X;
-        GlowLight = tBoarderRenderVector(0.0f, glow, glow, glow);
+        GlowLight = tARGB(0.0f, glow, glow, glow);
     } else {
         boarder->Handler->HandGlow.clear();
     }
@@ -1178,7 +1178,7 @@ void cBoardEmitters::update(cBoarder* boarder)
         float sparkLife = 0.25f;
         float widening = 2.0f; // how much the sparks' speed counts
         if (frand(0.0f, 1.0f) < 1.0f / 60.0f) {
-            GlowLight = tBoarderRenderVector(0.0f, 0.8f, 0.6f, 0.2f);
+            GlowLight = tARGB(0.0f, 0.8f, 0.6f, 0.2f);
             sparkRate = 1050.0f;
             sparkLife = 0.65f;
             widening = 3.0f;
@@ -1217,7 +1217,7 @@ void cBoardEmitters::update(cBoarder* boarder)
     }
 
     // The light of sparks goes out within a fifth of a second.
-    GlowLight += tBoarderRenderVector(0.0f, -1.0f / 12.0f, -1.0f / 12.0f, -1.0f / 12.0f);
+    GlowLight += tARGB(0.0f, -1.0f / 12.0f, -1.0f / 12.0f, -1.0f / 12.0f);
     clampColour(GlowLight, 0.0f, 1.0f);
 }
 #endif
@@ -1277,19 +1277,19 @@ INCLUDE_ASM("ai/boarderrender", getLight__15cBoardTrailRingP15cBoarderHandlerRC8
 #ifdef SKIP_ASM
 // The three below have descriptive names.
 // The sum of a colour's red, green and blue.
-static inline float brightness(const tBoarderRenderVector& colour)
+static inline float brightness(const tARGB& colour)
 {
-    return colour.Values[1] + colour.Values[2] + colour.Values[3];
+    return colour.R + colour.G + colour.B;
 }
 // The colour of one of the rider's three lights,
-static inline const tBoarderRenderVector& lightColour(const cBoarderHandler* handler, int light)
+static inline const tARGB& lightColour(const cBoarderHandler* handler, int light)
 {
     return handler->LightColours[light];
 }
 // and where it comes from.
 static inline const t4Vector& lightDirection(const cBoarderHandler* handler, int light)
 {
-    return reinterpret_cast<const t4Vector&>(handler->LightDirections[light]);
+    return handler->LightDirections[light];
 }
 
 // How much light the rider gets from a direction: the ambient colour, and each light that shines from that side.
@@ -2218,7 +2218,7 @@ INCLUDE_ASM("ai/boarderrender", __14cBoarderRenderi);
 #ifdef SKIP_ASM
 cBoarderRender::cBoarderRender()
 {
-    BoardStreamer.Colour = tBoarderRenderVector(0.0f, VisualAngerColour);
+    BoardStreamer.Colour = tARGB(0.0f, VisualAngerColour);
     Spray = new ("BoardSpray", 0) cBoardSpray;
     Shadow = new ("BoaderShadow", 0) cPlayerShadow;
     Indicator = new ("PlayerIndicator", 0) cPlayerIndicator;
@@ -2348,7 +2348,7 @@ void cBoarderRender::updateLights()
         getLightsAt(&gCourseData, line, &Ambient, LightColours, LightDirections);
     }
     cCourseConf* course = cAppMan::TheAppMan->Game->CourseConf;
-    t3Vector colour(Ambient.Values[1], Ambient.Values[2], Ambient.Values[3]);
+    t3Vector colour(Ambient.R, Ambient.G, Ambient.B);
     t3Vector target(course->RiderTint.R, course->RiderTint.G, course->RiderTint.B);
     float amount = course->RiderTintAmount;
     t3Vector mixed = colour + amount * (target - colour);
@@ -2356,17 +2356,17 @@ void cBoarderRender::updateLights()
     mixed.Vector.X *= brightness;
     mixed.Vector.Y *= brightness;
     mixed.Vector.Z *= brightness;
-    Ambient.Values[1] = mixed.Vector.X;
-    Ambient.Values[2] = mixed.Vector.Y;
-    Ambient.Values[3] = mixed.Vector.Z;
+    Ambient.R = mixed.Vector.X;
+    Ambient.G = mixed.Vector.Y;
+    Ambient.B = mixed.Vector.Z;
     for (int i = 0; i < 3; i++) {
-        LightColours[i].Values[1] *= brightness;
-        LightColours[i].Values[2] *= brightness;
-        LightColours[i].Values[3] *= brightness;
+        LightColours[i].R *= brightness;
+        LightColours[i].G *= brightness;
+        LightColours[i].B *= brightness;
     }
     Ambient += Spray->Emitters.GlowLight;
     TotalLight = Ambient;
-    tBoarderRenderVector lights = LightColours[0];
+    tARGB lights = LightColours[0];
     lights += LightColours[1];
     lights += LightColours[2];
     TotalLight += lights;
@@ -2380,13 +2380,13 @@ void cBoarderRender::updateStreamers()
     if (cAppMan::TheAppMan->Game->AI->Tick % 3 == 0) {
         if (BoostWarp > 0.0f || SpeedBoostSec > 0.0f) {
             if (SpeedBoostSec > 0.0f) {
-                HandStreamer.Colour = tBoarderRenderVector(0.0f, OverlayRed);
+                HandStreamer.Colour = tARGB(0.0f, OverlayRed);
             } else if (BoostWarp > kBoostLevelHigh) {
-                HandStreamer.Colour = tBoarderRenderVector(0.0f, OverlayRed);
+                HandStreamer.Colour = tARGB(0.0f, OverlayRed);
             } else if (BoostWarp > kBoostLevelMedium) {
-                HandStreamer.Colour = tBoarderRenderVector(0.0f, OverlayOrange);
+                HandStreamer.Colour = tARGB(0.0f, OverlayOrange);
             } else {
-                HandStreamer.Colour = tBoarderRenderVector(0.0f, OverlayYellow);
+                HandStreamer.Colour = tARGB(0.0f, OverlayYellow);
             }
             getHandPoints(HandStreamer.next());
             HandStreamer.add();
@@ -2498,10 +2498,8 @@ void cBoarderHandler::renderEffects()
         cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(false);
     }
     tLightMats lights;
-    setLightMats(&lights, reinterpret_cast<const t4Vector*>(&Ambient),
-        reinterpret_cast<const t4Vector*>(&LightDirections[0]), reinterpret_cast<const t4Vector*>(&LightColours[0]),
-        reinterpret_cast<const t4Vector*>(&LightDirections[1]), reinterpret_cast<const t4Vector*>(&LightColours[1]),
-        reinterpret_cast<const t4Vector*>(&LightDirections[2]), reinterpret_cast<const t4Vector*>(&LightColours[2]));
+    setLightMats(&lights, &Ambient, &LightDirections[0], &LightColours[0], &LightDirections[1], &LightColours[1],
+                 &LightDirections[2], &LightColours[2]);
     graphics->SetViewportZBias(-35.02286f, Position);
     if (Opacity < 0.95f) { // see-through: first the depth alone, then only the parts nearest to the camera
         graphics->SetLightMats(lights);

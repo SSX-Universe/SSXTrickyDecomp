@@ -7,7 +7,7 @@
 // Hand-written asm in retail (see doc/evidence/handwritten_asm.tsv): inline asm.
 INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsfnearest);
 #ifdef SKIP_ASM
-// Resamples by taking the nearest earlier sample, four frames a pass.
+// Resamples by taking the nearest earlier sample, whose index is the top half of the 16.16 position, four frames a pass.
 void SFILTER_rsfnearest(RSFSTATE* prss, int frames, short* psrc, short* pdst)
 {
     __asm__ volatile(".set push\n"

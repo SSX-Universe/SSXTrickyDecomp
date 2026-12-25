@@ -45,8 +45,8 @@ Open SSX 3's file (`../ssx3/src/<SSX 3 unit>.cpp` or `.c`, or GitHub GlitcherOG/
 | `bx/bxobjnode` | `render__10cBxObjNode` | 0x8 |
 | `bx/bxobjnode` | `render__14cBxSortObjNode` | 0x8 |
 | `bx/bxobjnode` | `render__14cBxTypeObjNode` | 0x8 |
-| `bx/bxobjnode` | `getSectionId__10cBxObjNode` | 0x8 |
-| `bx/bxobjnode` | `getSectionId__14cBxSortObjNode` | 0x8 |
+| `bx/bxobjnode` | `getCreatedTick__10cBxObjNode` | 0x8 |
+| `bx/bxobjnode` | `getCreatedTick__14cBxSortObjNode` | 0x8 |
 | `bx/bxobjnode` | `getSortIndex__C10cBxObjNode` | 0x8 |
 | `bx/bxobjnode` | `getSortIndex__C14cBxSortObjNode` | 0x8 |
 | `bx/bxobjnode` | `init__14cBxSortObjNode` | 0x18 |
@@ -782,10 +782,10 @@ Read the function's row in `doc/problematic_functions.md` first: it says what wa
 | `_Unknown/tu_002BECA0` | `PATH_event(int, short, int)` | 99.3% |
 | `_Unknown/tu_0015ADA8` | `initAnimMap()` | 99.2% |
 | `_Unknown/tu_002401A0` | `PackChainCntBlocks(int, int, int, int)` | 99.1% |
-| `_Unknown/tu_00257DC0` | `getLightsAt(cCourseData *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
+| `_Unknown/tu_00257DC0` | `getLightsAt(cCourseData *, t4vect const *, tARGB *, tARGB *, tARGB *)` | 99.1% |
 | `util/menu` | `cColorMenuItem::preRender` | 99.8% |
 | `_Unknown/tu_00157DA0` | `tAnimTrack::getSegmentValue(unsigned char const *, float)` | 99.1% |
-| `_Unknown/tu_00257DC0` | `getLightsAt(cCourseData *, t4vect const *, tBoarderRenderVector *, tBoarderRenderVector *, tBoarderRenderVector *)` | 99.1% |
+| `_Unknown/tu_00257DC0` | `getLightsAt(cCourseData *, t4vect const *, tARGB *, tARGB *, tARGB *)` | 99.1% |
 | `fe/fe3dstates_options` | `cFE3DStateOptions::createControllerPage` | 99.1% |
 | `ui/overlayman` | `cNextRaceOverlay::func_001B4250` | 99.1% |
 | `replay/replay` | `cReplay::load(char **)` | 99.0% |

@@ -33,7 +33,7 @@ struct tSnowPuff {
     /* 0x30 */ t4Vector Direction; // the way it rises
     /* 0x40 */ int Texture; // 0 to 3, from the loader's texture 24 on
     /* 0x44 */ float MaxAlpha; // the most opaque it gets
-    /* 0x48 */ tBoarderRenderVector Colour; // alpha first
+    /* 0x48 */ tARGB Colour;
     /* 0x58 */ float FadeInTime; // the age it has faded in at
     /* 0x5C */ float Life; // the age it ends at
     /* 0x60 */ float MinSize;
@@ -63,7 +63,7 @@ public:
 struct tCarvePoint {
     /* 0x00 */ t4Vector Positions[4]; // the points across the trail
     /* 0x40 */ t4Vector Velocities[4];
-    /* 0x80 */ tBoarderRenderVector Colour; // alpha first
+    /* 0x80 */ tARGB Colour;
     /* 0x90 */ float TexU; // where its texture is along the trail
     /* 0x94 */ float Age;
     /* 0x98 */ char Unknown98[4];
@@ -80,7 +80,7 @@ public:
     // Draws the trail.
     void render();
     // Adds a point of about this colour at the start of the trail, which breaks off there if isEnd is set.
-    void addParticle(const tBoarderRenderVector& colour, bool isEnd);
+    void addParticle(const tARGB& colour, bool isEnd);
     // Sets the place, the speed and the opacity of the trail's newest point.
     void placeNewest(const t4Vector& position, const t4Vector& across, const t4Vector& direction,
                        const t4Vector& velocity, float width, float alpha);
@@ -127,7 +127,7 @@ public:
     /* 0x000C */ float AirRate; // the particles a second thrown in the air
     /* 0x0010 */ t4Vector LastSparkPosition; // where the last sparks were thrown from
     /* 0x0020 */ bool IsSparking;
-    /* 0x0024 */ tBoarderRenderVector GlowLight; // added to the light on the rider, from sparks or glowing hands; alpha first
+    /* 0x0024 */ tARGB GlowLight; // added to the light on the rider, from sparks or glowing hands
     /* 0x0040 */ tBoardEmitter Emitters[kMaxEmitters];
 };
 
@@ -205,7 +205,7 @@ struct tSnowStrip {
     /* 0x320 */ t4Vector Position;
     /* 0x330 */ t4Vector Velocity;
     /* 0x340 */ float Alphas[kMaxPoints]; // the alpha of each point
-    /* 0x3A4 */ tBoarderRenderVector Colour; // alpha first
+    /* 0x3A4 */ tARGB Colour;
     /* 0x3B4 */ int NumPoints;
     /* 0x3B8 */ float Age;
     /* 0x3BC */ float Life; // the age it ends at
@@ -249,7 +249,7 @@ public:
 struct tSnowBurst {
     /* 0x00 */ t4Vector Position; // where it started
     /* 0x10 */ t4Vector Direction; // the way it rises
-    /* 0x20 */ tBoarderRenderVector Colour; // alpha first
+    /* 0x20 */ tARGB Colour;
     /* 0x30 */ t2Vector TexCorners[2];
     /* 0x40 */ float Age;
     /* 0x44 */ int Texture; // the texture, from 24 on
@@ -271,7 +271,7 @@ public:
     // Draws the landing marks and the bursts.
     void render();
     // Adds one burst in the light's colour, moving over the surface.
-    void addParticle(const tBoarderRenderVector& colour, const t4Vector& position, const t4Vector& normal,
+    void addParticle(const tARGB& colour, const t4Vector& position, const t4Vector& normal,
                      const t4Vector& velocity, float amount);
 
     enum { kMaxBursts = 30 };
@@ -325,7 +325,7 @@ public:
     /* 0x0010 */ t4Vector Forward;
     /* 0x0020 */ t4Vector Side;
     /* 0x0030 */ t4Vector Up;
-    /* 0x0040 */ tBoarderRenderVector Colour; // alpha first
+    /* 0x0040 */ tARGB Colour;
     /* 0x0050 */ tPowderPuff Puffs[kMaxPuffs];
     /* 0x0D50 */ int NumPuffs;
     /* 0x0D54 */ int OldestPuff;

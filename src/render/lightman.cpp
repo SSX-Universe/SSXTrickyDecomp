@@ -32,22 +32,21 @@ cLightMan::~cLightMan()
         matrix.Rows[3].Vector.column = value3; \
     }
 
-INCLUDE_ASM("render/lightman", setLightMats__FP10tLightMatsPC8t4VectorT1T1T1T1T1T1);
+INCLUDE_ASM("render/lightman", setLightMats__FP10tLightMatsPC5tARGBPC8t4VectorT1T2T1T2T1);
 #ifdef SKIP_ASM
-// The directions are the columns of the first matrix, the colours the rows of the second; a colour's first component goes
-// last.
-void setLightMats(tLightMats* mats, const t4Vector* ambient, const t4Vector* direction0, const t4Vector* colour0,
-                   const t4Vector* direction1, const t4Vector* colour1, const t4Vector* direction2, const t4Vector* colour2)
+// The directions are the columns of the first matrix, the colours the rows of the second, alpha last.
+void setLightMats(tLightMats* mats, const tARGB* ambient, const t4Vector* direction0, const tARGB* colour0,
+                  const t4Vector* direction1, const tARGB* colour1, const t4Vector* direction2, const tARGB* colour2)
 {
-    SET_COLUMN(mats->Matrix0, X, direction0->Vector.X, direction0->Vector.Y, direction0->Vector.Z, 0.0f);
-    SET_COLUMN(mats->Matrix0, Y, direction1->Vector.X, direction1->Vector.Y, direction1->Vector.Z, 0.0f);
-    SET_COLUMN(mats->Matrix0, Z, direction2->Vector.X, direction2->Vector.Y, direction2->Vector.Z, 0.0f);
-    SET_COLUMN(mats->Matrix0, W, 0.0f, 0.0f, 0.0f, 1.0f);
-    SET_COLUMN(mats->Matrix1, X, colour0->Vector.Y, colour1->Vector.Y, colour2->Vector.Y, ambient->Vector.Y);
-    SET_COLUMN(mats->Matrix1, Y, colour0->Vector.Z, colour1->Vector.Z, colour2->Vector.Z, ambient->Vector.Z);
-    SET_COLUMN(mats->Matrix1, Z, colour0->Vector.W, colour1->Vector.W, colour2->Vector.W, ambient->Vector.W);
-    SET_COLUMN(mats->Matrix1, W, colour0->Vector.X, colour1->Vector.X, colour2->Vector.X, ambient->Vector.X);
-    mats->Matrix1 *= 128.0f;
+    SET_COLUMN(mats->Directions, X, direction0->Vector.X, direction0->Vector.Y, direction0->Vector.Z, 0.0f);
+    SET_COLUMN(mats->Directions, Y, direction1->Vector.X, direction1->Vector.Y, direction1->Vector.Z, 0.0f);
+    SET_COLUMN(mats->Directions, Z, direction2->Vector.X, direction2->Vector.Y, direction2->Vector.Z, 0.0f);
+    SET_COLUMN(mats->Directions, W, 0.0f, 0.0f, 0.0f, 1.0f);
+    SET_COLUMN(mats->Colours, X, colour0->R, colour1->R, colour2->R, ambient->R);
+    SET_COLUMN(mats->Colours, Y, colour0->G, colour1->G, colour2->G, ambient->G);
+    SET_COLUMN(mats->Colours, Z, colour0->B, colour1->B, colour2->B, ambient->B);
+    SET_COLUMN(mats->Colours, W, colour0->A, colour1->A, colour2->A, ambient->A);
+    mats->Colours *= 128.0f;
 }
 #endif
 
@@ -56,14 +55,14 @@ INCLUDE_ASM("render/lightman", clearLightMats__FP10tLightMats);
 // Clears the light directions and sets the colours to full ambient.
 void clearLightMats(tLightMats* mats)
 {
-    SET_COLUMN(mats->Matrix0, X, 0.0f, 0.0f, 0.0f, 0.0f);
-    SET_COLUMN(mats->Matrix0, Y, 0.0f, 0.0f, 0.0f, 0.0f);
-    SET_COLUMN(mats->Matrix0, Z, 0.0f, 0.0f, 0.0f, 0.0f);
-    SET_COLUMN(mats->Matrix0, W, 0.0f, 0.0f, 0.0f, 1.0f);
-    SET_COLUMN(mats->Matrix1, X, 0.0f, 0.0f, 0.0f, 128.0f);
-    SET_COLUMN(mats->Matrix1, Y, 0.0f, 0.0f, 0.0f, 128.0f);
-    SET_COLUMN(mats->Matrix1, Z, 0.0f, 0.0f, 0.0f, 128.0f);
-    SET_COLUMN(mats->Matrix1, W, 0.0f, 0.0f, 0.0f, 128.0f);
+    SET_COLUMN(mats->Directions, X, 0.0f, 0.0f, 0.0f, 0.0f);
+    SET_COLUMN(mats->Directions, Y, 0.0f, 0.0f, 0.0f, 0.0f);
+    SET_COLUMN(mats->Directions, Z, 0.0f, 0.0f, 0.0f, 0.0f);
+    SET_COLUMN(mats->Directions, W, 0.0f, 0.0f, 0.0f, 1.0f);
+    SET_COLUMN(mats->Colours, X, 0.0f, 0.0f, 0.0f, 128.0f);
+    SET_COLUMN(mats->Colours, Y, 0.0f, 0.0f, 0.0f, 128.0f);
+    SET_COLUMN(mats->Colours, Z, 0.0f, 0.0f, 0.0f, 128.0f);
+    SET_COLUMN(mats->Colours, W, 0.0f, 0.0f, 0.0f, 128.0f);
 }
 #endif
 
@@ -73,12 +72,12 @@ INCLUDE_ASM("render/lightman", turnLightMats__FP10tLightMatsPC8t4Matrix);
 void turnLightMats(tLightMats* mats, const t4Matrix* transform)
 {
     {
-        t4Matrix product = *transform * mats->Matrix0;
-        mats->Matrix0.Rows[0] = product.Rows[0];
-        mats->Matrix0.Rows[1] = product.Rows[1];
-        mats->Matrix0.Rows[2] = product.Rows[2];
+        t4Matrix product = *transform * mats->Directions;
+        mats->Directions.Rows[0] = product.Rows[0];
+        mats->Directions.Rows[1] = product.Rows[1];
+        mats->Directions.Rows[2] = product.Rows[2];
     }
-    mats->Matrix0.Rows[3] = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
+    mats->Directions.Rows[3] = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
 }
 #endif
 

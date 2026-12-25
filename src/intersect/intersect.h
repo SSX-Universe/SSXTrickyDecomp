@@ -11,7 +11,7 @@ struct tInstanceRecord;
 class cCourseData;
 class cWorldIntersectType;
 class bxSphereTree;
-struct tBoarderRenderVector;
+struct tARGB;
 struct tIntHint;
 
 // The height, surface type and normal of the terrain at a point, which is looked for over the groups' whole height.
@@ -30,13 +30,13 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
 bool hitsSolid(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info);
 // Descriptive name: puts a light among the three brightest if it is brighter than one of them. The three arrays are in rising
 // order of brightness.
-void keepBrightestLights(float* brightnesses, tBoarderRenderVector* colours, t4Vector* directions,
-                         const t4Vector* direction, const tBoarderRenderVector* colour);
+void keepBrightestLights(float* brightnesses, tARGB* colours, t4Vector* directions,
+                         const t4Vector* direction, const tARGB* colour);
 // Descriptive name: puts a light's brightness in place of the lowest of four if it is higher. Returns its index, or -1.
-int replaceDimmestLight(float* brightnesses, const tBoarderRenderVector* colour);
+int replaceDimmestLight(float* brightnesses, const tARGB* colour);
 
 // Descriptive name: works out the ambient colour at a point, and the colours and directions of the three brightest lights.
-void getLightsAt(cCourseData* table, const t4vect* position, tBoarderRenderVector* ambient, tBoarderRenderVector* colours,
-                 tBoarderRenderVector* directions);
+void getLightsAt(cCourseData* table, const t4vect* position, tARGB* ambient, tARGB* colours,
+                 t4Vector* directions);
 
 #endif /* INTERSECT_INTERSECT_H */

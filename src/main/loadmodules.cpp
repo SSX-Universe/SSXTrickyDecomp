@@ -53,7 +53,7 @@ inline int countChapters(int pad)
 }
 
 // Descriptive name: what the player on a pad did in the race.
-inline tRiderResult* getRecord(int pad)
+inline tRiderStats* getRecord(int pad)
 {
     return gGameData.getResults()->getRecord(gGameData.findEntry(pad));
 }
@@ -168,15 +168,15 @@ cFlakeSpinnerLoad::cFlakeSpinnerLoad()
 {
     FadingIn = 0;
     PictureMan = cAppMan::TheAppMan->Pictures;
-    Flake.Id = -1;
+    Flake.TextureId = -1;
     FadeAlpha = 1.0f;
     Flake.TexTop = 365.0f / 512.0f;
     Flake.TexBottom = 419.0f / 512.0f;
     Flake.TexLeft = 359.0f / 512.0f;
     Flake.TexRight = 407.0f / 512.0f;
     Seconds = 0.0f;
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
 }
 #endif
 
@@ -211,7 +211,7 @@ int cFlakeSpinnerLoad::continueLoad()
         }
         void* shapes;
         ASYNCFILE_release(LoadHandle, &shapes, 0);
-        Flake.Id = cAppMan::TheAppMan->GraphicsMan->AddTexture(SHAPE_locate(shapes, "map4"), "map4", GM_TEXTYPE_DYNAMIC);
+        Flake.TextureId = cAppMan::TheAppMan->GraphicsMan->AddTexture(SHAPE_locate(shapes, "map4"), "map4", GM_TEXTYPE_DYNAMIC);
         REAL__MEM_free(shapes);
         LoadHandle = ASYNCFILE_load("data/fonts/title.sfn", 0);
         LoadStage = kFlakeLoad_TitleFont;
@@ -398,9 +398,9 @@ void cFlakeSpinnerLoad::update()
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", drawProgressIcons__17cFlakeSpinnerLoadP12tSpinnerSloti);
+INCLUDE_ASM("main/loadmodules", drawProgressIcons__17cFlakeSpinnerLoadP15tOverlayPicturei);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
+void cFlakeSpinnerLoad::drawProgressIcons(tOverlayPicture* slots, int progress)
 {
     // How far each icon is from the one before it, and its height on the screen.
     float steps[kNumProgressIcons] = {0.0f, 50.0f, 45.0f, 50.0f, 54.0f, 43.0f, 43.0f, 52.0f, 52.0f, 57.0f};
@@ -421,9 +421,9 @@ void cFlakeSpinnerLoad::drawProgressIcons(tSpinnerSlot* slots, int progress)
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", drawPanel__17cFlakeSpinnerLoadP12tSpinnerSlotiffPCUsffi);
+INCLUDE_ASM("main/loadmodules", drawPanel__17cFlakeSpinnerLoadP15tOverlayPictureiffPCUsffi);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::drawPanel(tSpinnerSlot* slots, int texture, float x, float y, const unsigned short* text,
+void cFlakeSpinnerLoad::drawPanel(tOverlayPicture* slots, int texture, float x, float y, const unsigned short* text,
                                   float alpha, float size, int layer)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -455,9 +455,9 @@ void cFlakeSpinnerLoad::drawPanel(tSpinnerSlot* slots, int texture, float x, flo
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", drawBorder__17cFlakeSpinnerLoadP12tSpinnerSlot);
+INCLUDE_ASM("main/loadmodules", drawBorder__17cFlakeSpinnerLoadP15tOverlayPicture);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::drawBorder(tSpinnerSlot* slots)
+void cFlakeSpinnerLoad::drawBorder(tOverlayPicture* slots)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     setWhite();
@@ -495,8 +495,8 @@ void cFlakeSpinnerLoad::render()
         if (FadeAlpha > 0.0f) {
             graphics->SetDrawLayer(DRAW_LAYER_TOP);
             graphics->SetTexture(-1, 0);
-            const tFloat4& colour = FadingIn ? FadeInColour : FadeOutColour;
-            gShapeRenderer.setColour(FadeAlpha, colour.Y, colour.Z, colour.W);
+            const tARGB& colour = FadingIn ? FadeInColour : FadeOutColour;
+            gShapeRenderer.setColour(FadeAlpha, colour.R, colour.G, colour.B);
             gShapeRenderer.drawRect(0.0f, 0.0f, 640.0f, 480.0f);
         }
         graphics->PopView();
@@ -522,9 +522,9 @@ void cFlakeSpinnerLoad::drawFlake(float x, float angle)
 }
 #endif
 
-INCLUDE_ASM("main/loadmodules", drawBackdrop__17cFlakeSpinnerLoadP12tSpinnerSlot);
+INCLUDE_ASM("main/loadmodules", drawBackdrop__17cFlakeSpinnerLoadP15tOverlayPicture);
 #ifdef SKIP_ASM
-void cFlakeSpinnerLoad::drawBackdrop(tSpinnerSlot* slots)
+void cFlakeSpinnerLoad::drawBackdrop(tOverlayPicture* slots)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     float width = slots[kSlot_BackdropStep].Width;
@@ -602,8 +602,8 @@ INCLUDE_ASM("main/loadmodules", __10cFirstLoad);
 #ifdef SKIP_ASM
 cFirstLoad::cFirstLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     SplashTexture = -1;
 }
 #endif
@@ -667,10 +667,10 @@ INCLUDE_ASM("main/loadmodules", __12c1PTrackLoad);
 #ifdef SKIP_ASM
 c1PTrackLoad::c1PTrackLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
-        Slots[i].Id = -1;
+        Slots[i].TextureId = -1;
     }
     setupTexts();
 }
@@ -841,7 +841,7 @@ void c1PTrackLoad::startLoad()
 #ifdef SKIP_ASM
 // Descriptive name: one picture: its texture, its edges there in 512ths, and its size.
 #define SET_SLOT(index, texture, top, bottom, left, right, width, height) \
-    screen->Slots[index].Id = textures->TextureIds[texture]; \
+    screen->Slots[index].TextureId = textures->TextureIds[texture]; \
     screen->Slots[index].TexTop = top / 512.0f; \
     screen->Slots[index].TexBottom = bottom / 512.0f; \
     screen->Slots[index].TexLeft = left / 512.0f; \
@@ -1149,10 +1149,10 @@ enum {
 
 c2PTrackLoad::c2PTrackLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
-        Slots[i].Id = -1;
+        Slots[i].TextureId = -1;
     }
     setupTexts();
 }
@@ -1423,10 +1423,10 @@ INCLUDE_ASM("main/loadmodules", __9c1PFELoad);
 #ifdef SKIP_ASM
 c1PFELoad::c1PFELoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
-        Slots[i].Id = -1;
+        Slots[i].TextureId = -1;
     }
     setupTexts();
 }
@@ -1479,7 +1479,7 @@ INCLUDE_ASM("main/loadmodules", setupTexts__9c1PFELoad);
 void c1PFELoad::setupTexts()
 {
     int rider = gGameData.getRiderId(gGameData.getSlotId(0));
-    tRiderResult* record = getRecord(0);
+    tRiderStats* record = getRecord(0);
     switch (getMode(&gGameData.Roster)) {
     case kGameModePracticeFreeride:
         copyText(Texts[kText_Title], appText(kLOAD_FreerideSummary));
@@ -1615,10 +1615,10 @@ INCLUDE_ASM("main/loadmodules", __9c2PFELoad);
 #ifdef SKIP_ASM
 c2PFELoad::c2PFELoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
-        Slots[i].Id = -1;
+        Slots[i].TextureId = -1;
     }
     setupTexts();
 }
@@ -1699,8 +1699,8 @@ void c2PFELoad::setupTexts()
 {
     int rider0 = gGameData.getRiderId(gGameData.getSlotId(0));
     int rider1 = gGameData.getRiderId(gGameData.getSlotId(1));
-    tRiderResult* record0 = getRecord(0);
-    tRiderResult* record1 = getRecord(1);
+    tRiderStats* record0 = getRecord(0);
+    tRiderStats* record1 = getRecord(1);
     switch (getMode(&gGameData.Roster)) {
     case kGameModePracticeFreeride:
         copyText(Texts[kText_Title], appText(kLOAD_FreerideSummary));
@@ -1838,11 +1838,11 @@ INCLUDE_ASM("main/loadmodules", __15cFELoadFromQuiti);
 #ifdef SKIP_ASM
 cFELoadFromQuit::cFELoadFromQuit(int anyHint)
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     AnyHint = anyHint;
     for (int i = 0; i < kNumSpinnerSlots; i++) {
-        Slots[i].Id = -1;
+        Slots[i].TextureId = -1;
     }
     setupTexts();
 }
@@ -2000,10 +2000,10 @@ INCLUDE_ASM("main/loadmodules", __18cTrickTutorialLoad);
 #ifdef SKIP_ASM
 cTrickTutorialLoad::cTrickTutorialLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
-        Slots[i].Id = -1;
+        Slots[i].TextureId = -1;
     }
     setupTexts();
 }
@@ -2137,10 +2137,10 @@ INCLUDE_ASM("main/loadmodules", __17cRiderRankingLoad);
 #ifdef SKIP_ASM
 cRiderRankingLoad::cRiderRankingLoad()
 {
-    FadeOutColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
-    FadeInColour = tFloat4(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeOutColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
+    FadeInColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     for (int i = 0; i < kNumSpinnerSlots; i++) {
-        Slots[i].Id = -1;
+        Slots[i].TextureId = -1;
     }
     setupTexts();
 }
