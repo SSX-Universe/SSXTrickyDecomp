@@ -2100,8 +2100,8 @@ Every file. Matching and Partial functions are listed individually with their ma
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCamControl::~cCamControl(void)` | Matching | 100.00% | 104 |
-| `global destructors keyed to D_003366A0` | Matching | 100.00% | 120 |
-| `global constructors keyed to D_003366A0` | Matching | 100.00% | 224 |
+| `global destructors keyed to gUnusedCamAnimations` | Matching | 100.00% | 120 |
+| `global constructors keyed to gUnusedCamAnimations` | Matching | 100.00% | 224 |
 | `cCamControl::cCamControl(int)` | Matching | 100.00% | 128 |
 | `cCamControl type_info function` | Matching | 100.00% | 80 |
 | `addPlayerCamera(void *, void *)` | Matching | 100.00% | 40 |
@@ -2640,7 +2640,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cFE3DScene::~cFE3DScene(void)` | Matching | 100.00% | 24 |
 | `tFE3DStage::~tFE3DStage(void)` | Matching | 100.00% | 32 |
 | `cFE3D::~cFE3D(void)` | Matching | 100.00% | 672 |
-| `global constructors keyed to D_00347080` | Matching | 100.00% | 168 |
+| `global constructors keyed to gNumberTexts` | Matching | 100.00% | 168 |
 | `cFE3D::cFE3D(void)` | Matching | 100.00% | 176 |
 | `cFE3D::cFE3D(int)` | Matching | 100.00% | 336 |
 | `cFE3DScene type_info function` | Matching | 100.00% | 80 |
@@ -10113,7 +10113,7 @@ Every file. Matching and Partial functions are listed individually with their ma
 | `cSelectNextVenueOverlay::~cSelectNextVenueOverlay(void)` | Matching | 100.00% | 464 |
 | `cLessonControllerOverlay::~cLessonControllerOverlay(void)` | Matching | 100.00% | 24 |
 | `cPointDistributionOverlay::~cPointDistributionOverlay(void)` | Matching | 100.00% | 480 |
-| `global constructors keyed to D_003381E8` | Matching | 100.00% | 384 |
+| `global constructors keyed to gUnusedBlue` | Matching | 100.00% | 384 |
 | `cOverlayMan::cOverlayMan(int)` | Matching | 100.00% | 1792 |
 | `cSaveOverlay::cSaveOverlay(int)` | Matching | 100.00% | 240 |
 | `cLessonOverlay::cLessonOverlay(void)` | Matching | 100.00% | 56 |
