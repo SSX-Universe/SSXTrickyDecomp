@@ -331,20 +331,27 @@ def write_graphic(rows, date, desc):
     real = len(units) - ph - de
     width, bx, bw = 640, 24, 592
 
-    def bar(y, label, done, part, whole, detail, cls="partial", both=False):
-        dw, pw = bw * done / whole, bw * part / whole
-        pct = (done + part if both else done) / whole * 100
+    def bar(y, label, done, part, whole, detail, cls="partial", both=False, rest=0):
+        dw, pw, rw = bw * done / whole, bw * part / whole, bw * rest / whole
+        pct = (done + part + rest if both else done) / whole * 100
         return f"""
   <text x="{bx}" y="{y}" class="label">{label}</text>
   <text x="{bx + bw}" y="{y}" class="pct" text-anchor="end">{pct:.2f}%</text>
   <rect x="{bx}" y="{y + 10}" width="{bw}" height="18" rx="4" class="track"/>
   <rect x="{bx}" y="{y + 10}" width="{dw:.1f}" height="18" rx="4" class="done"/>
   <rect x="{bx + dw:.1f}" y="{y + 10}" width="{pw:.1f}" height="18" class="{cls}"/>
+  <rect x="{bx + dw + pw:.1f}" y="{y + 10}" width="{rw:.1f}" height="18" class="compiler"/>
   <text x="{bx}" y="{y + 42}" class="detail">{detail}</text>"""
 
+    def names(y, label, named, ours, whole, compiler, what):
+        found = named - compiler
+        label += f' <tspan class="note">· {found / (whole - compiler) * 100:.2f}% without the names the compiler makes</tspan>'
+        return bar(y, label, found - ours, ours, whole, f"{named:,} of {whole:,} named · {found - ours:,} original (green) · "
+                   f"{ours:,} created (blue) · {compiler:,} {what} (grey)", "created", True, compiler)
+
     dd, dt = data_progress()
-    fn, fc, ft = name_progress.function_names([r[1] for r in rows])
-    vn, vc, vt, compiler = name_progress.variable_names()
+    fn, fc, ft, fk = name_progress.function_names([r[1] for r in rows])
+    vn, vc, vt, vk = name_progress.variable_names()
     mn, mt = name_progress.member_names()
     height = 540
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
@@ -359,13 +366,15 @@ def write_graphic(rows, date, desc):
     .done {{ fill: #3fb950; }}
     .partial {{ fill: #d29922; }}
     .created {{ fill: #388bfd; }}
+    .compiler {{ fill: #6e7681; }}
+    .note {{ font: 12px sans-serif; fill: #8b949e; }}
     .members {{ fill: #a371f7; }}
     .section {{ font: 600 13px sans-serif; fill: #8b949e; letter-spacing: 1px; }}
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX Tricky decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_203.26 · matching C++ · without Sony's SDK and the compiler's libraries · updated {date}</text>{bar(76, "Total matching", mb, pb, tb, f"{mb:,} of {tb:,} bytes of code matched (functions in split source files)")}{bar(136, "Functions", mat, par, total, f"{mat:,} of {total:,} functions matched · {par:,} partial")}{bar(196, "Data", dd, 0, dt, f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files · data not split yet" if dd == 0 else f"{dd:,} of {dt:,} bytes of initialised data (.data, .rodata, .sdata) in C++ source files")}
-  <text x="24" y="270" class="section">Names</text>{bar(292, "Function names", fn - fc, fc, ft, f"{fn:,} of {ft:,} functions named · {fn - fc:,} original (green) · {fc:,} created (blue)", "created", True)}{bar(352, "Variable names", vn - vc, vc, vt, f"{vn:,} of {vt:,} named · {vn - vc:,} original (green; {compiler:,} are vtables and type info) · {vc:,} created (blue)", "created", True)}{bar(412, "Class and struct members", 0, mn, mt, f"{mn:,} of {mt:,} members with an offset named, original and created together · {mt - mn:,} Unknown", "members", True)}{bar(472, "Files", real, de, len(units), f"{len(units)} source files · {real} real names (green) · {de} descriptive (blue) · {ph} placeholders", "created", True)}
+  <text x="24" y="270" class="section">Names</text>{names(292, "Function names", fn, fc, ft, fk, "type info, constructors of files")}{names(352, "Variable names", vn, vc, vt, vk, "vtables, type info")}{bar(412, "Class and struct members", 0, mn, mt, f"{mn:,} of {mt:,} members with an offset named, original and created together · {mt - mn:,} Unknown", "members", True)}{bar(472, "Files", real, de, len(units), f"{len(units)} source files · {real} real names (green) · {de} descriptive (blue) · {ph} placeholders", "created", True)}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)

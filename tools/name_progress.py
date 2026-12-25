@@ -3,22 +3,23 @@
 
 Like the SSX 3 decomp's progress graph (its scripts/matching_report.py, name_progress()), but the names in the C++ count too:
 
-  * Functions: every function of the report (MATCHING.md's rows). Named = not a `func_XXXXXXXX` placeholder.
+  * Functions: every function of the report (MATCHING.md's rows).
   * Variables: every object in .data/.sdata/.sbss/.bss that code refers to (a %hi/%lo/%gp_rel symbol or a $gp-relative offset
     in asm/) or that the symbol files list, every variable that the compiled C++ defines, and the named .rodata objects of the
     symbol files. Each address counts: a header's constant once for each file that has a copy, whether code uses it or not.
     A reference into an object of known size (`size:` in the symbol files, or the C++ object's) counts as that object.
-    Named = the symbol files or the C++ (cxx_objects()) have a name for it. No names are D_/jtbl_/lit_/literal_XXXXXXXX, any other
-    with an address in it, and one with "Unknown".
+    Named = the symbol files or the C++ (cxx_objects()) have a name for it.
     Not variables, so not counted: string and number literals and jump tables; and the compiler's temporaries (_$tmp_N), which hold
     an initialiser's value for the one place that copies it: nobody declared them, so they can't get a name.
-    Vtables and type info objects count, as in SSX 3's measure, although the compiler makes and names them. variable_names()
-    returns their number too, and the graph says it: the percentage isn't one of names that somebody found.
+  * No names (unnamed()): the placeholders func_/D_/jtbl_/lit_/literal_XXXXXXXX, and any other name with an address or "unknown"
+    in it, wherever it stands: _GLOBAL_$I$D_003381E8, unknownSlot2__10cFogVolume, a parameter of an unknown class.
+  * The compiler's own: vtables and type info objects, type-info functions (__tf...), and the functions that run a file's
+    constructors and destructors (_GLOBAL_$I$..., _GLOBAL_$D$...). They count, as in SSX 3's measure, but as a group of their own:
+    nobody had to find these names. The graph gives the percentage without them too.
   * Created names: marked `descriptive` in the symbol files or in the C++ (marked_descriptive()). A function's own static counts as
-    created even without the mark, because retail can't tell its name. Functions also count as created if they name an unknown
-    class (cUnknown..., tUnknown..., UnknownXX). Every other name counts as original: a real name from RTTI, SSX 3, strings or
-    the libraries' symbols (doc/name_sources.md).
-  * Members of classes and structs with their offset in front: named = without "Unknown" (member_names()).
+    created even without the mark, because retail can't tell its name. Every other name counts as original: a real name from
+    RTTI, SSX 3, strings or the libraries' symbols (doc/name_sources.md).
+  * Members of classes and structs with their offset in front: named = without "unknown" (member_names()).
 
     python3 tools/name_progress.py      prints the figures
 tools/matching_report.py draws them on doc/progress.svg.
@@ -53,11 +54,10 @@ DATA_SECTIONS = [(0x0031D300, 0x0031D300 + 0x423D0),   # .data
                  (0x003BBD00, 0x003BBD00 + 0x50474)]   # .bss
 RODATA = (0x0035F700, 0x0035F700 + 0x5C090)
 GP = 0x003C38F0
-PLACEHOLDER_FUNC = re.compile(r"^func_[0-9A-Fa-f]{8}")
-PLACEHOLDER_DATA = re.compile(r"^(D|jtbl|lit|literal)_[0-9A-Fa-f]{8}$")
+PLACEHOLDER = re.compile(r"(?:func|D|jtbl|lit|literal)_[0-9A-Fa-f]{8}|[0-9A-F]{8}|unknown|Unknown")
 COMMON = (0xFFF2, 0xFF03)                    # section numbers of common symbols
 TEMPORARY = re.compile(r"_\$tmp_\d+")         # the compiler's own, for an initialiser: not a variable of the source
-COMPILERS = re.compile(r"_vt\$|__ti\d")        # vtables and type info objects
+COMPILERS = re.compile(r"_vt\$|__t[if][\dQ]|_GLOBAL_\$[ID]\$")      # vtables, type info, static constructors and destructors
 VARIABLE = re.compile(r"\s*(?!(?:return|else|delete|goto|case|new)\b)(?:[A-Za-z_][\w:<>]*[\s*&]+)+(?:\w+::)*(\w+)\s*"
                       r"(?:\[|=|;|,|\{|\(|__attribute__|$)")
 MEMBER = re.compile(r"(?:[\w:<>,]+[\s*&]+)+?(?:\(\*\s*)?(\w+)\)?\s*[\[:;,(=]")
@@ -79,15 +79,18 @@ def descriptive_names():
     return out
 
 
-def created(name, descriptive):
-    return name in descriptive or "Unknown" in name
+def unnamed(name):
+    """Whether a name is no name: a placeholder, or one with an address or "unknown" in it"""
+    return bool(PLACEHOLDER.search(name))
 
 
 def function_names(function_rows):
-    """(named, created, total) over the report's functions: function_rows is a list of mangled names."""
+    """(named, created, total, made by the compiler) over the report's functions: function_rows is a list of mangled names. The
+    last are among the named, but not among the created."""
     descriptive = descriptive_names()
-    named = [n for n in function_rows if not PLACEHOLDER_FUNC.match(n)]
-    return len(named), sum(1 for n in named if created(n, descriptive)), len(function_rows)
+    named = [n for n in function_rows if not unnamed(n)]
+    own = [n for n in named if not COMPILERS.match(n)]
+    return len(named), sum(1 for n in own if n in descriptive), len(function_rows), len(named) - len(own)
 
 
 def section_places(unit, obj):
@@ -219,7 +222,7 @@ def source_files():
 
 def member_names():
     """(named, total) over the members of classes and structs that have their offset in front (`/* 0x1C */ int Lives;`). A nested
-    struct or union counts by the name behind its closing brace, if it has one. Not named = "Unknown" in the name."""
+    struct or union counts by the name behind its closing brace, if it has one. Not named = "unknown" in the name."""
     names = []
     for path in source_files():
         nested, depth = [], 0                      # the depths of nested structs that have an offset
@@ -236,12 +239,7 @@ def member_names():
                 m = re.search(r"\}\s*(\w+)[^}]*;", line)
                 if m:
                     names.append(m.group(1))
-    return sum(1 for n in names if "Unknown" not in n), len(names)
-
-
-def unnamed(name):
-    """Whether a variable's name is no name: a placeholder, its address with something around it, or an unknown class or member"""
-    return bool(PLACEHOLDER_DATA.match(name) or re.search(r"[0-9A-F]{8}", name) or "Unknown" in name)
+    return sum(1 for n in names if "unknown" not in n.lower()), len(names)
 
 
 def variables():
@@ -305,15 +303,16 @@ def variables():
         if in_data(a) or RODATA[0] <= a < RODATA[1] and (found or a in defined and defined[a]):
             name = found[0] if found else None
             compiler = any(COMPILERS.match(n) for n in defined[a] + names[a])
-            out[a] = (name, bool(found) and (a in local or created(name, descriptive)), compiler)
+            out[a] = (name, bool(found) and (a in local or name in descriptive), compiler)
     return out
 
 
 def variable_names():
-    """(named, created, total, made by the compiler) over the variables"""
+    """(named, created, total, made by the compiler) over the variables, like function_names()"""
     found = variables().values()
-    return (sum(1 for name, _, _ in found if name), sum(1 for name, ours, _ in found if name and ours), len(found),
-            sum(1 for _, _, compiler in found if compiler))
+    named = [(ours, compiler) for name, ours, compiler in found if name]
+    return (len(named), sum(1 for ours, compiler in named if ours and not compiler), len(found),
+            sum(1 for _, compiler in named if compiler))
 
 
 def library_file(path, libraries):
@@ -337,9 +336,9 @@ def report_functions():
 
 
 if __name__ == "__main__":
-    fn, fc, ft = function_names(report_functions())
-    vn, vc, vt, compiler = variable_names()
-    print(f"variables: {vn:,} of {vt:,} named, {vn - vc:,} original, {vc:,} created; "
-          f"{compiler:,} are vtables and type info, without them {vn - compiler:,} of {vt - compiler:,}")
+    for what, (named, ours, total, compiler) in (("functions (symbol files)", function_names(report_functions())),
+                                                 ("variables", variable_names())):
+        print(f"{what}: {named:,} of {total:,} named, {named - ours - compiler:,} original, {ours:,} created, {compiler:,} the "
+              f"compiler's; without the compiler's {named - compiler:,} of {total - compiler:,}")
     mn, mt = member_names()
     print(f"members with an offset: {mn:,} of {mt:,} named, {mt - mn:,} Unknown")

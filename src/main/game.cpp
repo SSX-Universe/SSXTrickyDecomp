@@ -69,7 +69,7 @@ INCLUDE_RODATA("main/game", D_00386700);
 
 INCLUDE_ASM("main/game", Init__5cGame);
 #ifdef SKIP_ASM
-// How many blocks of each size, in bytes, the allocator of the race keeps.
+// Descriptive name: how many blocks of each size, in bytes, the allocator of the race keeps.
 static const tBlockPoolDesc blockPools[12] = {
     {10, 32}, {200, 48}, {100, 64}, {100, 128}, {100, 256}, {100, 512},
     {192, 1024}, {60, 1408}, {40, 2048}, {1, 4096}, {1, 8192}, {1, 16384},
