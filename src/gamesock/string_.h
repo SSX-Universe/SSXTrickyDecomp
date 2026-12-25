@@ -17,18 +17,18 @@ struct tPackedString {
 
 #define PACKEDHEADERSIZE 5 // of the members before the text; descriptive name
 
-// Descriptive names, of the class and its functions; Set is EA's.
+// Descriptive names, of the class and its functions; Set is EA's, and so are the parameters psz, pwsz, p, str1 and str2.
 class CString {
 public:
     CString();
     CString(char character);
-    CString(const char* text);
+    CString(const char* psz);
     CString(const CString& other);
-    CString(const char* text, unsigned int size);
-    CString(const unsigned short* text, unsigned int size);
+    CString(const char* psz, unsigned int size);
+    CString(const unsigned short* pwsz, unsigned int size);
     CString(int number);
     ~CString();
-    CString& operator=(const char* text);
+    CString& operator=(const char* psz);
     CString& operator=(const CString& other);
     CString& operator=(char character);
     // Returns the characters.
@@ -36,7 +36,7 @@ public:
     // Copies the text into an 8-bit buffer, up to a size.
     void CopyTo(char* out, unsigned int size) const;
     bool operator==(char character) const;
-    bool operator==(const char* text) const;
+    bool operator==(const char* psz) const;
     bool operator==(const CString& other) const;
     bool operator!=(char character) const;
     bool operator!=(const char* text) const;
@@ -92,7 +92,7 @@ public:
     // Returns the text as a float.
     float ToFloat() const;
     // Sets the text from a format string.
-    void Format(const char* format, ...);
+    void Format(const char* psz, ...);
     // Copies out the bytes that were stored with their count in front.
     void GetBytes(void* p) const;
     // Returns the number of stored bytes.
@@ -129,11 +129,11 @@ public:
 class C8bitBuffer {
 public:
     C8bitBuffer();
-    C8bitBuffer(const CString& value);
+    C8bitBuffer(const CString& string);
     virtual ~C8bitBuffer();
     virtual void Resize(unsigned int size);
     virtual char* GetText();
-    virtual char* Set(const CString& value);
+    virtual char* Set(const CString& string);
     char* GetData() { return Data; }
 
     /* 0x00 */ char* Data;

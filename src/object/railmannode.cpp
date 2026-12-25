@@ -3122,6 +3122,7 @@ cCameraNode::cCameraNode(const int bucket, const tCameraNodeData* params) : cBxT
 
 INCLUDE_ASM("object/railmannode", startAnimation__11cCameraNodePC15tCameraNodeData);
 #ifdef SKIP_ASM
+// The times of a camera's animation are frames, 30 a second; Speed is what one tick adds.
 void cCameraNode::startAnimation(const tCameraNodeData* params)
 {
     int hash = bxStringHash(params->Name);
@@ -3307,15 +3308,19 @@ cMovieNode::cMovieNode(const int bucket, cBxReplayFrame* frame) : cControllerNod
 
 INCLUDE_ASM("object/railmannode", openMovie__10cMovieNode);
 #ifdef SKIP_ASM
-// Descriptive name: a value kept inside a range, as clamp in ai/computer.cpp does for floats.
-static inline int clampTrack(int track, int low, int high) { return track < low ? low : (track > high ? high : track); }
-// Opens the movie of the current track.
+// Descriptive name: a venue kept inside a range.
+static inline int clampVenue(int venue, int low, int high)
+{
+    return venue < low ? low : (venue > high ? high : venue);
+}
+
+// Opens the movie of the venue; those without one of their own share a movie.
 void cMovieNode::openMovie()
 {
     cVideoStreamMan* man = cAppMan::TheAppMan->Game->VideoStreamMan;
     char path[64];
-    int track = clampTrack(gGameData.Roster.Course, 0, kVenueFe);
-    switch (track) {
+    int venue = clampVenue(gGameData.Roster.Course, 0, kVenueFe);
+    switch (venue) {
     case kVenueGaribaldi:
         strcpy(path, "data/video/jgari");
         break;
