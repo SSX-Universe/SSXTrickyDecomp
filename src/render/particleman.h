@@ -48,7 +48,6 @@ struct tParticleSlot {
     /* 0x00 */ int Active;
     /* 0x04 */ tDynamicParticle* Head;
     /* 0x08 */ int Count;
-    /* 0x0C */ char Unknown0C[4];
     /* 0x10 */ tParticleSettings Settings;
 };
 

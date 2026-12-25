@@ -519,7 +519,8 @@ tStatSources kStatAttributes[4] = {
 };
 int gCheatUnlockAll = 0;
 bool gRidersWalk = false;
-bool D_003352A8 = false;
+// Descriptive name: nothing sets it. Every player's entry gets a copy, as with gRidersWalk.
+bool gUnusedRiderFlag = false;
 int gCheatMaxAttrib = 0;
 // Descriptive name: Set by the Mallora cheat.
 int gCheatMallora = 0;

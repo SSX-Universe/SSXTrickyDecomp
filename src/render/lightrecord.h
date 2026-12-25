@@ -26,15 +26,17 @@ struct tLightRecord {
     /* 0x00 */ eNEWLightType m_eLightType;
     /* 0x04 */ unsigned int m_iFlags;
     /* 0x08 */ float ColourScale; // descriptive name: a factor of the colour
-    /* 0x0C */ char Unknown0C[4];
+    /* 0x0C */ char Unknown0C[4]; // nothing reads it
     /* 0x10 */ t3Vector Colour;
     /* 0x1C */ t3Vector m_fvDirection;
     /* 0x28 */ t3Vector m_fvWorldPos;
-    /* 0x34 */ char Unknown34[0x18];
+    // SSX 3's names for the two members in this place: the corners of the light's box. Nothing reads them.
+    /* 0x34 */ t3Vector m_fvMin;
+    /* 0x40 */ t3Vector m_fvMax;
     /* 0x4C */ float SpotCosine;  // a spotlight gives nothing outside this angle
     /* 0x50 */ int DecayRate;     // the power of the distance the light falls off with, up to 3; 0 for none
     /* 0x54 */ float SpotFalloff; // the power of the angle's cosine a spotlight falls off with
-    /* 0x58 */ char Unknown58[4];
+    /* 0x58 */ char Unknown58[4]; // nothing reads it
 };
 
 #endif /* RENDER_LIGHTRECORD_H */

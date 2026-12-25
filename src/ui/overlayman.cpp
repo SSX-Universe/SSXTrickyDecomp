@@ -58,15 +58,16 @@ static tRGB OverlayPurple(0.5f, 0.0f, 0.5f);
 static tRGB OverlayBlue(0.0f, 0.0f, 1.0f);
 static tRGB OverlayDarkBlue(0.0f, 0.0f, 0.5f);
 
-tARGB D_003381E8(1.0f, 0.0f, 0.0f, 1.0f);
-tARGB D_003381F8(1.0f, 1.0f, 0.0f, 0.0f);
+// Descriptive names: two colours that nothing uses.
+tARGB gUnusedBlue(1.0f, 0.0f, 0.0f, 1.0f);
+tARGB gUnusedRed(1.0f, 1.0f, 0.0f, 0.0f);
 float gSelectedTextScale = 1.0f;
 float gSelectedTextScaleStep = 0.004f;
 float D_00338210 = 0.0f; // nothing reads it
 float gResultsAnimFrame = 0.0f;
 float kNameEntryCellWidth = 23.0f;
 float kNameEntryCellHeight = 22.0f;
-float D_00338220 = 35.0f;
+float D_00338220 = 35.0f; // only a part of gNameEntryLeft
 float kNameEntryTop = 316.0f;
 // Descriptive name: the x of the name entry's first column.
 static float gNameEntryLeft = D_00338220 + 131.0f;
@@ -6214,7 +6215,7 @@ void cHelpRaceOverlay::renderFront()
 }
 #endif
 
-INCLUDE_ASM("ui/overlayman", _GLOBAL_$I$D_003381E8);
+INCLUDE_ASM("ui/overlayman", _GLOBAL_$I$gUnusedBlue);
 
 INCLUDE_ASM("ui/overlayman", func_001BDA18__9c2DRenderRC5tARGB);
 

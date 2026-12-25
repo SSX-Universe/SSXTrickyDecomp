@@ -14,7 +14,7 @@ public:
 
     /* 0x00 */ int IntcHandlerId; // descriptive name: the VIF1 handler's, -1 when there is none
     /* 0x04 */ int Unknown04; // this and the next are only set to -1
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int Unknown08; // see above
     /* 0x0C */ struct {
         int NumInterrupts;
         int Unknown4; // only set to 0

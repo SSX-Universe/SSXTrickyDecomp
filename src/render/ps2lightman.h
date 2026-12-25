@@ -24,7 +24,7 @@ public:
     virtual void ClearChannel(int channel) {}
 
     /* 0x00 */ // vtable pointer
-    /* 0x04 */ char Unknown04[0x8C];
+    /* 0x04 */ char Unknown04[0x8C]; // nothing uses it
 };
 
 #endif /* RENDER_PS2LIGHTMAN_H */

@@ -779,7 +779,7 @@ void drawPictureRotated(void* picture, float angle, float x, float y, int flags,
 #endif
 
 #ifdef SKIP_ASM
-static tOverlayPicture D_003D20F0; // nothing refers to it
+#include "ui/overlaydefaults.h"
 #endif
 
 INCLUDE_ASM("render/ps2screentint", _GLOBAL_$I$Swizzle4Block__10cPS2TexManPUcT1);

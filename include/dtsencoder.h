@@ -29,7 +29,7 @@ struct tChannel {
 struct tDtsState { // descriptive name
     /* 0x00 */ unsigned char mode;    // DTS_4_0 or DTS_5_1
     /* 0x01 */ unsigned char numchan; // without the subwoofer
-    /* 0x02 */ char Unknown02[2];
+    /* 0x02 */ char Unknown02[2]; // nothing uses it
     /* 0x04 */ unsigned short historysize; // by quality: DTS_HISTORY_...
     /* 0x06 */ unsigned short bitpos;      // where DTSENC_putbits writes next
     /* 0x08 */ unsigned char* frame;       // the output

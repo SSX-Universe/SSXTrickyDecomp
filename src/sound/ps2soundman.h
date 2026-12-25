@@ -56,7 +56,7 @@ public:
     /* 0x00C */ tSoundBlock mBlocks[NUM_SOUND_BLOCKS];
     /* 0x30C */ int mMainMemHighAddr; // the lowest address handed out
     /* 0x310 */ int mUnusedHead; // unused blocks, or -1
-    /* 0x314 */ char Unknown314[0x4];
+    /* 0x314 */ char Unknown314[0x4]; // nothing uses it
     /* 0x318 */ int mFreedHead; // freed blocks above mMainMemHighAddr, by address, or -1
     /* 0x31C */ bool mLoadLimited;
 };

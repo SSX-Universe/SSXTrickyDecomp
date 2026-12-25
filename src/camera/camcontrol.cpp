@@ -25,13 +25,13 @@
 
 
 #ifdef SKIP_ASM
-CamAnimation D_003366A0[8]; // nothing uses them
+CamAnimation gUnusedCamAnimations[8]; // descriptive name; nothing uses them
 // Descriptive name: the mode of the replay camera.
 int gReplayCameraMode = kCameraMode_Demo;
 cBxCamera gReplayCamera;
 int gReplayCameraRider;
 int gReplayCameraOn;
-int D_00337778; // nothing reads it
+int gCamControlCreated; // descriptive name; nothing reads it
 // Descriptive name: whether the camera files must be loaded.
 int gCameraFilesPending;
 // Descriptive name: how many cameras gPlayerCameras has.
@@ -43,7 +43,7 @@ extern int gReplayCameraMode;
 extern cBxCamera gReplayCamera;
 extern int gReplayCameraRider;
 extern int gReplayCameraOn;
-extern int D_00337778;
+extern int gCamControlCreated;
 extern int gCameraFilesPending;
 extern int gNumPlayerCameras;
 extern cBxCamera* gPlayerCameras[];
@@ -68,7 +68,7 @@ INCLUDE_ASM("camera/camcontrol", __11cCamControli);
 cCamControl::cCamControl(int bucket) : cBxObjNode(bucket)
 {
     gReplayCamera.resetToDefault();
-    D_00337778 = 1;
+    gCamControlCreated = 1;
     gNumPlayerCameras = 0;
     gCameraFilesPending = 1;
     loadPendingCameraFiles();
@@ -381,9 +381,9 @@ void cCamControl::render()
 {
 }
 
-INCLUDE_ASM("camera/camcontrol", _GLOBAL_$D$D_003366A0);
+INCLUDE_ASM("camera/camcontrol", _GLOBAL_$D$gUnusedCamAnimations);
 
-INCLUDE_ASM("camera/camcontrol", _GLOBAL_$I$D_003366A0);
+INCLUDE_ASM("camera/camcontrol", _GLOBAL_$I$gUnusedCamAnimations);
 
 INCLUDE_ASM("camera/camcontrol", getReplayCameraRider__11cCamControl);
 

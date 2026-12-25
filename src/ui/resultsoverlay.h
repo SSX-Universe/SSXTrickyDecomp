@@ -276,23 +276,23 @@ public:
     // Descriptive name: the number of lines the menu has once it can be used.
     /* 0x10 */ int NumUsableEntries;
     /* 0x14 */ float Unknown14; // set to 363 and the next to 320 for a showoff; nothing reads them
-    /* 0x18 */ float Unknown18;
+    /* 0x18 */ float Unknown18; // see above
     // Descriptive name: the medal won, 0 for gold to 2 for bronze, 3 for none.
     /* 0x1C */ int Medal;
     // Descriptive name: the text below the table.
     /* 0x20 */ unsigned short Message[0x50];
-    /* 0xC0 */ int UnknownC0;
+    /* 0xC0 */ int UnknownC0; // nothing uses it
     // Descriptive name: whether the first three rows have a medal beside them.
     /* 0xC4 */ int ShowsMedalList;
     // Descriptive name: whether the results are a showoff's.
     /* 0xC8 */ bool IsShowoff;
-    /* 0xCC */ int UnknownCC;
+    /* 0xCC */ int UnknownCC; // nothing uses it
     // Descriptive name: the slots of the players with the most points.
     /* 0xD0 */ int Winners[4];
-    /* 0xE0 */ char UnknownE0[8];
+    /* 0xE0 */ char UnknownE0[8]; // nothing uses it
     // Descriptive name: how many players have the most points, 0 if all of them do.
     /* 0xE8 */ int NumWinners;
-    /* 0xEC */ char UnknownEC[0x20];
+    /* 0xEC */ char UnknownEC[0x20]; // nothing uses it
 };
 
 // Size 0x39C.

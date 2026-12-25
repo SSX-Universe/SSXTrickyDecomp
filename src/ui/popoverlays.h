@@ -182,10 +182,10 @@ public:
     /* 0x474 */ unsigned short* LineTexts[15];
     // Descriptive name: Whether each venue can be chosen.
     /* 0x4B0 */ bool VenueEnabled[13];
-    /* 0x4E4 */ char Unknown4E4[8];
+    /* 0x4E4 */ char Unknown4E4[8]; // nothing uses it
     // Descriptive name: The picture of each venue.
     /* 0x4EC */ int VenuePictures[13];
-    /* 0x520 */ char Unknown520[0x38];
+    /* 0x520 */ char Unknown520[0x38]; // nothing uses it
     // Descriptive name: The selected line.
     /* 0x558 */ int SelectedLine;
     // Descriptive name: whether going back leads to the results; else to the choice of the event.
@@ -194,7 +194,7 @@ public:
     /* 0x560 */ float ListTop;
     // Descriptive name: the x of the list; only set.
     /* 0x564 */ float ListLeft;
-    /* 0x568 */ char Unknown568[8];
+    /* 0x568 */ char Unknown568[8]; // nothing uses it
 };
 
 // Descriptive names, after the texts: the lines of cSelectNextEventOverlay's menu.
@@ -239,7 +239,7 @@ public:
     /* 0x46C */ float ListLeft;
     // Descriptive name: the size of the list's text when it is measured.
     /* 0x470 */ float ListScale;
-    /* 0x474 */ char Unknown474[4];
+    /* 0x474 */ char Unknown474[4]; // nothing uses it
 };
 
 #endif /* UI_POPOVERLAYS_H */

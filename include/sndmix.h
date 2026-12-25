@@ -154,7 +154,7 @@ struct UNPACKXALFSTATE {
     /* 0x38 */ void (*decode)(XADECODE* pxa);
     /* 0x3C */ short sustainstarts1; // the history at the sustain start
     /* 0x3E */ short sustainstarts2;
-    /* 0x40 */ int Unknown40;
+    /* 0x40 */ int Unknown40; // nothing uses it
     /* 0x44 */ short buf[2 * XA_BLOCKFRAMES];
 };
 
@@ -170,7 +170,7 @@ struct UNPACKXAPFSTATE {
     /* 0x34 */ void (*decode)(XADECODE* pxa);
     /* 0x38 */ signed char bufframes;
     /* 0x39 */ unsigned char samplechan;
-    /* 0x3A */ char Unknown3A[2];
+    /* 0x3A */ char Unknown3A[2]; // nothing uses it
     /* 0x3C */ short buf[XA_BLOCKFRAMES];
 };
 
@@ -186,7 +186,7 @@ struct CLIPSTATE {
 // A one-pole RC low-pass filter.
 struct LPFRC {
     /* 0x0 */ short accumulator;
-    /* 0x2 */ char Unknown02[2];
+    /* 0x2 */ char Unknown02[2]; // nothing uses it
     /* 0x4 */ unsigned short leakage;
     /* 0x6 */ unsigned short inverse;
     /* 0x8 */ void (*filter)(LPFRC* plpf, int frames, short* pdata);
@@ -273,7 +273,7 @@ struct SNDMIXSTATE {
     /* 0x100 */ short* ptempbuf[2];
     /* 0x108 */ void* punalignedmixbuf[6];
     /* 0x120 */ int* pmixbuf[6];
-    /* 0x138 */ char Unknown138[0x1C8 - 0x138];
+    /* 0x138 */ char Unknown138[0x1C8 - 0x138]; // nothing uses it
     /* 0x1C8 */ SNDMIXVOICE* smv;
     /* 0x1CC */ void (*mix)(int frames, int gain, short* psrc, int* pdst);
 };
@@ -309,7 +309,7 @@ struct SNDFXDELAYCONFIG { // descriptive name
 // The effect's settings.
 struct SNDFXCONFIG { // descriptive name
     /* 0x0 */ char id[2]; // "FX"
-    /* 0x2 */ char Unknown2[2];
+    /* 0x2 */ char Unknown2[2]; // nothing reads it
     /* 0x4 */ unsigned char numdelays[3]; // by stage
     /* 0x7 */ unsigned char gain; // of all the low-pass filters: 250 leaves them as they are
     /* 0x8 */ SNDFXDELAYCONFIG delay[FX_MAXDELAYS];
