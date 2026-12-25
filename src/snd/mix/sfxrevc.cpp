@@ -103,7 +103,8 @@ void MIXI_addbuffer(int frames, int* psrc, int* pdst)
 INCLUDE_ASM("snd/mix/sfxrevc", MIXI_rundelay);
 #ifdef SKIP_ASM
 // Runs one delay line of the reverb over a buffer: a comb filter with a low pass in its feedback. The odd frames are
-// done one at a time and the rest four a pass, in asm. Both pointers into the delay line go backward.
+// done one at a time and the rest four a pass, in asm. The step is the same in both, but the asm shifts after multiplying.
+// Both pointers into the delay line go backward.
 void MIXI_rundelay(SNDFXDELAY* pdelay, int frames, int* psrc, int* pdst)
 {
     int odd = frames & 3;
