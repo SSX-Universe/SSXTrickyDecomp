@@ -1,21 +1,21 @@
 # Do the partials do the same as retail?
 
 A partial is a function whose code isn't equal to retail's yet. This list says for each one whether what our version does is equal
-all the same. The PC port runs these versions. State: ea1480ac, 102 partials.
+all the same. The PC port runs these versions. State: 2026-12-25, 95 partials.
 
 - **same**: only registers, the order of independent instructions, stack slots, the form of branches or alignment differ. Every load,
   store, call, constant and condition has its counterpart, or a remark says why the extra one has no effect.
 - **different**: something is missing, extra, or has another value, order, sign, width or condition.
 - **not sure**: neither could be shown.
 
-Result: 102 same, 0 different, 0 not sure.
+Result: 95 same, 0 different, 0 not sure.
 
 ## How it was checked
 
 `tools/partials_check.py` runs retail's code and ours side by side with symbols in place of values and compares conditions, calls with
 their arguments, loads, stores (address, width, value, and their order where two could touch the same place), constants, jump tables
 and results. Its docstring says what it takes for granted; what one function needed of that is in the remarks. It clears
-72 of the 102. The other 30 were read side by side by hand; their remark gives the place that stopped the script (retail's
+67 of the 95. The other 28 were read side by side by hand; their remark gives the place that stopped the script (retail's
 address / offset in our function) and why it doesn't matter. "Left-over register" is an argument register that the called function
 doesn't take and that holds something else from earlier code.
 
@@ -40,7 +40,7 @@ places and percentages over.
 | Unit | Function | Retail | Match | Result | Checked | Remark |
 |---|---|---|---|---|---|---|
 | ai/aistate | `UpdateRankingPlacement__12cRaceHandlerR3cAI` | 0x00115100 | 99.52% | same | script |  |
-| ai/boarderground | `poseBoard__8cBoarderf` | 0x0012AE18 | 97.20% | same | script |  |
+| ai/boarderground | `poseBoard__8cBoarderf` | 0x0012AE18 | 97.20% | same | script | trials below |
 | ai/boarderrender | `shapeFan__11cSnowStripsR10tSnowStripfRC8t4VectorT3T3T3fff` | 0x0012C4D0 | 97.86% | same | by hand | 0x0012C754 / +284: a multiplication and a subtraction stand before a call instead of after it, their result in the same kept register; same operations on the same values |
 | ai/boarderrender | `addParticle__11cSnowBurstsRC5tARGBRC8t4VectorT2T2f` | 0x0012E330 | 97.72% | same | script |  |
 | ai/boarderrender | `render__10cSnowPuffs` | 0x0012F178 | 99.28% | same | script |  |
@@ -134,6 +134,24 @@ places and percentages over.
 | snd/cmn/spktplay | `SNDPKTPLAY_create` | 0x002DF278 | 68.72% | same | by hand | 0x002DF2F8 / +74, 0x002DF300 / +90: found or not found is decided by comparing the index with the number of players again; same outcome in both cases |
 | snd/mix/smixptch | `MIX_setpitch` | 0x002E1078 | 92.50% | same | script, by hand |  |
 | snd/mix/sfrsf | `SFILTER_rsflinear` | 0x002E45A0 | 99.73% | same | script |  |
+
+### `poseBoard__8cBoarderf`: what was tried
+
+Retail loads 1.0 and 0.0 at 0x12AE58 to 0x12AE64, before it tests MotionState, and never compares them; both are used further down.
+Several sources give that, so none is used.
+
+| Source | Result |
+| --- | --- |
+| as in the repo | 97.2% |
+| a local `align = 1.0f`, tested (`> 0` or `!= 0`) before MotionState | match |
+| the parameter set to 1.0f and tested the same way | match |
+| the same, with the turns multiplied by the parameter, as SSX 3 does with BoardAlign | match |
+| the same, with the chatter multiplied as well | no match |
+| tested behind MotionState | no match |
+| `const`, `static const` or a literal in place of the local | 97.2% |
+| `MotionState == MS_Ground ? 1.0f : 0.0f` | 95.3% |
+| the parameter as it comes in, tested | 93.8% |
+| GroundAmount tested | 95.0% |
 
 ## Where the script stops
 
