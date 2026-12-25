@@ -1935,7 +1935,7 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 #endif
 
 #ifdef SKIP_ASM
-// Stands before ComputeNetMatrix, which has to stay a call here.
+// Order matters for the match.
 inline int cPS2GraphicsMan::CalcSortZ(const t4Vector& point)
 {
     ComputeNetMatrix();

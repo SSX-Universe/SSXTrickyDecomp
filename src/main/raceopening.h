@@ -6,8 +6,7 @@ class tRaceRoster;
 
 // Descriptive names, both. A rider's number is an index into gRiderRecords, which has the names; RIDER_COUNT also stands for
 // none.
-// The constants of tEntryValue aren't known; those here only give the range of the values that occur. Enums: setupPlayer and
-// setupComputer don't match with ints.
+// The constants of tEntryValue aren't known; those here only give the range of the values that occur.
 enum tRiderId {
     RIDER_NONE = -1,
     RIDER_EDDIE,
@@ -40,7 +39,7 @@ enum tEntryValue {
     BOARD_FILE_HIDDEN = 145,
     ENTRY_VALUE_LAST = 0x91
 };
-// Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how it is shown. Enums, for the match.
+// Descriptive names: a record of a race's opening (an index into gRaceRecordVariants), and how it is shown.
 enum tRaceRecord { RACERECORD_NONE = 0x1AD };
 enum tRaceView { RACEVIEW_NONE = 0x39 };
 // Descriptive names: who a part of an opening is played by, a key into kRaceSequenceAssets, and the bank of the
@@ -160,7 +159,7 @@ struct tRaceRecordVariants {
     /* 0x8 */ short Count;
 };
 
-// Descriptive name: the other riders of a race's opening, RIDER_COUNT where there is none. A struct, for the match.
+// Descriptive name: the other riders of a race's opening, RIDER_COUNT where there is none.
 struct tRaceRivals {
     /* 0x00 */ tRiderId Riders[kNumRaceRivals];
 };

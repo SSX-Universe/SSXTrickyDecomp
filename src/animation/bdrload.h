@@ -25,7 +25,7 @@ struct tBoarderLoadFlags {
     void setForNewBoard();
     void setForNewSuit(); // descriptive name; only another suit
 
-    // Descriptive names. The match needs them.
+    // Descriptive names.
     unsigned int hasRiderModels() const { return RiderModels; }
     unsigned int hasBoardModel() const { return BoardModel; }
     unsigned int hasBoardTexture() const { return BoardTexture; }

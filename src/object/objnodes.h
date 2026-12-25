@@ -22,7 +22,7 @@ class cModelNameList;
 
 struct tModelRecord;
 
-// The match needs the classes in this order.
+// Order matters for the match.
 
 // A world node for the terrain.
 class cTerrainObjNode : public cBxObjNode {

@@ -411,7 +411,7 @@ enum tUVScrollType {
     kUVScroll_BackAndForth = 2, // it turns round each time; any other type goes on the same way
 };
 
-// Descriptive names: whether a scrolled model has been drawn. The match needs an enum here.
+// Descriptive names: whether a scrolled model has been drawn.
 enum tUVScrollDrawn { kUVScrollNotDrawn, kUVScrollDrawn };
 
 // Descriptive name: a model that scroll nodes share.
@@ -706,7 +706,7 @@ extern int kCrowdAnimMaterials[NUM_CROWD_ANIMS][NUM_CROWD_ANIM_FRAMES];
 
 // Descriptive name: the materials the crowd is drawn with, one for each block.
 struct tCrowdBoxMaterialBlock {
-    // Descriptive name: gives a block its material. The match needs it.
+    // Descriptive name: gives a block its material.
     void setMaterial(int i, tMaterialRecord* material) { Materials[i] = material; }
 
     /* 0x00 */ int NumMaterials;

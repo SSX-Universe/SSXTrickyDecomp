@@ -1,6 +1,6 @@
 #include "common.h"
 #ifdef SKIP_ASM
-// The order follows retail's .rodata, which has the type names of these headers' classes, the last declared first.
+// Order matters for the match.
 #include "gamedelete.h"
 #include "ai/motionstates.h"
 #include "bx/appman.h"

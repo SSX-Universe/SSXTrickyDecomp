@@ -4,8 +4,7 @@
 
 #include "ai/trickname.h"
 
-// Descriptive names: what a rider is to one of the players, as the rider's record keeps it; 3 is the player's own record. An
-// enum: cAI::rankRiders doesn't match with an int.
+// Descriptive names: what a rider is to one of the players, as the rider's record keeps it; 3 is the player's own record.
 enum tResultRelation { RESULT_RELATION_NEUTRAL, RESULT_RELATION_FRIEND, RESULT_RELATION_RIVAL, RESULT_RELATION_SELF };
 
 // What a rider has done in the race: kept in cRiderMetrix while it runs, then in the results. Size 0xBC. The names are SSX

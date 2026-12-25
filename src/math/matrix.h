@@ -289,7 +289,7 @@ struct __attribute__((aligned(16))) t4Matrix {
 };
 
 inline t4Vector operator*(const t4Matrix& m, const t4Vector& v);
-// The match needs it before the operator it uses.
+// Order matters for the match.
 inline void t4Matrix::transposeInverse()
 {
     float swap = Rows[0].Vector.Y;
@@ -389,7 +389,7 @@ inline void t4Matrix::preRotate(const t4Vector& axis, float angle)
     *this *= old;
 }
 
-// Descriptive name: a transform's position, by value; the match needs the local.
+// Descriptive name: a transform's position, by value.
 inline t4Vector getMatrixPosition(const t4Matrix& m)
 {
     t4Vector position = m.Rows[3];

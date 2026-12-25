@@ -190,7 +190,7 @@ struct tSoundVolume {
     /* 0x8 */ float appliedVolume;
 };
 
-// Descriptive name: the option for arcade sounds. An enum: the constructor doesn't match with an int.
+// Descriptive name: the option for arcade sounds.
 enum tArcadeSFX {
     kArcadeSFXOff,
     kArcadeSFXOn
@@ -226,8 +226,7 @@ struct tBoardProg {
     /* 0x4C */ int Value;
 };
 
-// Descriptive name: the raw surface code of the rail a rider is on. An enum: checkRailBoardCollisions doesn't match
-// with an int.
+// Descriptive name: the raw surface code of the rail a rider is on.
 enum tRailSurface { kRailSurfaceNone = -1, kRailSurface0 = 0 };
 
 // The game's audio front end (RTTI: cBXAudio : cController), the earlier form of SSX 3's cSSXAudio

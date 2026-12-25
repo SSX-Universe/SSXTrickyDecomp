@@ -371,7 +371,7 @@ void freeCourse(cCourseData* obj, int keepPaths)
 INCLUDE_ASM("world/coursedata", loadCourseScripts__FP11cCourseDataPCc);
 #ifdef SKIP_ASM
 // The packed sphere trees and collision meshes of one list of the course's script file.
-// Descriptive names, both. loadCourseScripts doesn't match with the element indexed in place.
+// Descriptive names, both.
 inline tPackedModels* getSphereTreeList(const tCourseScripts* scripts, int index)
 {
     return &scripts->SphereTreeLists[index];
@@ -517,7 +517,6 @@ void loadCourseScripts(cCourseData* obj, const char* name)
                 mesh->NumFaces = numFaces;
                 mesh->NumVertices = numVertices;
                 mesh->Face = reinterpret_cast<int(*)[3]>(data);
-                // One step for both doesn't match.
                 data += numFaces * sizeof(int[3]);
                 data += padding;
                 mesh->Vertex = reinterpret_cast<t4Vector*>(data);

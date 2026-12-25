@@ -812,7 +812,6 @@ void cBXAudio::SayResultsScreen()
             }
         }
     } else if (roster->Mode == kGameModeCircuitShowoff) {
-        // Doesn't match with the call in the test.
         bool medal = getShowoffMedal(results->Records[0].TotalPoints, roster->Course) != kMedalNone;
         if (medal) {
             addNextLevelEvent(0x11, kSpeechNext_NextEvent, language, kind);

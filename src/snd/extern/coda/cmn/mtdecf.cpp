@@ -276,7 +276,7 @@ void Snd::decodemut(UTALKSTATE_CODA* state)
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 // The bit masks by count.
 namespace Snd {
 unsigned int bitmask[9] = { 0x0, 0x1, 0x3, 0x7, 0xF, 0x1F, 0x3F, 0x7F, 0xFF };

@@ -45,7 +45,6 @@ struct tRGB {
         G = g;
         B = b;
     }
-    // Written out: the match needs it.
     tRGB(const tRGB& c)
     {
         R = c.R;

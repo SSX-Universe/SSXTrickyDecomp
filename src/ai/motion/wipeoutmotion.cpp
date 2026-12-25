@@ -770,7 +770,6 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", translate__FR8t4VectorRC8t4Vector);
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", __apl__FR8t4VectorRC8t4Vector);
 
-// The unit's initialised data. It follows the functions: GCC names the static initialiser after the first global
-// that a file defines, and retail's is named after a function.
+// The unit's initialised data. Order matters for the match.
 unsigned int kGetUpSphereMask = 0xFC3; // the spheres to test while they get up
 int kLyingSphereMask = 0x273C3;        // the spheres to test while they lie

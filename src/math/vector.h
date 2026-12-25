@@ -114,17 +114,17 @@ inline t3Vector t3vect::operator!() const
     return static_cast<const t3Vector&>(*this);
 }
 inline t4Vector& operator+=(t4Vector& a, const t4Vector& b);
-// Descriptive name: a += b. The match needs it here, before the operator and before scaled.
+// Descriptive name: a += b. Order matters for the match.
 inline void translate(t4Vector& a, const t4Vector& b) { a += b; }
 
-// Descriptive name: v times scale. The match needs it after the operator that uses it.
+// Descriptive name: v times scale. Order matters for the match.
 inline t3Vector scaled(const t3Vector& v, float scale);
 inline t3Vector operator*(float scale, const t3Vector& v) { return scaled(v, scale); }
 inline t3Vector scaled(const t3Vector& v, float scale)
 {
     return t3Vector(v.Vector.X * scale, v.Vector.Y * scale, v.Vector.Z * scale);
 }
-// The match needs these two after the operators that use them.
+// Order matters for the match.
 inline float t3vect::operator*(const t3vect& v) const
 {
     return Vector.X * v.Vector.X + Vector.Y * v.Vector.Y + Vector.Z * v.Vector.Z;
@@ -270,12 +270,10 @@ struct tPose {
     /* 0x10 */ tquat Q;
 };
 
-// The empty constructors come after tPose on purpose: the match needs real calls to them in tPose(), and everything
-// below has them in line.
+// Order matters for the match.
 inline t4Vector::t4Vector() {}
 
-// The x, y and z of a vector, in place (descriptive name). The match needs an inline function here: a cast in place
-// doesn't keep the address.
+// The x, y and z of a vector, in place (descriptive name).
 inline const t3Vector& asVector3(const t4Vector& v) { return reinterpret_cast<const t3Vector&>(v); }
 
 inline t3Vector& t3Vector::operator=(const t4Vector& v)
@@ -287,10 +285,10 @@ inline t3Vector& t3Vector::operator=(const t4Vector& v)
 }
 
 inline t4Vector operator*(const t4Vector& a, float scale);
-// Every component times scale. The match needs it before the operator it uses.
+// Every component times scale. Order matters for the match.
 inline t4Vector operator*(float scale, const t4Vector& a) { return a * scale; }
 
-// EA's VU0 vector operators (SSX 3's). The match needs them without a "memory" clobber.
+// EA's VU0 vector operators (SSX 3's).
 inline t4Vector operator+(const t4Vector& a, const t4Vector& b)
 {
     t4Vector result;
@@ -364,7 +362,7 @@ inline t4Vector operator*(const t4Vector& a, float scale)
     return result;
 }
 
-// The match needs it here: ai/motion/wipeoutmotion has copies, written in the reverse order of the definitions.
+// Order matters for the match.
 inline tquat::tquat() {}
 
 inline t4Vector operator/(const t4Vector& a, float divisor)

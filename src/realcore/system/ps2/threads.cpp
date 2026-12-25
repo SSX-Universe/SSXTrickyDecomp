@@ -339,7 +339,7 @@ void takeThreadLock(int sema)
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 tSleeper gSleepers[MAXSLEEPERS] = { { 0, 0 } };
 
 #include "realthread.h"

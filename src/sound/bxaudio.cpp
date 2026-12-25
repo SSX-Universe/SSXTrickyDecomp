@@ -58,7 +58,7 @@ static const float kRiderSoundRadius = 40.0f;
 enum { SOUND_REPEAT_DELAY = 50 };
 
 #ifdef SKIP_ASM
-// The colours come first, for the match.
+// Order matters for the match.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 #include "sound/ssxSpeech.h"

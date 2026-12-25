@@ -42,7 +42,7 @@ enum { kNumCircuitCourses = 8 };
 
 const int kMedalPoints[4] = { 15, 10, 5, 0 };
 
-// Descriptive name: adds a prize to the list. A macro, as an inline function doesn't match.
+// Descriptive name: adds a prize to the list.
 #define ADD_PRIZE(player, kind, index)     \
     gPrizes[gNumPrizes].Player = (player); \
     gPrizes[gNumPrizes].Kind = (kind);     \

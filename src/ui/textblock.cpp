@@ -414,7 +414,7 @@ INCLUDE_ASM("ui/textblock", func_001966A8__FPv);
 
 INCLUDE_ASM("ui/textblock", func_001966E8__9c2DRenderffff);
 
-// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
+// The file's variables with values. Order matters for the match.
 
 // Five wide strings. The first two are read by the front end's texts; nothing refers to the last two.
 unsigned short kHeadingMark[] = { '~', 0 }; // starts a heading, and a question on the DVD content screen

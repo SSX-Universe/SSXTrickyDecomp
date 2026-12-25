@@ -76,7 +76,7 @@ public:
     // Descriptive name: whether the game mode is the lesson mode.
     bool isLessonMode();
 
-    // The order of these declarations gives the order of their copies in ai/ai.
+    // Order matters for the match.
     tAIState getAIState() { return CurrentAIState; }
     // Descriptive name: returns the name of the current state.
     const char* getAIStateName() { return AIStateName; }

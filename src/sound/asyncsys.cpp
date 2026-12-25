@@ -303,7 +303,7 @@ INCLUDE_ASM("sound/asyncsys", func_00209B98);
 
 INCLUDE_ASM("sound/asyncsys", func_00209BD8);
 
-// These stay after the functions: the static initialiser is named after the first global of the file.
+// Order matters for the match.
 class cAsyncSys;
 class cBankManager;
 cAsyncSys* gpAsyncSys = 0;

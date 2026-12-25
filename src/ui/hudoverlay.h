@@ -259,7 +259,7 @@ public:
     // Descriptive name: an offset that swings and dies out.
     float getBounceOffset(float time, float scale);
 
-    // Keep the order of the inline functions (doc/decomp_workflow.md).
+    // Order matters for the match.
     // Descriptive name: Returns where a part of the display is drawn.
     tHUDEntry* getEntry(int index) { return &gHUDLayouts[gHUDLayout].Entries[index]; }
     // Descriptive name: Returns the layout of the display.

@@ -22,7 +22,7 @@ void cGameData::freeReplayFile()
 
 INCLUDE_ASM("main/gamedatarecords", useReplayRoster__9cGameData);
 #ifdef SKIP_ASM
-// Descriptive name: copies memory and returns the destination, as memcpy. useReplayRoster doesn't match without the result.
+// Descriptive name: copies memory and returns the destination, as memcpy.
 inline void* copyMemory(void* dest, const void* source, unsigned int size)
 {
     MEM_copy(dest, source, size);

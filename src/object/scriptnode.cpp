@@ -21,7 +21,7 @@
 #include "ui/overlaycolours.h"
 #endif
 
-// The STL's construct. The match needs the throw().
+// Placement new.
 inline void* operator new(unsigned int, void* place) throw() { return place; }
 
 // Descriptive names, for the next two: the replay keeps the sphere tree as its place in the course's table.

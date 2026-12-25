@@ -1,7 +1,7 @@
 // Descriptive file name (the real one isn't known).
 #include "common.h"
 #include "stdio.h"
-// Keep the order of the includes (doc/decomp_workflow.md).
+// Order matters for the match.
 #include "bx/appman.h"
 #ifdef SKIP_ASM
 #include "object/objunknown346488.h"
@@ -1961,7 +1961,7 @@ INCLUDE_ASM("ui/hudoverlay", getEntry__11cHUDOverlayi);
 INCLUDE_ASM("ui/hudoverlay", _$_11cHUDOverlay);
 
 #ifdef SKIP_ASM
-// Last, so that the static initialiser comes after the file's functions.
+// Order matters for the match.
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
 
@@ -1978,7 +1978,7 @@ INCLUDE_ASM("ui/hudoverlay", __tf11cHUDOverlay);
 
 INCLUDE_ASM("ui/hudoverlay", func_001A6B88);
 
-// The file's variables with values. They have to follow the functions (doc/decomp_workflow.md).
+// The file's variables with values. Order matters for the match.
 
 // Descriptive name: the 14 parts of the boost meter, from the bottom. The constructor sets the picture and the y again.
 tHUDMeterPart gHUDMeterParts[NUM_HUD_METER_PARTS] = {

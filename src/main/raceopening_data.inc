@@ -1,4 +1,4 @@
-// The file's data. It stands above the functions, for the match.
+// The file's data. Order matters for the match.
 // Descriptive name: the names of the race views.
 static const char* kRaceViewNames[58] = {
     "RaceLoaded", "FreeLoaded", "ShowLoaded", "STG_VEN_1", "STG_VEN_2", "STG_VEN_3", "STG_VEN_4", "UNTR_VEN",
@@ -315,7 +315,7 @@ static short kRaceVariantSequences[kNumRaceVariants][kNumRaceLoadParts] = {
     { 495, 507, 145, 146, 147, 148 },
 };
 
-// The race opening tables. Static, for the match.
+// The race opening tables.
 
 // Descriptive name: The rules for slot 0 of a race's opening.
 static const tRaceOpeningRule kLoadedOpeningRules[9] = {

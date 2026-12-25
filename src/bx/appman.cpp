@@ -202,7 +202,7 @@ INCLUDE_ASM("bx/appman", func_0017CBC8);
 
 INCLUDE_ASM("bx/appman", func_0017CC08);
 
-// These stay after the functions: the static initialiser is named after the first global of the file.
+// Order matters for the match.
 class cApplication;
 cApplication* cAppMan::TheAppMan = 0;
 int gRenderAfterUpdates = 1;

@@ -78,7 +78,7 @@ INCLUDE_ASM("ai/boarderanim", initAnimMap__Fv);
         gRiderSequenceInfo[id].Kind = KIND_RIDER; \
     }
 
-// Descriptive name: adds a variant to a sequence that has several. A macro, as an inline function gives other code.
+// Descriptive name: adds a variant to a sequence that has several.
 #define ADD_VARIANT(variant, id, animation0, animation1, animation2) \
     { \
         gVariantAnims[variant][0] = animation0; \

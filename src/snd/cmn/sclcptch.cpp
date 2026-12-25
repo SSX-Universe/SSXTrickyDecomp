@@ -63,7 +63,7 @@ void iSNDcalcpitch(int key)
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 // The fractional semitone steps iSNDdetunetolinear scales by.
 unsigned char sndcents[256] = {
     0, 1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 9, 9, 10, 11,

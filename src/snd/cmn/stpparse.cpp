@@ -175,6 +175,6 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 // The envelope of a patch that has none.
 signed char snddefaultenvelope[5] = { -1, -1, -1, 127, 127 };

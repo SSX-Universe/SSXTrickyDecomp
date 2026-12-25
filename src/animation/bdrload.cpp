@@ -54,7 +54,7 @@ void cBdrLoad::addPart(const char* name, tCharModel* model, cMdfArchive* archive
 
 INCLUDE_ASM("animation/bdrload", buildBoarder__8cBdrLoadP12tBdrLoadSlot);
 #ifdef SKIP_ASM
-// Descriptive name: sets the model the shadow is drawn with. Written in place it doesn't match.
+// Descriptive name: sets the model the shadow is drawn with.
 static inline void setShadowModel(cBoarderModel& models, tCharModel* model)
 {
     models.ShadowModel = model;

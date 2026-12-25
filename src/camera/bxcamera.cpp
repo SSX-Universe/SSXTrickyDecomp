@@ -2,7 +2,7 @@
 #include "bx/core/hashname.h"
 
 #ifdef SKIP_ASM
-// The order of the headers matters, see doc/data_sections.md.
+// Order matters for the match.
 #include "math/matrix.h"
 #include "camera/camera.h"
 #include "util/courseresolve.h"

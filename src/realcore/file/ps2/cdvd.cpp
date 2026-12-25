@@ -562,7 +562,7 @@ char* CDVD_findentry(const char* name)
 }
 #endif
 
-// The match needs this after the functions: the static initialiser is named after the first global that a file defines.
+// Order matters for the match.
 tCdState gDiscState = { 0 };
 int D_00349D98[10] = { 0 }; // nothing refers to these; the gap before the 64-byte aligned sector buffer
 char cdsectorbuffer[CDSECTORSIZE] = { 0 };

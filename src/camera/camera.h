@@ -8,13 +8,13 @@ class cBoarder;
 struct tCamDirectorCue;
 
 // What the camera files hold: a camera says where the view stands and what it looks at, a path goes through several cameras,
-// and a scene places riders. The order of the classes matters, see doc/data_sections.md.
+// and a scene places riders. Order matters for the match.
 
-// How a shot smooths its position: anything over 0 does. The match needs an enum (descriptive names).
+// How a shot smooths its position: anything over 0 does (descriptive names).
 enum tCamShotKind {
     CAM_SHOT_KIND_NONE = -1
 };
-// Whether parts of a shot are set: the match needs an enum (descriptive names).
+// Whether parts of a shot are set (descriptive names).
 enum tCamShotValue {
     CAMSHOT_UNSET,
     CAMSHOT_SET

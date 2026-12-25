@@ -1,7 +1,7 @@
 #ifndef MAIN_GAME_H
 #define MAIN_GAME_H
 
-// No #pragma interface here, for the match: it would move the copies of the inline members in front of main/game's code.
+// Order matters for the match: no #pragma interface here.
 
 #include "bx/appman.h"
 #include "bx/bxobjnode.h"
@@ -46,7 +46,7 @@ struct tGameView {
     /* 0x20 */ cRenderView View;
 
     tGameView() {}
-    // Written out, for the match: resetViews and showLeaderFirst copy a view field by field.
+    // Copies a view field by field.
     tGameView(const tGameView& v) : Window(v.Window)
     {
         Camera = v.Camera;
@@ -119,8 +119,6 @@ public:
         NumViews = UsualNumViews;
         divideScreen(this);
     }
-    // A view by its index and the view being drawn. createViews and resetViews only match with Views[index], most others with
-    // these.
     // Descriptive name: returns a view by its index.
     tGameView* getView(int index) { return &Views[index]; }
     // Descriptive name: returns the view being drawn.

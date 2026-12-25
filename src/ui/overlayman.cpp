@@ -5,7 +5,7 @@
 #endif
 #include <stdio.h>
 #include <string.h>
-// Keep the order of the includes (doc/decomp_workflow.md).
+// Order matters for the match.
 #include "ui/textblock.h"
 #include "bx/appman.h"
 #include "object/objunknown346488.h"

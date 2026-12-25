@@ -63,7 +63,7 @@ public:
         /* 0x0C */ float Len;
     };
 
-    // SSX 3 names. The order matters for the match.
+    // SSX 3 names. Order matters for the match.
     t4Vector getStart() const { return t4Vector(Start, 1.0f); }
     tPathEventNode* getAllEvents() { return Events; }
     int getNumEvents() const { return NumEvents; }

@@ -13,7 +13,7 @@ enum { NUM_ANIM_CHANNELS = 16 };
 // Small methods over the segment and channel records.
 class cAnimSegment : public tSegmentRecord {
 public:
-    // The segment's cubic at time, which is held inside the segment. The match needs it stored in each branch.
+    // The segment's cubic at time, which is held inside the segment.
     void getValue(const float time, float& value) const
     {
         if (time < m_fStart) {

@@ -783,7 +783,7 @@ void cReplayControlOverlay::drawStateText()
             TitleFont->textExtent(name, 0, scale); // the width isn't used
             TitleFont->textCentred(scale, 320.0f, top, name);
         }
-        // That yaw highlight is being marked.
+        // That a highlight is being marked.
         if (Marking) {
             gShapeRenderer.setColour(red);
             float x = PanelLeft + PanelWidth - 71.0f;

@@ -108,7 +108,7 @@ inline float minradian(float angle)
     return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * (2.0f * EA::Math::kPi);
 }
 
-// Clamps x to [lo, hi]. The match needs a conditional expression, as in the int overload.
+// Clamps x to [lo, hi].
 inline float bracket(float lo, float x, float hi) { return x < lo ? lo : hi < x ? hi : x; }
 
 inline int bracket(int lo, int x, int hi) { return lo <= x ? (x <? hi) : lo; }
