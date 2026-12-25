@@ -440,10 +440,9 @@ typedef struct SNDFILTERDEF {
 } SNDFILTERDEF;
 
 // A queued stream request. Names from the PSP debug info where it has the member; those are volatile there too.
-// firstpacket, lastpacket, numchunks and totalchunks aren't in it and have descriptive names. Two threads are NOT shown for
-// them: all their direct uses are on the game's thread, SNDSTRMI_service's too (SYNCTASK_run, SNDSYS_service), and the
-// sound thread only moves them when SNDSTRMI_removerequest copies whole requests. All but numchunks are volatile for the
-// match of SNDSTRMI_queue only.
+// firstpacket, lastpacket, numchunks and totalchunks aren't in it and have descriptive names. All their direct uses are on the
+// game's thread, but the sound thread moves them too: SNDSTRMI_framescallback calls SNDSTRMI_removerequest, which copies whole
+// requests. The match of SNDSTRMI_queue needs firstpacket, lastpacket and totalchunks volatile, but not numchunks.
 typedef struct SNDSTREAMREQUEST {
     /* 0x00 */ volatile int streamrequestid;  // the file stream's request
     /* 0x04 */ volatile int sndrequesthandle; // the low byte is the stream
@@ -479,8 +478,9 @@ typedef struct SNDSTREAMREQUEST {
 #define STREAM_MAXTIMEDBYTES 4000000
 
 // A stream. Names from the PSP debug info where it has the member; those are volatile there where they are here.
-// It has no counterpart of prequests, maxrequests and numrequests (descriptive names); the match needs
-// them volatile.
+// It has no counterpart of prequests, maxrequests and numrequests (descriptive names). The sound thread changes numrequests in
+// SNDSTRMI_removerequest. For maxrequests no second thread is known: it is volatile as retail loads it unsigned and then
+// extends its sign.
 typedef struct SNDSTREAMCHANNEL {
     /* 0x000 */ SNDSTREAMREQUEST* prequests;       // the requests, in the order they play
     /* 0x004 */ int streamhandle;                  // the file stream, or its tap

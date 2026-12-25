@@ -102,7 +102,6 @@ places and percentages over.
 | fe/fe3dstates_options | `showGameOptions__17cFE3DStateOptions` | 0x0029F5F0 | 94.39% | same | script |  |
 | fe/fe3dstates_options | `createMemoryCardPage__17cFE3DStateOptions` | 0x002A7FD8 | 92.13% | same | script |  |
 | gamesock/deci2copydatacommdriver | `receivePacket__24CDeci2CopydataCommDriverP12tDeci2Packet` | 0x002B7550 | 99.50% | same | script | stack frame 0x4F0, ours 0x10 |
-| gamesock/deci2copydatacommdriver | `CDeci2CopyDataDriver__DeciHandler` | 0x002B7590 | 90.41% | same | by hand | 0x002B76F4 / +15C: only $v0 at the end differs, and the function returns nothing |
 | gamesock/deci2packetlink | `open__16cDeci2PacketLink` | 0x002B7B78 | 98.46% | same | script |  |
 | gamesock/deci2packetlink | `sendPacket__16cDeci2PacketLinkP11tCommPacketPCvi` | 0x002B7C50 | 95.36% | same | script |  |
 | gamesock/string_ | `GetLine__7CStringR7CStringb` | 0x002B99F8 | 89.25% | same | script, by hand | stack frame 0x90, ours 0xA0 |
@@ -131,7 +130,6 @@ places and percentages over.
 | snd/ps2/dtsencoder | `DTSENC_transform7` | 0x002D9E90 | 94.44% | same | script |  |
 | snd/ps2/dtsencoder | `DTSENC_quantize10bit` | 0x002DA694 | 93.55% | same | script |  |
 | snd/ps2/snddrv | `SNDPLATFORM_init__Fv` | 0x002DBC10 | 98.31% | same | by hand | 0x002DC1B8 / +5A8: a byte is loaded again instead of kept; nothing writes it in between |
-| snd/ps2/snddrv | `SNDDRV_queuetransfer` | 0x002DE108 | 87.86% | same | script, by hand |  |
 | snd/ps2/snddrv | `SNDPLATFORM_memalloc` | 0x002DE640 | 69.40% | same | by hand | 0x002DE744 / +F4, 0x002DE83C / +22C: the entry's byte offset is counted along with the index instead of worked out from it; the stores into the new entry stand on two paths in ours; same loads and stores on each path |
 | snd/cmn/srender | `SNDI_validrendermode__FPiP15SNDIPATCHHEADER` | 0x002DEF00 | 97.16% | same | by hand | 0x002DEF90 / +90, 0x002DEFD8 / +D8: the branch at +54 is turned round, so that values meet in other registers; same tests and values on each path |
 | snd/cmn/spktplay | `SNDPKTPLAY_create` | 0x002DF278 | 68.72% | same | by hand | 0x002DF2F8 / +74, 0x002DF300 / +90: found or not found is decided by comparing the index with the number of players again; same outcome in both cases |
@@ -166,7 +164,6 @@ above say why they don't matter. The order here has no meaning: a function isn't
 - `loadCourse__FP11cCourseDatai`: 0025F3C4 condition
 - `markGroupActive__FP13cCourseRefManPv`: 00260084 condition; 002600F4 condition
 - `onCreateScreen__25cFE3DStateCharacterSelect`: 00276FE0 r6?; 00277DE4 r6?
-- `CDeci2CopyDataDriver__DeciHandler`: 002B76F4 r2 at the end
 - `iSPCH_ChooseSentence`: 002BDEAC stores differ; 002BE010 condition; 002BE084 condition; 002BE134 stores before this point differed already
 - `SNDSTRMI_create`: 002D2568 condition; 002D2584 retail has a call 0x002FB468
 - `SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAYOPTS`: 002D5F80 condition
