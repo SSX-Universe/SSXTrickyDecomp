@@ -39,6 +39,10 @@ struct tPatchCacheRef {
     /* 0x4 */ int LightMap; // -1 for none
 };
 
+// Descriptive names: how many patches a frame can have, and how many textures QueueProjectiveTexture can keep.
+#define MAX_PATCHES 2048
+#define MAX_QUEUED_TEXTURES 8
+
 // What QueueProjectiveTexture was given.
 struct tQueuedEntry {
     /* 0x00 */ t4Vector Position; // nothing reads it
@@ -56,7 +60,7 @@ enum ePatchList {
     PATCHLIST_MIXED = 3
 };
 
-// One 0x18-byte entry of the patch pool; the lists run through Next.
+// One entry of the patch pool; the lists run through Next.
 struct tPatchEntry {
     /* 0x00 */ ePatchList Type;
     /* 0x04 */ int FirstProgram; // 3 for a clipped patch, else 0: which programs draw it
@@ -78,8 +82,8 @@ struct tPatchList {
 // The PS2 patch renderer.
 class cPS2BezierMan : public cBezierMan {
 public:
-    // The programs' constants for each kind of patch.
-    unsigned int get4x4Table() { return Tables[0]; } // the addresses of the programs' constants, one for each ePatchList
+    // The addresses of the programs' constants for each kind of patch.
+    unsigned int get4x4Table() { return Tables[0]; }
     unsigned int get6x6Table() { return Tables[1]; }
     unsigned int get8x8Table() { return Tables[2]; }
     unsigned int getMixedTable() { return Tables[3]; }
@@ -105,10 +109,8 @@ public:
     // Descriptive name: Adds a projective texture to the queue for the patches.
     virtual void QueueProjectiveTexture(const t4Vector* position, const t4Matrix* clipMatrix, const t4Matrix* uvMatrix,
                                         float unusedValue, int texture);
-    // Descriptive name: allocates the patch pool and clears the lists (Init).
     // Descriptive name: Allocates the patch pool and clears the patch lists.
     void InitPatchPool();
-    // Descriptive name: frees the patch pool.
     // Descriptive name: Frees the patch pool.
     void PurgePatchPool();
     // Descriptive name: Allocates and fills the bezier tables.
@@ -118,7 +120,7 @@ public:
     // Descriptive name: Fills a table with t cubed, t squared, t and 1 for each step.
     void FillBasisTable(float*& table);
     // Descriptive name: draws a second pass over the patches that the queued boxes fall on.
-    void drawQueued(cPS2GraphicsMan* gfxMan); // draws the patches the queued entries fall on
+    void drawQueued(cPS2GraphicsMan* gfxMan);
 
     /* 0x004 */ char Unknown04[0xC];
     /* 0x010 */ float mNearLODcm;
@@ -128,11 +130,11 @@ public:
     /* 0x020 */ bool mShadowsEnabled;
     /* 0x024 */ int mLmapStart;
     /* 0x028 */ float LightMapSize; // how many texels of a light map a patch has on each side
-    /* 0x02C */ int mNumQueued; // the entries at 0x30, 0xA0 bytes each
-    /* 0x030 */ tQueuedEntry mQueued[8];
+    /* 0x02C */ int mNumQueued; // how many of mQueued are in use
+    /* 0x030 */ tQueuedEntry mQueued[MAX_QUEUED_TEXTURES];
     /* 0x530 */ void* TableMemory; // holds the tables
     /* 0x534 */ unsigned int Tables[4]; // the constants chains the draw state manager calls (EE addresses)
-    /* 0x544 */ tPatchEntry* mPatchPool; // 0xC000 bytes
+    /* 0x544 */ tPatchEntry* mPatchPool; // MAX_PATCHES of them
     /* 0x548 */ int mNumPatches;
     /* 0x54C */ int mNum4x4Patches;
     /* 0x550 */ tPatchEntry* m4x4Patches;

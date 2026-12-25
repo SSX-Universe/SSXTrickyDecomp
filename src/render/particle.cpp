@@ -13,7 +13,7 @@
 #include "bx/appman.h"
 #include "render/bxps2tex.h"
 
-// Descriptive name: The graphics blend mode of each blend mode of a particle effect.
+// Descriptive name: The graphics blend mode of each blend mode of a particle effect. It has 8 of them, though render allows 10.
 static const int kParticleBlendModes[8] = {
     GM_BLEND_ADD,    GM_BLEND_ALPHA,  GM_BLEND_SCALE,  GM_BLEND_KEEP,
     GM_BLEND_DARKEN, GM_BLEND_OPAQUE, GM_BLEND_INVERT, GM_BLEND_SUBTRACT,
@@ -43,7 +43,7 @@ void tParticleEmitter::init(int numParticles, int numBlur, float endTime, float 
 
 INCLUDE_ASM("render/particle", randomize__16tParticleEmitter);
 #ifdef SKIP_ASM
-// Picks new random seeds, each in [1, 2).
+// Picks new random seeds, each from 1 to 2. The middle, 1.5, is taken off wherever a range is scaled by a seed.
 void tParticleEmitter::randomize()
 {
     SeedX0 = frand(1.0f) + 1.0f;
@@ -392,7 +392,7 @@ INCLUDE_ASM("render/particle", render__11tNodeEffect);
 void tNodeEffect::render()
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
-    if (graphics->ClipBoxToView(BoundBox.MinPoint, BoundBox.MaxPoint) == 1) {
+    if (graphics->ClipBoxToView(BoundBox.MinPoint, BoundBox.MaxPoint) == GM_CLIPCODE_OUTSIDE) {
         return;
     }
     // Written with a pointer: the match needs it.

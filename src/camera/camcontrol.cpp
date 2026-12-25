@@ -90,7 +90,6 @@ cCamControl::~cCamControl()
 
 INCLUDE_ASM("camera/camcontrol", addPlayerCamera__FPvT0);
 #ifdef SKIP_ASM
-// Descriptive name: adds a player's camera to the ones that are updated.
 void addPlayerCamera(void*, void* object)
 {
     int index = gNumPlayerCameras;
@@ -128,7 +127,6 @@ const char* getScriptsName()
 
 INCLUDE_ASM("camera/camcontrol", getTrackName__Fv);
 #ifdef SKIP_ASM
-// The name of the current track's data.
 const char* getTrackName()
 {
     switch (gGameData.Roster.Course) {
@@ -281,6 +279,7 @@ void getReplayCamera(float* yaw, float* pitch, float* distance, float* fieldOfVi
 
 INCLUDE_ASM("camera/camcontrol", setReplayCamera__Fffffii);
 #ifdef SKIP_ASM
+// Keeps the values within limits. The nearer the camera is, the wider its view has to be.
 void setReplayCamera(float yaw, float pitch, float distance, float fieldOfView, int rider, int restart)
 {
     CamCamera camera("replay cam");

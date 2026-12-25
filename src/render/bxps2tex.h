@@ -34,6 +34,8 @@ enum eMipKind {
     MIP_NONE = 3,
 };
 
+// Descriptive name: how many textures there can be.
+#define MAX_TEXTURES 0x200
 // Descriptive name: how many palettes fit into GS memory at once.
 #define MAX_TEXTURE_SLOTS 80
 
@@ -185,7 +187,7 @@ public:
     /* 0x44 */ int MipTextureHigh8; // the textures that are the second mip level of all others, one per eMipKind
     /* 0x48 */ int MipTexture8Bit;
     /* 0x4C */ int MipTexture32Bit;
-    /* 0x50 */ long MipAddresses[3]; // their addresses for the MIPTBP1 register, picked by the texture's MipKind
+    /* 0x50 */ long MipAddresses[MIP_NONE]; // their addresses for the MIPTBP1 register, picked by the texture's MipKind
     /* 0x68 */ int NumSlots;
     /* 0x6C */ tPS2TexSlot* Slots;
     /* 0x70 */ int BoundTexture1; // the texture in texture slot 1, or -1
