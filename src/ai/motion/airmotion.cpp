@@ -164,9 +164,9 @@ void cAirMotion::resolve()
                 Velocity *= turn * -0.260324538f + 1.11358798f;
             }
             int tricks = RiderMetrix.Totals.NumUberTricks;
-            float points = RiderMetrix.evLand(0, fakie, GroundNormal.Vector.Z < 0.7f);
-            flagEventBoostPowerUp(points);
-            // The points that make the rider glad, by the player's rank.
+            float trickPower = RiderMetrix.evLand(0, fakie, GroundNormal.Vector.Z < 0.7f);
+            flagEventBoostPowerUp(trickPower);
+            // The power of a trick that makes the rider glad, by the player's rank.
             float levels[10] = { 0.75f, 0.68f, 0.6f, 0.55f, 0.5f, 0.45f, 0.4f, 0.35f, 0.3f, 0.25f };
             if (RiderMetrix.Totals.NumUberTricks > tricks) {
                 setTrickScore(2.0f);
@@ -175,11 +175,11 @@ void cAirMotion::resolve()
                     SayUberTrick(gpBXAudio, this);
                 }
                 NextUberTrick = (NextUberTrick + 1) % 4;
-            } else if (points > levels[Entry->Rank]) {
-                scheduleGoodReaction(1, points);
+            } else if (trickPower > levels[Entry->Rank]) {
+                scheduleGoodReaction(1, trickPower);
             }
             Handler->addLanding(closing);
-            gpBXAudio->Land(this, points);
+            gpBXAudio->Land(this, trickPower);
         } else {
             LastLandSpeed = -closing;
             tCollideInfo wipeOut;

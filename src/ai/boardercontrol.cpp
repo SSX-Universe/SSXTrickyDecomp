@@ -12,11 +12,11 @@
 
 INCLUDE_ASM("ai/boardercontrol", setupLean__8cBoarderf);
 #ifdef SKIP_ASM
-// SSX 3's cRider::setupLean: leans towards value, less below full speed and slower in deep snow.
-void cBoarder::setupLean(float value)
+// SSX 3's cRider::setupLean: goes towards the lean asked for, less below full speed and slower in deep snow.
+void cBoarder::setupLean(float lean)
 {
     if (BoostWarp == 0.0f) {
-        value = bracket(-0.90518558f, value, 0.90518558f);
+        lean = bracket(-0.90518558f, lean, 0.90518558f);
     }
     float fullSpeed = 1138.2727f;
     if (BoardKind != kBoard_Alpine) {
@@ -27,22 +27,22 @@ void cBoarder::setupLean(float value)
     }
     float speedScale = ~Velocity / fullSpeed;
     if (speedScale < 1.0f) {
-        value *= speedScale;
+        lean *= speedScale;
     }
-    float rate = bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f);
+    float rate = bracket(0.1f, EA::Math::fAbs(lean - Lean.X) * 7.0173593f, 8.0183487f);
     if (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder) {
         rate *= 0.59997261f;
     }
-    Lean.RateSlide(value, rate);
+    Lean.RateSlide(lean, rate);
 }
 #endif
 
 INCLUDE_ASM("ai/boardercontrol", setupRailBalance__8cBoarderf);
 #ifdef SKIP_ASM
 // Like SSX 3's cRider::setupRailBalance.
-void cBoarder::setupRailBalance(float value)
+void cBoarder::setupRailBalance(float lean)
 {
-    Lean.RateSlide(value, bracket(0.1f, EA::Math::fAbs(value - Lean.X) * 7.0173593f, 8.0183487f));
+    Lean.RateSlide(lean, bracket(0.1f, EA::Math::fAbs(lean - Lean.X) * 7.0173593f, 8.0183487f));
 }
 #endif
 
@@ -64,32 +64,32 @@ void cBoarder::setupCrouchBrake(float crouch, float brake)
 
 INCLUDE_ASM("ai/boardercontrol", moveCrouch__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::moveCrouch(float value)
+void cBoarder::moveCrouch(float crouch)
 {
-    if (value > 0.0f && Brake.X != 0.0f) {
-        value = 0.0f;
+    if (crouch > 0.0f && Brake.X != 0.0f) {
+        crouch = 0.0f;
     }
-    float distance = EA::Math::fAbs(value - Crouch.X);
+    float distance = EA::Math::fAbs(crouch - Crouch.X);
     float rate = distance < 0.1f ? 0.1f : distance;
-    Crouch.RateSlide(value, rate * 5.0024881f);
+    Crouch.RateSlide(crouch, rate * 5.0024881f);
 }
 #endif
 
 INCLUDE_ASM("ai/boardercontrol", moveBrake__8cBoarderf);
 #ifdef SKIP_ASM
-void cBoarder::moveBrake(float value)
+void cBoarder::moveBrake(float brake)
 {
     if (BoostWarp == 0.0f && ControlState != CS_FinishLine) {
-        value = bracket(-1.0f, value, 1.0f);
+        brake = bracket(-1.0f, brake, 1.0f);
     }
-    float target = value;
+    float target = brake;
     float lean = Lean.X;
     float leanTarget = Lean.Z;
     if (target != 0.0f && Crouch.X > 0.0f) {
         target = 0.0f;
     }
     if ((leanTarget < 0.0f && target > 0.0f) || (leanTarget > 0.0f && target < 0.0f)) {
-        target = -value;
+        target = -brake;
         if ((lean > 0.0f && leanTarget < 0.0f) || (lean < 0.0f && leanTarget > 0.0f)) {
             leanTarget = EA::Math::fAbs(Lean.Y * Brake.X / lean);
             Brake.RateSlide(target, leanTarget);
@@ -124,7 +124,7 @@ void cBoarder::leavePrewind()
         break;
     }
     default: {
-        float amount = (Entry->Stats[kAbility_Spin] * 0.67417812f * (1.0f / 255.0f) + 0.54491389f) * 11.5171995f;
+        float amount = scaleAbility(Entry->Stats[kAbility_Spin], 0.67417812f, 0.54491389f) * 11.5171995f;
         float turn = amount * PrewindSpin.X;
         float flip = amount * (2.0f / 3.0f) * PrewindFlip.X;
         if (BoardKind == kBoard_Alpine) {
@@ -251,7 +251,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
             RiderAnim.blendOutAll();
         } else if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab &&
                    RiderAnim.isCurrentAnimEventSet(2, kSEQR_Body)) {
-            RiderAnim.setFrameRateFactor(Entry->Stats[kAbility_GrabSpeed] * 0.805783391f * (1.0f / 255.0f) + 0.782120347f);
+            RiderAnim.setFrameRateFactor(scaleAbility(Entry->Stats[kAbility_GrabSpeed], 0.805783391f, 0.782120347f));
             int (*row)[kNumTrickCols] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
             for (int i = 0; i < kNumTrickRows; i++) {
                 if (row[i][kTrickCol_Grab] == RiderAnim.getCurrentAnimID(kSEQR_Body)) {
@@ -283,7 +283,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
             ready = RiderAnim.isCurrentAnimEventSet(3, kSEQR_Body);
         }
         if (ready) {
-            RiderAnim.setFrameRateFactor(Entry->Stats[kAbility_GrabSpeed] * 0.805783391f * (1.0f / 255.0f) + 0.782120347f);
+            RiderAnim.setFrameRateFactor(scaleAbility(Entry->Stats[kAbility_GrabSpeed], 0.805783391f, 0.782120347f));
             RiderAnim.blendOutAll();
             int (*row)[kNumTrickCols] = kTrickInputs[Entry->TrickSet][Entry->BoardKind];
             for (int i = 0; i < kNumTrickRows; i++) {
@@ -329,10 +329,7 @@ void cBoarder::playPunchAnim(float x, float y)
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Punch) {
         return;
     }
-    RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) | boneMask(kRiderJoint_Shoulder1) |
-                              boneMask(kRiderJoint_Elbow1) | boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
-                              boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) | boneMask(kRiderJoint_Wrist0) |
-                              boneMask(kRiderJoint_Hand0) | boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
+    RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine1) | boneMask(kRiderJoint_Spine2));
     float angle = EA::Math::fATan2(x, y);
     PunchAngle = angle;
     float size = EA::Math::fAbs(angle);
@@ -372,12 +369,7 @@ void cBoarder::playBadReaction()
             (RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_RL_BASECYCLEFAST ||
              RiderAnim.getCurrentAnimID(kSEQR_Body) == kAID_FL_FINISHCYCLE)) {
             if (cAppMan::TheAppMan->Game->AI->Tick - BadReactionTick < 6 * 60) {
-                RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) |
-                                          boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Elbow1) |
-                                          boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
-                                          boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
-                                          boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) |
-                                          boneMask(kRiderJoint_Spine2));
+                RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine2));
                 RiderAnim.play(kAID_RR_NEG, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
             }
@@ -397,12 +389,7 @@ void cBoarder::playGoodReaction()
     if (GoodReactionTick >= 0) {
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
             if (cAppMan::TheAppMan->Game->AI->Tick - GoodReactionTick < 6 * 60) {
-                RiderAnim.setGraftingMask(boneMask(kRiderJoint_Spine3) | boneMask(kRiderJoint_Head) |
-                                          boneMask(kRiderJoint_Shoulder1) | boneMask(kRiderJoint_Elbow1) |
-                                          boneMask(kRiderJoint_Wrist1) | boneMask(kRiderJoint_Hand1) |
-                                          boneMask(kRiderJoint_Shoulder0) | boneMask(kRiderJoint_Elbow0) |
-                                          boneMask(kRiderJoint_Wrist0) | boneMask(kRiderJoint_Hand0) |
-                                          boneMask(kRiderJoint_Spine2));
+                RiderAnim.setGraftingMask(upperBodyMask() | boneMask(kRiderJoint_Spine2));
                 RiderAnim.play(kAID_RR_POS, 0, PLAY_FROM_START);
                 RiderAnim.clearGraftingMask();
                 SayGoodReaction(gpBXAudio, this, GoodReactionAmount);

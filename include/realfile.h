@@ -16,6 +16,10 @@ struct TAPSTRUCTtag;
 #define STREAMCHUNK_WRAP -1 // the data goes on at the start of the buffer
 #define STREAMCHUNK_FREE -2 // released, or meant for no tap
 
+// The parts of STREAMCHUNKHDR::size while the chunk waits for its tap. Descriptive names.
+#define STREAMCHUNK_SIZE 0xFFFFFF
+#define STREAMCHUNK_TAP 0xFF000000 // the tap's number
+
 // A buffered read request on a stream. Size 0x124 on the PS2. The names from frommemory on are descriptive.
 struct REQUESTSTRUCTtag {
     /* 0x000 */ int id;       // low byte: index in the stream's request array

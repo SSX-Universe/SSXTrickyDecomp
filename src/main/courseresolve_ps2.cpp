@@ -253,15 +253,15 @@ INCLUDE_ASM("main/courseresolve_ps2", ResolveDataDMA__FP18cCourseResolve_PS2PC12
 int ResolveDataDMA(cCourseResolve_PS2* resolve, const tResolveFile* file)
 {
     if (file == 0) {
-        return 4;
+        return kResolve_NoFile;
     }
-    if (file->NumModels > 4000) {
-        return 6;
+    if (file->NumModels > kMaxModels) {
+        return kResolve_TooManyModels;
     }
     if (file->Models != 0 && ResolveModelsDMA(resolve, file->NumModels, file->Models) != 0) {
-        return 0;
+        return kResolve_Ok;
     }
-    return 0;
+    return kResolve_Ok;
 }
 #endif
 
@@ -290,21 +290,21 @@ int ResolveModelDMA(cCourseResolve_PS2* resolve, tModelRecord* model)
 
 INCLUDE_ASM("main/courseresolve_ps2", ResolveModelDMAHierarchies__FP18cCourseResolve_PS2iP10tModelMeshi);
 #ifdef SKIP_ASM
-int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMesh* hierarchies, int flags)
+int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMesh* hierarchies, int modelFlags)
 {
     ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHIES");
     tModelMesh* hierarchy = hierarchies;
     for (int i = 0; i < count; i++, hierarchy++) {
         ResolveDebugPrint("### RESOLVING MODEL DMA HEIRARCHY");
         if (hierarchy->MeshLodHi != 0) {
-            ResolveMeshDMA(resolve, hierarchy->MeshLodHi, flags);
+            ResolveMeshDMA(resolve, hierarchy->MeshLodHi, modelFlags);
         }
         if (hierarchy->MeshLodMed != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodMed) {
-            ResolveMeshDMA(resolve, hierarchy->MeshLodMed, flags);
+            ResolveMeshDMA(resolve, hierarchy->MeshLodMed, modelFlags);
         }
         if (hierarchy->MeshLodLo != 0 && hierarchy->MeshLodHi != hierarchy->MeshLodLo
             && hierarchy->MeshLodMed != hierarchy->MeshLodLo) {
-            ResolveMeshDMA(resolve, hierarchy->MeshLodLo, flags);
+            ResolveMeshDMA(resolve, hierarchy->MeshLodLo, modelFlags);
         }
     }
     return 1;
@@ -313,12 +313,12 @@ int ResolveModelDMAHierarchies(cCourseResolve_PS2* resolve, int count, tModelMes
 
 INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshDMA__FP18cCourseResolve_PS2P8tPS2Meshi);
 #ifdef SKIP_ASM
-int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int flags)
+int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int modelFlags)
 {
     ResolveDebugPrint("### RESOLVING MESH DMA ");
     tPS2MeshContext** context = mesh->Contexts;
     for (int i = 0; i < mesh->NumContexts; i++) {
-        ResolveMeshContextDMA(resolve, *context, flags);
+        ResolveMeshContextDMA(resolve, *context, modelFlags);
         context++;
     }
     return 1;
@@ -327,10 +327,10 @@ int ResolveMeshDMA(cCourseResolve_PS2* resolve, tPS2Mesh* mesh, int flags)
 
 INCLUDE_ASM("main/courseresolve_ps2", ResolveMeshContextDMA__FP18cCourseResolve_PS2P15tPS2MeshContexti);
 #ifdef SKIP_ASM
-int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context, int flags)
+int ResolveMeshContextDMA(cCourseResolve_PS2* resolve, tPS2MeshContext* context, int modelFlags)
 {
     ResolveDebugPrint("### RESOLVING PS2 MESH CONTEXT DMA ");
-    if (flags & 0x10) {
+    if (modelFlags & MODEL_SPLIT_CHAIN) {
         PackChainCntBlocks(context->VifOffset, context->FirstProgramRef, context->SecondProgramRef, context->UVOffsetRef);
     } else {
         FlattenChain(context->VifOffset, context->FirstProgramRef, context->SecondProgramRef, context->UVOffsetRef);

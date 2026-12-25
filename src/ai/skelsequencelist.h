@@ -17,7 +17,7 @@ public:
     // Turns every sequence of the list by an angle.
     void changeHeadingOffset(float delta);
     // Sets the mirror flag of every sequence of the list.
-    void setIsFlipped(bool value);
+    void setIsFlipped(bool isFlipped);
     // The list's sequence with this id.
     cBoarderSequence* getSequence(int id);
     // Makes a sequence.

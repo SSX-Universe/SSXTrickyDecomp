@@ -121,7 +121,7 @@ public:
     virtual tMIR input();
     virtual void onChange(cMenuItem* item);
     // Descriptive name: fills the menu's list of songs.
-    void setupSongs(); // lists the songs
+    void setupSongs();
 
     /* 0x118 */ int MusicVolume;
     /* 0x11C */ int SFXVolume;

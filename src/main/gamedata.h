@@ -8,6 +8,12 @@
 // of the race (roster), four player slots, the BXrand seed and what the front end shows about them. Only what
 // decompiled code uses is declared.
 
+// Descriptive names: the players' slots of cGameData, and the most riders a race has.
+enum {
+    kNumPlayerSlots = 4,
+    kMaxRiders = 6
+};
+
 // Descriptive names: how a rider gets on with another one of the race (cAggressionManager's tAggressionRelation).
 struct tOpinion {
     /* 0x0 */ signed char Anger; // 0 to 100
@@ -16,7 +22,6 @@ struct tOpinion {
     /* 0x3 */ unsigned char Relation; // a tRelation
 };
 
-// Which of three kinds a board is (descriptive name; the values are only numbered).
 // The three kinds of board. The names are those of EA's texts for them (kCharBoardBX, ..Freestyle, ..Alpine).
 enum tBoardKind {
     kBoard_BX = 0,
@@ -61,7 +66,7 @@ public:
     /* 0x1E */ unsigned char Weight;
     /* 0x1F */ char Unknown1F;
     // Descriptive name: what the rider thinks of each of the riders at the start.
-    /* 0x20 */ tOpinion Opinions[6];
+    /* 0x20 */ tOpinion Opinions[kMaxRiders];
     // Descriptive name: Which rider it is.
     /* 0x38 */ tRiderId Rider;
     /* 0x3C */ tRiderId AnimRider;
@@ -127,8 +132,6 @@ public:
     /* 0x10 */ int Board;
 };
 
-// A record of 0x150 bytes: three parts of 0x70.
-// An entry of a part of the course table: 0x14 bytes, the word at 0x10 is a distance.
 // Descriptive name: One line of a course's table of records.
 class tRecordEntry {
 public:
@@ -139,7 +142,6 @@ public:
     // Descriptive name: The record itself: a time or a number of points.
     /* 0x10 */ int Value;
 };
-// A part of the course table's record (0x70 bytes: tCourseRecords's A, B and C).
 // Descriptive name: A course's table of five records of one kind.
 class tRecordTable {
 public:
@@ -159,7 +161,7 @@ public:
     /* 0xE0 */ tRecordTable TimedRace;
 };
 
-// A byte per index in the table a slot's pointer at 0x18 leads to. Bitfields: resetProgress doesn't match without them.
+// Descriptive name: what a rider has won and opened on a course. Bitfields: resetProgress doesn't match without them.
 class tCourseProgress {
 public:
     /* 0x0 */ unsigned int ShowoffMedal : 8;
@@ -331,10 +333,10 @@ public:
     /* 0x0000 */ int OpenCourses;
     // Descriptive name: The riders that are open, one bit each.
     /* 0x0004 */ int OpenRiders;
-    /* 0x0008 */ tRiderSetup Records[12]; // at 0x10 of the table
+    /* 0x0008 */ tRiderSetup Records[12];
     // Descriptive name: What has been won and unlocked with each rider.
     /* 0x00F8 */ tRiderProgress RiderProgress[12];
-    /* 0x1628 */ char PlayerNames[4][10];
+    /* 0x1628 */ char PlayerNames[kNumPlayerSlots][10];
     // Descriptive name: The settings of the options menus.
     /* 0x1650 */ tGameSettings Settings;
     // Descriptive name: the records of each course, three tables for each.
@@ -344,7 +346,6 @@ public:
     /* 0x27D0 */ int SaveVersion; // descriptive name: kOptionsSaveVersion once saved; nothing reads it
 };
 
-// The array at 0x320C of the table: the rest of the table is unknown.
 class tRaceRoster;
 class tPlayerSlot;
 struct tRaceResults;
@@ -428,8 +429,8 @@ public:
     void setupRelations(int count, tRosterEntry* entries, tPlayerSlot* slots);
     // Descriptive name: gives the prizes for a medal, for the points before and after the race, and for what is
     // complete now.
-    void addPrizes(int before, int after, int medal);
-    void givePrizes(int before, int after, int medal); // descriptive name
+    void addPrizes(int oldPoints, int newPoints, int medal);
+    void givePrizes(int oldPoints, int newPoints, int medal); // descriptive name
     // Descriptive name: fills a roster entry: the player's own or a rival's.
     void setupEntry(int index, int rider);
     // Descriptive name: sets the roster up for a showoff, with the player alone.
@@ -496,7 +497,7 @@ public:
     int getCount() const { return Count; }
 
     /* 0x000 */ int Count; // the number of entries
-    /* 0x004 */ tRosterEntry Entries[6];
+    /* 0x004 */ tRosterEntry Entries[kMaxRiders];
     // Descriptive name: the course the event is on, an index into gVenueRecords.
     /* 0x31C */ tVenue Course;
     // Descriptive name: the game mode.
@@ -627,15 +628,15 @@ struct tRaceResults {
     // Descriptive name: a rider's record.
     tRiderResult* getRecord(int index) { return &Records[index]; }
 
-    // Descriptive name: the riders' numbers by place.
-    /* 0x00 */ int Order[6];
-    /* 0x18 */ int FinishTimes[6]; // another order of the riders
+    // Descriptive name: the roster entries of the riders by their place in the race, the winner's first.
+    /* 0x00 */ int Order[kMaxRiders];
+    /* 0x18 */ int FinishTimes[kMaxRiders]; // of each roster entry, in hundredths of a second
     // Descriptive name: What each rider did in the race.
-    /* 0x30 */ tRiderResult Records[6];
+    /* 0x30 */ tRiderResult Records[kMaxRiders];
 };
 
 // Descriptive name: keeps how each rider feels about the player at the end of a race.
-void keepRelations(cWorldCircuit* out, int count, tRosterEntry* entries);
+void keepRelations(cWorldCircuit* circuit, int count, tRosterEntry* entries);
 
 // Descriptive name: The game's options, players, roster and results.
 class cGameData : public cRosterFiller {
@@ -677,7 +678,7 @@ public:
     int hasOpenedPipedream();
     // Descriptive name: whether a player is in the slot.
     int isSlotUsed(int index);
-    // Descriptive name: the heat of the race (a tHeat), the low half of the roster's member at 0x330.
+    // Descriptive name: the heat of the race (a tHeat).
     unsigned short getHeat();
     // Descriptive name: the roster. Some functions only match through this.
     tRaceRoster* getRoster() { return &Roster; }
@@ -702,7 +703,7 @@ public:
     // Descriptive name: empties a player's slot.
     void clearSlot(int index);
     // Descriptive name: puts a player with a rider in a slot.
-    void setupSlot(int a, int b, int c);
+    void setupSlot(int slot, int id, int rider);
     // Descriptive name: the player's medal for a course in a race or a showoff, 3 for none.
     int getMedal(int mode, int course);
     // Descriptive name: how many players have a rider.
@@ -724,7 +725,7 @@ public:
     // Descriptive name: whether a course can be chosen in a mode.
     bool isCourseOpen(int mode, int course);
     // Descriptive name: one of a course's three tables of bests.
-    tRecordTable* getRecords(int which, int index);
+    tRecordTable* getRecords(int list, int course); // tRecordList
     // Descriptive name: fills the roster for a timed race: the players' riders with full boost.
     void setupTimedRace();
     // Descriptive name: fills the roster with the players' riders alone.
@@ -732,12 +733,12 @@ public:
     // Descriptive name: the roster entry of the player in a slot, or -1.
     int findEntry(int index);
     // Descriptive name: whether the player's rider wears the seventh outfit, the prize for the highest rank.
-    bool hasLastOutfit(int index);
+    bool hasLastOutfit(int id);
     // Descriptive name: forgets what the player has just earned.
     void clearNew(int id);
     // Descriptive name: fills the roster for a race: the players' riders, their rivals and others, in a random order.
     void setupRace();
-    // Descriptive name: how many bits of the slot's member at 0x10 are set, what the player has just earned.
+    // Descriptive name: how many tricks of the trick book the player has just learnt.
     int countNew(int id);
     // Descriptive name: takes memory for a replay file that is to be read.
     void allocReplayFile();
@@ -799,8 +800,8 @@ public:
     const unsigned short* getVerticalDropText(int course);
     // Descriptive name: the text for how long a course is.
     const unsigned short* getLengthText(int course);
-    // Descriptive name: the text id of a track's name.
-    int getTrackNameId(int track);
+    // Descriptive name: the text id of a course's name.
+    int getTrackNameId(int course);
     // Descriptive name: where a course is on the map of the loading screen, across, as a part of its width.
     float getMapX(int course);
     // Descriptive name: where a course is on the map of the loading screen, down, as a part of its height.
@@ -840,9 +841,9 @@ public:
     // Descriptive name: takes the roster of the replay file that was read.
     void useReplayRoster();
     // Descriptive name: empties all slots and gives the first one this pad.
-    void setSinglePad(int index);
+    void setSinglePad(int pad);
     // Descriptive name: gives a rider's record its starting values.
-    void resetRecord(tRiderRecord* src, tRiderSetup* out);
+    void resetRecord(tRiderRecord* record, tRiderSetup* setup);
     // Descriptive name: gives a player's rider the starting values and record again.
     void resetRider(int id);
     // Descriptive name: gives a rider's record and progress their starting values.
@@ -869,7 +870,7 @@ public:
     /* 0x0004 */ int HasVideo;
     /* 0x0008 */ tGameOptions Options;
     /* 0x27DC */ tRaceRoster Roster;
-    /* 0x30FC */ tPlayerSlot Slots[4];
+    /* 0x30FC */ tPlayerSlot Slots[kNumPlayerSlots];
     /* 0x320C */ cWorldCircuit Circuit;
     // Descriptive name: Whether anything that is saved has changed since.
     /* 0x3258 */ int HasUnsavedChanges;
@@ -887,12 +888,12 @@ public:
     /* 0x3814 */ tVenue NextCourse; // a track
     /* 0x3818 */ tGameMode NextMode; // a mode, as Mode of the roster
     /* 0x381C */ int NextCount;
-    /* 0x3820 */ int PointScale[4];
-    /* 0x3830 */ int AvailablePoints[4];
-    /* 0x3840 */ int MaxPoints[4];
-    /* 0x3850 */ int CurrentStats[4][4];
-    /* 0x3890 */ int MaxStats[4][4];
-    /* 0x38D0 */ int MinStats[4][4];
+    /* 0x3820 */ int PointScale[kNumPlayerSlots];
+    /* 0x3830 */ int AvailablePoints[kNumPlayerSlots];
+    /* 0x3840 */ int MaxPoints[kNumPlayerSlots];
+    /* 0x3850 */ int CurrentStats[kNumPlayerSlots][4];
+    /* 0x3890 */ int MaxStats[kNumPlayerSlots][4];
+    /* 0x38D0 */ int MinStats[kNumPlayerSlots][4];
 };
 // Descriptive name: The game's data: options, roster, player slots and records.
 extern cGameData gGameData;
@@ -915,7 +916,6 @@ struct tHiScoreRecord {
 // Descriptive name: The records the riders of the race have beaten. In main/gamedatarecords.
 extern tHiScoreRecord gBeatenRecords[5];
 
-// A record of the table at 0x332F28 (0x1C bytes).
 // Descriptive name: A course's fixed data: its name and its files.
 class tVenueRecord {
 public:

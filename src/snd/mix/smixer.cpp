@@ -23,28 +23,28 @@ INCLUDE_ASM("snd/mix/smixer", SNDMIXI_volramp);
 // the voice's filters; if none come the gains snap to their targets and 0 is returned.
 int SNDMIXI_volramp(SNDMIXVOICE* psmv, int frames)
 {
-    int n;
+    int count;
     int i;
     int j;
     int step;
     int volstep;
 
     if (frames > 32) {
-        n = 32;
+        count = 32;
     } else {
-        n = frames;
+        count = frames;
     }
-    if (psmv->filterhead->filterfn(psmv->filterhead, n, sndmix.ptempbuf[0], sndmix.ptempbuf[1], 0) <= 0) {
+    if (psmv->filterhead->filterfn(psmv->filterhead, count, sndmix.ptempbuf[0], sndmix.ptempbuf[1], 0) <= 0) {
         psmv->volprev = psmv->vol;
         for (i = 0; i < sndmix.mc.numoutputs; i++) {
             psmv->drybusgainprev[i] = psmv->drybusgain[i];
         }
         return 0;
     }
-    volstep = (psmv->vol - psmv->volprev) / n;
+    volstep = (psmv->vol - psmv->volprev) / count;
     for (i = 0; i < sndmix.mc.numoutputs; i++) {
-        step = (psmv->drybusgain[i] - psmv->drybusgainprev[i]) / n;
-        for (j = 0; j < n; j++) {
+        step = (psmv->drybusgain[i] - psmv->drybusgainprev[i]) / count;
+        for (j = 0; j < count; j++) {
             psmv->drybusgainprev[i] += step;
             sndmix.mix(1, psmv->drybusgainprev[i], sndmix.ptempbuf[1] + j, sndmix.pmixbuf[i] + j);
             if (i == sndmix.mc.numoutputs - 1) {
@@ -58,7 +58,7 @@ int SNDMIXI_volramp(SNDMIXVOICE* psmv, int frames)
         psmv->drybusgainprev[i] = psmv->drybusgain[i];
     }
     psmv->volprev = psmv->vol;
-    return n;
+    return count;
 }
 #endif
 

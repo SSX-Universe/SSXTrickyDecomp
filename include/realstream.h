@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 // Unpacks a shape into a block of its own (or returns it as it is); the caller frees the block.
-void* UnpackStreamingShape(void* shape);
+void* UnpackStreamingShape(void* streamedShape);
 // The same for a shape with mipmaps.
 SHAPE* unpackMipmaps(SHAPE* shape);
 

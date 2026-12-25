@@ -14,16 +14,22 @@
 #define CDREAD_BUSY 2
 #define CDREAD_FAILED 4   // for CDVD_checkread to do again
 
-// An ISO 9660 directory record.
+#define CDRECORD_DIRECTORY 2 // tCdRecord::Flags; descriptive name
+
+// An ISO 9660 directory record. The disc stores each number twice, the low byte first and then the high byte first; the
+// second copies are called ...MSB here.
 struct tCdRecord {
     /* 0x00 */ unsigned char Length;
-    /* 0x01 */ char Unknown01;
+    /* 0x01 */ unsigned char ExtendedLength; // of the extended attribute record
     /* 0x02 */ int Sector __attribute__((packed));
-    /* 0x06 */ char Unknown06[4];
+    /* 0x06 */ char SectorMSB[4];
     /* 0x0A */ unsigned int Size __attribute__((packed));
-    /* 0x0E */ char Unknown0E[0xB];
-    /* 0x19 */ unsigned char Flags; // 2: a directory
-    /* 0x1A */ char Unknown1A[6];
+    /* 0x0E */ char SizeMSB[4];
+    /* 0x12 */ char Date[7];
+    /* 0x19 */ unsigned char Flags; // CDRECORD_DIRECTORY
+    /* 0x1A */ char UnitSize; // UnitSize, GapSize: of interleaved files
+    /* 0x1B */ char GapSize;
+    /* 0x1C */ char VolumeNumber[4]; // both copies
     /* 0x20 */ unsigned char NameLength;
     /* 0x21 */ char Name[1];
 };

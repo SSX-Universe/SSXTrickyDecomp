@@ -111,7 +111,7 @@ bool CDeci2CopydataCommDriver::send(const void* data, int size)
 INCLUDE_ASM("gamesock/deci2copydatacommdriver", sendStatus__24CDeci2CopydataCommDriveri);
 #ifdef SKIP_ASM
 // Sends a status packet.
-void CDeci2CopydataCommDriver::sendStatus(int value)
+void CDeci2CopydataCommDriver::sendStatus(int status)
 {
     char* packet = uncached(gDeci2SendBuffer);
     gDeci2State.SendDone = 0;
@@ -120,7 +120,7 @@ void CDeci2CopydataCommDriver::sendStatus(int value)
     gDeci2State.BytesToSend = sizeof(tDeci2Header) + sizeof(int);
     fillHeader(reinterpret_cast<tDeci2Header*>(packet), static_cast<unsigned short>(gDeci2State.BytesToSend),
                DECI2PROTOCOL, NODE_EE, NODE_HOST, PACKET_STATUS);
-    *reinterpret_cast<int*>(packet + sizeof(tDeci2Header)) = value;
+    *reinterpret_cast<int*>(packet + sizeof(tDeci2Header)) = status;
     if (sceDeci2ReqSend(gDeci2State.Socket, NODE_HOST) < 0) {
         return;
     }

@@ -119,11 +119,11 @@ class cRollerNode : public cControllerNode, public cRigidBody, private cRollerNo
 public:
     cRollerNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
                 const tIntersectInfo* end, tMakeRollerData* data);
-    cRollerNode(const int bucket, cBxReplayFrame* data);
+    cRollerNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cRollerNode();
     virtual void update();
     virtual void render();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
     void expire(const bool runscript);
     virtual void loseFocus() { delete this; }
     bxSphereTree* getSphereTree() { return &SphTree; }
@@ -171,12 +171,12 @@ class cTimerNode : public cControllerNode, private cTimerNodeState {
 public:
     virtual ~cTimerNode() {}
     cTimerNode(const int bucket, tInstanceRecord* inst, tMakeTimerData* data);
-    cTimerNode(const int bucket, cBxReplayFrame* data);
+    cTimerNode(const int bucket, cBxReplayFrame* frame);
     void update();
     void loseFocus();
     void expire(const bool runscript);
     void signal(int signal, float arg);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 };
 
 // What a rail node writes to the replay.
@@ -198,7 +198,7 @@ struct tMakeRailData : tMakeNodeData {
 class cRailNode : public cControllerNode, private cRailNodeState {
 public:
     cRailNode(const int bucket, tInstanceRecord* inst, tMakeRailData* data);
-    cRailNode(const int bucket, cBxReplayFrame* data);
+    cRailNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cRailNode();
     void update();
     void loseFocus();
@@ -208,7 +208,7 @@ public:
     void enableRail();
     // Descriptive name: turns the rail off.
     void disableRail();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 };
 
 // What a boost node writes to the replay.
@@ -237,10 +237,10 @@ struct tMakeBoostData : tMakeNodeData {
 class cBoostNode : public cControllerNode, public cBoostNodeState {
 public:
     cBoostNode(const int bucket, const int type, tInstanceRecord* inst, tMakeBoostData* data);
-    cBoostNode(const int bucket, cBxReplayFrame* data);
+    cBoostNode(const int bucket, cBxReplayFrame* frame);
     ~cBoostNode();
     void signal(int signal, float arg);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     virtual void applyBoost(cBoarder* rider);
     virtual void boostStart() {}
     virtual void boostEnd() {}
@@ -271,13 +271,13 @@ struct tMakeLapBoostData : tMakeNodeData {
 class cLapBoostNode : public cControllerNode, private cLapBoostNodeState {
 public:
     cLapBoostNode(const int bucket, tInstanceRecord* inst, tMakeLapBoostData* data);
-    cLapBoostNode(const int bucket, cBxReplayFrame* data);
+    cLapBoostNode(const int bucket, cBxReplayFrame* frame);
     ~cLapBoostNode();
     void expire(const bool runscript);
     virtual void loseFocus();
     virtual void update();
     virtual void render();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x70 */ cBroadPhaseBox OverlapBox;
 };
@@ -302,10 +302,10 @@ class cRandomBoostNode : public cBoostNode, private cRandomBoostNodeState {
 public:
     virtual ~cRandomBoostNode() {}
     cRandomBoostNode(const int bucket, tInstanceRecord* inst, tMakeRandomBoostData* data);
-    cRandomBoostNode(const int bucket, cBxReplayFrame* data);
+    cRandomBoostNode(const int bucket, cBxReplayFrame* frame);
     virtual void boostStart();
     virtual void boostEnd();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     virtual void applyBoost(cBoarder* rider);
 };
 
@@ -339,12 +339,12 @@ class cTubeEndBoostNode : public cBoostNode, private cTubeEndBoostNodeState {
 public:
     virtual ~cTubeEndBoostNode() {}
     // Descriptive name: sets how a rider entered the tube.
-    static void setTubeEnd(int index, int value) { gTubeEnds[index] = value; }
+    static void setTubeEnd(int riderIndex, int end) { gTubeEnds[riderIndex] = end; }
     cTubeEndBoostNode(const int bucket, tInstanceRecord* inst, tMakeTubeEndBoostData* data);
-    cTubeEndBoostNode(const int bucket, cBxReplayFrame* data);
+    cTubeEndBoostNode(const int bucket, cBxReplayFrame* frame);
     virtual void boostStart();
     virtual void boostEnd();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     virtual void applyBoost(cBoarder* rider);
 };
 
@@ -374,10 +374,10 @@ struct tMakeZBoostData : tMakeNodeData {
 class cZBoostNode : public cControllerNode, private cZBoostNodeState {
 public:
     cZBoostNode(const int bucket, tInstanceRecord* inst, tMakeZBoostData* data);
-    cZBoostNode(const int bucket, cBxReplayFrame* data);
+    cZBoostNode(const int bucket, cBxReplayFrame* frame);
     ~cZBoostNode();
     virtual void update();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x70 */ cBroadPhaseBox OverlapBox;
 };
@@ -425,7 +425,7 @@ extern tUVScrollModelUse gUVScrollModelUses[MAX_UV_SCROLL_MODELS];
 class cUVScrollNode : public cControllerNode, private cUVScrollNodeState {
 public:
     cUVScrollNode(const int bucket, const int type, tInstanceRecord* inst, tMakeUVScrollData* data);
-    cUVScrollNode(const int bucket, cBxReplayFrame* data);
+    cUVScrollNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cUVScrollNode();
     virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     virtual void update();
@@ -436,9 +436,9 @@ public:
     void findModelSlot();
     void render();
     // Descriptive name: draws the instance with its scrolled UVs and a texture flip's materials.
-    void renderTexFlip(tTexFlipMaterialBlockRecord* materials, int flag);
+    void renderTexFlip(tTexFlipMaterialBlockRecord* materials, int unused);
     void signal(int signal, float arg);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     // Descriptive name: empties the table of the scrolled models.
     static void clearUVScrollModels() { MEM_fill(gUVScrollModelUses, 0, sizeof(gUVScrollModelUses)); }
     // Descriptive name: marks every scrolled model as not yet drawn this frame.
@@ -513,11 +513,11 @@ public:
     virtual ~cTexFlipNode() {}
     virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     cTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeTexFlipData* data);
-    cTexFlipNode(const int bucket, cBxReplayFrame* data);
+    cTexFlipNode(const int bucket, cBxReplayFrame* frame);
     virtual void update();
     virtual void render();
     void signal(int signal, float arg);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x58 */ cTexFlip TexFlip;
     /* 0x2D0 */ bool IsShown;
@@ -551,8 +551,8 @@ public:
     void render();
     void signal(int signal, float arg);
     cUVScrollTexFlipNode(const int bucket, tInstanceRecord* inst, tMakeUVScrollTexFlipData* data);
-    cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* data);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    cUVScrollTexFlipNode(const int bucket, cBxReplayFrame* frame);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x90 */ cTexFlip TexFlip;
     /* 0x308 */ int Unknown308; // only passed to renderTexFlip, which doesn't read it
@@ -581,7 +581,7 @@ public:
     virtual ~cFenceNode();
     cFenceNode(const int bucket, tInstanceRecord* inst, tMakeFenceData* data, const tCollideInfo* collide);
     cFenceNode(const int bucket, tInstanceRecord* inst, tMakeFenceData* data, bool next, float force);
-    cFenceNode(const int bucket, cBxReplayFrame* data);
+    cFenceNode(const int bucket, cBxReplayFrame* frame);
     void setupFence();
     void update();
     void makeNeighbour(tInstanceRecord* pInst, bool bNext);
@@ -590,7 +590,7 @@ public:
     void render();
     virtual void onCollide(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
     void setForce(float force);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x48 */ int Type; // a tFenceType
     /* 0x4C */ float Flexibility;
@@ -623,14 +623,14 @@ class cFlagNode : public cControllerNode, private cFlagNodeState {
 public:
     virtual ~cFlagNode();
     cFlagNode(const int bucket, tInstanceRecord* inst, tMakeFlagData* data);
-    cFlagNode(const int bucket, cBxReplayFrame* data);
+    cFlagNode(const int bucket, cBxReplayFrame* frame);
     void update();
     // Descriptive name: reads the wave from the script data and builds the flag's grid.
     void setupFlag();
     // Descriptive name: bends the flag's grid into a wave that grows towards the free end.
     void updateGrid();
     void render();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x38 */ int Type; // from the script data: 0 when the first column is the fixed one
     /* 0x3C */ float PhaseStep; // added to the phase each tick
@@ -661,7 +661,7 @@ struct tMakeCrackedData : tMakeNodeData {
 class cCrackedNode : public cControllerNode, private cCrackedNodeState {
 public:
     cCrackedNode(const int bucket, tInstanceRecord* inst, tMakeCrackedData* data, const tCollideInfo* collide);
-    cCrackedNode(const int bucket, cBxReplayFrame* data);
+    cCrackedNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cCrackedNode() {}
     virtual void update();
     virtual void render();
@@ -669,7 +669,7 @@ public:
     // Descriptive name: wears the ice out by the force of a hit.
     void applyHit(const tCollideInfo* collide);
     void signal(int signal, float arg);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     void expire(const bool runscript);
     void loseFocus();
 
@@ -686,11 +686,11 @@ class cDebounceNode : public cControllerNode {
 public:
     virtual ~cDebounceNode() {}
     cDebounceNode(const int bucket, tInstanceRecord* inst, const tMakeDebounceData* data);
-    cDebounceNode(const int bucket, cBxReplayFrame* data);
+    cDebounceNode(const int bucket, cBxReplayFrame* frame);
     void update();
     void loseFocus();
     void expire(const bool runscript);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x2C */ int Life; // timer ticks left; expires at 0
 };
@@ -729,13 +729,13 @@ public:
     virtual ~cCrowdBoxNode() {}
     virtual void update();
     cCrowdBoxNode(const int bucket, tInstanceRecord* inst, tMakeCrowdBoxData* data);
-    cCrowdBoxNode(const int bucket, cBxReplayFrame* data);
+    cCrowdBoxNode(const int bucket, cBxReplayFrame* frame);
     // Descriptive name: gives every person of the box a random picture and place in the cheer.
     void initMaterials();
     // Descriptive name: moves every person of the box on by a picture, by how loud the crowd is.
     void updateMaterials();
     void render();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x40 */ tCrowdBoxMaterialBlock Materials;
     /* 0x84 */ int AnimFrames[MAX_CROWD_BLOCKS]; // where each block is in its animation; below zero while it pauses
@@ -764,12 +764,12 @@ class cMeshAnimNode : public cControllerNode, private cMeshAnimNodeState {
 public:
     cMeshAnimNode(const int bucket, tInstanceRecord* inst, tMakeMeshAnimData* data, const tCollideInfo* collide,
                   cControllerNode* parent);
-    cMeshAnimNode(const int bucket, cBxReplayFrame* data);
+    cMeshAnimNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cMeshAnimNode();
     virtual void update();
     virtual void render();
     void loseFocus();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     void init();
 
     /* 0x038 */ tquat Qrot[MAX_MODEL_MESHES]; // the rotation of each mesh
@@ -807,10 +807,10 @@ struct tMakeTrickTriggerData : tMakeNodeData {
 class cTrickTriggerNode : public cControllerNode, public cTrickTriggerNodeState {
 public:
     cTrickTriggerNode(const int bucket, tInstanceRecord* inst, tMakeTrickTriggerData* data, cBoarder* rider);
-    cTrickTriggerNode(const int bucket, cBxReplayFrame* data);
+    cTrickTriggerNode(const int bucket, cBxReplayFrame* frame);
     ~cTrickTriggerNode();
     virtual void update();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x4C */ cBoarder* Rider; // 0 once the script ran
     /* 0x50 */ cBroadPhaseBox OverlapBox;
@@ -820,11 +820,11 @@ public:
 class cEmitterNode : public cBxTypeObjNode {
 public:
     cEmitterNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data);
-    cEmitterNode(const int bucket, cBxReplayFrame* data);
+    cEmitterNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cEmitterNode();
     virtual void update();
     virtual void render();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x18 */ tInstanceRecord* Instance;
     /* 0x1C */ tMakeParticleData* ParticleData;
@@ -836,11 +836,11 @@ class cParticleNode : public cControllerNode {
 public:
     virtual ~cParticleNode();
     cParticleNode(const int bucket, tInstanceRecord* inst, tMakeParticleData* data);
-    cParticleNode(const int bucket, cBxReplayFrame* data);
+    cParticleNode(const int bucket, cBxReplayFrame* frame);
     void update();
     void render();
     void signal(int signal, float arg);
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x2C */ tMakeParticleData* ParticleData;
     /* 0x30 */ tNodeEffect Effect;
@@ -898,8 +898,8 @@ public:
     void getAngles(t3Vector& angles) const { Frame.getAngles(angles); }
     // Descriptive name: the camera's focal length in this frame.
     void getFocalLength(float& focalLength) const { focalLength = Frame.Vals[11]; }
-    virtual void writeToReplayFrame(cBxReplayFrame* data) {}
-    virtual void readFromReplayFrame(cBxReplayFrame* data) {}
+    virtual void writeToReplayFrame(cBxReplayFrame* frame) {}
+    virtual void readFromReplayFrame(cBxReplayFrame* frame) {}
     // Descriptive name: works out the camera's frame at the present time.
     virtual void updateFrame();
     // Descriptive name: starts a camera animation, found by its name.
@@ -921,13 +921,13 @@ class cCollideEmitterNode : public cBxTypeObjNode, public cCollideEmitterNodeSta
 public:
     cCollideEmitterNode(const int bucket, tInstanceRecord* inst, cBoarder* rider, const tCollideInfo* collide,
                         tMakeParticleData* data);
-    cCollideEmitterNode(const int bucket, cBxReplayFrame* data);
+    cCollideEmitterNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cCollideEmitterNode();
     void update();
     // Descriptive name: starts the effect where the rider hit the instance.
     void setupEffect();
     void render();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x60 */ tInstanceRecord* Instance;
     /* 0x64 */ tMakeParticleData* ParticleData;
@@ -938,13 +938,13 @@ public:
 class cMovieNode : public cControllerNode {
 public:
     cMovieNode(const int bucket, tInstanceRecord* inst, tMakeNodeData* data); // data is unused, but it is passed
-    cMovieNode(const int bucket, cBxReplayFrame* data);
+    cMovieNode(const int bucket, cBxReplayFrame* frame);
     ~cMovieNode();
     virtual void update();
     void render();
     // Descriptive name: opens the movie of the current track.
     void openMovie();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x2C */ int Stream; // the movie, released when the node goes
 };
@@ -953,9 +953,9 @@ public:
 class cRailManNode : public cBxSortObjNode {
 public:
     cRailManNode(const int bucket);
-    cRailManNode(const int bucket, cBxReplayFrame* data);
+    cRailManNode(const int bucket, cBxReplayFrame* frame);
     virtual ~cRailManNode();
-    void writeToReplayFrame(cBxReplayFrame* data);
+    void writeToReplayFrame(cBxReplayFrame* frame);
     // Descriptive name: turns a rail on or off, as its record says.
     void applyRailState(int index);
     static void addRail(int id, int enable);

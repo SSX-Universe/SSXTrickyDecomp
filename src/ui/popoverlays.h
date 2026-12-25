@@ -18,7 +18,7 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
 
     // Descriptive name: how many frames GO still shows.
     /* 0x2C */ int GoFrames;
@@ -64,9 +64,9 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    virtual void onHide(int view);
     // Descriptive name: whether the overlay is shown and hidden for each view by itself.
     virtual bool isPerView() { return true; }
 
@@ -85,7 +85,7 @@ public:
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg) { Frames = 0; }
+    virtual void onShow(int view) { Frames = 0; }
 
     // Descriptive name: the frames since the overlay was shown.
     /* 0x2C */ int Frames;
@@ -126,9 +126,9 @@ public:
     // Descriptive name: Returns the overlay itself if it's the point distribution overlay, else 0.
     virtual cPointDistributionOverlay* getPointDistributionOverlay() { return this; }
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Cleans up when the overlay is hidden for a player.
-    virtual void onHide(int arg);
+    virtual void onHide(int view);
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Draws the overlay's front layer.
@@ -164,7 +164,7 @@ public:
     // Descriptive name: sets where going back leads.
     void setBackToResults(bool value) { BackToResults = value; }
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Draws the overlay's front layer.
@@ -217,7 +217,7 @@ public:
     // Descriptive name: sets where going back leads.
     void setBackToResults(bool value) { BackToResults = value; }
     // Descriptive name: Sets the overlay up when it's shown for a player.
-    virtual void onShow(int arg);
+    virtual void onShow(int view);
     // Descriptive name: Updates the overlay each frame.
     virtual void updateOverlay();
     // Descriptive name: Draws the overlay's front layer.

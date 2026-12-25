@@ -197,7 +197,7 @@ PATHTRACK* PATHI_gettrackptr(unsigned int trackhandle);
 int PATHI_sampleoffset(int index);
 short PATHI_nextnode(short node, unsigned char selector);
 short PATHI_enternode(short current, short target, unsigned char selector);
-int PATHI_routenode(int index, int value);
+int PATHI_routenode(int index, int node);
 void PATHI_seeknextnode(int index);
 int PATHI_queuenode(PATHTRACK* track, signed char purge);
 int PATHI_calcwaitbeat(PATHFINDNODE* target, PATHFINDNODE* node, int* wait);

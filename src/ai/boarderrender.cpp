@@ -304,9 +304,9 @@ t4Vector cSnowStrips::getPoint(const tSnowStrip* strip, int index, float time)
 INCLUDE_ASM("ai/boarderrender", render__11cSnowStrips);
 #ifdef SKIP_ASM
 // Descriptive name: a colour channel of a strip, brightened, as the GS takes it.
-static inline int brightChannel(float value)
+static inline int brightChannel(float channel)
 {
-    return static_cast<int>(bracket(0.0f, value + 0.5286169f, 1.9941003f) * 128.0f);
+    return static_cast<int>(bracket(0.0f, channel + 0.5286169f, 1.9941003f) * 128.0f);
 }
 
 // Descriptive name: adds a vertex to a strip of thrown snow.
@@ -347,14 +347,14 @@ void cSnowStrips::render()
             int red = brightChannel(colour.Values[1]);
             int green = brightChannel(colour.Values[2]);
             int blue = brightChannel(colour.Values[3]);
-            float lastV = 0.0f; // the texture row of the band's near edge
+            float nearV = 0.0f; // the texture row of the band's near edge
             t4Vector previous[tSnowStrip::kMaxPoints]; // where each point of the far edge of the last band was
             for (int k = 0; k < strip.NumPoints; k++) {
                 previous[k] = getPoint(&strip, k, 0.0f);
             }
             for (int band = 1; band < 5; band++) {
                 float time = band * 0.25f; // how far back the band's far edge is
-                float v = 1.0f - time;
+                float farV = 1.0f - time;
                 int count = 0;
                 tBxVertex vertices[tSnowStrip::kMaxPoints * 2];
                 for (int k = 0; k < strip.NumPoints; k++) {
@@ -362,12 +362,12 @@ void cSnowStrips::render()
                                                  (strip.Alphas[k] * 128.0f / kStripLife));
                     float along = k * 0.25f; // the point's place across the texture
                     t4Vector point = getPoint(&strip, k, time);
-                    ADD_SPRAY_VERTEX(vertices, count, along * 3.0f, lastV, red, green, blue, band == 1 ? 0 : alpha,
+                    ADD_SPRAY_VERTEX(vertices, count, along * 3.0f, nearV, red, green, blue, band == 1 ? 0 : alpha,
                                      previous[k]);
-                    ADD_SPRAY_VERTEX(vertices, count, along * 3.0f, v, red, green, blue, alpha, point);
+                    ADD_SPRAY_VERTEX(vertices, count, along * 3.0f, farV, red, green, blue, alpha, point);
                     previous[k] = point;
                 }
-                lastV = v;
+                nearV = farV;
                 graphics->DrawMenuStrip(count, vertices, 0);
             }
         }
@@ -1359,7 +1359,6 @@ struct tVisualAngerEntry {
     tVisualAngerEntry() {}
 
     /* 0x00 */ float AngerLevel; // from the count below: up to 1 at 60, up to 2 at 81, over 2 above
-    /* 0x04 */ char Unknown04[0xC];
     /* 0x10 */ t4Vector Position; // above the rider's head
     /* 0x20 */ t2Vector Size;
     /* 0x28 */ t2Vector TexCorner0; // the texture coordinates of the corners
@@ -1376,7 +1375,6 @@ struct tVisualAngerEntry {
     /* 0x68 */ float Swell; // goes between 0 and 1
     /* 0x6C */ bool IsAngry; // whether the rider is angry at this player
     /* 0x70 */ int Anger;
-    /* 0x74 */ char Unknown74[0xC];
 };
 
 // Descriptive name: a colour part of the way between two others.
@@ -1415,7 +1413,6 @@ public:
     /* 0x020 */ t4Vector AngryColour;
     /* 0x030 */ t4Vector FuriousColour;
     /* 0x040 */ int NumPlayers;
-    /* 0x044 */ char Unknown044[0xC];
     /* 0x050 */ tVisualAngerEntry Entries[2];
 };
 
@@ -1533,7 +1530,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
         tail0 = boarder->BoardCorners.Rows[2];
         tail1 = boarder->BoardCorners.Rows[3];
     } else {
-        const t4Matrix* bones = boarder->Model.Parts[0] ? boarder->Model.Parts[0]->Matrices : 0;
+        const t4Matrix* bones = boarder->Model.Parts[kModelPart_Body] ? boarder->Model.Parts[kModelPart_Body]->Matrices : 0;
         tip0 = bones[kRiderJoint_Hand1].getOffset();
         tip1 = bones[kRiderJoint_Hand0].getOffset();
         tail0 = boarder->BoardCorners.Rows[0];
@@ -1817,7 +1814,7 @@ INCLUDE_ASM("ai/boarderrender", update__16cPlayerIndicatorP8cBoarder);
 // Puts the indicator above the rider's head and pulses its two middle rows.
 void cPlayerIndicator::update(cBoarder* boarder)
 {
-    t4Matrix* bones = boarder->Model.Parts[0] ? boarder->Model.Parts[0]->Matrices : 0;
+    t4Matrix* bones = boarder->Model.Parts[kModelPart_Body] ? boarder->Model.Parts[kModelPart_Body]->Matrices : 0;
     LowerPoint = bones[kRiderJoint_Head].getOffset() + t4Vector(0.0f, 0.0f, -HeadOffset, 0.0f);
     BottomPoint = LowerPoint + t4Vector(0.0f, 0.0f, -FadeHeight, 0.0f);
     MiddlePoint = LowerPoint + t4Vector(0.0f, 0.0f, Height * 0.5f, 0.0f);
@@ -2040,7 +2037,7 @@ void cVisualAnger::update(cBoarder* boarder)
             Entries[i].IsAnnoyancePulsing = 1;
         }
         Entries[i].LastAnnoyance = boarder->Slots[players[i]].Annoyance;
-        t4Matrix* bones = boarder->Model.Parts[0] ? boarder->Model.Parts[0]->Matrices : 0;
+        t4Matrix* bones = boarder->Model.Parts[kModelPart_Body] ? boarder->Model.Parts[kModelPart_Body]->Matrices : 0;
         Entries[i].Position = bones[kRiderJoint_Head].getOffset() + getZAxis(boarder->RiderMatrix) * 95.90865f;
     }
 }
@@ -2103,20 +2100,20 @@ void cVisualAnger::render()
     } else if (Entries[i].IsAngerPulsing) {
         // After an attack the sign grows tall, then wide, then takes its own shape again, a third of the time for each.
         getAngerColour(Entries[i].Anger, colour);
-        float part;
+        float progress;
         float time = Entries[i].AngerPulse;
         if (time < 1.0f / 3.0f) {
-            part = time * 3.0f;
-            scale.Vector.X = part * (0.2f - 0.2f) + 0.2f;
-            scale.Vector.Y = part * (1.401849f - 0.3f) + 0.3f;
+            progress = time * 3.0f;
+            scale.Vector.X = progress * (0.2f - 0.2f) + 0.2f;
+            scale.Vector.Y = progress * (1.401849f - 0.3f) + 0.3f;
         } else if (time < 2.0f / 3.0f) {
-            part = (time - 1.0f / 3.0f) * 3.0f;
-            scale.Vector.X = part * (1.5982834f - 0.2f) + 0.2f;
-            scale.Vector.Y = part * (0.4342727f - 1.401849f) + 1.401849f;
+            progress = (time - 1.0f / 3.0f) * 3.0f;
+            scale.Vector.X = progress * (1.5982834f - 0.2f) + 0.2f;
+            scale.Vector.Y = progress * (0.4342727f - 1.401849f) + 1.401849f;
         } else {
-            part = (time - 2.0f / 3.0f) * 3.0f;
-            scale.Vector.X = part * (1.0f - 1.5982834f) + 1.5982834f;
-            scale.Vector.Y = part * (1.0f - 0.4342727f) + 0.4342727f;
+            progress = (time - 2.0f / 3.0f) * 3.0f;
+            scale.Vector.X = progress * (1.0f - 1.5982834f) + 1.5982834f;
+            scale.Vector.Y = progress * (1.0f - 0.4342727f) + 0.4342727f;
         }
         Entries[i].Swell = 0.0f;
     } else {
@@ -2249,7 +2246,7 @@ INCLUDE_ASM("ai/boarderrender", update__14cBoarderRender);
 void cBoarderRender::update()
 {
     updateLights();
-    t4Matrix* bones = Model.Parts[0] ? Model.Parts[0]->Matrices : 0;
+    t4Matrix* bones = Model.Parts[kModelPart_Body] ? Model.Parts[kModelPart_Body]->Matrices : 0;
     HasShadow = 0;
     // With the trick boost the hands leave stars behind.
     if (HasTrickBoost) {
@@ -2522,7 +2519,7 @@ void cBoarderHandler::renderEffects()
         // The shadow is drawn into a texture once a frame, and laid on the ground in every view.
         if (!HasShadow) {
             HasShadow = 1;
-            t4Matrix* bones = Model.Parts[0] ? Model.Parts[0]->Matrices : 0;
+            t4Matrix* bones = Model.Parts[kModelPart_Body] ? Model.Parts[kModelPart_Body]->Matrices : 0;
             t3Vector middle;
             t3Vector light;
             {
@@ -2567,7 +2564,7 @@ INCLUDE_ASM("ai/boarderrender", getHandPoints__14cBoarderRenderP20tBoarderRender
 // The points are 15 units past the hands, on the line from the wrist, and at the elbows.
 void cBoarderRender::getHandPoints(tBoarderRenderMatrix* out)
 {
-    t4Matrix* bones = Model.Parts[0] ? Model.Parts[0]->Matrices : 0;
+    t4Matrix* bones = Model.Parts[kModelPart_Body] ? Model.Parts[kModelPart_Body]->Matrices : 0;
     {
         t4Vector end = bones[kRiderJoint_Hand0].getOffset();
         t4Vector start = bones[kRiderJoint_Wrist0].getOffset();

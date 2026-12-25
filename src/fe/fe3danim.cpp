@@ -57,7 +57,7 @@ void cFE3DGeometry::getInstancePosition(t4Vector* out)
 INCLUDE_ASM("fe/fe3danim", render__13cFE3DGeometryi);
 #ifdef SKIP_ASM
 // Draws the instance with full ambient light. DrawLayer is added to the layer meanwhile.
-void cFE3DGeometry::render(int value)
+void cFE3DGeometry::render(int matrix)
 {
     if (Instance && Visible) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -116,7 +116,7 @@ void cFE3DMovieGeometry::closeMovie()
 INCLUDE_ASM("fe/fe3danim", render__18cFE3DMovieGeometryi);
 #ifdef SKIP_ASM
 // Draws the instance with the movie's current picture as its material; without a movie, as a plain geometry.
-void cFE3DMovieGeometry::render(int value)
+void cFE3DMovieGeometry::render(int matrix)
 {
     if (Instance && Visible) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -134,7 +134,7 @@ void cFE3DMovieGeometry::render(int value)
             graphics->RenderModel(Instance->m_Model, reinterpret_cast<const tMaterialBlockRecord*>(material),
                                   Instance->m_fmTransform, &lights.Matrix0, 0, 0);
         } else {
-            cFE3DGeometry::render(value);
+            cFE3DGeometry::render(matrix);
         }
         graphics->SetDrawLayer(previous);
     }
@@ -207,17 +207,17 @@ inline void rotate(t4Matrix& m, const t4Vector& axis, float angle)
     m *= rotation;
 }
 
-void cFE3DAnimRotate::render(int value)
+void cFE3DAnimRotate::render(int matrix)
 {
     if (!Target) {
-        t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
+        t4Matrix copy = *reinterpret_cast<t4Matrix*>(matrix);
         t4Vector axis(1.0f, 0.0f, 0.0f, 0.0f);
         rotate(copy, axis, From.Vector.X);
         setVector(axis, 0.0f, 1.0f, 0.0f, 0.0f);
         rotate(copy, axis, From.Vector.Y);
         setVector(axis, 0.0f, 0.0f, 1.0f, 0.0f);
         rotate(copy, axis, From.Vector.Z);
-        *reinterpret_cast<t4Matrix*>(value) = copy;
+        *reinterpret_cast<t4Matrix*>(matrix) = copy;
     }
 }
 #endif
@@ -247,12 +247,12 @@ void cFE3DAnimRotate::update()
 
 INCLUDE_ASM("fe/fe3danim", render__18cFE3DAnimTranslatei);
 #ifdef SKIP_ASM
-void cFE3DAnimTranslate::render(int value)
+void cFE3DAnimTranslate::render(int matrix)
 {
     if (!Target) {
-        t4Matrix copy = *reinterpret_cast<t4Matrix*>(value);
+        t4Matrix copy = *reinterpret_cast<t4Matrix*>(matrix);
         copy.translate(From);
-        *reinterpret_cast<t4Matrix*>(value) = copy;
+        *reinterpret_cast<t4Matrix*>(matrix) = copy;
     }
 }
 #endif
@@ -278,7 +278,7 @@ void cFE3DCamera::drawWorld(const cRenderView* view)
 
 INCLUDE_ASM("fe/fe3danim", render__11cFE3DCamerai);
 #ifdef SKIP_ASM
-void cFE3DCamera::render(int value)
+void cFE3DCamera::render(int matrix)
 {
     if (Visible) {
         t4Matrix view = t4Matrix::Identity;
@@ -498,7 +498,7 @@ void cFE3DCameraScripted::destroyListNode()
 INCLUDE_ASM("fe/fe3danim", render__19cFE3DCameraScriptedi);
 #ifdef SKIP_ASM
 // Places the view where the script's current frame has the camera.
-void cFE3DCameraScripted::render(int value)
+void cFE3DCameraScripted::render(int matrix)
 {
     if (Visible) {
         const cCamAnimFrame& frame = Node->Frame;
@@ -592,10 +592,10 @@ void cFE3DCameraCombined::update()
 
 INCLUDE_ASM("fe/fe3danim", render__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-void cFE3DCameraCombined::render(int value)
+void cFE3DCameraCombined::render(int matrix)
 {
     if (Visible) {
-        Current->render(value);
+        Current->render(matrix);
     }
 }
 #endif
@@ -930,37 +930,46 @@ void cFE3DCameraCombined::moveForBody(int back)
 
 INCLUDE_ASM("fe/fe3danim", goToPlace__19cFE3DCameraCombinedi);
 #ifdef SKIP_ASM
-int cFE3DCameraCombined::goToPlace(int value)
+// Descriptive name: starts a camera script that Japanese has another one for.
+#define START_SCRIPT_BY_LANGUAGE(japanese, other)            \
+    if (cAppMan::TheAppMan->Language == kLanguageJapanese) { \
+        startScript(japanese);                               \
+    } else {                                                 \
+        startScript(other);                                  \
+    }
+
+int cFE3DCameraCombined::goToPlace(int place)
 {
-    if (Place == value) {
+    if (Place == place) {
         return 0;
     }
     int previous = Place;
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int result = 0;
-    switch (value) {
+    switch (place) {
     case kFECamPlace_Title:
-        result = previous != 0;
+        result = previous != 0; // not at the start
         startScript(kFECam_ModeSelectIntroStart);
         break;
     case kFECamPlace_ModeSelect:
         if (previous == kFECamPlace_Title) {
             startScript(kFECam_ModeSelectIntro);
         } else {
+            // Back from the riders: to the place of the mode chosen before.
             switch (scene->Mode) {
             case kFEMode_Practice:
             case kFEMode_TrickTutorial:
             case kFEMode_FreeRide:
                 startScript(kFECam_Practice);
-                value = kFECamPlace_Practice;
+                place = kFECamPlace_Practice;
                 break;
             case kFEMode_SingleEvent:
                 startScript(kFECam_SingleEvent);
-                value = kFECamPlace_SingleEvent;
+                place = kFECamPlace_SingleEvent;
                 break;
             case kFEMode_WorldCircuit:
                 startScript(kFECam_WorldCircuit);
-                value = kFECamPlace_WorldCircuit;
+                place = kFECamPlace_WorldCircuit;
                 break;
             }
         }
@@ -986,25 +995,13 @@ int cFE3DCameraCombined::goToPlace(int value)
         case kFEMode_Practice:
         case kFEMode_TrickTutorial:
         case kFEMode_FreeRide:
-            if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
-                startScript(kFECam_PracticeToCharactersJP);
-            } else {
-                startScript(kFECam_PracticeToCharacters);
-            }
+            START_SCRIPT_BY_LANGUAGE(kFECam_PracticeToCharactersJP, kFECam_PracticeToCharacters);
             break;
         case kFEMode_SingleEvent:
-            if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
-                startScript(kFECam_SingleEventToCharactersJP);
-            } else {
-                startScript(kFECam_SingleEventToCharacters);
-            }
+            START_SCRIPT_BY_LANGUAGE(kFECam_SingleEventToCharactersJP, kFECam_SingleEventToCharacters);
             break;
         case kFEMode_WorldCircuit:
-            if (cAppMan::TheAppMan->Language == kLanguageJapanese) {
-                startScript(kFECam_WorldCircuitToCharactersJP);
-            } else {
-                startScript(kFECam_WorldCircuitToCharacters);
-            }
+            START_SCRIPT_BY_LANGUAGE(kFECam_WorldCircuitToCharactersJP, kFECam_WorldCircuitToCharacters);
             break;
         }
         break;
@@ -1013,7 +1010,7 @@ int cFE3DCameraCombined::goToPlace(int value)
         VenuePlace = 0;
         break;
     }
-    Place = value;
+    Place = place;
     return result;
 }
 #endif

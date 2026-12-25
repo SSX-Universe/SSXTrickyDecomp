@@ -1002,10 +1002,10 @@ void cBoarderAnim::changeHeadingOffset(float delta)
 
 INCLUDE_ASM("ai/boarderanim", changeIsFlipped__12cBoarderAnimb);
 #ifdef SKIP_ASM
-void cBoarderAnim::changeIsFlipped(bool value)
+void cBoarderAnim::changeIsFlipped(bool isFlipped)
 {
     for (int i = 0; i < kSEQR_Num; i++) {
-        Layers[i].setIsFlipped(value);
+        Layers[i].setIsFlipped(isFlipped);
     }
 }
 #endif

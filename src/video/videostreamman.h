@@ -30,7 +30,7 @@ public:
     cVideoStream(int width, int height);
     ~cVideoStream();
     void Init();
-    void DecompressStreamChunk(unsigned char* data);
+    void DecompressStreamChunk(unsigned char* streamedShape);
     // Descriptive name: frees what Init allocated.
     void freeFrameShape();
     void OpenFile(const char* path, int loop, int framesPerSecond);

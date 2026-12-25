@@ -22,7 +22,7 @@ public:
     // Descriptive name: empties the cache.
     void clear();
     // Puts the playback cursor on the command that covers the given frame.
-    bool moveTo(unsigned int ticks);
+    bool moveTo(unsigned int tick);
     // Records or plays back one frame's command, by what the replay is doing.
     bool updateControlCmd(tControlCmd& cmd);
     // Records a new command lasting one frame; with the buffer full, the replay is marked as failed.
@@ -32,7 +32,7 @@ public:
     // Gives the command that covers the next played frame; false once all of them have been played.
     bool getControlCmd(tControlCmd& cmd);
     // Reads a saved cache, and moves the pointer past it.
-    bool load(char** d);
+    bool load(char** data);
 
     /* 0x0000 */ tControlCmd Commands[kMaxControlCmds];
     /* 0x6664 */ unsigned char Counts[kMaxControlCmds]; // how many frames each command lasts

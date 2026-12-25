@@ -81,16 +81,16 @@ cSplinePathNode::cSplinePathNode(int bucket, tInstanceRecord* inst, const tSplin
 
 INCLUDE_ASM("object/splinepathnode", __15cSplinePathNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cSplinePathNode::cSplinePathNode(int bucket, cBxReplayFrame* data)
-    : cBxSortObjNode(bucket, data)
+cSplinePathNode::cSplinePathNode(int bucket, cBxReplayFrame* frame)
+    : cBxSortObjNode(bucket, frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cSplinePathNodeState*>(this)), sizeof(cSplinePathNodeState));
-    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(data, data));
+    frame->read(reinterpret_cast<char*>(static_cast<cSplinePathNodeState*>(this)), sizeof(cSplinePathNodeState));
+    Instance = reinterpret_cast<tInstanceRecord*>(readReplayInstance(frame, frame));
     BoxMin = t4Vector(Instance->m_fvMin, 1.0f) - Instance->m_fmTransform.getOffset();
     BoxMax = t4Vector(Instance->m_fvMax, 1.0f) - Instance->m_fmTransform.getOffset();
     Poses = new ("SplinePathModelPoses", MEMF_POOL) tSplinePathPose[NumPoses];
-    data->read(reinterpret_cast<char*>(Poses), NumPoses * sizeof(tSplinePathPose));
-    Path.readFromReplayFrame(data);
+    frame->read(reinterpret_cast<char*>(Poses), NumPoses * sizeof(tSplinePathPose));
+    Path.readFromReplayFrame(frame);
 }
 #endif
 
@@ -268,16 +268,16 @@ void cSplinePathNode::render()
 
 INCLUDE_ASM("object/splinepathnode", writeToReplayFrame__15cSplinePathNodeP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cSplinePathNode::writeToReplayFrame(cBxReplayFrame* data)
+void cSplinePathNode::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBxSortObjNode::writeToReplayFrame(data);
+    cBxSortObjNode::writeToReplayFrame(frame);
     cSplinePathNodeState* state = this;
     state->StateSize = sizeof(cSplinePathNodeState);
     state->StateMarker = kStateMarker_SplinePathNode;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cSplinePathNodeState));
-    writeReplayInstance(data, Instance, data);
-    data->write(reinterpret_cast<const char*>(Poses), NumPoses * sizeof(tSplinePathPose));
-    Path.writeToReplayFrame(data);
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cSplinePathNodeState));
+    writeReplayInstance(frame, Instance, frame);
+    frame->write(reinterpret_cast<const char*>(Poses), NumPoses * sizeof(tSplinePathPose));
+    Path.writeToReplayFrame(frame);
 }
 #endif
 

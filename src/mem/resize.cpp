@@ -76,7 +76,7 @@ void* _MEM_resize(void* data, int size)
     int used = size;
     if (used < 8) {
         if (used == -1) {
-            used = 0x40000000;
+            used = 0x40000000; // more than there can be
         } else if (used >= 0) {
             used = 8;
         }
@@ -90,6 +90,7 @@ void* _MEM_resize(void* data, int size)
     }
     MEM_move(static_cast<char*>(data) + size, static_cast<char*>(data) + block->size, info);
     block->size = size;
+    // Is the rest worth a block of its own?
     if (largest - used > 64) {
         MEMBLOCK* rest = reinterpret_cast<MEMBLOCK*>(static_cast<char*>(data) + (used + sizeof(MEMBLOCK)));
         MEM_initblock(rest, 0, 0, 0, 0, block, next);
