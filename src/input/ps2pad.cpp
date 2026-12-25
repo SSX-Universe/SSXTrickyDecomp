@@ -11,6 +11,8 @@ extern unsigned char kPadMotorOrder[6];
 // Descriptive names: what scePadInfoMode tells and the kinds of pad it knows.
 enum { kPadInfo_Kind = 1, kPadInfo_AnalogKind = 2 };
 enum { kPadKind_Digital = 4, kPadKind_DualShock = 7 };
+// Descriptive name: a request counts as done after so many readings in a row that say so.
+enum { kReadsUntilDone = 5 };
 
 INCLUDE_ASM("input/ps2pad", __10cPS2Deviceiiii);
 #ifdef SKIP_ASM
@@ -141,8 +143,8 @@ void cPS2Device::PadReadImpl(void* buffer)
         if (result == scePadReqStateFailed) {
             State = kPadSetup_SetPressure;
         } else if (result == scePadReqStateComplete) {
-            if (++ReadsSinceRequest >= 5) {
-                HasPressure = false;
+            if (++ReadsSinceRequest >= kReadsUntilDone) {
+                HasPressure = false; // the original never sets it, so the pressures stay unread
                 State = kPadSetup_CheckMotors;
             }
         } else {
@@ -168,7 +170,7 @@ void cPS2Device::PadReadImpl(void* buffer)
         if (result == scePadReqStateFailed) {
             State = kPadSetup_SetMotors;
         } else if (result == scePadReqStateComplete) {
-            if (++ReadsSinceRequest >= 5) {
+            if (++ReadsSinceRequest >= kReadsUntilDone) {
                 MotorsReady = 1;
                 State = kPadSetup_Ready;
             }

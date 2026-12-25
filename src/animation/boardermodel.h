@@ -29,6 +29,8 @@ public:
     /* 0x0C */ int Size;
 };
 
+enum { kMaxBoarderTextures = 60, kTextureNameLength = 4 }; // descriptive names
+
 // Descriptive name: the four-letter names and the ids of a rider's textures.
 class cBoarderTextures {
 public:
@@ -36,7 +38,7 @@ public:
     ~cBoarderTextures();
     // Descriptive name: Clears the texture table.
     void reset();
-    // Descriptive name: Creates the textures of the table.
+    // Descriptive name: Enters the names of a rider's five textures and makes room for them.
     void createTextures();
     // Descriptive name: Loads a shape pack from the file and adds its textures.
     void loadTextureFile(const char* path);
@@ -54,8 +56,8 @@ public:
     int findTextureId(const char* name);
 
     /* 0x000 */ int NumTextures;
-    /* 0x004 */ char Names[60][5];
-    /* 0x130 */ int TextureIds[60]; // -1 when there is none
+    /* 0x004 */ char Names[kMaxBoarderTextures][kTextureNameLength + 1];
+    /* 0x130 */ int TextureIds[kMaxBoarderTextures]; // -1 when there is none
     /* 0x220 */ char Unknown220[8];
 };
 
@@ -128,7 +130,7 @@ enum { NUM_MATERIAL_TEXTURES = 5 };
 
 // Descriptive name: The texture names of a material.
 struct tMaterialTextures {
-    /* 0x00 */ char Names[NUM_MATERIAL_TEXTURES][4]; // the texture first; the last two are environment textures
+    /* 0x00 */ char Names[NUM_MATERIAL_TEXTURES][kTextureNameLength]; // the texture first; the last two are environment textures
     /* 0x14 */ float EnvMapStrength; // descriptive name
     /* 0x18 */ char Unknown18[8];
 };
@@ -181,13 +183,13 @@ public:
     // Descriptive name: Loads the model part from its header and data.
     void load(const tMdfModelHeader* header, const void* data);
     char* getDataBlock(int index, int* unknown0); // descriptive name; the address of a data block
-    // Descriptive name: Scales the model part.
+    // Descriptive name: Scales the places of the joints and hot spots, only once.
     void setScale(float scale);
     // Descriptive name: Adds the names of the part's textures to the texture list.
     void addTextureNames(cBoarderTextures* textures);
     // Descriptive name: Replaces the materials' name indices with texture ids, and marks the boots.
     void resolveTextures(cBoarderTextures* textures);
-    // Descriptive name: Works out the matrices of the child bones.
+    // Descriptive name: Poses the joints below a joint, whose matrix is given, down to the last.
     void poseChildren(int parent, t4Matrix* matrix);
     // Descriptive name: turns one of the part's hot spots by the matrix of its bone.
     t4Vector transformHotSpot(int index, t4Matrix* matrices);
@@ -195,8 +197,8 @@ public:
     void poseWithIK(t4Matrix* matrix, const t4Vector* foot1, const t4Vector* foot0);
     // Descriptive name: Bends a chain of two bones, given by its three joints, so that the last one reaches a target.
     void solveTwoBoneIK(int first, int middle, int last, const t4Vector* target, t4Matrix* matrices);
-    // Descriptive name: Takes the bone matrices of the parts that this part hangs on.
-    void copyBones(cBoarderModelPart** parts);
+    // Descriptive name: Poses the joints from their parents in the parts that this part hangs on.
+    void poseFromParts(cBoarderModelPart** parts);
 
     /* 0x00 */ cBoarderSkeleton* Skeleton; // the skeleton it is posed with
     /* 0x04 */ t4Matrix* Matrices;      // the joints' matrices

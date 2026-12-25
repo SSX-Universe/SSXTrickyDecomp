@@ -4,6 +4,7 @@
 // Descriptive file name.
 
 #include "render/graphicsman.h"
+#include "render/drawlayers.h"
 
 // The state of one GS draw call that the draw state manager (render/ps2drawstateman.h) compares and caches. The match needs
 // its bit-fields.
@@ -32,7 +33,7 @@ public:
 
 inline void tPS2DrawState::setDefaults()
 {
-    DrawLayer = 3;
+    DrawLayer = DRAW_LAYER_OBJECTS;
     DepthTest = GM_DEPTHTEST_GEQUAL;
     AlphaTest = GM_ALPHATEST_GREATER;
     AlphaReference = 12;

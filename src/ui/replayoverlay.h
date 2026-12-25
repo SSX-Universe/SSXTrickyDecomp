@@ -35,6 +35,13 @@ struct tButtonListText {
     /* 0x1C */ int DrawFlags; // drawPicture's, for the picture
 };
 
+// Descriptive name: how much of the control panel shows (PanelSize).
+enum tReplayPanelSize {
+    kReplayPanel_Hidden = 0,
+    kReplayPanel_Controls = 1,
+    kReplayPanel_Full = 2 // the help as well
+};
+
 // The replay's controls: the panel with the timeline, the camera's name and the list of the buttons.
 class cReplayControlOverlay : public cBackdropOverlay {
 public:
@@ -128,9 +135,9 @@ public:
     /* 0x480 */ int MessageText;
     // Descriptive name: The player the replay follows.
     /* 0x484 */ int Player;
-    // Descriptive name: what the panel shows: 0 nothing, 1 the controls, 2 the help as well.
+    // Descriptive name: what the panel shows, a tReplayPanelSize.
     /* 0x488 */ int PanelSize;
-    // Descriptive name: the largest PanelSize: 2 with the full controls, else 1.
+    // Descriptive name: the largest PanelSize: kReplayPanel_Full with the full controls, else kReplayPanel_Controls.
     /* 0x48C */ int MaxPanelSize;
     // Descriptive name: How many frames a repeating button has been held.
     /* 0x490 */ int RepeatFrames;

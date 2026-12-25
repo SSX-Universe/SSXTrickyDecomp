@@ -188,6 +188,7 @@ void cFE3DStateTitle::formatWidgets()
 
 INCLUDE_ASM("fe/fe3dstates_title", createNextState__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
+// Every screen after this one is a film.
 cFE3DState* cFE3DStateDVDContent::createNextState()
 {
     cFE3DWidget* selected = static_cast<cFE3DMenu*>(FocusedWidget)->Selected;
@@ -629,6 +630,7 @@ void cFE3DStateDVDContent::createRiderExtras(int id)
         line->setStatic(1);
         list->addEntry(line);
     }
+    // The only entry that can be chosen, an invisible one: it stands for the film of the rider.
     cFE3DIcon* icon = new ("f3DVDicon", 0) cFE3DIcon(this, list);
     icon->Texture = kFEPicture_Plain;
     icon->setFocusedColour(tARGB(0.0f, 0.0f, 0.0f, 0.0f));
@@ -685,10 +687,10 @@ INCLUDE_ASM("fe/fe3dstates_title", createJukebox__20cFE3DStateDVDContent);
 // Builds the jukebox: two columns of tracks, and the title and artist of the one that plays.
 void cFE3DStateDVDContent::createJukebox()
 {
-    tARGB colour0(1.0f, 0.0f, 0.0f, 0.0f);
-    tARGB colour1(1.0f, 0.0f, 0.0f, 0.0f);
-    tARGB colour2(1.0f, 0.5f, 0.5f, 0.5f);
-    tARGB colour3(1.0f, 0.5f, 0.5f, 0.5f);
+    tARGB focused(1.0f, 0.0f, 0.0f, 0.0f);
+    tARGB unfocused(1.0f, 0.0f, 0.0f, 0.0f);
+    tARGB disabledFocused(1.0f, 0.5f, 0.5f, 0.5f);
+    tARGB disabled(1.0f, 0.5f, 0.5f, 0.5f);
     float spacing = kFrontEndListSpacing;
     cFE3DWList* columns = new ("f3DVDjukeLst", 0) cFE3DWList(this, 0, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     cFE3DWList* left = new ("f3DVDLeftJukeLst", 0) cFE3DWList(this, 0, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
@@ -716,14 +718,15 @@ void cFE3DStateDVDContent::createJukebox()
         }
         item->ID = i;
         item->setAsciiString(kDVDSongs[i].Title);
-        item->setFocusedColour(colour0);
-        item->setUnfocusedColour(colour1);
-        item->setDisabledColour(colour3);
-        item->setDisabledFocusedColour(colour2);
-        item->setColour(colour1);
+        item->setFocusedColour(focused);
+        item->setUnfocusedColour(unfocused);
+        item->setDisabledColour(disabled);
+        item->setDisabledFocusedColour(disabledFocused);
+        item->setColour(unfocused);
         item->setTextScale(kDVDSongTextScale);
         item->setShadow(0);
     }
+    // The columns wait outside the screen, one on each side, until they are moved in.
     left->setPosition(-600.0f, 0.0f, 0.0f, 1.0f);
     right->setPosition(1020.0f, 0.0f, 0.0f, 1.0f);
     left->Alignment = kAlignTop | kAlignLeft;
@@ -753,6 +756,7 @@ void cFE3DStateDVDContent::createJukebox()
     columns->format();
     Jukebox = columns;
     addWidgetToEnd(columns);
+    // The title and the artist of the song that plays.
     // Declared before they are set: no other order matches.
     float y;
     float x;
@@ -803,10 +807,10 @@ INCLUDE_ASM("fe/fe3dstates_title", createRiderList__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
 void cFE3DStateDVDContent::createRiderList()
 {
-    tARGB colour0(1.0f, 0.0f, 0.0f, 0.0f);
-    tARGB colour1(1.0f, 0.0f, 0.0f, 0.0f);
-    tARGB colour2(1.0f, 0.5f, 0.5f, 0.5f);
-    tARGB colour3(1.0f, 0.5f, 0.5f, 0.5f);
+    tARGB focused(1.0f, 0.0f, 0.0f, 0.0f);
+    tARGB unfocused(1.0f, 0.0f, 0.0f, 0.0f);
+    tARGB disabledFocused(1.0f, 0.5f, 0.5f, 0.5f);
+    tARGB disabled(1.0f, 0.5f, 0.5f, 0.5f);
     float spacing = kFrontEndListSpacing; // read before the list is made: the match needs it
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     list->Spacing = spacing;
@@ -814,7 +818,7 @@ void cFE3DStateDVDContent::createRiderList()
         RIDER_EDDIE, RIDER_SEEIAH, RIDER_ELISE, RIDER_ZOE, RIDER_PSYMON, RIDER_LUTHER,
         RIDER_MARISOL, RIDER_BRODI, RIDER_MOBY, RIDER_MAC, RIDER_JP, RIDER_KAORI,
     };
-    for (int i = 0; i < 12; i++) {
+    for (int i = 0; i < RIDER_COUNT; i++) {
         if (kDVDRiderNames[ids[i]]) {
             cFE3DWSingleLineText* item = new ("f3snglLnTxt_DVDMnu", 0)
                 cFE3DWSingleLineText(this, list, cAppMan::TheAppMan->MenuFont);
@@ -822,7 +826,7 @@ void cFE3DStateDVDContent::createRiderList()
             item->setAsciiString(kDVDRiderNames[ids[i]]);
             item->setShadow(0);
             item->setTextScale(kDVDRiderTextScale);
-            ADD_SLIDING_LINE(list, item, colour0, colour1, colour2, colour3, 30);
+            ADD_SLIDING_LINE(list, item, focused, unfocused, disabledFocused, disabled, 30);
         }
     }
     list->Orientation = kMenu_Vertical;
@@ -853,10 +857,10 @@ INCLUDE_ASM("fe/fe3dstates_title", createDemoList__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
 void cFE3DStateDVDContent::createDemoList()
 {
-    tARGB colour0(1.0f, 0.0f, 0.0f, 0.0f);
-    tARGB colour1(1.0f, 0.0f, 0.0f, 0.0f);
-    tARGB colour2(1.0f, 0.5f, 0.5f, 0.5f);
-    tARGB colour3(1.0f, 0.5f, 0.5f, 0.5f);
+    tARGB focused(1.0f, 0.0f, 0.0f, 0.0f);
+    tARGB unfocused(1.0f, 0.0f, 0.0f, 0.0f);
+    tARGB disabledFocused(1.0f, 0.5f, 0.5f, 0.5f);
+    tARGB disabled(1.0f, 0.5f, 0.5f, 0.5f);
     float spacing = kFrontEndListSpacing; // read before the list is made: the match needs it
     cFE3DWList* list = new ("f3DVDcharLst", 0) cFE3DWList(this, 0, kListStyle_Single, kMenu_Horizontal, kAlignCentre, 1);
     list->Spacing = spacing;
@@ -868,7 +872,7 @@ void cFE3DStateDVDContent::createDemoList()
         item->setUnicodeStringByID(texts[i]);
         item->setShadow(0);
         item->setTextScale(kDVDDemoTextScale);
-        ADD_SLIDING_LINE(list, item, colour0, colour1, colour2, colour3, 30);
+        ADD_SLIDING_LINE(list, item, focused, unfocused, disabledFocused, disabled, 30);
     }
     list->Orientation = kMenu_Vertical;
     list->Style = kListStyle_Plain;
@@ -887,6 +891,7 @@ void cFE3DStateDVDContent::createDemoList()
 
 INCLUDE_ASM("fe/fe3dstates_title", onUpdate__20cFE3DStateDVDContent);
 #ifdef SKIP_ASM
+// Lets the lists slide in and out, changes the pictures and plays the songs of the jukebox one after the other.
 void cFE3DStateDVDContent::onUpdate()
 {
     // A list is coming in or going out: when a line is half way the next one starts. After the last one comes the step's end.
@@ -906,6 +911,7 @@ void cFE3DStateDVDContent::onUpdate()
                     PulsingPictures[2]->setVisible(true);
                     PulsingPictures[3]->setVisible(true);
                     break;
+                // The menu is gone: the list of the chosen entry comes in.
                 case kDVDStep_LeaveMenu:
                     if (Menu->Selected->ID == kDVDEntry_Voices) {
                         Step = kDVDStep_ShowRiders;
@@ -934,6 +940,7 @@ void cFE3DStateDVDContent::onUpdate()
                     MovingEntry->setActive(1);
                     MovingEntry->TweenReversed = 0;
                     break;
+                // The riders or the jukebox are there: they get the title and the focus.
                 case kDVDStep_ShowRiders:
                     if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
                         Step = kDVDStep_None;
@@ -958,6 +965,7 @@ void cFE3DStateDVDContent::onUpdate()
                     Credit->setActive(1);
                     Credit->TweenReversed = 0;
                     break;
+                // A list is gone: the menu comes back.
                 case kDVDStep_RidersToMenu:
                 case kDVDStep_LeaveJukebox:
                 case kDVDStep_LeaveDemos:
@@ -973,6 +981,7 @@ void cFE3DStateDVDContent::onUpdate()
                     SongTitle->setVisible(false);
                     SongArtist->setVisible(false);
                     break;
+                // From the riders to what the voice of one of them says, and back.
                 case kDVDStep_LeaveRiders:
                     Step = kDVDStep_ShowVideos;
                     MovingEntry = static_cast<cFE3DWidget*>(RiderExtras->List.getByIndex(0));
@@ -1268,6 +1277,7 @@ void cFE3DStateDVDContent::onSelectionChange(cFE3DWidget* previous, cFE3DWidget*
 
 INCLUDE_ASM("fe/fe3dstates_title", onSelect__20cFE3DStateDVDContentP11cFE3DWidget);
 #ifdef SKIP_ASM
+// From the menu and the riders on to the next list, which comes in once this one is gone; a film is a screen of its own.
 void cFE3DStateDVDContent::onSelect(cFE3DWidget* widget)
 {
     if (Step != kDVDStep_None) {
@@ -1559,8 +1569,8 @@ INCLUDE_ASM("fe/fe3dstates_title", createNextState__20cFE3DStateNumPlayers);
 #ifdef SKIP_ASM
 cFE3DState* cFE3DStateNumPlayers::createNextState()
 {
-    int count = getMenu()->Selected->ID + 1;
-    cAppMan::TheAppMan->FE3D->setNumPlayers(count);
+    int players = getMenu()->Selected->ID + 1;
+    cAppMan::TheAppMan->FE3D->setNumPlayers(players);
     return cAppMan::TheAppMan->FE3D->createCharacterSelect(this);
 }
 #endif
@@ -1735,22 +1745,22 @@ void cFE3DStateEventSel::onCreateScreen()
 {
     cFE3D* scene = cAppMan::TheAppMan->FE3D;
     int ids[] = { kFEEventTimeChallenge, kFEEventFreeRide, kFEEventRace, kFEEventShowOff, kFEEventTrickTutorial };
-    static const int events0[] = { kFEEvent_Race, kFEEvent_ShowOff, kFEEvent_TimeChallenge };
-    static const int events1[] = { kFEEvent_FreeRide, kFEEvent_TrickTutorial };
-    static const int events2[] = { kFEEvent_Race, kFEEvent_ShowOff };
+    static const int singleEvents[] = { kFEEvent_Race, kFEEvent_ShowOff, kFEEvent_TimeChallenge };
+    static const int practiceEvents[] = { kFEEvent_FreeRide, kFEEvent_TrickTutorial };
+    static const int circuitEvents[] = { kFEEvent_Race, kFEEvent_ShowOff };
     const int* events = 0;
     unsigned int count = 0;
     switch (scene->Mode) {
     case kFEMode_SingleEvent:
-        events = events0;
+        events = singleEvents;
         count = 3;
         break;
     case kFEMode_Practice:
-        events = events1;
+        events = practiceEvents;
         count = 2;
         break;
     case kFEMode_WorldCircuit:
-        events = events2;
+        events = circuitEvents;
         count = 2;
         break;
     }
@@ -1996,7 +2006,7 @@ INCLUDE_ASM("fe/fe3dstates_title", enableUnlockedVenues__18cFE3DStateVenueSel);
 #ifdef SKIP_ASM
 void cFE3DStateVenueSel::enableUnlockedVenues()
 {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < kNumFEVenues; i++) {
         int unlocked = gGameData.isCourseOpen(gGameData.getRoster()->Mode, kFrontEndVenueOrder[i]);
         VenueEntries[i]->setEnabled(unlocked);
         // The venue's; read before the test, as in retail.
@@ -2021,7 +2031,7 @@ void cFE3DStateVenueSel::onCreateScreen()
     Menu->setSound(kMenuSound_Square, kFESound_StageSelect);
     cFE3DMenu* menu = Menu;
     menu->Wrap = 1;
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < kNumFEVenues; i++) {
         tVenueRecord* record = &gVenueRecords[kFrontEndVenueOrder[i]];
         const char* name = record->Name;
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
@@ -2066,7 +2076,7 @@ INCLUDE_ASM("fe/fe3dstates_title", onLoseFocus__18cFE3DStateVenueSelP10cFE3DStat
 void cFE3DStateVenueSel::onLoseFocus(cFE3DState* other)
 {
     cAppMan::TheAppMan->FE3D->Stage.showMedals(0);
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < kNumFEVenues; i++) {
         cAppMan::TheAppMan->FE3D->Stage.showVenueMovie(-1, 0);
     }
     cFE3DState::onLoseFocus(other);
@@ -2102,7 +2112,8 @@ void cFE3DStateVenueSel::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* n
         char to = next->ID;
         int id = next->ID;
         cFE3DCameraCombined* camera = cAppMan::TheAppMan->FE3D->Camera;
-        if ((from < to && from == to - 1) || (to == 0 && (unsigned char)from == 9)) {
+        // One further, or from the last venue on to the first.
+        if ((from < to && from == to - 1) || (to == 0 && (unsigned char)from == kNumFEVenues - 1)) {
             camera->moveToNextVenue(id);
         } else {
             camera->moveToPreviousVenue(id);

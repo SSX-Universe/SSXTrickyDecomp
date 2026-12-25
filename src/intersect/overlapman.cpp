@@ -205,6 +205,8 @@ INCLUDE_ASM("intersect/overlapman", removeBox__11cOverlapManP14cBroadPhaseBox);
 void cOverlapMan::removeBox(cBroadPhaseBox* box)
 {
     int index = box->Index;
+    // The table is a triangle: the box's overlaps with those before it are one in each row, those with the boxes after it
+    // stand side by side.
     int place = index - 1;
     int step = Capacity - 2;
     for (int i = 0; i < index; i++) {
@@ -406,6 +408,7 @@ void cOverlapMan::sortPairs()
             edge->Box->sortPairs();
         }
     }
+    // An insertion sort from the back, as sortAxis.
     if (LastActive) {
         cBroadPhasePair* before;
         for (cBroadPhasePair* pair = LastActive->PreviousActive; pair; pair = before) {

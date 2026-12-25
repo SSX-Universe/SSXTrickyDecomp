@@ -10,6 +10,7 @@
 #include "render/ps2drawstate.h"
 #include "realmem.h"
 #include "render/ps2graphicsman.h"
+#include "render/drawlayers.h"
 #include "render/gsregs.h"
 #include "math/vu0micro.h"
 #include "cdvd_internal.h" // for libc__qsort
@@ -143,7 +144,7 @@ void cFogObjMan::render()
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     int texture = cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_FOG0];
     graphics->PushDrawState();
-    graphics->SetDrawLayer(4);
+    graphics->SetDrawLayer(DRAW_LAYER_FOG);
     graphics->SetTexture(texture, 0);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetTexture(-1, 1);

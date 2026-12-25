@@ -24,7 +24,7 @@ void cRailSlideControl::gainFocus(int previous)
     RiderMetrix.evSpin(0);
     moveBrake(0.0f);
     IsJumpHeld = 0;
-    AirCycle.RateSlide(0.0f, 3.3333333f);
+    AirCycle.RateSlide(0.0f, 3.3333333f); // all the way in 0.3 seconds
     RiderAnim.blendOutAll();
     if (BoardKind == kBoard_Alpine && Entry->IsGoofy) {
         if (RailslideMode == kRSM_Fakie) {
@@ -133,9 +133,9 @@ void cRailSlideControl::update(const tControlCmd& cmd)
     }
     if (RailTurn == kRailTurn_None) {
         if (cmd.RailslideCmd.SpinMode || cmd.RailslideCmd.getRailSpin() != 0.0f) {
-            float value = cmd.RailslideCmd.getRailSpin();
-            if (value != 0.0f) {
-                turn = value;
+            float spin = cmd.RailslideCmd.getRailSpin();
+            if (spin != 0.0f) {
+                turn = spin;
             }
             moveCrouch(0.0f);
             if (Crouch.X == 0.0f && turn != 0.0f) {

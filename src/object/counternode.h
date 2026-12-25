@@ -17,11 +17,11 @@ class cControllerNode;
 
 // Descriptive names: what a script does to an instance and its node.
 enum tMakeDeadType {
-    kMakeDead_Remove = 0, // no node any more
+    kMakeDead_Remove = 0, // ends its node, and the instance is as it started
     kMakeDead_Expire = 1,
-    kMakeDead_Dead = 2,
+    kMakeDead_Dead = 2, // out of use for good (cDeadNode)
     kMakeDead_DeadAndStopped = 3,
-    kMakeDead_Restore = 4,
+    kMakeDead_Restore = 4, // out of use until its part of the course goes out of use (cRestoreNode)
 };
 class cBoarder;
 class cWorldIntersectType;
@@ -75,7 +75,7 @@ public:
     // Descriptive name: the bounds of an animated object, 0 for the other nodes.
     virtual struct tAnimObjectBounds* getBounds() { return 0; }
     void runCollideScript(cBoarder* rider, const tCollideInfo* start, const tIntersectInfo* end);
-    void makeThisDead();
+    void makeThisDead(); // puts a dead node in its place
     void setActiveNode(tInstanceRecord* inst);
     void clearActiveNode(tInstanceRecord* inst);
     bool runExpireScript();
@@ -85,7 +85,7 @@ public:
     /* 0x28 */ tInstanceRecord* Instance; // the world instance it drives
 };
 
-// Keeps an instance that is out of use.
+// Keeps an instance out of use: it isn't drawn and can't be hit.
 class cDeadNode : public cControllerNode {
 public:
     cDeadNode(tInstanceRecord* inst, int stopped);
@@ -95,7 +95,7 @@ public:
     virtual void signal(int signal, float arg) {}
 };
 
-// Keeps an instance that has been put back.
+// The same until its part of the course goes out of use: then loseFocus puts the instance back as it started.
 class cRestoreNode : public cControllerNode {
 public:
     cRestoreNode(tInstanceRecord* inst);
@@ -111,14 +111,15 @@ void makeDead(tInstanceRecord* inst, const tMakeDeadData* data);
 // What a counter node writes to the replay.
 class cCounterNodeState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ short Count;
+    /* 0x08 */ short Count; // the signals it still waits for
     /* 0x0A */ short Counted; // a bit for each signal argument 1-10 that was counted
     /* 0x0C */ int Timeout; // ticks until it expires
 };
 
+// What a script asks for to make a counter node.
 struct tMakeCounterData : tMakeNodeData {
     /* 0x0C */ int StartCount;
-    /* 0x10 */ float Timeout;
+    /* 0x10 */ float Timeout; // seconds
 };
 
 // Counts the signals it gets and then runs the instance's script.
