@@ -3037,6 +3037,7 @@ void SayBadReaction(cBXAudio* audio, cBoarder* rider)
 }
 #endif
 
+// Empty. No caller found.
 void func_00235528()
 {
 }

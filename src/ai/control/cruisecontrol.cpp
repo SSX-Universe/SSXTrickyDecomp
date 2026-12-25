@@ -453,7 +453,7 @@ INCLUDE_ASM("ai/control/cruisecontrol", setLandCrouch__18cLandNormalControlf);
 void cLandNormalControl::setLandCrouch(float speed)
 {
     speed *= -0.00045000002f;
-    LandCrouch = speed;
+    LandCrouch = speed; // has no effect, the next line sets it again
     LandCrouch = bracket(0.25f, speed, 1.0f);
 }
 #endif

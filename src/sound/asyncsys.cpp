@@ -199,7 +199,6 @@ INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Update__9cAsyncSys);
 #ifdef SKIP_ASM
 // Polls the running load. When it has finished, the file is handed to the sound library as a bank and to the user, the
 // request leaves the queues and the next load starts. A failed status cancels the request.
-// ASYNCFILE_getstatus: 0 still loading, 1 done, -1 or anything else failed.
 void cAsyncSys::ASYNCSYS_Update()
 {
     if (!mBusy) {
@@ -209,9 +208,9 @@ void cAsyncSys::ASYNCSYS_Update()
     case keSoundMemLocation_Dynamic:
     case keSoundMemLocation_Sound:
         switch (ASYNCFILE_getstatus(mHandle)) {
-        case 0:
+        case kAsyncFile_Loading:
             break;
-        case 1:
+        case kAsyncFile_Done:
             {
                 void* pBuffer = 0;
                 int size = 0;
@@ -245,7 +244,7 @@ void cAsyncSys::ASYNCSYS_Update()
                 ASYNCSYS_StartLoad();
             }
             break;
-        case -1:
+        case kAsyncFile_NoRequest:
         default:
             ASYNCSYS_CancelCurrent();
             break;
@@ -253,9 +252,9 @@ void cAsyncSys::ASYNCSYS_Update()
         break;
     case keSoundMemLocation_Main:
         switch (ASYNCFILE_getstatus(mHandle)) {
-        case 0:
+        case kAsyncFile_Loading:
             break;
-        case 1:
+        case kAsyncFile_Done:
             {
                 void* pBuffer = 0;
                 int size = 0;
@@ -276,7 +275,7 @@ void cAsyncSys::ASYNCSYS_Update()
                 ASYNCSYS_StartLoad();
             }
             break;
-        case -1:
+        case kAsyncFile_NoRequest:
         default:
             ASYNCSYS_CancelCurrent();
             break;

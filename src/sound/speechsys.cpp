@@ -272,8 +272,13 @@ void cSpeechInstance::AddBank(const char* name, void* header)
             0, handle, 0, 0, 0); \
     }
 
+// Descriptive names, in milliseconds: how long before the other stream's piece ends a stream that keeps time with it is
+// let go, the shortest wait for that, and how close the two streams' ends must be for no wait at all.
+enum { RELEASE_EARLY = 30, SHORTEST_WAIT = 300, SAME_TIME = 40 };
+
 INCLUDE_ASM("sound/speechsys", FindBank__15cSpeechInstanceP13tSpeechSample);
 #ifdef SKIP_ASM
+// Queues the sample if one of the banks has it, and gives its handle, or -1.
 int cSpeechInstance::FindBank(tSpeechSample* sample)
 {
     for (int i = 0; i < mNumBanks; i++) {
@@ -281,27 +286,27 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
             char name[256];
             sprintf(name, "%s.dat", mBanks[i]->mName);
             int handle = -1;
-            // A stream that keeps time with another one is let go 30 ms before that one's piece ends, or one piece
-            // later if less than 300 ms are left or it is still busy itself then.
+            // A stream that keeps time with another one is let go shortly before that one's piece ends, or one piece
+            // later if too little time is left or it is still busy itself then.
             int length = static_cast<int>(gpSpeechSys->STREAM_RequestLength(mSyncStream));
             int releaseTime = static_cast<int>(gpSpeechSys->STREAM_TimeRemaining(mSyncStream));
             int time = static_cast<int>(gpSpeechSys->STREAM_TimeRemaining(mStream));
             int difference = abs(time - releaseTime);
             if (gpSpeechSys->STREAM_Requests(mStream) && mSync && mSyncStream != -1) {
                 if (gpSpeechSys->STREAM_Playing(mStream)) {
-                    if (releaseTime > 300) {
-                        if (difference >= 40) {
-                            if (releaseTime - 30 < time) {
+                    if (releaseTime > SHORTEST_WAIT) {
+                        if (difference >= SAME_TIME) {
+                            if (releaseTime - RELEASE_EARLY < time) {
                                 releaseTime += length;
                             }
-                            releaseTime -= 30;
+                            releaseTime -= RELEASE_EARLY;
                             PLAY_LATER(handle, name, sample, releaseTime)
                             return handle;
                         }
                         return gpSpeechSys->PlayPositional(mStream, name, sample->mOffset, mPosition, mHold, mPtr,
                                                            mRadius);
                     } else {
-                        releaseTime -= 30;
+                        releaseTime -= RELEASE_EARLY;
                         releaseTime += length;
                         PLAY_LATER(handle, name, sample, releaseTime)
                         return handle;
@@ -311,8 +316,8 @@ int cSpeechInstance::FindBank(tSpeechSample* sample)
                                                        mRadius);
                 }
             } else if (mSync && mSyncStream != -1) {
-                releaseTime -= 30;
-                if (releaseTime < 300) {
+                releaseTime -= RELEASE_EARLY;
+                if (releaseTime < SHORTEST_WAIT) {
                     releaseTime += length;
                 }
                 PLAY_LATER(handle, name, sample, releaseTime)

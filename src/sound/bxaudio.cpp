@@ -1476,6 +1476,7 @@ void cBXAudio::DecSpeechAmount()
 }
 #endif
 
+// Empty, as are the two below. No caller found.
 void func_002122F8()
 {
 }
@@ -1500,6 +1501,7 @@ void cBXAudio::PlayFrontEndBack()
 
 INCLUDE_ASM("sound/bxaudio", func_00212378__8cBXAudio);
 #ifdef SKIP_ASM
+// Stops a sound of the front end. Nothing starts it, and no caller was found.
 void cBXAudio::func_00212378()
 {
     BANKMONITOR_StopHandle(Unknown6E4C, 0.0f, MONITOR_BANK);
@@ -2154,6 +2156,7 @@ void cBXAudio::WorldSound(tInstanceRecord* inst, int sound)
 
 INCLUDE_ASM("sound/bxaudio", func_002168F8__8cBXAudioP15tInstanceRecord);
 #ifdef SKIP_ASM
+// Asks for the object's bounds and does nothing with them. No caller found.
 void cBXAudio::func_002168F8(tInstanceRecord* inst)
 {
     cControllerNode* node = inst->m_pActiveNode;

@@ -487,6 +487,7 @@ int addPassingEvent(const int& speaker, const int& listener);
 int addAngryPassedEvent(const int& speaker, const int& listener);
 // Descriptive name: queues what a rider says who is passed by another.
 int addPassedEvent(const int& speaker, const int& listener);
+// Two more events of the riders' own lines. No caller found.
 int func_0022F510(const int& choice1, const int& choice2);
 int func_0022F570(const int& choice1, const int& choice2);
 // Descriptive name: a rider's words when bumped into a spin.
@@ -505,6 +506,7 @@ int addGoodReactionEvent(const int& speaker);
 int addGreatReactionEvent(const int& speaker);
 // Descriptive name: queues a rider's bad reaction.
 int addBadReactionEvent(const int& speaker);
+// Five more events of the riders' own lines. No caller found.
 int func_0022F870(const int& choice1, const int& choice2);
 int func_0022F8D0(const int& choice1, const int& choice2);
 int func_0022F930(const int& choice1, const int& choice2);
@@ -512,7 +514,9 @@ int func_0022F990(const int& choice);
 int func_0022F9E0(const int& choice);
 // Descriptive name: queues what a rider says at a bump.
 int addBumpEvent(const int& speaker, const int& line);
+// Another event of the riders' own lines. No caller found.
 int func_0022FA90(const int& choice);
+// Six events whose keys have no bank number. No caller found.
 int func_0022FAE0(const int& choice);
 int func_0022FB38(const int& choice1, const int& choice2);
 int func_0022FB90(const int& choice1, const int& choice2);

@@ -449,7 +449,7 @@ public:
     void ClearBankUse();
     // Descriptive name: fades the music out over a second.
     void fadeOutMusic();
-    void func_002191B8();
+    void func_002191B8(); // empty
     // Descriptive name: called instead of the Play...Transition functions on the way back. Empty in the original.
     void PlayTransitionBack();
     // Descriptive name: Stops the current speech and plays a character's front end line.
@@ -659,7 +659,7 @@ public:
     /* 0x6E40 */ tRailSurface RailSurface; // what the rail under a rider is made of
     /* 0x6E44 */ int NextAmbiencePiece; // the next piece of the track's stream
     /* 0x6E48 */ int MenuSoundHandle;
-    /* 0x6E4C */ int Unknown6E4C;
+    /* 0x6E4C */ int Unknown6E4C; // the handle of a sound that nothing starts
     /* 0x6E50 */ int MusicSection; // the section (1 to 3) whose music plays, 0 for none
     /* 0x6E54 */ int MusicInnerSection; // the section whose inner part was reached
     /* 0x6E58 */ cBoarder* MusicSectionRider;
