@@ -15,9 +15,9 @@
 // A save's icon.sys file (libmc's format). Size 0x3C4.
 struct tMemCardIconSys {
     /* 0x000 */ char Head[4];
-    /* 0x004 */ unsigned short Unknown004;
+    /* 0x004 */ unsigned short Type; // SSX 3's name
     /* 0x006 */ unsigned short LineFeed;
-    /* 0x008 */ unsigned int Unknown008;
+    /* 0x008 */ unsigned int Unknown008; // SSX 3 calls it unknown, too
     /* 0x00C */ unsigned int Transparency;
     /* 0x010 */ int Background[4][4];
     /* 0x050 */ float LightDirection[3][4];
@@ -27,7 +27,7 @@ struct tMemCardIconSys {
     /* 0x104 */ char ListIcon[0x40];
     /* 0x144 */ char CopyIcon[0x40];
     /* 0x184 */ char DeleteIcon[0x40];
-    /* 0x1C4 */ char Unknown1C4[0x200];
+    /* 0x1C4 */ char Unknown1C4[0x200]; // SSX 3 calls it unknown, too
 };
 // Descriptive names, from here to the end of the declarations, as SSX 3 has them.
 extern tMemCardIconSys gMemCardIconSys;

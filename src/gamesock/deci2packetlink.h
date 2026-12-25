@@ -8,7 +8,7 @@
 // The head of a packet; its data follows it. Descriptive names.
 struct tCommPacket {
     /* 0x00 */ int Kind; // the number of its handler
-    /* 0x04 */ int Unknown04;
+    /* 0x04 */ int Unknown04; // nothing uses it
     /* 0x08 */ unsigned int Checksum;
     /* 0x0C */ int Size; // of the data
     /* 0x10 */ int NeedsAnswer;
@@ -45,9 +45,9 @@ public:
     // Receives a packet and passes it to the handler of its kind.
     int handlePacket();
 
-    /* 0x000 */ int Unknown000[2];
+    /* 0x000 */ int Unknown000[2]; // nothing uses it
     /* 0x008 */ CDeci2CopydataCommDriver Driver;
-    /* 0x1E0 */ int Unknown1E0;
+    /* 0x1E0 */ int Unknown1E0; // nothing uses it
     /* 0x1E4 */ int BufferSize; // of the packet and its data
     /* 0x1E8 */ int Open;
     /* 0x1EC */ tCommPacketHandler Handlers[NUMPACKETKINDS];

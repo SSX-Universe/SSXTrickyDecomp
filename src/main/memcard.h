@@ -377,7 +377,7 @@ public:
     /* 0x028 */ int mLoadedSize;
     /* 0x02C */ int mMaxFiles;
     /* 0x030 */ int mSize;
-    /* 0x034 */ int Unknown34;
+    /* 0x034 */ int mCheckSize; // SSX 3's name for the member in this place; nothing uses it
     /* 0x038 */ int mFileCursor;
     /* 0x03C */ int mWrapItems;
     /* 0x040 */ int mStackDepth;
@@ -389,7 +389,7 @@ public:
     /* 0x058 */ char mFileName[0x40];
     /* 0x098 */ char mMatch[0x40];
     /* 0x0D8 */ unsigned short mActiveTitleString[0x40];
-    /* 0x158 */ int Unknown158;
+    /* 0x158 */ int Unknown158; // nothing uses it
     /* 0x15C */ bool mCheckCard;
     /* 0x160 */ int mCheckDeviceTicks;
     /* 0x164 */ bool mCheckAllowed;
@@ -398,11 +398,11 @@ public:
     /* 0x21C */ int mSelectedDevice;
     /* 0x220 */ int mCurrCheckDevice;
     /* 0x224 */ cMemCard* mpMemCard;
-    /* 0x228 */ char Unknown228[0x128];
-    /* 0x350 */ float Unknown350;
-    /* 0x354 */ float Unknown354;
-    /* 0x358 */ float Unknown358;
-    /* 0x35C */ char Unknown35C[0x428 - 0x35C];
+    /* 0x228 */ char Unknown228[0x128]; // nothing uses it or the four behind it
+    /* 0x350 */ float Unknown350; // see above
+    /* 0x354 */ float Unknown354; // see above
+    /* 0x358 */ float Unknown358; // see above
+    /* 0x35C */ char Unknown35C[0x428 - 0x35C]; // from the size
 };
 
 #endif /* MAIN_MEMCARD_H */

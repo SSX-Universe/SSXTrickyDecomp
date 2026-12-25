@@ -66,7 +66,7 @@ struct tCarvePoint {
     /* 0x80 */ tARGB Colour;
     /* 0x90 */ float TexU; // where its texture is along the trail
     /* 0x94 */ float Age;
-    /* 0x98 */ char Unknown98[4];
+    /* 0x98 */ char Unknown98[4]; // nothing uses it
     /* 0x9C */ bool IsEnd; // the trail stops here
 };
 

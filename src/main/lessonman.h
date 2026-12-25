@@ -126,7 +126,7 @@ public:
     virtual void OnGainState(cLessonMan& man);
     virtual void OnUpdate(cLessonMan& man);
 
-    /* 0x4 */ int Unknown04;
+    /* 0x4 */ int Unknown04; // nothing uses it
 };
 
 class cLessonStartHandler : public cLessonStateHandler {
@@ -304,9 +304,9 @@ public:
     /* 0x46C */ cLessonRecording* Recording;
     /* 0x470 */ int TrickTextures[kNumLessonPages * kPicturesPerPage];
     /* 0x4E8 */ int Trick; // the chosen trick
-    /* 0x4EC */ char Unknown4EC[0xC];
-    /* 0x4F8 */ int Unknown4F8;
-    /* 0x4FC */ char Unknown4FC[0x10];
+    /* 0x4EC */ char Unknown4EC[0xC]; // nothing uses it
+    /* 0x4F8 */ int Unknown4F8; // nothing uses it
+    /* 0x4FC */ char Unknown4FC[0x10]; // nothing uses it
     /* 0x50C */ int Page; // the chosen page of the trick book
     /* 0x510 */ tRiderId Rider; // the rider the lesson is for
     /* 0x514 */ cGameTrickInfo TrickInfo;

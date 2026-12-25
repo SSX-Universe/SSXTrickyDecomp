@@ -108,7 +108,7 @@ public:
 struct tMakeRollerData : tMakeNodeData {
     /* 0x0C */ float Mass;
     /* 0x10 */ float Elast;
-    /* 0x14 */ int Unknown14;
+    /* 0x14 */ int Unknown14; // nothing reads it; in this place SSX 3 has the friction
     /* 0x18 */ float VelocityX; // with no velocity the hit sets it off
     /* 0x1C */ float VelocityY;
     /* 0x20 */ float VelocityZ;
@@ -355,7 +355,7 @@ public:
     /* 0x10 */ t4Vector Boost; // the direction it pushes
     /* 0x20 */ float StateMaxSpeed;
     /* 0x24 */ float StateDrag;
-    /* 0x28 */ char StateUnknown28[4];
+    /* 0x28 */ char StateUnknown28[4]; // nothing uses it
     /* 0x2C */ float Height; // where it lifts the riders to
     /* 0x30 */ float Tolerance; // from this far below on they are put at the height
     /* 0x34 */ char IsLifted[6]; // whether each rider is being lifted
@@ -560,7 +560,7 @@ public:
 
     /* 0x90 */ cTexFlip TexFlip;
     /* 0x308 */ int Unknown308; // only passed to renderTexFlip, which doesn't read it
-    /* 0x30C */ char Unknown30C[0x24];
+    /* 0x30C */ char Unknown30C[0x24]; // nothing uses it
 };
 
 // What a fence node writes to the replay.
@@ -723,7 +723,7 @@ public:
 
 // What a script asks for to make a crowd box node.
 struct tMakeCrowdBoxData : tMakeNodeData {
-    /* 0x0C */ int Unknown0C;
+    /* 0x0C */ int Unknown0C; // nothing reads it
     /* 0x10 */ int NumRows;
     /* 0x14 */ int NumColumns;
 };
@@ -800,7 +800,7 @@ public:
     /* 0x0C */ int PointsNeeded;
     /* 0x10 */ int StartPoints; // what the rider had when the node was made
     /* 0x14 */ int RiderIndex;
-    /* 0x18 */ int StateUnknown18;
+    /* 0x18 */ int StateUnknown18; // nothing uses it
     /* 0x1C */ int Life; // ticks until it expires once the script ran
 };
 

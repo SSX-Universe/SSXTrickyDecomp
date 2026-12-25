@@ -25,7 +25,7 @@ enum { kNumButtonCharacters = 12, kTrickTextSize = 48 };
 
 struct tTrickPicture {
     /* 0x00 */ char Character;
-    /* 0x04 */ float Unknown04;
+    /* 0x04 */ float Unknown04; // 1 for all; nothing reads it
     /* 0x08 */ int OffsetX;
     /* 0x0C */ int OffsetY;
     /* 0x10 */ int Advance;

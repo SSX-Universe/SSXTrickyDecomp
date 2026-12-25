@@ -9,7 +9,7 @@
 struct tPS2MeshContext {
     /* 0x00 */ int Length;
     /* 0x04 */ int MaterialIndex; // in the model's material block
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int Unknown08; // nothing reads it
     union {
         /* 0x0C */ int VifOffset;
         /* 0x0C */ char* Data; // descriptive name: the packet, once the course is resolved

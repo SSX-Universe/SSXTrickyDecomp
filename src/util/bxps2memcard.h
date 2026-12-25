@@ -198,7 +198,7 @@ public:
     void GetFileSlotName(int slot, char* name);
 
     /* 0x04 */ int State; // tMemCardState
-    /* 0x08 */ int Unknown08;
+    /* 0x08 */ int Unknown08; // nothing uses it
     /* 0x0C */ int TitleLineFeed;
     /* 0x10 */ int Device; // the current device
     /* 0x14 */ int MaxFiles;
@@ -214,21 +214,20 @@ public:
     /* 0x3C */ bool InfoPending; // a card info request is running
     /* 0x40 */ int ReadFailed;
     /* 0x44 */ int WriteFailed;
-    /* 0x48 */ int Unknown48;
+    /* 0x48 */ int Unknown48; // nothing uses it
     /* 0x4C */ int NumDirEntries;
     /* 0x50 */ char TitleString[0x21];
     /* 0x71 */ char IconPath[0x40];
     /* 0xB1 */ char FileName[0x40];
     /* 0xF1 */ char FilePath[0x40];
     /* 0x131 */ char DirName[0x40];
-    /* 0x171 */ char Unknown171[0x3];
     /* 0x174 */ tMemCardDevice Devices[2];
     /* 0x19C */ tMemCardFile Files[4];
-    /* 0x35C */ char Unknown35C[0x24];
+    /* 0x35C */ char Unknown35C[0x24]; // keeps the entries below on multiples of 64
     /* 0x380 */ tMemCardDirEntry SaveEntry; // the file that was last looked for (descriptive)
     /* 0x3C0 */ tMemCardDirEntry DirEntries[4];
     /* 0x4C0 */ char mSourceIconPath[0x20];
-    /* 0x4E0 */ char Unknown4E0[0x20];
+    /* 0x4E0 */ char Unknown4E0[0x20]; // keeps the size a multiple of 64
 };
 
 // Turn a text into Shift-JIS and back (util/bxmemcard). Nothing uses the first argument.

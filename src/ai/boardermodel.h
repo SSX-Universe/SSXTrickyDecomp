@@ -139,7 +139,7 @@ public:
     /* 0x3CF8 */ cBoarderModelPart* Parts[kMaxParts]; // by their id, 0 for one the rider doesn't have
     /* 0x3D3C */ int PartSkeletons[kMaxParts]; // the index of each part's skeleton, by the part's id, -1 for none
     /* 0x3D80 */ t4Matrix* BoneMatrices;
-    /* 0x3D84 */ char Unknown3D84[0x190];
+    /* 0x3D84 */ char Unknown3D84[0x190]; // nothing uses it
     /* 0x3F14 */ int Loaded;
     /* 0x3F18 */ tCharModel* Models; // the most detailed first
     /* 0x3F1C */ int NumModels;

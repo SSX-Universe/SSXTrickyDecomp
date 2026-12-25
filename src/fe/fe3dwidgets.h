@@ -96,7 +96,7 @@ public:
     /* 0x11C */ bool RemeasureWord;
     /* 0x120 */ int IsUnicode;
     /* 0x124 */ int TextID;
-    /* 0x128 */ int Unknown128;
+    /* 0x128 */ int Unknown128; // nothing uses it
     // Descriptive name: The text broken into lines for its box.
     /* 0x12C */ cTextBlock TextLayout;
 };

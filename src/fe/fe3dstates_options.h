@@ -190,7 +190,7 @@ struct tFE3DStateOptionsSettings {
         tKeptControllerSettings Controller;
         tKeptGameSettings Game;
     };
-    /* 0x20 */ char Unknown20[4];
+    /* 0x20 */ char Unknown20[4]; // nothing uses it
 };
 
 class cFE3DStateOptions : public cFE3DState {

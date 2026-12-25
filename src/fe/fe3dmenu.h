@@ -217,7 +217,6 @@ public:
     /* 0x15C */ float Spacing;
     // Descriptive name: Whether format takes the size of a cell from the largest entry.
     /* 0x160 */ int CellSizeMeasured;
-    /* 0x164 */ char Unknown164[0xC];
     // Descriptive name: The space that each entry gets.
     /* 0x170 */ t4Vector CellSize;
     // Descriptive name: Whether the entries stay where the screen has put them.

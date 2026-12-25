@@ -112,7 +112,7 @@ public:
     float getDirectionY();
 
     // Descriptive names.
-    /* 0x00 */ int Unknown00;
+    /* 0x00 */ int Unknown00; // only func_0017AB50 reads it, and nothing sets it
     /* 0x04 */ int Connected;
     /* 0x08 */ int KeyRepeats;
     /* 0x0C */ int LastButtons; // the buttons held at the reading before

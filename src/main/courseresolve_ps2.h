@@ -50,7 +50,6 @@ struct tPS2INode {
     /* 0x2C */ short NumLightsInside;
     /* 0x2E */ short NumLightsCrossing;
     /* 0x30 */ short NumParticleModelsInside;
-    /* 0x32 */ char Unknown32[2];
     /* 0x34 */ union {
         int PatchesOffset; // resolved to a pointer
         tPatchRef* Patches;
@@ -97,7 +96,7 @@ struct tPS2TGroup {
     /* 0x2A */ short NumLightsInside;
     /* 0x2C */ short NumLightsCrossing;
     /* 0x2E */ short NumParticleInstances;
-    /* 0x30 */ char Unknown30[2];
+    /* 0x30 */ char Unknown30[2]; // nothing reads it
     /* 0x32 */ short NodesWhollyInView; // a bit for each node, set by clipGroups (descriptive name)
     /* 0x34 */ short NumElements;
     /* 0x36 */ short NodesInView; // the same, with the nodes partly in view (descriptive name)
@@ -147,7 +146,7 @@ struct tPS2ParticleModel {
         int HierarchyOffset; // resolved to a pointer
         tPS2ParticleHierarchy* Hierarchies;
     };
-    /* 0x0C */ char Unknown0C[4];
+    /* 0x0C */ char Unknown0C[4]; // nothing reads it
     /* 0x10 */ float AnimTime;
     /* 0x14 */ cFogVolume* Volume; // made from it by the fog manager
 };

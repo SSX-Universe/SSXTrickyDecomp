@@ -139,7 +139,6 @@ public:
     /* 0xEC */ cFE3DState* State;
     // Descriptive name: The widget it belongs to.
     /* 0xF0 */ cFE3DWidget* Parent;
-    /* 0xF4 */ char Unknown0F4[0xC];
     // Descriptive name: The width and height of the widget.
     /* 0x100 */ t4Vector Size;
 };

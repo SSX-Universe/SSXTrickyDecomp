@@ -206,7 +206,6 @@ public:
     /* 0x20 */ cFE3DCharacter* Characters[12];
     // Descriptive name: The front end's camera.
     /* 0x50 */ cFE3DCameraCombined* Camera;
-    /* 0x54 */ char Unknown54[0xC];
     /* 0x60 */ t4Vector CharacterOffset;
     /* 0x70 */ tFE3DStage Stage;
     // Descriptive name: What each player's pad does in the front end.

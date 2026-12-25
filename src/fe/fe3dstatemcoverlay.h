@@ -116,7 +116,7 @@ public:
     /* 0x480 */ int Finished;
     /* 0x484 */ int ReplayLoaded;
     /* 0x488 */ bool ChecksumPending; // set until the checksum of the first block read is checked
-    /* 0x48C */ char Unknown48C[4];
+    /* 0x48C */ char Unknown48C[4]; // nothing uses it
     /* 0x490 */ int ActionTextID; // a text id the constructor picks from the file type and direction
     /* 0x494 */ int Unknown494; // only set to 0
     /* 0x498 */ int ReplayReady;
