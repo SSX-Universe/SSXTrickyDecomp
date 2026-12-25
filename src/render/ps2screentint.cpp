@@ -18,13 +18,13 @@ extern unsigned int kSwizzle4Order[256];
 // Descriptive name.
 extern unsigned int kSwizzle8Order[128];
 // Descriptive name.
-extern unsigned int kSwizzleBlockOrderA[32];
+extern unsigned int kSwizzle4BlockOrder[32];
 // Descriptive name.
-extern unsigned int kSwizzleColumnOrderA[32];
+extern unsigned int kSwizzle4ColumnOrder[32];
 // Descriptive name.
-extern unsigned int kSwizzleBlockOrderB[32];
+extern unsigned int kSwizzle8BlockOrder[32];
 // Descriptive name.
-extern unsigned int kSwizzleColumnOrderB[32];
+extern unsigned int kSwizzle8ColumnOrder[32];
 
 inline tARGB operator*(const tARGB& a, float scale)
 {
@@ -102,11 +102,12 @@ int cPS2TexMan::Swizzle8Block(unsigned char* src, unsigned char* dst)
 
 INCLUDE_ASM("render/ps2screentint", Swizzle4Tile__10cPS2TexManiiPUcT3);
 #ifdef SKIP_ASM
-// A row of a swizzle block, copied whole.
+// A row of a block before it is swizzled, copied whole.
 struct tSwizzleRow16 {
     unsigned char Bytes[16];
 };
 
+// A row of a swizzled block.
 struct tTexRow32 {
     unsigned char Bytes[32];
 };
@@ -125,7 +126,7 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
     int k;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            int slot = kSwizzleColumnOrderA[next++];
+            int slot = kSwizzle4ColumnOrder[next++];
             slotX[slot] = j;
             slotY[slot] = i;
         }
@@ -138,7 +139,7 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
     memset(out, 0, 0x100);
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
-            int slotIndex = kSwizzleBlockOrderA[i * blocksX + j];
+            int slotIndex = kSwizzle4BlockOrder[i * blocksX + j];
             tSwizzleRow16* srcRow = reinterpret_cast<tSwizzleRow16*>(src + (i * 16) * srcPitch + j * 16);
             tSwizzleRow16* blockRow = reinterpret_cast<tSwizzleRow16*>(block);
             for (k = 0; k < 16; k++) {
@@ -176,7 +177,7 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
     int k;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            int slot = kSwizzleColumnOrderB[next++];
+            int slot = kSwizzle8ColumnOrder[next++];
             slotX[slot] = j;
             slotY[slot] = i;
         }
@@ -189,7 +190,7 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
     memset(out, 0, 0x100);
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
-            int slotIndex = kSwizzleBlockOrderB[i * blocksX + j];
+            int slotIndex = kSwizzle8BlockOrder[i * blocksX + j];
             tSwizzleRow16* srcRow = reinterpret_cast<tSwizzleRow16*>(src + (i * 16) * srcPitch + j * 16);
             tSwizzleRow16* blockRow = reinterpret_cast<tSwizzleRow16*>(block);
             for (k = 0; k < 16; k++) {
@@ -211,6 +212,21 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name: leaves the function with -1 if a texture's side isn't a power of two up to 1024.
+#define RETURN_UNLESS_POWER_OF_TWO(size, i) \
+    { \
+        for (i = 0; i < 11; i++) { \
+            if (size == (0x400 >> i)) { \
+                break; \
+            } \
+        } \
+        if (i == 11) { \
+            return -1; \
+        } \
+    }
+#endif
+
 INCLUDE_ASM("render/ps2screentint", Swizzle4__10cPS2TexManiiPUcT3);
 #ifdef SKIP_ASM
 // Rearranges a whole 4-bit texture in 128x128 tiles through Swizzle4Tile (nothing calls it). Returns -1 when a
@@ -223,24 +239,10 @@ int cPS2TexMan::Swizzle4(int width, int height, unsigned char* src, unsigned cha
     int j;
     int k;
 
-    for (i = 0; i < 11; i++) {
-        if (width == (0x400 >> i)) {
-            break;
-        }
-    }
-    if (i == 11) {
-        return -1;
-    }
+    RETURN_UNLESS_POWER_OF_TWO(width, i);
     memset(tile, 0, 0x2000);
     memset(out, 0, 0x2000);
-    for (i = 0; i < 11; i++) {
-        if (height == (0x400 >> i)) {
-            break;
-        }
-    }
-    if (i == 11) {
-        return -1;
-    }
+    RETURN_UNLESS_POWER_OF_TWO(height, i);
 
     int tilesX = (width - 1) / 128 + 1;
     int tilesY = (height - 1) / 128 + 1;
@@ -299,22 +301,8 @@ int cPS2TexMan::Swizzle8(int width, int height, char* source, char* dest)
     int i;
     int j;
     int k;
-    for (i = 0; i < 11; i++) {
-        if (width == (0x400 >> i)) {
-            break;
-        }
-    }
-    if (i == 11) {
-        return -1;
-    }
-    for (i = 0; i < 11; i++) {
-        if (height == (0x400 >> i)) {
-            break;
-        }
-    }
-    if (i == 11) {
-        return -1;
-    }
+    RETURN_UNLESS_POWER_OF_TWO(width, i);
+    RETURN_UNLESS_POWER_OF_TWO(height, i);
     memset(tile, 0, 0x2000);
     memset(out, 0, 0x2000);
     int lastX = (width - 1) / 128;
@@ -432,7 +420,7 @@ INCLUDE_ASM("render/ps2screentint", drawPicture__FPvffiffRC5tARGBT6T6T6);
 #ifdef SKIP_ASM
 // Descriptive name: the same with a colour for each corner.
 void drawPicture(void* picture, float x, float y, int flags, float width, float height, const tARGB& topLeftColour,
-                   const tARGB& topRightColour, const tARGB& bottomLeftColour, const tARGB& bottomRightColour)
+                 const tARGB& topRightColour, const tARGB& bottomLeftColour, const tARGB& bottomRightColour)
 {
     tOverlayPicture* entry = static_cast<tOverlayPicture*>(picture);
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -848,25 +836,25 @@ unsigned int kSwizzle8Order[128] = {
     0x10, 0x34, 0x18, 0x3C, 0x11, 0x35, 0x19, 0x3D,
     0x12, 0x36, 0x1A, 0x3E, 0x13, 0x37, 0x1B, 0x3F
 };
-unsigned int kSwizzleBlockOrderA[32] = {
+unsigned int kSwizzle4BlockOrder[32] = {
     0x00, 0x02, 0x08, 0x0A, 0x01, 0x03, 0x09, 0x0B,
     0x04, 0x06, 0x0C, 0x0E, 0x05, 0x07, 0x0D, 0x0F,
     0x10, 0x12, 0x18, 0x1A, 0x11, 0x13, 0x19, 0x1B,
     0x14, 0x16, 0x1C, 0x1E, 0x15, 0x17, 0x1D, 0x1F
 };
-unsigned int kSwizzleColumnOrderA[32] = {
+unsigned int kSwizzle4ColumnOrder[32] = {
     0x00, 0x01, 0x04, 0x05, 0x10, 0x11, 0x14, 0x15,
     0x02, 0x03, 0x06, 0x07, 0x12, 0x13, 0x16, 0x17,
     0x08, 0x09, 0x0C, 0x0D, 0x18, 0x19, 0x1C, 0x1D,
     0x0A, 0x0B, 0x0E, 0x0F, 0x1A, 0x1B, 0x1E, 0x1F
 };
-unsigned int kSwizzleBlockOrderB[32] = {
+unsigned int kSwizzle8BlockOrder[32] = {
     0x00, 0x01, 0x04, 0x05, 0x10, 0x11, 0x14, 0x15,
     0x02, 0x03, 0x06, 0x07, 0x12, 0x13, 0x16, 0x17,
     0x08, 0x09, 0x0C, 0x0D, 0x18, 0x19, 0x1C, 0x1D,
     0x0A, 0x0B, 0x0E, 0x0F, 0x1A, 0x1B, 0x1E, 0x1F
 };
-unsigned int kSwizzleColumnOrderB[32] = {
+unsigned int kSwizzle8ColumnOrder[32] = {
     0x00, 0x01, 0x04, 0x05, 0x10, 0x11, 0x14, 0x15,
     0x02, 0x03, 0x06, 0x07, 0x12, 0x13, 0x16, 0x17,
     0x08, 0x09, 0x0C, 0x0D, 0x18, 0x19, 0x1C, 0x1D,

@@ -8,7 +8,7 @@
 #include "render/graphicsman.h"
 
 // Descriptive name: How opaque the trail is, from its newest end.
-extern float kTrailFade[8];
+extern float kTrailFade[TRAIL_LENGTH + 1];
 
 // Descriptive name: a vertex takes its position, and its colour in 0-128 steps from one with the alpha first.
 inline void setVertex(tBxVertex& vertex, const tARGB& colour, const t4Vector& position)
@@ -27,7 +27,7 @@ INCLUDE_ASM("render/valuetimeline", draw__20tBoarderRenderRecordP20tBoarderRende
 void tBoarderRenderRecord::draw(tBoarderRenderMatrix* newest)
 {
     tARGB colour = Colour;
-    tBxVertex vertices[16];
+    tBxVertex vertices[2 * (TRAIL_LENGTH + 1)];
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     if (cAppMan::TheAppMan->EffectsLoader) {
         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_BLNK], 0);
@@ -271,7 +271,7 @@ float cValueSequence::getValue(int id)
 
 INCLUDE_ASM("render/valuetimeline", func_001F14E0);
 
-// How opaque the trail is, from its newest end.
+// How opaque the trail is, from its newest end: TRAIL_LENGTH + 1 values.
 float kTrailFade[8] = { 0.65f, 0.45499998f, 0.31849998f, 0.22294998f, 0.15606499f, 0.10924549f, 0.07647184f, 0.0f };
 
 INCLUDE_RODATA("render/valuetimeline", D_00394B08);

@@ -204,7 +204,7 @@ void cFE3DCharacter::render(int parentMatrix)
             Boarder->Model.getSkeleton(Boarder->Model.PartSkeletons[1])->clearJointAngles();
         }
         Boarder->Model.poseBoard(&board);
-        Boarder->Model.copyBones();
+        Boarder->Model.poseOtherParts();
         {
             t4Vector position = body.Rows[3];
             t4Vector min = position;
@@ -463,12 +463,12 @@ INCLUDE_ASM("fe/fe3dcharacter", isBodyBlocked__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
 int cFE3DCharacter::isBodyBlocked(char slot, char otherSlot, char body)
 {
-    int result = 0;
+    int blocked = 0;
     if ((body == gGameData.getOutfit(otherSlot) && Rider == gGameData.getRiderId(otherSlot))
         || !gGameData.hasOutfit(slot, body)) {
-        result = 1;
+        blocked = 1;
     }
-    return result;
+    return blocked;
 }
 #endif
 
@@ -476,11 +476,11 @@ INCLUDE_ASM("fe/fe3dcharacter", isSameBody__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
 int cFE3DCharacter::isSameBody(char slot, char otherSlot, char body)
 {
-    int result = 0;
+    int same = 0;
     if (body == gGameData.getOutfit(otherSlot)) {
-        result = Rider == gGameData.getRiderId(otherSlot);
+        same = Rider == gGameData.getRiderId(otherSlot);
     }
-    return result;
+    return same;
 }
 #endif
 
@@ -488,7 +488,7 @@ INCLUDE_ASM("fe/fe3dcharacter", findFreeBody__14cFE3DCharacterccc);
 #ifdef SKIP_ASM
 char cFE3DCharacter::findFreeBody(char player, char body, char step)
 {
-    char result = body;
+    char freeBody = body;
     char slot = *gGameData.getSlotIdPointer(player);
     if (player > 0) {
         int sameRider = 0;
@@ -497,19 +497,20 @@ char cFE3DCharacter::findFreeBody(char player, char body, char step)
                 sameRider = 1;
             }
         }
+        // The first outfit, or the next one in the direction of the step if a player before them has that.
         if (sameRider) {
-            result = 0;
+            freeBody = 0;
             for (char i = 0; i < player; i++) {
                 if (isSameBody(slot, *gGameData.getSlotIdPointer(i), 0)) {
-                    result = (step + 7) % 7;
+                    freeBody = (step + kNumOutfits) % kNumOutfits;
                     break;
                 }
             }
         }
     } else if (!gGameData.hasOutfit(slot, body)) {
-        result = 0;
+        freeBody = 0;
     }
-    return result;
+    return freeBody;
 }
 #endif
 

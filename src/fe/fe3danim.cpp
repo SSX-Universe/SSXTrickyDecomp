@@ -35,7 +35,7 @@ void cFE3DGeometry::setInstanceByName(char* name)
     unsigned int hash = bxStringHash(name);
     Instance = reinterpret_cast<tInstanceRecord*>(gCourseData.Resolver.RefMan.findInstanceByHash(hash));
     if (Instance) {
-        Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
+        Instance->m_iFlags = (Instance->m_iFlags & ~INST_DRAWN_BY_COURSE) | INST_DRAWN_BY_NODE;
     }
 }
 #endif
@@ -235,12 +235,12 @@ inline t3Vector getPartOfWay(const t3Vector& from, const t3Vector& to, float fra
 void cFE3DAnimRotate::update()
 {
     cFE3DAnim::update();
-    t3Vector value = getPartOfWay(From, To, Progress);
-    value += From;
+    t3Vector rotation = getPartOfWay(From, To, Progress);
+    rotation += From;
     if (Target) {
-        Target->Rotation = value;
+        Target->Rotation = rotation;
     } else {
-        Rotation = value;
+        Rotation = rotation;
     }
 }
 #endif
@@ -278,6 +278,7 @@ void cFE3DCamera::drawWorld(const cRenderView* view)
 
 INCLUDE_ASM("fe/fe3danim", render__11cFE3DCamerai);
 #ifdef SKIP_ASM
+// Makes the view: Y and Z change places, then come the rotations and the position.
 void cFE3DCamera::render(int matrix)
 {
     if (Visible) {
@@ -314,7 +315,7 @@ cFE3DCameraScripted::cFE3DCameraScripted()
     data.End = -1.0f;
     data.Speed = 30.0f;
     data.Reverse = 0;
-    Node = new ("camnode", MEMF_POOL) cCameraNode(3, &data);
+    Node = new ("camnode", MEMF_POOL) cCameraNode(kBucket_Objects, &data);
 }
 
 // In retail its strings follow the constructor's.
@@ -519,6 +520,7 @@ void cFE3DCameraScripted::render(int matrix)
         angles.Vector.Z *= EA::Math::kPi / 180.0f;
         position = -1.0f * position;
         position.Vector.W = 1.0f;
+        // The lens of the script as a field of view; without one it is 45 degrees.
         float fov = EA::Math::kPi / 4.0f;
         if (focalLength > 0.0f) {
             fov = EA::Math::fATan(8.9979506f / focalLength) * 2.0f;
@@ -564,7 +566,7 @@ void cFE3DCameraScripted::startScript(int index)
         if (Node) {
             delete Node;
         }
-        Node = new ("camnode", MEMF_POOL) cCameraNode(3, &data);
+        Node = new ("camnode", MEMF_POOL) cCameraNode(kBucket_Objects, &data);
         Node->startAnimation(&data);
         Script = index;
     }

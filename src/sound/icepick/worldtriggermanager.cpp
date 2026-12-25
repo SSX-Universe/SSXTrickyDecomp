@@ -667,49 +667,51 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, in
         return true;
     }
     bank = SOUND_BANK_TRACK;
+    // Of the triggers that are numbers here, 19, 25, 44, 45, 46, 51 and 77 are on objects of many kinds and 68 is on a
+    // single floodlight. No course uses the others.
     switch (trigger) {
     case 2: patch = 34; break;
     case 3: patch = 2; break;
-    case 4: patch = 48; break;
-    case 5: patch = 1; break;
-    case 6: patch = 32; break;
-    case 7: patch = 50; break;
-    case 8: patch = 41; break;
+    case AUDIO_TRIGGER_WOOD_POLE: patch = 48; break;
+    case AUDIO_TRIGGER_DIRECTION_SIGN: patch = 1; break;
+    case AUDIO_TRIGGER_ROCK: patch = 32; break;
+    case AUDIO_TRIGGER_TREE_LEAVES: patch = 50; break;
+    case AUDIO_TRIGGER_BUILDING: patch = 41; break;
     case 9: patch = 48; break;
-    case 10: patch = 49; break;
-    case 11: patch = 33; break;
-    case 12: patch = 51; break;
-    case 13: patch = 53; break;
+    case AUDIO_TRIGGER_PINBALL_BUMPER: patch = 49; break;
+    case AUDIO_TRIGGER_CAR: patch = 33; break;
+    case AUDIO_TRIGGER_TREE_BRANCHES: patch = 51; break;
+    case AUDIO_TRIGGER_SNOW_GHOST: patch = 53; break;
     case 14: patch = 54; break;
     case 15: patch = 51; break;
-    case 16: patch = 35; break;
+    case AUDIO_TRIGGER_CAR_AFTER_HIT: patch = 35; break;
     case 17: patch = 37; break;
-    case 18: patch = 19; break;
+    case AUDIO_TRIGGER_FENCE: patch = 19; break;
     case 19: patch = 40; break;
-    case 20: patch = 53; break;
+    case AUDIO_TRIGGER_CONVEYOR: patch = 53; break;
     case 21: patch = 53; break;
     case 22: patch = 52; break;
-    case 23: patch = 22; break;
+    case AUDIO_TRIGGER_LIGHT: patch = 22; break;
     case 24: patch = 24; break;
     case 25: patch = 18; break;
-    case 26: patch = 83; break;
+    case AUDIO_TRIGGER_BALLOON_ANIMAL: patch = 83; break;
     case 27: patch = 70; break;
-    case 28: patch = 24; break;
+    case AUDIO_TRIGGER_HYDRANT_AFTER_HIT: patch = 24; break;
     case 29: patch = 81; break;
-    case 30: patch = 3; break;
-    case 31: patch = 16; break;
+    case AUDIO_TRIGGER_FLAG: patch = 3; break;
+    case AUDIO_TRIGGER_METAL_RAIL: patch = 16; break;
     case 32: patch = 82; break;
-    case 33: patch = 50; break;
-    case 34: patch = 25; break;
+    case AUDIO_TRIGGER_PINBALL_FLIPPER: patch = 50; break;
+    case AUDIO_TRIGGER_BREAKING_WALL: patch = 25; break;
     case 35: patch = 58; break;
-    case 36: patch = 79; break;
-    case 37: patch = 50; break;
-    case 38: patch = 97; break;
-    case 39: patch = 17; break;
-    case 40: patch = 23; break;
+    case AUDIO_TRIGGER_ICICLE: patch = 79; break;
+    case AUDIO_TRIGGER_ICE_ROCK: patch = 50; break;
+    case AUDIO_TRIGGER_IRIS_BUTTON: patch = 97; break;
+    case AUDIO_TRIGGER_CRASH_BAG: patch = 17; break;
+    case AUDIO_TRIGGER_GREEN_SIGN: patch = 23; break;
     case 41: patch = 96; break;
     case 42: patch = 97; break;
-    case 43: patch = 51; break;
+    case AUDIO_TRIGGER_CONVEYOR_BOOST: patch = 51; break;
     case 44: patch = 21; break;
     case 45: patch = 20; break;
     case 46: patch = 22; break;
@@ -718,33 +720,33 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, in
     case 49: patch = 49; break;
     case 50: patch = 42; break;
     case 51: patch = 56; break;
-    case 52: patch = 51; break;
+    case AUDIO_TRIGGER_PENGUIN_HIT: patch = 51; break;
     case 53: patch = 54; break;
     case 54: patch = 96; break;
     case 55: patch = 19; break;
-    case 56: patch = 71; break;
-    case 57: patch = 36; break;
-    case 58: patch = 0; break;
+    case AUDIO_TRIGGER_GLASS_WALL: patch = 71; break;
+    case AUDIO_TRIGGER_POLICE_CAR_AFTER_HIT: patch = 36; break;
+    case AUDIO_TRIGGER_PYLON: patch = 0; break;
     case 59: patch = 43; break;
     case 60: patch = 33; break;
     case 61: patch = 35; break;
-    case 62: patch = 33; break;
-    case 63: patch = 64; break;
-    case 64: patch = 23; break;
-    case 65: patch = 55; break;
-    case 66: patch = 65; break;
+    case AUDIO_TRIGGER_BLUE_ICE_ROCK: patch = 33; break;
+    case AUDIO_TRIGGER_GLASS_PANE: patch = 64; break;
+    case AUDIO_TRIGGER_SPEAKER: patch = 23; break;
+    case AUDIO_TRIGGER_SPINNER: patch = 55; break;
+    case AUDIO_TRIGGER_WATER: patch = 65; break;
     case 67: patch = 112; break;
     case 68: patch = 38; break;
     case 69: patch = 96; break;
     case 70: patch = 1; break;
     case 71: patch = 34; break;
-    case 72: patch = 49; break;
+    case AUDIO_TRIGGER_TREE_TRUNK: patch = 49; break;
     case 73: patch = 49; break;
-    case 74: patch = 52; break;
+    case AUDIO_TRIGGER_TREE_BACKDROP: patch = 52; break;
     case 75: patch = 52; break;
     case 76: patch = 57; break;
     case 77: patch = 54; break;
-    case 78: patch = 53; break;
+    case AUDIO_TRIGGER_WOOD_PLANKS: patch = 53; break;
     case AUDIO_TRIGGER_CROWD_0:
         bank = SOUND_BANK_CROWD;
         patch = 0;
@@ -758,19 +760,19 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, in
         patch = 2;
         break;
     case 148: patch = 6; break;
-    case 149: patch = 7; break;
+    case AUDIO_TRIGGER_CHUTE_RING: patch = 7; break;
     case 150: patch = 8; break;
-    case 151: patch = 9; break;
-    case 152: patch = 115; break;
-    case 153: patch = 116; break;
-    case 154: patch = 117; break;
-    case 155: patch = 118; break;
+    case AUDIO_TRIGGER_EXHAUST_FAN: patch = 9; break;
+    case AUDIO_TRIGGER_GARBAGE_CAN: patch = 115; break;
+    case AUDIO_TRIGGER_NEWS_BOX: patch = 116; break;
+    case AUDIO_TRIGGER_SHOP_SIGN: patch = 117; break;
+    case AUDIO_TRIGGER_DUMPSTER: patch = 118; break;
     case 156: patch = 119; break;
     case 157: patch = 120; break;
-    case 158: patch = 121; break;
-    case 179: patch = 10; break;
-    case 180: patch = 11; break;
-    case 181: patch = 12; break;
+    case AUDIO_TRIGGER_AIR_VENT: patch = 121; break;
+    case AUDIO_TRIGGER_BUMPER_BUTTON: patch = 10; break;
+    case AUDIO_TRIGGER_FLIPPER_BUTTON: patch = 11; break;
+    case AUDIO_TRIGGER_ENTRANCE_OR_FAN_BUTTON: patch = 12; break;
     case 182: patch = 13; break;
     }
     return true;
@@ -888,7 +890,8 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", AfterCollisionTrigger__20cWorld
 // Whether a trigger waits for its object to be hit: three triggers do.
 int cWorldTriggerManager::AfterCollisionTrigger(int trigger)
 {
-    if (trigger == 28 || trigger == 16 || trigger == 57) {
+    if (trigger == AUDIO_TRIGGER_HYDRANT_AFTER_HIT || trigger == AUDIO_TRIGGER_CAR_AFTER_HIT ||
+        trigger == AUDIO_TRIGGER_POLICE_CAR_AFTER_HIT) {
         return true;
     }
     return false;

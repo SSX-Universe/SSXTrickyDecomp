@@ -321,7 +321,7 @@ void cFE3DThing::setActiveDefaultStartData()
             setTweenStart(TweenKind, Position);
             break;
         case kTween_Size:
-        case 6:
+        case kTween_Unused:
             setTweenStart(TweenKind, t4Vector(0.0f, 0.0f, 0.0f, 0.0f));
             break;
         case kTween_Scale:
@@ -346,7 +346,7 @@ void cFE3DThing::setTweenStart(int kind, const t4Vector& value)
     case kTween_Offset:
     case kTween_Size:
     case kTween_Scale:
-    case 6:
+    case kTween_Unused:
         TweenStart = value;
         break;
     case kTween_Colour:
@@ -368,7 +368,7 @@ void cFE3DThing::setTween(int kind, const t4Vector& target, int duration, int re
     case kTween_Offset:
     case kTween_Size:
     case kTween_Scale:
-    case 6:
+    case kTween_Unused:
         TweenTarget = target;
         break;
     case kTween_Colour:

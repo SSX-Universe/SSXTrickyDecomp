@@ -105,7 +105,7 @@ bool cWorldLine::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* 
     float tmin = -1.0f;
     float tmax = 2.0f;
     for (int i = 0; i < 3; i++, pMin++, pMax++, pdp++, pp0++) {
-        if (__builtin_fabsf(*pdp) > 1.0e-10f) {
+        if (__builtin_fabsf(*pdp) > 1.0e-10f) { // an axis along which the line runs
             float t0 = (*pMin - *pp0) / *pdp;
             float t1 = (*pMax - *pp0) / *pdp;
             int m = i * 2;
@@ -134,6 +134,7 @@ bool cWorldLine::IsBoxInt(const t3Vector& bMin, const t3Vector& bMax, t4Vector* 
             }
         }
     }
+    // The normals of the box's faces, the low and the high one of each axis.
     static const t4Vector norms[6] = {
         t4Vector(-1.0f, 0.0f, 0.0f, 0.0f), t4Vector(1.0f, 0.0f, 0.0f, 0.0f), t4Vector(0.0f, -1.0f, 0.0f, 0.0f),
         t4Vector(0.0f, 1.0f, 0.0f, 0.0f),  t4Vector(0.0f, 0.0f, -1.0f, 0.0f), t4Vector(0.0f, 0.0f, 1.0f, 0.0f),
@@ -214,6 +215,7 @@ void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float u, float v, 
     float dux = vPowers * SubPatchColumn(rows, 0);
     float duy = vPowers * SubPatchColumn(rows, 1);
     float duz = vPowers * SubPatchColumn(rows, 2);
+    // Each step ends with all of the above again, at its new u and v.
     for (int i = 0; i < 4; i++) {
         t3Vector offset = asVector3(p0 - surface);
         t3Matrix jacobian(dux, dvx, -asVector3(dp).Vector.X, duy, dvy, -asVector3(dp).Vector.Y, duz, dvz,

@@ -101,6 +101,7 @@ public:
     virtual void nextSong() {}
     // Descriptive name: goes to the previous song.
     virtual void prevSong() {}
+    // Calls an empty function of the audio manager. No screen uses it.
     virtual void func_00271480() {}
     // Descriptive name: plays the menu sound with this number.
     virtual void playSound(int sound) {}

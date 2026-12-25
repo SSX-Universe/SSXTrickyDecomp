@@ -102,6 +102,9 @@ struct tFE3DStateOptionsLayout {
     /* 0xC */ int ID; // the text or the picture
 };
 
+// Descriptive names: the sizes of the three tables of labels.
+enum { NUM_DEFAULT_LABELS = 7, NUM_PRO_LABELS = 9, NUM_COMMON_LABELS = 7 };
+
 // Descriptive name: The labels of the controller page for the default controls, and where they go.
 extern tFE3DStateOptionsLayout kDefaultControllerLabels[];
 // Descriptive name: The labels of the controller page for the pro controls, and where they go.

@@ -245,6 +245,7 @@ void cAI::resetRace(int load, int async)
     }
     seedAIRandom(roster->RandomSeed);
     cEventPath* path = gPaths.getMainPath();
+    // Fewer than six riders stand in the middle of the six start places.
     int offset = (6 - NumberOfRidersAllocated) / 2;
     for (int i = 0; i < NumberOfRidersAllocated; i++) {
         Boarders[i]->clearHighlights();
@@ -284,7 +285,7 @@ void cAI::restart()
 {
     gBucketMan.purgeBucket(kBucket_Objects);
     gBucketMan.purgeBucket(kBucket_Dead);
-    gBucketMan.purgeBucket(4);
+    gBucketMan.purgeBucket(kBucket_Emitters);
     gGameData.getRoster()->RandomSeed = BXrand();
     IsRestart = true;
     HasNewEntries = false;
@@ -298,7 +299,7 @@ void cAI::restartRiders()
 {
     gBucketMan.purgeBucket(kBucket_Objects);
     gBucketMan.purgeBucket(kBucket_Dead);
-    gBucketMan.purgeBucket(4);
+    gBucketMan.purgeBucket(kBucket_Emitters);
     gGameData.getRoster()->RandomSeed = BXrand();
     HasNewEntries = true;
     IsRestart = false;
@@ -653,22 +654,22 @@ void cAI::update()
 
 INCLUDE_ASM("ai/ai", writeToReplayFrame__3cAIP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAI::writeToReplayFrame(cBxReplayFrame* data)
+void cAI::writeToReplayFrame(cBxReplayFrame* frame)
 {
     cAIState* state = this;
     state->StateSize = sizeof(cAIState);
     state->StateMarker = kStateMarker_AI;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cAIState));
-    data->writeSortIndices();
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cAIState));
+    frame->writeSortIndices();
 }
 #endif
 
 INCLUDE_ASM("ai/ai", readFromReplayFrame__3cAIP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAI::readFromReplayFrame(cBxReplayFrame* data)
+void cAI::readFromReplayFrame(cBxReplayFrame* frame)
 {
-    data->read(reinterpret_cast<char*>(static_cast<cAIState*>(this)), sizeof(cAIState));
-    data->readSortIndices();
+    frame->read(reinterpret_cast<char*>(static_cast<cAIState*>(this)), sizeof(cAIState));
+    frame->readSortIndices();
     tAIState state = CurrentAIState;
     forceAIState(PreviousAIState);
     PreviousAIStateHandler = CurrentAIStateHandler;
@@ -758,7 +759,7 @@ INCLUDE_ASM("ai/ai", isBeginner__15cPreRaceHandlerR3cAI);
 int cPreRaceHandler::isBeginner(cAI& ai)
 {
     for (int i = 0; i < ai.NumberOfPlayersAllocated; i++) {
-        if (gGameData.getRank(ai.Players[i]->Entry->SlotId) >= 8) {
+        if (gGameData.getRank(ai.Players[i]->Entry->SlotId) >= 8) { // rank 0 is the best
             return 1;
         }
     }
@@ -1431,7 +1432,7 @@ void cEndRaceHandler::OnUpdate(cAI& ai)
         overlays->hideOverlay(kOverlayRaceResults, -1);
         overlays->showOverlay(kOverlayReplay, -1);
         overlays->getReplayOverlay()->NextOverlay = kOverlayRaceResults;
-        overlays->getReplayOverlay()->setState(1);
+        overlays->getReplayOverlay()->setState(REPLAY_OVERLAY_PLAYING);
         cAppMan::TheAppMan->Game->getView(0)->Camera->stopScript(1);
         Step = kEndRace_AutoReplay;
     }

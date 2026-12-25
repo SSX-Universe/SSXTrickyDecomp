@@ -27,10 +27,10 @@ enum tSplinePathTurn {
 };
 
 class cSplineSegment;
-// Descriptive name: a place on one of the course's spline paths. The first three members go to the replay.
 // Descriptive name: the bytes of a cSplineCursor that go into the replay as they are: the header and Index.
 enum { SPLINE_CURSOR_REPLAY_SIZE = 0xC };
 
+// Descriptive name: a place on one of the course's spline paths. The first three members go to the replay.
 class cSplineCursor {
 public:
     cSplineCursor() { Segment = 0; }
@@ -42,7 +42,7 @@ public:
     cSplineSegment* findSegmentBackward(float distance);
     void getPos(t4vect* position, t4vect* direction, float distance);
     int isVisible(); // whether its box is in view
-    void draw(const tARGB* colour); // draws the path
+    void draw(const tARGB* colour);
     float calcLength(); // the length of the whole path
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
@@ -72,8 +72,8 @@ public:
     /* 0x18 */ int IsDone; // set at the end of the path with kSplinePathEnd_Done
     /* 0x1C */ float HeadingOffset; // in radians
     /* 0x20 */ float Spacing; // the distance between two copies
-    /* 0x24 */ float Speed;
-    /* 0x28 */ float Distance;
+    /* 0x24 */ float Speed; // a tick
+    /* 0x28 */ float Distance; // of the first copy from the start of the path
     /* 0x2C */ tARGB PathColour;
 };
 

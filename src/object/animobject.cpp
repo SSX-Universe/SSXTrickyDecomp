@@ -151,7 +151,6 @@ void cAnimObjectNode::onCollide(cBoarder* rider, const tCollideInfo* start, cons
 
 INCLUDE_ASM("object/animobject", updateBounds__15cAnimObjectNode);
 #ifdef SKIP_ASM
-// Moves the bounds to where the object is.
 void cAnimObjectNode::updateBounds()
 {
     Bounds->Min = Bounds->Center - Bounds->Extent;
@@ -436,6 +435,7 @@ cAnimDeltaNode::cAnimDeltaNode(int bucket, cBxReplayFrame* frame) : cAnimObjectN
 
 INCLUDE_ASM("object/animobject", update__14cAnimDeltaNode);
 #ifdef SKIP_ASM
+// Takes a tick off what is left to play, and lets the animation run while there is some.
 void cAnimDeltaNode::update()
 {
     if (AnimComplete) {

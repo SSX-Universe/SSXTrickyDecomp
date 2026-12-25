@@ -178,10 +178,10 @@ INCLUDE_ASM("util/courseresolve", setTextures__16cCourseResolversP14cCourseResol
 void cCourseResolvers::setTextures(cCourseResolve* resolve, const char* path)
 {
     int* textures;
-    if (!loadShapeTextures(reinterpret_cast<cCourseRefMan*>(&gCourseData), path, &textures)) {
+    if (!loadShapeTextures(&gCourseData.Resolver.RefMan, path, &textures)) {
         return;
     }
-    cCourseRefMan* man = reinterpret_cast<cCourseRefMan*>(resolve);
+    cCourseRefMan* man = &resolve->RefMan;
     int materials = man->Header->NumMaterials;
     for (int i = 0; i < materials; i++) {
         tMaterialRecord* material = man->getMaterial(i);

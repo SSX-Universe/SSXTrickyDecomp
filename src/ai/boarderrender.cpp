@@ -22,6 +22,7 @@
 #include "main/game.h"
 #include "object/objunknown346488.h"
 #include "render/bxshadow.h"
+#include "render/drawlayers.h"
 #include "main/memcard.h"
 
 #endif
@@ -479,7 +480,7 @@ INCLUDE_ASM("ai/boarderrender", update__11cSnowBurstsP8cBoarder);
 void cSnowBursts::update(cBoarder* boarder)
 {
     Strips.update(boarder);
-    float speed = ~boarder->Velocity; // the rider's speed
+    float speed = ~boarder->Velocity;
     if (boarder->HitType != kHITTYPE_ANIMATED && fabsf(boarder->Brake.X) > 0.7f &&
         boarder->MotionState == MS_Ground && speed > kph2cps(10)) {
         Strength = minFloat(Strength + 0.05f, 1.0f);
@@ -528,7 +529,6 @@ void cSnowBursts::render()
             size = (burst.Age - 0.2f) * 130.0f / 1.8f + 120.0f;
             burst.Colour.A = left * (left * 0.4f + 0.6f) * burst.MaxAlpha;
         }
-        // where the burst is drawn
         t4Vector position = burst.Position + (size * 0.9f) * burst.Direction;
         graphics->DrawSprite(position, t2Vector(size, size), burst.TexCorners[0], burst.TexCorners[1],
                              burst.Colour);
@@ -643,7 +643,6 @@ void cSnowPuffs::render()
             puff.Colour.A = (puff.Life - puff.Age) * puff.MaxAlpha /
                                    (puff.Life - puff.FadeInTime);
         }
-        // where the puff is drawn
         t4Vector position = puff.Position + (size * 0.5f) * puff.Direction;
         graphics->DrawSprite(position, t2Vector(size, size), puff.TexCorners[0], puff.TexCorners[1],
                              puff.Colour);
@@ -761,7 +760,6 @@ void cPowderPuffs::render()
             Colour.A = (puff.Life - puff.Age) * puff.MaxAlpha /
                             (puff.Life - puff.FadeInTime);
         }
-        // where the puff is drawn
         t4Vector position = Centre + (puff.Along - puff.Age * 200.0f) * Forward +
                             puff.Across * Side + (size * 0.5f) * Up;
         graphics->DrawSprite(position, t2Vector(size, size), puff.TexCorners[0], puff.TexCorners[1],
@@ -951,7 +949,7 @@ void cCarveSpray::render()
             ADD_SPRAY_VERTEX(fan, count, newest.TexU, 0.98f - i * 0.32f, red, green, blue, alpha, newest.Positions[i]);
         }
         graphics->DrawMenuStrip(count, fan, 0);
-        tBxVertex vertices[150];
+        tBxVertex vertices[kMaxPoints * 2];
         for (int band = 1; band < 4; band++) {
             int count = 0;
             for (int i = 0; i < NumPoints - 1; i++) {
@@ -1148,7 +1146,8 @@ void cBoardEmitters::update(cBoarder* boarder)
         Emitters[index].Blend = blend;
     }
 
-    // With the trick boost the rider's hands glow brighter and darker, and light up the rider.
+    // With the trick boost the rider's hands are to glow brighter and darker, and light up the rider. But the glow moves at a
+    // speed of 0 both ways, so it stays at 0.
     if (boarder->HasTrickBoost) {
         if (boarder->Handler->HandGlow.X <= 0.0f) {
             boarder->Handler->HandGlow.RateSlide(1.0f, 0.0f);
@@ -1156,7 +1155,7 @@ void cBoardEmitters::update(cBoarder* boarder)
             boarder->Handler->HandGlow.RateSlide(0.0f, 0.0f);
         }
         boarder->Handler->HandGlow.update();
-        float glow = boarder->Handler->HandGlow.X; // how brightly the sparks glow
+        float glow = boarder->Handler->HandGlow.X;
         GlowLight = tARGB(0.0f, glow, glow, glow);
     } else {
         boarder->Handler->HandGlow.clear();
@@ -1267,7 +1266,7 @@ void cBoardTrailRing::reset()
             Records[i].LeftAlpha = 0.0f;
     }
     LastPosition = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
-    RecordDrawn = false;
+    HasCurrent = false;
     LastDirection = t4Vector(0.0f, 0.0f, 0.0f, 1.0f);
     LastWidth = 0.0f;
     Current.Fade = Current.RightLight = Current.LeftLight = Current.RightAlpha = Current.LeftAlpha = 0.0f;
@@ -1340,7 +1339,7 @@ public:
     // Descriptive name: draws the indicator above the rider.
     void render();
 
-    /* 0x000 */ t4Vector BottomPoint; // the four corners
+    /* 0x000 */ t4Vector BottomPoint; // the middles of the picture's four rows, from the bottom up
     /* 0x010 */ t4Vector LowerPoint;
     /* 0x020 */ t4Vector MiddlePoint;
     /* 0x030 */ t4Vector TopPoint;
@@ -1514,7 +1513,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
             }
         }
         TrailFade = 0.0f;
-        RecordDrawn = false;
+        HasCurrent = false;
         Records[NextRecord].Fade = Records[NextRecord].RightLight = Records[NextRecord].LeftLight =
             Records[NextRecord].RightAlpha = Records[NextRecord].LeftAlpha = TrailFade;
         return;
@@ -1643,7 +1642,7 @@ void cBoardTrailRing::update(cBoarder* boarder)
             Current.Left = last.Left;
         }
     }
-    RecordDrawn = true;
+    HasCurrent = true;
 }
 #endif
 
@@ -1654,7 +1653,7 @@ void cBoardTrailRing::render()
     if (NumRecords >= 2) {
         cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
         int previous = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(2);
+        graphics->SetDrawLayer(DRAW_LAYER_TERRAIN);
         graphics->SetTexture(cAppMan::TheAppMan->EffectsLoader->Textures[FXTEX_TRAL], 0);
         graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetDepthMask(1);
@@ -1695,15 +1694,17 @@ void cBoardTrailRing::renderSide(int side)
 {
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
     t4Vector offset = 10.0f * getRow(graphics->GetView(), 2);
+    // The bright side of the trail, or with the sign turned round the dark one: only the parts above 0 are drawn.
     int brightness = side ? 128 : -64;
     int count = 0;
     int odd = 0;
-    tBxVertex vertices[202];
+    tBxVertex vertices[(kMaxRecords + 1) * 2];
     int wide = -1; // which edge has the wide end, 0 left and 1 right
     tBxVertex* last[2];
     last[0] = 0;
     last[1] = 0;
-    if (RecordDrawn) {
+    // The piece up to the board.
+    if (HasCurrent) {
         int right = static_cast<int>(Current.RightAlpha * brightness);
         int left = static_cast<int>(Current.LeftAlpha * brightness);
         if (right < 0) {
@@ -1727,6 +1728,7 @@ void cBoardTrailRing::renderSide(int side)
         ADD_TRAIL_VERTEX(vertices, count, Current.Left - offset, left, leftU, 0.0f, last[1]);
         odd = !odd;
     }
+    // Then the records, from the newest back.
     int index = NextRecord - 1;
     for (int i = 0; i < NumRecords - 1; i++) {
         if (index < 0) {
@@ -1936,7 +1938,7 @@ cVisualAnger::cVisualAnger()
         Entries[i].LastAnnoyance = 0;
         Entries[i].IsAnnoyancePulsing = 0;
         Entries[i].AnnoyancePulse = 0;
-        Entries[i].LastAnger = 3;
+        Entries[i].LastAnger = 3; // none of the three levels
         Entries[i].IsAngerPulsing = 0;
         Entries[i].AngerPulse = 0;
         Entries[i].IsSwelling = 1;
@@ -2017,6 +2019,7 @@ void cVisualAnger::update(cBoarder* boarder)
             }
         }
 
+        // Is the rider angry at this player, and has the player annoyed them once more?
         Entries[i].IsAngry = false;
         if (boarder->PissedOff && boarder->PissedAIIndex == players[i]) {
             int anger = boarder->PissedOffType;
@@ -2443,6 +2446,7 @@ void cBoarderHandler::renderEffects()
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
+    // The trails, and the signs above the rider: for the other player, and how angry a computer rider is.
     if (HandStreamer.isDrawable()) {
         tBoarderRenderMatrix newest;
         getHandPoints(&newest);
@@ -2465,6 +2469,7 @@ void cBoarderHandler::renderEffects()
         VisualAnger->render();
     }
 
+    // The rest only when the rider is in view.
     t4Vector position = RiderMatrix.getOffset();
     float radius = 70.0f;
     if (FinishTime >= 0) {
@@ -2484,8 +2489,9 @@ void cBoarderHandler::renderEffects()
         return;
     }
 
+    // The rider in the light of the place.
     updateLOD();
-    Model.copyBones();
+    Model.poseOtherParts();
     if (Entry->SlotId != -1) {
         cAppMan::TheAppMan->GraphicsMan->SetShinyBoarder(gGameData.hasLastOutfit(Entry->SlotId));
     } else {
@@ -2532,7 +2538,7 @@ void cBoarderHandler::renderEffects()
             Shadow->CalculateShadowProjection(middle, reinterpret_cast<const t3Vector&>(Up), light,
                                                   DefaultBones, BoardCorners.Rows);
             int previous = graphics->GetDrawLayer();
-            graphics->SetDrawLayer(1);
+            graphics->SetDrawLayer(DRAW_LAYER_SHADOW_TEXTURE);
             graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
             graphics->SetDepthMask(1);
             graphics->SetBlendMode(GM_BLEND_OPAQUE);
@@ -2609,11 +2615,11 @@ void cBoarderHandler::addLanding(float speed)
 
 INCLUDE_ASM("ai/boarderrender", resetHandlerEffects__FP15cBoarderHandler);
 #ifdef SKIP_ASM
-void resetHandlerEffects(cBoarderHandler* object)
+void resetHandlerEffects(cBoarderHandler* rider)
 {
-    object->Spray->reset();
-    object->HandStreamer.clear();
-    object->BoardStreamer.clear();
+    rider->Spray->reset();
+    rider->HandStreamer.clear();
+    rider->BoardStreamer.clear();
 }
 #endif
 

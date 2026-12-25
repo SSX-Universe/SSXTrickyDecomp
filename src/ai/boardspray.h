@@ -188,7 +188,7 @@ public:
     /* 0x1944 */ int NumRecords;
     /* 0x1948 */ float TrailFade; // goes up to 1 while the trail is made
     /* 0x194C */ float LightSide; // the side the light is on, from -1 (right) to 1 (left)
-    /* 0x1950 */ bool RecordDrawn; // whether the current record is drawn
+    /* 0x1950 */ bool HasCurrent; // whether Current is a piece of the trail
     /* 0x1960 */ t4Vector LastPosition; // where the last record was made
     /* 0x1970 */ t4Vector LastDirection; // the direction of travel then
     /* 0x1980 */ float LastWidth; // the trail's width then
@@ -279,7 +279,7 @@ public:
     /* 0x0000 */ tSnowBurst Bursts[kMaxBursts];
     /* 0x0960 */ int NumBursts;
     /* 0x0964 */ int OldestBurst;
-    /* 0x0968 */ float RecentBursts; // the same for the bursts
+    /* 0x0968 */ float RecentBursts; // goes up with each burst, and fades; when high, addTrail adds no more
     /* 0x096C */ float Strength; // how much is still thrown up; it goes down to 0
     /* 0x0970 */ cSnowStrips Strips;
 };

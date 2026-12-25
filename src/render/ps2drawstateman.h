@@ -46,6 +46,13 @@ struct tDeferViewState {
     /* 0x170 */ t4Vector ScreenOffset;
 };
 
+// Descriptive names: how many different states a frame can have, and the number of the hash buckets for the texture states.
+#define MAX_TEX_STATES 0x800
+#define MAX_DRAW_STATES 0x1000
+#define MAX_VIEW_STATES 32
+#define MAX_WINDOWS 64
+#define NUM_TEX_BUCKETS 512
+
 // Descriptive name: the PS2 draw state manager. It pools the texture pairs and draw states of the frame's draw calls,
 // remembers the state last applied (Current) and builds the GS packets that change it. Size 0xFA70.
 class cPS2DrawStateMan {
@@ -102,18 +109,18 @@ public:
     void WriteTest(int depthTest, int alphaTest, int context, float reference, unsigned long*& packet);
 
     /* 0x0000 */ int NumTexStates;
-    /* 0x0004 */ tTexStateNode* TexStates; // "Texture State Pool", 0x800 nodes
+    /* 0x0004 */ tTexStateNode* TexStates; // "Texture State Pool", MAX_TEX_STATES of them
     /* 0x0008 */ int NumDrawStates;
-    /* 0x000C */ tDrawStateNode* DrawStates; // "Draw State Pool", 0x1000 nodes
+    /* 0x000C */ tDrawStateNode* DrawStates; // "Draw State Pool", MAX_DRAW_STATES of them
     /* 0x0010 */ int NumViewStates;
-    /* 0x0020 */ tDeferViewState ViewStates[32];
+    /* 0x0020 */ tDeferViewState ViewStates[MAX_VIEW_STATES];
     /* 0x3020 */ int NumWindows;
-    /* 0x3024 */ tWindowRect Windows[64];
-    /* 0x3224 */ tTexStateNode* Buckets[512]; // hash buckets of TexStates
+    /* 0x3024 */ tWindowRect Windows[MAX_WINDOWS];
+    /* 0x3224 */ tTexStateNode* Buckets[NUM_TEX_BUCKETS]; // hash buckets of TexStates
     /* 0x3A24 */ int NumSorted;
-    /* 0x3A28 */ tDrawStateNode* Sorted[0x1000];
-    /* 0x7A28 */ int SortKeys[0x1000]; // the sort key in the low half, the index in the high half
-    /* 0xBA28 */ int SortTemp[0x1000];
+    /* 0x3A28 */ tDrawStateNode* Sorted[MAX_DRAW_STATES];
+    /* 0x7A28 */ int SortKeys[MAX_DRAW_STATES]; // the sort key in the low half, the index in the high half
+    /* 0xBA28 */ int SortTemp[MAX_DRAW_STATES];
     /* 0xFA28 */ tPS2DrawState Current; // the state last applied
     /* 0xFA44 */ int CurrentTextureA;
     /* 0xFA48 */ int CurrentTextureB;

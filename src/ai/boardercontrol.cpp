@@ -88,13 +88,15 @@ void cBoarder::moveBrake(float brake)
     if (target != 0.0f && Crouch.X > 0.0f) {
         target = 0.0f;
     }
+    // The brake is on the side the rider leans to.
     if ((leanTarget < 0.0f && target > 0.0f) || (leanTarget > 0.0f && target < 0.0f)) {
         target = -brake;
         if ((lean > 0.0f && leanTarget < 0.0f) || (lean < 0.0f && leanTarget > 0.0f)) {
             leanTarget = EA::Math::fAbs(Lean.Y * Brake.X / lean);
-            Brake.RateSlide(target, leanTarget);
+            Brake.RateSlide(target, leanTarget); // without effect: the one at the end takes its place
         }
     }
+    // The further the brake has to go the faster it moves; the other way round when it lets go.
     float distance = EA::Math::fAbs(target - Brake.X);
     float rate = distance < 0.1f ? 0.1f : distance;
     if (target == 0.0f) {
@@ -206,6 +208,7 @@ INCLUDE_ASM("ai/boardercontrol", updateTweak__8cBoarderbi);
 // the trick goes on.
 bool cBoarder::updateTweak(bool isTweaking, int grab)
 {
+    // Put in the air by a reset: no trick until they go up again.
     if (TweakState == kTweak_Dropped) {
         if (!(Velocity.Vector.Z > 0.0f)) {
             return false;
@@ -213,6 +216,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
         TweakState = kTweak_None;
     }
     if (CurGrab != kIS_NoGrab) {
+        // While a grab is held: mark 2 of its animation is the hand on the board, from where on it counts.
         if (RiderAnim.isCurrentAnimEventSet(2, kSEQR_Body)) {
             if (GrabHoldTicks == 0) {
                 RiderMetrix.evGrabHold(RiderAnim.getCurrentAnimID(kSEQR_Body));
@@ -220,6 +224,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
             GrabHoldTicks++;
             gpBXAudio->OnGrabHeld(this);
         }
+        // An uber trick plays on until its mark 3, whatever the player does.
         if (TweakState == kTweak_Uber && RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber &&
             !RiderAnim.isCurrentAnimEventSet(3, kSEQR_Body)) {
             if (RiderAnim.isCurrentAnimEventJustSet(1, kSEQR_Body)) {
@@ -231,6 +236,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
         if (isTweaking == (TweakState != kTweak_None) && CurGrab == grab) {
             return true;
         }
+        // The player holds something else: let go of the grab. Or they tweak it now: go on to the uber trick or the tweak.
         if (CurGrab != grab || TweakState != kTweak_None) {
             gpBXAudio->FadeRiderSound(this);
             if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
@@ -272,6 +278,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
             RiderAnim.setFrameRateFactor(1.0f);
         }
     } else if (grab != kIS_NoGrab) {
+        // A new grab, once the hand is free from the one before.
         int ready = 1;
         if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
             RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
@@ -300,6 +307,7 @@ bool cBoarder::updateTweak(bool isTweaking, int grab)
             return true;
         }
     }
+    // No grab any more, but its animation still runs: if the hand only now gets to the board, the grab is over at once.
     if (RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab ||
         RiderAnim.getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
         if (RiderAnim.isCurrentAnimEventJustSet(2, kSEQR_Body)) {

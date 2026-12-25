@@ -390,7 +390,7 @@ void cPictureMan::setTrickBookPicture(void* shapes)
 {
     SHAPE* shape = static_cast<SHAPE*>(SHAPE_pointer(shapes, 0));
     if (shape) {
-        cAppMan::TheAppMan->GraphicsMan->SetNewTextureData(Pictures[134].TextureId, shape);
+        cAppMan::TheAppMan->GraphicsMan->SetNewTextureData(Pictures[kFEPicture_TrickBookPortrait].TextureId, shape);
     }
 }
 #endif
@@ -408,14 +408,14 @@ INCLUDE_ASM("render/pictureman", setProfilePictures__11cPictureManPv);
 void cPictureMan::setProfilePictures(void* shapes)
 {
     tPictureShape pictures[] = {
-        { 124, "rpb1" },
-        { 125, "rpb2" },
-        { 126, "rpb3" },
-        { 127, "rpb4" },
+        { kFEPicture_ProfileBiography, "rpb1" },
+        { kFEPicture_ProfileStatus, "rpb2" },
+        { kFEPicture_ProfileBests, "rpb3" },
+        { kFEPicture_ProfileInterview, "rpb4" },
     };
     int used = 0;
     for (int i = 0; i < 4; i++) {
-        int index = 124 + used;
+        int index = kFEPicture_FirstTrick + used;
         SHAPE* shape = SHAPE_locatez(shapes, pictures[i].Name);
         if (shape) {
             used++;
@@ -431,29 +431,29 @@ INCLUDE_ASM("render/pictureman", setDVDPictures__11cPictureManPv);
 void cPictureMan::setDVDPictures(void* shapes)
 {
     tPictureShape pictures[] = {
-        { 113, "dved" },
-        { 114, "dvlu" },
-        { 115, "dvmc" },
-        { 116, "dvmo" },
-        { 117, "dvzo" },
-        { 118, "dvel" },
-        { 119, "dvps" },
-        { 120, "dvse" },
-        { 121, "dvbr" },
-        { 122, "dvma" },
-        { 104, "dssx" },
-        { 105, "dtra" },
-        { 106, "dtrk" },
-        { 107, "dcha" },
-        { 108, "dvoi" },
-        { 109, "dmus" },
-        { 110, "daud" },
-        { 111, "djuk" },
-        { 112, "ddem" },
+        { kFEPicture_DVDEddie, "dved" },
+        { kFEPicture_DVDLuther, "dvlu" },
+        { kFEPicture_DVDMac, "dvmc" },
+        { kFEPicture_DVDMoby, "dvmo" },
+        { kFEPicture_DVDZoe, "dvzo" },
+        { kFEPicture_DVDElise, "dvel" },
+        { kFEPicture_DVDPsymon, "dvps" },
+        { kFEPicture_DVDSeeiah, "dvse" },
+        { kFEPicture_DVDBrodi, "dvbr" },
+        { kFEPicture_DVDMarisol, "dvma" },
+        { kFEPicture_DVDSSX, "dssx" },
+        { kFEPicture_DVDTracks, "dtra" },
+        { kFEPicture_DVDTricks, "dtrk" },
+        { kFEPicture_DVDCharacters, "dcha" },
+        { kFEPicture_DVDVoices, "dvoi" },
+        { kFEPicture_DVDMusic, "dmus" },
+        { kFEPicture_DVDAudio, "daud" },
+        { kFEPicture_DVDJukebox, "djuk" },
+        { kFEPicture_DVDDemos, "ddem" },
     };
     int used = 0;
     for (int i = 0; i < 19; i++) {
-        int index = 124 + used;
+        int index = kFEPicture_FirstTrick + used;
         SHAPE* shape = SHAPE_locatez(shapes, pictures[i].Name);
         if (shape) {
             used++;
@@ -627,7 +627,7 @@ INCLUDE_ASM("render/pictureman", getSparePicture__11cPictureMani);
 #ifdef SKIP_ASM
 tOverlayPicture* cPictureMan::getSparePicture(int index)
 {
-    return &Pictures[124 + index];
+    return &Pictures[kFEPicture_FirstTrick + index];
 }
 #endif
 
@@ -691,13 +691,14 @@ INCLUDE_ASM("render/pictureman", createSpareTextures__11cPictureMan);
 #ifdef SKIP_ASM
 void cPictureMan::createSpareTextures()
 {
+    // The texels don't matter: a texture loaded later takes the place.
     char* data = new ("dummy", MEMF_FROMTOP) char[128 * 128];
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < NUM_SPARE_PICTURES; i++) {
         SparePictures[i].TextureId =
             cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 0, GM_TEXEL_INDEX8,
                 GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     }
-    Pictures[134].TextureId =
+    Pictures[kFEPicture_TrickBookPortrait].TextureId =
         cAppMan::TheAppMan->GraphicsMan->AddTexture(data, "plr", 128, 128, 0, GM_TEXEL_INDEX8,
             GM_CLUT_ARGB8888, data, GM_TEXTYPE_DYNAMIC);
     delete[] data;

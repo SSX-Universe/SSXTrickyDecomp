@@ -10,6 +10,9 @@
 #include "math/eamath.h"
 #include "math.h"
 #include "ui/overlaycolours.h"
+
+// Descriptive name: the first guess at how far a frame moves the view between two cameras of the path.
+#define FIRST_PATH_STEP 0.05f
 #endif
 
 INCLUDE_ASM("camera/campath", __7CamPathPCc);
@@ -40,7 +43,7 @@ void CamPath::start(tCamTarget* targets)
     if (Data->Count > 0) {
         Index = 0;
         Amount = 0.0f;
-        LastStep = 0.05f;
+        LastStep = FIRST_PATH_STEP;
         tCamShot shot;
         CamCamera camera(Data->Names[0]);
         camera.getPosition()->placeShot(&shot, targets, 1, 0);
@@ -196,6 +199,7 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
                 speed = Data->Speed;
             }
             float excess = ~(position - Position) - speed / 60.0f;
+            // Near enough: within a tenth of the frame's distance.
             if (!(EA::Math::fAbs(excess) > speed / 60.0f / 10.0f)) {
                 found = 1;
                 break;
@@ -222,7 +226,7 @@ tCamShot CamPath::update(tCamTarget* targets, bool* ended)
             } else {
                 Index++;
                 amount = 0.0f;
-                LastStep = 0.05f;
+                LastStep = FIRST_PATH_STEP;
                 Amount = amount;
             }
         }

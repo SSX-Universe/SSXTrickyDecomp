@@ -110,7 +110,7 @@ int getGroundHeight(cCourseData* table, const t4Vector& position, float* height,
 
 INCLUDE_ASM("intersect/intersect", splineIntersect__FP11cCourseDataRC8t4VectorT1P14tIntersectInfo);
 #ifdef SKIP_ASM
-// Descriptive names.
+// Descriptive name: whether a box is at most radius away from a point on every axis.
 inline bool isNear(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& position, float radius)
 {
     bool near = false;
@@ -141,6 +141,9 @@ inline t4Vector splineSlope(const t4Matrix& emat, float w)
     return emat * v;
 }
 
+// Descriptive name: rails further away than this on an axis are left out.
+static const float kRailSearchDistance = 300.0f;
+
 bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vector& direction, tIntersectInfo* info)
 {
     bool found = false;
@@ -154,17 +157,17 @@ bool splineIntersect(cCourseData* table, const t4Vector& position, const t4Vecto
     for (int x = minX; x <= maxX; x++) {
         for (int y = minY; y <= maxY; y++) {
             const tPS2TGroup* group = getGroup(table, x, y);
-            if (group && isNear(asVector(group->BBoxMin), asVector(group->BBoxMax), position, 300.0f)) {
+            if (group && isNear(asVector(group->BBoxMin), asVector(group->BBoxMax), position, kRailSearchDistance)) {
                 for (int i = 0; i < gCourseData.Resolver.RefMan.Table->NumINodes; i++) {
                     const tPS2INode* node = &group->Nodes[i];
                     if (!node->isEmpty() &&
-                        isNear(asVector(node->BBoxMin), asVector(node->BBoxMax), position, 300.0f) &&
+                        isNear(asVector(node->BBoxMin), asVector(node->BBoxMax), position, kRailSearchDistance) &&
                         node->NumSplinesInside) {
                         for (int j = 0; j < node->NumSplinesInside; j++) {
                             const cSplineSegment* segment = node->Splines[j].Pointer;
                             const tSplineRecord* spline = segment->mpSpline;
                             if (!spline->isHidden() &&
-                                isNear(segment->mBoxMin, segment->mBoxMax, position, 300.0f)) {
+                                isNear(segment->mBoxMin, segment->mBoxMax, position, kRailSearchDistance)) {
                                 // The chord nearest the point, then a golden section search around it (SSX 3's
                                 // staticSplineSegmentIntersect).
                                 int k;
@@ -292,8 +295,7 @@ void keepBrightestLights(float* brightnesses, tARGB* colours, t4Vector* directio
 INCLUDE_ASM("intersect/intersect", getLightsAt__FP11cCourseDataPC6t4vectP5tARGBT2P8t4Vector);
 #ifdef SKIP_ASM
 
-// Descriptive names.
-// How much of a light is left at a distance: from 100 on it falls with the distance, its square or its cube.
+// Descriptive name: how much of a light is left at a distance. From 100 on it falls with the distance, its square or its cube.
 inline float lightFalloff(int decayRate, float distance)
 {
     switch (decayRate) {
@@ -315,6 +317,7 @@ inline float lightFalloff(int decayRate, float distance)
     }
     return 1.0f;
 }
+// Descriptive name: base to the power of a whole number.
 inline float power(float base, int exponent)
 {
     float result = 1.0f;
@@ -339,10 +342,12 @@ inline float power(float base, int exponent)
         base *= base;
     }
 }
+// Descriptive name: a value kept between 0 and 1.
 inline float clampUnit(float x)
 {
     return (x < 0.0f ? 0.0f : x) > 1.0f ? 1.0f : (x < 0.0f ? 0.0f : x);
 }
+// Descriptive name: a colour times another, part by part.
 inline void tintLight(tARGB& colour, const tARGB& tint)
 {
     colour.A *= tint.A;
@@ -350,6 +355,7 @@ inline void tintLight(tARGB& colour, const tARGB& tint)
     colour.G *= tint.G;
     colour.B *= tint.B;
 }
+// Descriptive name: adds a light's colour, scaled.
 inline void addLight(tARGB& colour, const tLightRecord* light, float scale)
 {
     colour.R += light->Colour.Vector.X * scale;
@@ -369,6 +375,7 @@ void getLightsAt(cCourseData* table, const t4vect* position, tARGB* ambient, tAR
         directions[i] = t4Vector(1.0f, 0.0f, 0.0f, 0.0f);
         brightnesses[i] = 0.0f;
     }
+    // The inode that the point is in has the list of lights that reach it.
     const t4Vector& point = *static_cast<const t4Vector*>(position);
     float x = point.Vector.X;
     float y = point.Vector.Y;
@@ -401,6 +408,7 @@ void getLightsAt(cCourseData* table, const t4vect* position, tARGB* ambient, tAR
         tint.G = black.Vector.Y;
         tint.B = black.Vector.Z;
     }
+    // First the lights that only change the colour of the others: they add up to the tint.
     for (i = 0; i < node->NumLightsCrossing; i++) {
         const tLightRecord* light = lights[i].Pointer;
         if (light->m_iFlags & LIGHT_TINTS_OTHERS) {
@@ -433,6 +441,7 @@ void getLightsAt(cCourseData* table, const t4vect* position, tARGB* ambient, tAR
         tint.G = clampUnit(tint.G + 1.0f);
         tint.B = clampUnit(tint.B + 1.0f);
     }
+    // Then the lights themselves.
     for (i = 0; i < node->NumLightsCrossing; i++) {
         const tLightRecord* light = lights[i].Pointer;
         if (!(light->m_iFlags & LIGHT_TINTS_OTHERS)) {
@@ -513,8 +522,8 @@ INCLUDE_ASM("intersect/intersect", terrainIntersect__FP11cCourseDataP19cWorldInt
 #ifdef SKIP_ASM
 float terrainIntersect(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info, tIntHint* hint)
 {
-    float best = 1.0e20f;
-    float ideal = test->GetIdealParam();
+    float best = 1.0e20f; // no hit yet
+    float ideal = test->GetIdealParam(); // below 0 the first hit will do
     bool noGems = gGameData.Roster.Mode != kGameModePracticeShowoff && gGameData.Roster.Mode != kGameModeCircuitShowoff;
     const t4Vector& center = test->boxCenter;
     tIntersectInfo hit;
@@ -617,6 +626,7 @@ float staticObjectIntersect(cCourseData* table, cWorldIntersectType* test, tInte
                             tInstanceRecord* inst = node->Models[j];
                             if ((inst->m_iFlags & INST_CAN_BE_HIT) && inst->Scripts->SurfaceType == eST_Undefined) {
                                 if (inst->m_pActiveNode && inst->m_pActiveNode->isAnimObject()) {
+                                    // It may have turned: a cube from its lowest offset to its highest is tested.
                                     t4Vector boxMin =
                                         t4Vector(inst->m_fvMin, 1.0f) - getMatrixPosition(inst->m_fmTransform);
                                     t4Vector boxMax =
@@ -668,7 +678,7 @@ INCLUDE_ASM("intersect/intersect", instanceIntersect__FP11cCourseDataP19cWorldIn
 #ifdef SKIP_ASM
 float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersectInfo* info, tInstanceRecord* inst)
 {
-    float best = 1.0e20f;
+    float best = 1.0e20f; // no hit yet
     int method = inst->Scripts->Method;
     if (method != kIntersect_SphereTrees && method != kIntersect_Meshes && method != kIntersect_Boxes) {
         return -1.0f;
@@ -685,6 +695,7 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
     int frame = 0;
     int collideMesh = 0;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
+        // The mesh's matrix, from the animation or its own, on top of its parent's.
         if (mesh->Animation && animated) {
             int parentMesh = mesh->Parent;
             if (parentMesh != -1) {
@@ -702,6 +713,7 @@ float instanceIntersect(cCourseData* table, cWorldIntersectType* test, tIntersec
                 matrices[i] = matrices[i] * matrices[mesh->Parent];
             }
         }
+        // The test is moved into the mesh's space, and a hit back into the world.
         t4Matrix world = matrices[i] * *root;
         t4Matrix inverse = world;
         inverse.transposeInverse();

@@ -10,9 +10,9 @@ class cGame;
 
 class cRenderView;
 // Descriptive name: draws the models of the world.
-void renderModels(cCourseData* obj);
+void renderModels(cCourseData* courseData);
 // Descriptive name: draws the terrain patches.
-void renderPatches(cCourseData* obj);
+void renderPatches(cCourseData* courseData);
 // Descriptive name: lists the groups around the view.
 void listGroupsNear(cCourseData* courseData, const cRenderView* view, int distance);
 // Descriptive name: works out which of the listed groups and their nodes are in view. It doesn't read farZ.
@@ -47,7 +47,7 @@ public:
     virtual ~cSkyBoxObjNode();
     virtual void render();
 
-    /* 0x0C */ tModelRecord* Data;
+    /* 0x0C */ tModelRecord* Model;
 };
 
 // Descriptive name: draws the game: each view, then the menu, the lessons and the overlays over the whole screen.

@@ -158,7 +158,7 @@ void cComputer::attackTargetCruise(tControlCmd* cmd)
     float turn;
     if (EA::Math::fAbs(angle) > EA::Math::kPi / 2.0f) {
         turn = calcTurn(IntersectPos);
-        if (Slots[mTargetID].XYDist > 200.0f && targetSpeed + 0.0f < speed) {
+        if (Slots[mTargetID].XYDist > 200.0f && targetSpeed + 0.0f < speed) { // no tolerance
             cmd->CruiseCmd.CruiseBrake = kFullStick;
         }
     } else {

@@ -182,8 +182,8 @@ public:
     tAnimKey getKey(int index);
     // Makes the object that plays an animation, with one for each of its children.
     tSequenceAnim* createAnim(tAnimKey key);
-    // Loads the banks a part of the game needs (tAnimBankMode) and those of the list, at once or in the background.
-    void loadMode(int mode, int immediate, int* list, int count);
+    // Loads the banks a part of the game needs (tAnimBankMode) and those given, at once or in the background.
+    void loadMode(int mode, int immediate, int* banks, int count);
     // Whether every bank asked for has been loaded.
     int isLoaded();
     float getMarkTime(tAnimKey key, int mark) { return Entries[key.Bank].getMarkTime(key.Anim, mark); }

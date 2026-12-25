@@ -6,6 +6,14 @@
 #include "string.h"
 
 #include "gamesock/string_.h"
+
+#define NULL 0
+
+// Descriptive name: the C library's assert with the line numbers of EA's file.
+#define ASSERT_AT(line, condition) \
+    if (!(condition)) { \
+        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", line, #condition); \
+    }
 #endif
 
 INCLUDE_ASM("gamesock/string_", __7CString);
@@ -32,21 +40,19 @@ CString::CString(char character)
 
 INCLUDE_ASM("gamesock/string_", __7CStringPCc);
 #ifdef SKIP_ASM
-CString::CString(const char* text)
+CString::CString(const char* psz)
 {
-    if (!text) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 67, "psz != NULL");
-    }
-    if (!text) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 69, "0");
+    ASSERT_AT(67, psz != NULL);
+    if (!psz) {
+        ASSERT_AT(69, 0);
     }
     Data = 0;
     Size = 0;
     Capacity = 0;
-    unsigned int size = libc__strlen(text);
+    unsigned int size = libc__strlen(psz);
     Resize(size);
     for (unsigned int i = 0; i < size; i++) {
-        Data[i] = text[i];
+        Data[i] = psz[i];
     }
 }
 #endif
@@ -68,17 +74,15 @@ CString::CString(const CString& other)
 
 INCLUDE_ASM("gamesock/string_", __7CStringPCcUi);
 #ifdef SKIP_ASM
-CString::CString(const char* text, unsigned int size)
+CString::CString(const char* psz, unsigned int size)
 {
-    if (!text) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 98, "psz != NULL");
-    }
+    ASSERT_AT(98, psz != NULL);
     Data = 0;
     Size = 0;
     Capacity = 0;
     Resize(size);
     for (unsigned int i = 0; i < size; i++) {
-        Data[i] = text[i];
+        Data[i] = psz[i];
     }
 }
 #endif
@@ -91,16 +95,14 @@ INCLUDE_RODATA("gamesock/string_", D_003B8B98);
 
 INCLUDE_ASM("gamesock/string_", __7CStringPCUsUi);
 #ifdef SKIP_ASM
-CString::CString(const unsigned short* text, unsigned int size)
+CString::CString(const unsigned short* pwsz, unsigned int size)
 {
-    if (!text) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 112, "pwsz != NULL");
-    }
+    ASSERT_AT(112, pwsz != NULL);
     Data = 0;
     Size = 0;
     Capacity = 0;
     Resize(size);
-    memcpy(Data, text, size * sizeof(unsigned short));
+    memcpy(Data, pwsz, size * sizeof(unsigned short));
 }
 #endif
 
@@ -137,15 +139,13 @@ CString& CString::operator=(char character)
 
 INCLUDE_ASM("gamesock/string_", __as__7CStringPCc);
 #ifdef SKIP_ASM
-CString& CString::operator=(const char* text)
+CString& CString::operator=(const char* psz)
 {
-    if (!text) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 160, "psz != NULL");
-    }
-    unsigned int size = libc__strlen(text);
+    ASSERT_AT(160, psz != NULL);
+    unsigned int size = libc__strlen(psz);
     Resize(size);
     for (unsigned int i = 0; i < size; i++) {
-        Data[i] = text[i];
+        Data[i] = psz[i];
     }
     return *this;
 }
@@ -171,7 +171,7 @@ INCLUDE_ASM("gamesock/string_", GetData__C7CString);
 unsigned short* CString::GetData() const
 {
     if (!Valid()) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 189, "false");
+        ASSERT_AT(189, false);
     }
     return Data;
 }
@@ -195,7 +195,7 @@ C8bitBuffer* CString::To8bitBuffer() const
 {
     C8bitBuffer* buffer = new C8bitBuffer;
     if (!buffer) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 223, "0");
+        ASSERT_AT(223, 0);
     }
     buffer->Resize(Length());
     char* out = buffer->GetText();
@@ -258,20 +258,18 @@ bool CString::operator==(char character) const
 
 INCLUDE_ASM("gamesock/string_", __eq__C7CStringPCc);
 #ifdef SKIP_ASM
-bool CString::operator==(const char* text) const
+bool CString::operator==(const char* psz) const
 {
-    if (!text) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 287, "psz != NULL");
-    }
-    unsigned int length = libc__strlen(text);
+    ASSERT_AT(287, psz != NULL);
+    unsigned int length = libc__strlen(psz);
     if (length != Length()) {
         return false;
     }
     if (!Valid()) {
-        return !*text;
+        return !*psz;
     }
     for (unsigned int i = 0; i < length; i++) {
-        if (Data[i] != text[i]) {
+        if (Data[i] != psz[i]) {
             return false;
         }
     }
@@ -334,7 +332,7 @@ void CString::Resize(unsigned int size)
     if (size > GetCapacity()) {
         Data = static_cast<unsigned short*>(libc__realloc(Data, size * sizeof(unsigned short)));
         if (!Data) {
-            libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 360, "0");
+            ASSERT_AT(360, 0);
         }
         Capacity = size;
     }
@@ -518,7 +516,7 @@ void CString::Shrink()
     if (length < GetCapacity()) {
         Data = static_cast<unsigned short*>(libc__realloc(Data, length * sizeof(unsigned short)));
         if (!Data) {
-            libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 525, "0");
+            ASSERT_AT(525, 0);
         }
         Capacity = length;
     }
@@ -589,15 +587,9 @@ INCLUDE_ASM("gamesock/string_", Replace__7CStringRC7CStringT1);
 #ifdef SKIP_ASM
 int CString::Replace(const CString& str1, const CString& str2)
 {
-    if (&str1 == this) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 601, "&str1 != this");
-    }
-    if (&str2 == this) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 602, "&str2 != this");
-    }
-    if (!(str1 != str2)) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 603, "str1 != str2");
-    }
+    ASSERT_AT(601, &str1 != this);
+    ASSERT_AT(602, &str2 != this);
+    ASSERT_AT(603, str1 != str2);
     int count = 0;
     unsigned int length = str1.Length();
     unsigned int position;
@@ -632,18 +624,16 @@ float CString::ToFloat() const
 
 INCLUDE_ASM("gamesock/string_", Format__7CStringPCce);
 #ifdef SKIP_ASM
-void CString::Format(const char* format, ...)
+void CString::Format(const char* psz, ...)
 {
     va_list args;
-    if (!format) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 644, "psz != NULL");
-    }
+    ASSERT_AT(644, psz != NULL);
     char* text = new char[1024];
     if (!text) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 647, "0");
+        ASSERT_AT(647, 0);
     }
-    va_start(args, format);
-    vsprintf(text, format, args);
+    va_start(args, psz);
+    vsprintf(text, psz, args);
     *this = text;
     Shrink();
     delete[] text;
@@ -654,9 +644,7 @@ INCLUDE_ASM("gamesock/string_", GetBytes__C7CStringPv);
 #ifdef SKIP_ASM
 void CString::GetBytes(void* p) const
 {
-    if (!p) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 664, "p != NULL");
-    }
+    ASSERT_AT(664, p != NULL);
     if (Valid()) {
         unsigned int* sizeAndBytes = reinterpret_cast<unsigned int*>(Data);
         memcpy(p, sizeAndBytes + 1, sizeAndBytes[0]);
@@ -681,9 +669,7 @@ INCLUDE_ASM("gamesock/string_", Set__7CStringPvUi);
 #ifdef SKIP_ASM
 void CString::Set(void* p, unsigned int size)
 {
-    if (!p) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 692, "p != NULL");
-    }
+    ASSERT_AT(692, p != NULL);
     unsigned int length = (size + 1) / 2 + 2;
     {
         CString message;
@@ -709,7 +695,7 @@ int CString::GetPackedSize(int type) const
         size += Length() * sizeof(unsigned short);
         break;
     default:
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 738, "false");
+        ASSERT_AT(738, false);
         break;
     }
     return size;
@@ -729,7 +715,7 @@ int CString::GetPackedSize(tPackedString* packed)
         size += packed->Length * sizeof(unsigned short);
         break;
     default:
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 754, "false");
+        ASSERT_AT(754, false);
         break;
     }
     return size;
@@ -742,7 +728,7 @@ tPackedString* CString::AllocatePacked(int type) const
 {
     tPackedString* packed = static_cast<tPackedString*>(libc__malloc(GetPackedSize(type)));
     if (!packed) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 767, "0");
+        ASSERT_AT(767, 0);
     }
     return packed;
 }
@@ -874,18 +860,14 @@ void CString::TidyNumber()
     while (Length() > minimum && Left(1) == '0') {
         *this = Mid(1);
     }
-    if (!(Length() >= 1)) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 918, "this->Length() >= 1");
-    }
+    ASSERT_AT(918, this->Length() >= 1);
     if (Data[0] == '.') {
         Prepend(CString('0'));
     }
     if (!positive) {
         Prepend(CString('-'));
     }
-    if (!(Length() >= 1)) {
-        libc____assert_fail("D:/ssxdvd/ps2/source/gamesock/string_.cpp", 929, "this->Length() >= 1");
-    }
+    ASSERT_AT(929, this->Length() >= 1);
 }
 #endif
 
@@ -898,9 +880,9 @@ C8bitBuffer::C8bitBuffer() : Data(0)
 
 INCLUDE_ASM("gamesock/string_", __11C8bitBufferRC7CString);
 #ifdef SKIP_ASM
-C8bitBuffer::C8bitBuffer(const CString& value) : Data(0)
+C8bitBuffer::C8bitBuffer(const CString& string) : Data(0)
 {
-    Set(value);
+    Set(string);
 }
 #endif
 
@@ -932,15 +914,15 @@ C8bitBuffer::~C8bitBuffer()
 
 INCLUDE_ASM("gamesock/string_", Set__11C8bitBufferRC7CString);
 #ifdef SKIP_ASM
-char* C8bitBuffer::Set(const CString& value)
+char* C8bitBuffer::Set(const CString& string)
 {
-    unsigned int size = value.Length();
+    unsigned int size = string.Length();
     Resize(size);
     if (size == 0) {
         Data[0] = 0;
     } else {
         char* out = GetText();
-        value.CopyTo(out, value.Length());
+        string.CopyTo(out, string.Length());
     }
     return GetText();
 }

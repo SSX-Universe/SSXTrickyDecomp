@@ -76,6 +76,7 @@ void cVideoModule::update()
     if (LoadStarted == 1) {
         return;
     }
+    // The film is over: load what comes next, the menus or a course.
     if (gGameData.NextScreen & (NEXT_INTRO | NEXT_FRONT_END | NEXT_UNKNOWN_8 | NEXT_RIDER_SETUP | NEXT_VIDEO)) {
         if (gGameData.HasQuit == 1 || gGameData.Roster.Mode == kGameModeLesson ||
             gGameData.Roster.Mode == kGameModePracticeFreeride) {

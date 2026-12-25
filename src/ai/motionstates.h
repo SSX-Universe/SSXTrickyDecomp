@@ -30,7 +30,7 @@ public:
     /* 0x08 */ float InAirSec; // the seconds since the body last touched something
     /* 0x0C */ float WipeoutSec; // the seconds since the fall
     /* 0x10 */ float OnGroundSec; // the seconds of touching the ground
-    // How much the body is turned about the rider's side and about his forward axis. Nothing sets them.
+    // How much the body is turned about the rider's side and about their forward axis. Nothing sets them.
     /* 0x14 */ float InputFlip;
     /* 0x18 */ float InputRoll;
     /* 0x20 */ tCollideInfo Hit; // what made the rider fall
@@ -97,7 +97,7 @@ public:
 
 class cNaturalAirControlState : public cReplayRecordHeader {
 public:
-    /* 0x08 */ float StartLean; // the rider's lean when he left the ground
+    /* 0x08 */ float StartLean; // the rider's lean when they left the ground
 };
 
 class cPrewindControlState : public cReplayRecordHeader {

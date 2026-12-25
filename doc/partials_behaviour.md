@@ -1,7 +1,7 @@
 # Do the partials do the same as retail?
 
 A partial is a function whose code isn't equal to retail's yet. This list says for each one whether what our version does is equal
-all the same. The PC port runs these versions. State: c88c3ff7, 102 partials.
+all the same. The PC port runs these versions. State: 8d6d8150, 102 partials.
 
 - **same**: only registers, the order of independent instructions, stack slots, the form of branches or alignment differ. Every load,
   store, call, constant and condition has its counterpart, or a remark says why the extra one has no effect.
@@ -58,7 +58,7 @@ places and percentages over.
 | main/loadscreens | `drawButtons__12cStartScreenii` | 0x00183C20 | 96.34% | same | script |  |
 | replay/replay | `__7cReplayiii` | 0x0018E850 | 97.06% | same | script |  |
 | ui/hudoverlay | `drawPictures__11cHUDOverlayiffff` | 0x001A2C40 | 99.45% | same | by hand | 0x001A2EC0 / +280: a local is set to -1 before a call instead of after it, and its address isn't given to the call; 0x001A2F50 / +318: the loop over the number scales reads the same members through another pointer; left-over registers at virtual calls (the first in the script's list is 0x001A3D84 / +114C, which takes `this`, two integers and a float) |
-| ui/overlayman | `renderFront__15cResultsOverlay` | 0x001AB1A0 | 97.22% | same | by hand | 0x001AB828 / +68C: left-over registers at three calls of textShadowed, which takes further arguments as printf does, and there are none; retail loads a local once more without using it |
+| ui/overlayman | `renderFront__15cResultsOverlay` | 0x001AB1A0 | 97.23% | same | by hand | 0x001AB828 / +68C: left-over registers at three calls of textShadowed, which takes further arguments as printf does, and there are none; retail loads a local once more without using it |
 | ui/overlayman | `setupCircuitRaceResults__19cRaceResultsOverlay` | 0x001AF950 | 95.45% | same | by hand | 0x001AFDA8 / +444: LOCALE_getstr is called on two paths in retail and once behind them in ours, with the same text id on each path; a counter is raised before a call instead of in its delay slot |
 | ui/overlayman | `setupShowoffResults__19cRaceResultsOverlay` | 0x001B0BB8 | 96.04% | same | script | the overlay's members, what they point to and the globals are taken for different places |
 | ui/overlayman | `setFreerideStats__19cRaceResultsOverlayP13tResultsRideri` | 0x001B1278 | 84.94% | same | by hand | 0x001B1354 / +D0: the column numbers are put into their locals in another order; each call gets the same number |

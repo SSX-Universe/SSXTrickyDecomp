@@ -5,6 +5,8 @@
 // Descriptive names, after what each is drawn for: the front end's pictures (cFE3DIcon::Texture). The others stay numbers.
 enum tFrontEndPicture {
     kFEPicture_Plain = -5, // an area of one colour
+    kFEPicture_PreviousArrow = 0x03, // turned for up and down
+    kFEPicture_NextArrow = 0x04,
     // The two panels of a screen are drawn in halves: an edge, and the area next to it.
     kFEPicture_TopPanelEdgeLeft = 0x05,
     kFEPicture_TopPanelEdgeRight = 0x06,

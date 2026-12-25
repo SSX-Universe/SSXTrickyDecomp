@@ -24,6 +24,7 @@
 #include "object/counternode.h"
 #include "ai/aimanager.h"
 #include "replay/replay.h"
+#include "render/drawlayers.h"
 #include "stricmp.h"
 #include "ui/overlaycolours.h"
 #include "ui/overlaydefaults.h"
@@ -57,6 +58,7 @@ static inline float clamp(float value, float low, float high)
 void renderGame(cGame* game)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(cAppMan::TheAppMan->GraphicsMan);
+    // The frame rate, smoothed.
     if (game->FrameRate < 0.0f) {
         game->FrameRate = 0.0f;
     }
@@ -67,6 +69,8 @@ void renderGame(cGame* game)
     if (ticks > 0) {
         game->FrameRate = game->FrameRate * (5.0f / 6.0f) + 60.0f / ticks * (1.0f / 6.0f);
     }
+    // How far it is drawn: as far as the course says, but at least 300 m in a playback and before the race. Two views have a
+    // limit of their own.
     float farZ = 30000.0f;
     if (cAppMan::TheAppMan->Game->Replay != 0 && cAppMan::TheAppMan->Game->Replay->isPlayback()) {
         if (!(game->CourseConf->FarClip < farZ)) {
@@ -95,12 +99,12 @@ void renderGame(cGame* game)
                                          (game->Views + game->CurrentView)->View.NearPlane, farZ);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->SetBlendMode(GM_BLEND_OPAQUE);
-        int layer = graphics->GetDrawLayer(); // the sky is in layer 0, the terrain in 2, the nodes in 3
-        graphics->SetDrawLayer(3);
+        int layer = graphics->GetDrawLayer();
+        graphics->SetDrawLayer(DRAW_LAYER_OBJECTS);
         renderBuckets(game);
         graphics->SetDrawLayer(layer);
         layer = graphics->GetDrawLayer();
-        graphics->SetDrawLayer(2);
+        graphics->SetDrawLayer(DRAW_LAYER_TERRAIN);
         graphics->SetView(game->Views[game->CurrentView].View.Matrix);
         graphics->drawPatches();
         graphics->SetDrawLayer(layer);
@@ -108,6 +112,7 @@ void renderGame(cGame* game)
             lastPicture = game->Views[game->CurrentView].View.LastPicture;
         }
     }
+    // The last picture shines through as much as the view that asks for the most of it, but not in a pause.
     if (cAppMan::TheAppMan->Game->OverlayMan->isGamePaused()) {
         graphics->SetLastPictureWeight(0.0f);
     } else {
@@ -176,7 +181,7 @@ cSkyBoxObjNode::cSkyBoxObjNode(int bucket) : cBxObjNode(bucket)
             break;
         }
     }
-    Data = static_cast<tModelRecord*>(gCourseResolver.getLoadedModel(index));
+    Model = static_cast<tModelRecord*>(gCourseResolver.getLoadedModel(index));
 }
 #endif
 
@@ -192,7 +197,7 @@ INCLUDE_ASM("object/objnodes", render__14cSkyBoxObjNode);
 // Draws the sky box around the current view, in full ambient light and behind everything else.
 void cSkyBoxObjNode::render()
 {
-    if (Data == 0) {
+    if (Model == 0) {
         return;
     }
     cGraphicsMan* graphics = cAppMan::TheAppMan->GraphicsMan;
@@ -208,11 +213,11 @@ void cSkyBoxObjNode::render()
     tARGB ambient(1.0f, 1.992f, 1.992f, 1.992f);
     setLightMats(&lights, &ambient, &direction0, &colour0, &direction1, &colour1, &direction2, &colour2);
     int previous = graphics->GetDrawLayer();
-    graphics->SetDrawLayer(0);
+    graphics->SetDrawLayer(DRAW_LAYER_SKY);
     graphics->SetTextureClamp(GM_CLAMP_EDGE, 0);
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
-    graphics->RenderModel(Data, Data->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
+    graphics->RenderModel(Model, Model->m_MaterialBlock, transform, &lights.Matrix0, 0, 0);
     graphics->SetPixelTest(GM_DEPTHTEST_GREATER, GM_ALPHATEST_GREATER, 0.08f);
     graphics->SetDepthMask(0);
     graphics->SetTextureClamp(GM_CLAMP_REPEAT, 0);
