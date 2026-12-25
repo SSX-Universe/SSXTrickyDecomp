@@ -18,8 +18,7 @@ union tControlCmd;
 struct tCollideInfo;
 struct tCharModel;
 
-// The AI manager and its state handlers. Only what decompiled code uses is declared; the members and layouts
-// are Tricky's (older than SSX 3's: states 1-11, the node header of a cBxObjNode in front).
+// Brings in all of the riders: their animations, model, motions and controls, and the AI manager with its states.
 
 #include "bx/bxobjnode.h"
 #include "bx/appman.h"
@@ -48,7 +47,6 @@ class cPlayer;
 class cInput;
 class tSequenceAnim;
 
-// What the application global holds at 0x730 (unnamed): the running game. Only the pointers the AI follows.
 class cBoarder;
 class tRosterEntry;
 #include "replay/replay.h"
@@ -63,15 +61,13 @@ class cBoarderHandler;
 
 #include "main/game.h"
 
-// Unnamed functions of the game's own code the AI calls.
 // Descriptive name: forgets the rider's sprays, trails and streamers.
-void resetHandlerEffects(cBoarderHandler* object);
+void resetHandlerEffects(cBoarderHandler* rider);
 // Descriptive name: the camera of a view, 0 if there is no such view.
 cBxCamera* getCamera(int id);
 // Descriptive name: starts the race again: views, replay, lesson, riders.
 void restartRace(cGame* game);
 
-// Unnamed globals the AI code reads.
 // Descriptive name: What a race has to load: animations, sounds and views.
 extern tRaceLoadList gRaceLoadList;
 

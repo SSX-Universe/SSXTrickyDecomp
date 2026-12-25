@@ -203,7 +203,7 @@ void cFE3DCharacter::render(int value)
             Boarder->Model.getSkeleton(Boarder->Model.PartSkeletons[1])->clearJointAngles();
         }
         Boarder->Model.poseBoard(&board);
-        Boarder->Model.copyBones();
+        Boarder->Model.poseOtherParts();
         {
             t4Vector position = body.Rows[3];
             t4Vector min = position;

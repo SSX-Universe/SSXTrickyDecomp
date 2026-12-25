@@ -35,8 +35,8 @@ public:
     cAIWorld(int bucket) : cBxObjNode(bucket) {}
     virtual ~cAIWorld() {}
     virtual void update();
-    virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void readFromReplayFrame(cBxReplayFrame* data);
+    virtual void writeToReplayFrame(cBxReplayFrame* frame);
+    virtual void readFromReplayFrame(cBxReplayFrame* frame);
 
     // Forgets every active group.
     void clear();

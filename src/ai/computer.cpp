@@ -162,6 +162,7 @@ void cComputer::getGateCmd(tControlCmd* cmd)
         cmd->GateCmd.Anticipate = -kFullStick;
         return;
     }
+    // Until shortly before the start they rock to and fro; mDesiredSpeed holds the direction here.
     if (GateRock.X == GateRock.Z || mDesiredSpeed == 0.0f) {
         if (GateRock.X > 0.0f) {
             mDesiredSpeed = -1.0f;
@@ -279,6 +280,7 @@ void cComputer::getSpinCmd(tControlCmd* cmd)
 {
     float time = AirPredictor.AirTimeLeft;
     if (mIsSpinTrick) {
+        // Stop the flip and the spin when the board is straight and the time is too short for another turn.
         if (mFlipAxis != 0.0f) {
             int angle = static_cast<int>(FlipAngle * (180.0f / EA::Math::kPi));
             if (angle < 0) {
@@ -292,19 +294,20 @@ void cComputer::getSpinCmd(tControlCmd* cmd)
             }
         }
         if (mSpinAxis != 0.0f) {
-            int half = BoardKind == kBoard_Alpine ? 360 : 180;
+            int step = BoardKind == kBoard_Alpine ? 360 : 180; // in degrees; the others can land fakie too
             int angle = static_cast<int>(SpinAngle * (180.0f / EA::Math::kPi));
             if (angle < 0) {
                 angle = -angle;
             }
-            angle %= half;
-            if (angle > half - 20 || angle < 5) {
-                if (time < half * (EA::Math::kPi / 180.0f) / EA::Math::fAbs(Handler->SpinSpeed)) {
+            angle %= step;
+            if (angle > step - 20 || angle < 5) {
+                if (time < step * (EA::Math::kPi / 180.0f) / EA::Math::fAbs(Handler->SpinSpeed)) {
                     mSpinAxis = 0.0f;
                 }
             }
         }
     }
+    // Start a grab in a long natural air, or let go of it in time for the landing.
     if (mGrabID == kIS_NoGrab) {
         if (mIsNaturalAir) {
             float limit = 0.8f / scaleAbility(Entry->Stats[kAbility_GrabSpeed], 0.8057834f, 0.78212035f);
@@ -325,10 +328,11 @@ void cComputer::getSpinCmd(tControlCmd* cmd)
     cmd->SpinCmd.Spin = direction(mSpinAxis);
     cmd->SpinCmd.Flip = direction(mFlipAxis);
     cmd->SpinCmd.GrabID = mGrabID;
+    // Without a trick: turn to the path and lie along the slope.
     if (mGrabID == kIS_NoGrab && mSpinAxis == 0.0f && mFlipAxis == 0.0f) {
         cmd->SpinCmd.AirTurn = direction(-calcTurn(IntersectPos));
-        t4Vector vector = AirPredictor.GuessLandNormal;
-        cmd->SpinCmd.AirTilt = direction(-calcTilt(vector));
+        t4Vector landNormal = AirPredictor.GuessLandNormal;
+        cmd->SpinCmd.AirTilt = direction(-calcTilt(landNormal));
     }
 }
 #endif
@@ -405,20 +409,20 @@ bool cComputer::checkForPunching(int* isLeft)
             float angle = minradian(Heading - Slots[i].Theta);
             float size = __builtin_fabsf(angle);
             if (size > EA::Math::kPi / 6.0f && size < EA::Math::kPi - EA::Math::kPi / 6.0f) {
-                bool busy = false;
+                bool isEnemy = false;
                 if (PissedOff && PissedAIIndex == i) {
                     switch (PissedOffType) {
                     case kAnger_Low:
                         break;
                     case kAnger_Medium:
-                        busy = true;
+                        isEnemy = true;
                         break;
                     case kAnger_High:
-                        busy = true;
+                        isEnemy = true;
                         break;
                     }
                 }
-                if (busy) {
+                if (isEnemy) {
                     *isLeft = angle > 0.0f;
                     return true;
                 }
@@ -472,22 +476,22 @@ bool cComputer::checkForAttack(int index)
     if (gGameData.Roster.Mode == kGameModePracticeKnockdown) {
         return true;
     }
-    bool ret = false;
+    bool isEnemy = false;
     if (PissedOff && PissedAIIndex == index) {
         switch (PissedOffType) {
         case kAnger_Low:
             break;
         case kAnger_Medium:
             if (HasGivenUpAnger == 0) {
-                ret = true;
+                isEnemy = true;
             }
             break;
         case kAnger_High:
-            ret = true;
+            isEnemy = true;
             break;
         }
     }
-    return ret;
+    return isEnemy;
 }
 #endif
 
@@ -526,6 +530,7 @@ INCLUDE_ASM("ai/computer", checkForReset__9cComputer);
 // Whether the rider has been stuck, or going the wrong way, for long enough to be put back on the course.
 bool cComputer::checkForReset()
 {
+    // How long the rider has looked away from the path with nobody to follow, and how long they have been far from it.
     float angle = minradian(PathHeading - Heading);
     if (mTargetID < 0 && EA::Math::fAbs(angle) > EA::Math::kPi / 3.0f) {
         mBadHeadingTime++;
@@ -562,6 +567,7 @@ bool cComputer::checkForReset()
             stuck = true;
         }
     }
+    // A fallen rider is also put back when far behind, but not when far ahead; the others not while they follow somebody.
     switch (ControlState) {
     case CS_Wipeout:
     case CS_WipeoutRecover:
@@ -617,7 +623,7 @@ void cComputer::setupCrouch(tControlCmd* cmd)
     } else {
         scale = mAccuracy / 2.211699f;
     }
-    if (~static_cast<t4Vector&>(Velocity) < 833.3333f) { // 30 km/h
+    if (~static_cast<t4Vector&>(Velocity) < kph2cps(30.0f)) {
         scale = 1.0f;
     }
     cmd->CruiseCmd.CruiseCrouch = static_cast<int>(scale * kFullStick);
@@ -634,7 +640,7 @@ void cComputer::setupRecklessCrouch(tControlCmd* cmd)
     } else {
         scale = mAccuracy / 2.211699f;
     }
-    if (~static_cast<t4Vector&>(Velocity) < 833.3333f) { // 30 km/h
+    if (~static_cast<t4Vector&>(Velocity) < kph2cps(30.0f)) {
         scale = 1.0f;
     }
     cmd->CruiseCmd.CruiseCrouch = static_cast<int>(scale * kFullStick);
@@ -758,22 +764,22 @@ void cComputer::initSkill()
 
 INCLUDE_ASM("ai/computer", writeToReplayFrame__9cComputerP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cComputer::writeToReplayFrame(cBxReplayFrame* data)
+void cComputer::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    cBoarderHandler::writeToReplayFrame(data);
+    cBoarderHandler::writeToReplayFrame(frame);
     cComputerState* state = this;
     state->StateSize = sizeof(cComputerState);
     state->StateMarker = kStateMarker_Computer;
-    data->write(reinterpret_cast<const char*>(state), sizeof(cComputerState));
+    frame->write(reinterpret_cast<const char*>(state), sizeof(cComputerState));
 }
 #endif
 
 INCLUDE_ASM("ai/computer", readFromReplayFrame__9cComputerP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cComputer::readFromReplayFrame(cBxReplayFrame* data)
+void cComputer::readFromReplayFrame(cBxReplayFrame* frame)
 {
-    cBoarderHandler::readFromReplayFrame(data);
-    data->read(reinterpret_cast<char*>(static_cast<cComputerState*>(this)), sizeof(cComputerState));
+    cBoarderHandler::readFromReplayFrame(frame);
+    frame->read(reinterpret_cast<char*>(static_cast<cComputerState*>(this)), sizeof(cComputerState));
     setCruiseLogic(mCruiseLogicID);
 }
 #endif

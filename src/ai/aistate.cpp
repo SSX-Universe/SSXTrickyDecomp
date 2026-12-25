@@ -52,12 +52,14 @@ void cRaceHandler::UpdateRankingPlacement(cAI& ai)
             if (rider->FinishTime >= 0) {
                 keys[i] = 0x7FFFFFFF - rider->FinishTime; // ahead of all who still ride
             } else {
+                // Within 20 cm of each other, the one who was ahead stays ahead.
                 keys[i] = -static_cast<int>(rider->getDistanceLeft() + static_cast<float>(rider->RaceRanking * 20));
             }
             break;
         }
         }
     }
+    // Tell the sound who changes places, and give the riders the new ones.
     SORT_shell(ai.NumberOfRidersAllocated, keys, order);
     for (i = 0; i < ai.NumberOfRidersAllocated; i++) {
         if (ai.Boarders[order[i]]->RaceRanking != i) {

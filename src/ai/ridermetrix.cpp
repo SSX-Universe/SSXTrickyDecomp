@@ -65,6 +65,7 @@ int cRiderMetrix::getCurTrickPointsWithMult()
     if (power < 0.0f) {
         return 0;
     }
+    // Rounded to tens.
     int points = EA::Math::floatToInt(power * 10000.0f + 5.0f);
     return points - points % 10;
 }
@@ -882,6 +883,7 @@ void cRiderMetrix::update()
         CurTrickRailTicks++;
         float speed = ~static_cast<t4Vector&>(Rider->Velocity);
         float scale = 1.0f;
+        // Slower than 800 they earn less, below 50 nothing.
         if (speed < 800.0f) {
             if (speed < 50.0f) {
                 speed = 0.0f;
@@ -1226,32 +1228,33 @@ void cRiderMetrix::checkTrickGoals(const tTrickNameDef* trick)
     if (replay && replay->isPlayback()) {
         return;
     }
-    int id = Rider->Entry->SlotId;
-    if (id < 0) {
+    int slot = Rider->Entry->SlotId;
+    if (slot < 0) {
         return;
     }
-    bool found = false;
-    tTrickBook* info = gGameData.getTrickBook(id);
+    bool isNew = false;
+    tTrickBook* book = gGameData.getTrickBook(slot);
     if (cAppMan::TheAppMan->Game->LessonMan) {
         if (isSameTrick(trick,
-                        &getTrickDef(info->Rider, cAppMan::TheAppMan->Game->LessonMan->Trick)->Name)) {
+                        &getTrickDef(book->Rider, cAppMan::TheAppMan->Game->LessonMan->Trick)->Name)) {
             cAppMan::TheAppMan->Game->LessonMan->markTrickDone();
         } else {
             cAppMan::TheAppMan->Game->LessonMan->onWrongTrick();
         }
         return;
     }
+    // Only the tricks of the page the player has got to count.
     for (int i = 0; i < TRICKS_PER_RIDER; i++) {
-        if (isSameTrick(trick, &getTrickDef(info->Rider, i)->Name)) {
+        if (isSameTrick(trick, &getTrickDef(book->Rider, i)->Name)) {
             int bit = 1 << i;
-            if (!(info->Done & bit) && !(info->Unknown04 & bit) && getPage(i) == info->countCompletePages()) {
-                found = true;
+            if (!(book->Done & bit) && !(book->Unknown04 & bit) && getPage(i) == book->countCompletePages()) {
+                isNew = true;
                 *gGameData.getNewTricks(Rider->Entry->SlotId) |= bit;
-                info->Done |= bit;
+                book->Done |= bit;
             }
         }
     }
-    if (found) {
+    if (isNew) {
         addHUDfx(kHFX_TrickGoal, 0, 0, 1.2f);
         gpBXAudio->PlayTrickGoalSound();
     }

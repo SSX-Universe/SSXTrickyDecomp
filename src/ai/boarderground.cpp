@@ -418,7 +418,7 @@ void cBoarder::updateSkeleton()
 INCLUDE_ASM("ai/boarderground", poseBoard__8cBoarderf);
 #ifdef SKIP_ASM
 // Places the board under the rider and turns it to the ground (part of SSX 3's cRider::updateSkeleton).
-// 97.2%, see doc/problematic_functions.md
+// Partial: see doc/problematic_functions.md.
 void cBoarder::poseBoard(float)
 {
     Model.poseBoard(&RiderMatrix);
@@ -486,12 +486,6 @@ void cBoarder::predictFlight(float time, t4Vector& position, t4Vector& velocity,
 
 INCLUDE_ASM("ai/boarderground", checkLanding__8cBoarderRC8t4VectorRfT2);
 #ifdef SKIP_ASM
-// Descriptive name: whether a rider can land on a surface.
-static inline bool isLandable(int surface)
-{
-    return surface != 6 && surface != 10;
-}
-
 // Whether the rider lands on their feet; gives how far the board is off the snow's direction and off its way up.
 bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
 {
@@ -503,7 +497,7 @@ bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
             return false;
         }
     }
-    if (!isLandable(SurfaceType)) {
+    if (!isLandableSurface(SurfaceType)) {
         return false;
     }
     if (SurfaceType == eST_Reset) {
@@ -516,11 +510,12 @@ bool cBoarder::checkLanding(const t4Vector& normal, float& angle, float& turn)
     direction = !(direction - (direction * Up) * Up);
     angle = EA::Math::fACos(bracket(-0.9999999f, Forward * direction, 0.9999999f));
     turn = -EA::Math::fATan2(Forward * normal, Up * normal);
+    // How far the board points into the ground or out of it, less for a rider who lands well.
     float landing = turn;
     if (EA::Math::fAbs(angle) > EA::Math::kPi / 2.0f) {
         landing = -landing;
     }
-    landing *= Entry->Stats[kAbility_Landing] * -1.0374061f * 0.003921569f + 2.0408039f;
+    landing *= scaleAbility(Entry->Stats[kAbility_Landing], -1.0374061f, 2.0408039f);
     if (landing <= 2.6840878f && landing >= -2.9678249f) {
         return true;
     }

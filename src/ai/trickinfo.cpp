@@ -113,6 +113,7 @@ void getTrickKeysText(cInput* input, char* text, const tTrickKeys* trick)
             }
         }
     }
+    // The buttons for the tweak, more than one as "(xORy)".
     if (trick->Tweak) {
         length += sprintf(text + length, "+");
         int count = 0;
@@ -180,6 +181,7 @@ void cGameTrickInfo::draw(cInput* input, float x, float y)
     char text[kTrickTextSize];
     getTrickKeysText(input, text, &gTrickKeys[Rider][Trick]);
     for (char* c = text; *c; c++) {
+        // A letter that stands for a button is drawn as its picture, the others as text.
         unsigned int i;
         for (i = 0; i < kNumButtonCharacters; i++) {
             if (*c == kTrickTextPictures[i].Character) {

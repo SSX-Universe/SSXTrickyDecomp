@@ -758,12 +758,12 @@ INCLUDE_ASM("animation/boardermodel", poseWithIK__17cBoarderModelPartP8t4MatrixP
 void cBoarderModelPart::poseWithIK(t4Matrix* matrix, const t4Vector* foot1, const t4Vector* foot0)
 {
     poseJoint(Matrices[0], *matrix, Skeleton->JointPositions[0], Skeleton->JointAngles[0]);
-    // The joints from 13 on are the hips, knees and feet.
-    for (int i = 1; i < 13; i++) {
+    // The hips, knees and feet come last.
+    for (int i = 1; i < kRiderJoint_Hip0; i++) {
         poseJoint(Matrices[i], Matrices[Joints[i].ParentJoint], Skeleton->JointPositions[i], Skeleton->JointAngles[i]);
     }
-    solveTwoBoneIK(16, 17, 18, foot1, Matrices);
-    solveTwoBoneIK(13, 14, 15, foot0, Matrices);
+    solveTwoBoneIK(kRiderJoint_Hip1, kRiderJoint_Knee1, kRiderJoint_Foot1, foot1, Matrices);
+    solveTwoBoneIK(kRiderJoint_Hip0, kRiderJoint_Knee0, kRiderJoint_Foot0, foot0, Matrices);
 }
 #endif
 
@@ -1358,10 +1358,10 @@ void cBoarderModel::poseBodyWithIK(t4Matrix* matrix, const t4Vector* foot1, cons
 }
 #endif
 
-INCLUDE_ASM("animation/boardermodel", copyBones__13cBoarderModel);
+INCLUDE_ASM("animation/boardermodel", poseOtherParts__13cBoarderModel);
 #ifdef SKIP_ASM
 // Poses the parts behind the board, whose joints hang on other parts'.
-void cBoarderModel::copyBones()
+void cBoarderModel::poseOtherParts()
 {
     for (int i = kModelPart_Board + 1; i < kMaxParts; i++) {
         if (Parts[i]) {

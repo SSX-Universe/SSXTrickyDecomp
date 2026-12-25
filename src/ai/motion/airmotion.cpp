@@ -94,6 +94,7 @@ void cAirMotion::resolve()
             }
         }
     }
+    // Still in the air: what do they hit?
     if (inAir) {
         checkRailBoardCollisions();
         checkObjectCollisions();
@@ -140,6 +141,7 @@ void cAirMotion::resolve()
         }
         SphereTree.sphMask = 0xFFFFFFFF;
     } else {
+        // On the ground: they land, or fall.
         AirPredictor.land();
         Handler->setLandCrouch(closing);
         rumble(closing * -0.00072000007f); // 1 at 50 km/h
@@ -163,15 +165,15 @@ void cAirMotion::resolve()
             if (turn > deg2rad(25.0f)) {
                 Velocity *= turn * -0.260324538f + 1.11358798f;
             }
-            int tricks = RiderMetrix.Totals.NumUberTricks;
+            int uberTricks = RiderMetrix.Totals.NumUberTricks;
             float trickPower = RiderMetrix.evLand(0, fakie, GroundNormal.Vector.Z < 0.7f);
             flagEventBoostPowerUp(trickPower);
             // The power of a trick that makes the rider glad, by the player's rank.
             float levels[10] = { 0.75f, 0.68f, 0.6f, 0.55f, 0.5f, 0.45f, 0.4f, 0.35f, 0.3f, 0.25f };
-            if (RiderMetrix.Totals.NumUberTricks > tricks) {
+            if (RiderMetrix.Totals.NumUberTricks > uberTricks) {
                 setTrickScore(2.0f);
                 scheduleGoodReaction(1, 100.0f);
-                if (hasAllUberTricks() && tricks < 6) {
+                if (hasAllUberTricks() && uberTricks < 6) {
                     SayUberTrick(gpBXAudio, this);
                 }
                 NextUberTrick = (NextUberTrick + 1) % 4;
