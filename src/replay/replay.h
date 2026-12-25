@@ -236,7 +236,7 @@ public:
     int canAddHighlight();
     // Descriptive name: starts recording a highlight at the current tick, or goes on with the one that covers it.
     int beginHighlight();
-    // Descriptive name: gives up the highlight that covers the current tick.
+    // Descriptive name: deletes the first highlight that ends at the current tick or later.
     int removeHighlight();
     // Descriptive name: Tells whether a replay camera follows the boarder.
     bool isCameraTarget(cBoarder* rider);
@@ -288,6 +288,7 @@ public:
     cReplayFrame* getFrameBeforeLast();
     // Descriptive name: gives up the highlight that each player's recorder has begun.
     void cancelSnapShots();
+    // Ends the replay and puts the game back to the state before it.
     void stopReplay();
     // Descriptive name: gives the current entry of the focused player's camera track to the replay camera.
     void applyCamera();
@@ -321,7 +322,9 @@ public:
     void removeCache(cReplayCache* cache);
     // Descriptive name: ends the highlight being recorded, and takes in the ones that start inside it.
     void endHighlight();
+    // Saves the state of the game in a new frame, put in the order of the ticks; 0 if it did not fit in its block.
     cReplayFrame* saveReplayFrame(int tick, int purgeObjects);
+    // Starts playing the highlights of a list, or the whole recording with 0.
     void startReplay(cHighlightPlaylist* playlist);
     // Descriptive name: keeps the state of the game in SaveFrame, to go back to after the replay.
     void saveGameState();
@@ -347,15 +350,22 @@ public:
     void writeBuffered();
     // Descriptive name: sets the highlights that the replay plays, and rewinds.
     void setPlaylist(cHighlightPlaylist* playlist);
+    // These two go to the start of the next or the previous frame, unless highlights are played.
     void nextFrame();
     void prevFrame();
+    // Goes to the start of the recording, or of the current highlight.
     void rewind();
+    // Goes to the last frame, or to the start of the current highlight.
     void lastFrame();
+    // The frame that covers a tick, or the last one. Frames that highlights hold are passed over, unless one of the followed
+    // player's highlights starts there.
     cReplayFrame* findFrame(unsigned int tick);
     // Plays the replay on by a tick, or puts the game back to the state at the current tick.
     void stepFrame(int restore);
+    // The next frame after the one that covers a tick, or the previous one; the same frame if there is none.
     cReplayFrame* findNextFrame(unsigned int tick);
     cReplayFrame* findPrevFrame(unsigned int tick);
+    // Goes back to the start of the frame that covers the current tick.
     void rewindFrame();
     // Descriptive name: whether one of the player's highlights starts at the frame.
     int isHighlightFrame(int player, cReplayFrame* frame);
@@ -407,7 +417,7 @@ public:
     /* 0x2C */ unsigned int RecordTick;
     /* 0x30 */ unsigned int EndRecordTick;
     /* 0x34 */ unsigned int PlaybackTick;
-    /* 0x38 */ unsigned int SaveFrameTicks; // the time between two frames that are always kept
+    /* 0x38 */ unsigned int SaveFrameTicks; // a frame whose tick is a multiple of this is always kept
     /* 0x3C */ int ShowError; // for how many more ticks the error is shown
     /* 0x40 */ bool ReplayError;
     /* 0x44 */ int Unknown44; // only set to 0
@@ -451,8 +461,8 @@ public:
     /* 0x40F8 */ tReplayCacheSave* WriteCacheSave; // the cache header to save next (SSX 3 name)
 };
 
-// Reads a reference as the readReplayInstance without a node does, and when the saved reference was valid, points the entry at
-// the node with its saved flags.
-tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* data);
+// Reads a reference as the readReplayInstance without a node does, and when the saved reference was valid, makes the
+// node the active one of the instance, with its saved flags.
+tInstanceRecord* readReplayInstance(cBxReplayFrame* unused, cBxObjNode* node, cBxReplayFrame* frame);
 
 #endif /* REPLAY_REPLAY_H */

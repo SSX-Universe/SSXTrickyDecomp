@@ -3,6 +3,7 @@
 #include "visualfx/transitionman.h"
 #include "bx/appman.h"
 #include "render/graphicsman.h"
+#include "render/drawlayers.h"
 #include "render/2drender.h"
 #endif
 
@@ -111,7 +112,7 @@ void cTransitionMan::renderFade()
         graphics->SetViewportWindow(0.0f, 0.0f, graphics->GetScreenWidth(), graphics->GetScreenHeight());
         graphics->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1000.0f);
         graphics->IdentityView();
-        graphics->SetDrawLayer(0x13);
+        graphics->SetDrawLayer(DRAW_LAYER_TOP);
         graphics->SetDepthMask(1);
         graphics->SetPixelTest(GM_DEPTHTEST_ALWAYS, GM_ALPHATEST_NONE, 0.08f);
         graphics->SetBlendMode(BlendMode);
@@ -132,6 +133,7 @@ static const float kSqueezedScale = 0.75f;
 
 void startSqueeze(cTransitionMan* transitions, float time)
 {
+    // While the picture goes back it can turn around, but one that is squeezed already stays as it is.
     int restoring = 0;
     if (transitions->Squeezed) {
         if (!transitions->Active || transitions->Type != kTransition_Restore) {

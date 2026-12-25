@@ -145,8 +145,7 @@ void cFont::downloadTexture(const SHAPE* shape)
 
     TextureID =
         cAppMan::TheAppMan->GraphicsMan->AddTexture(pixels, "font", TextureWidth, TextureHeight, 0, GM_TEXEL_INDEX8,
-            GM_CLUT_ARGB8888, palette,
-                                                   GM_TEXTYPE_DYNAMIC);
+                                                   GM_CLUT_ARGB8888, palette, GM_TEXTYPE_DYNAMIC);
     delete[] pixels;
     delete[] palette;
 }
@@ -464,7 +463,11 @@ void cTextPrinter::drawTyped(int align, const char* text, float scale, float x, 
 }
 #endif
 
-// Descriptive name: draws a text to the right of x, around it or to its left.
+// Descriptive names: the width added for a space that is typed last, and for how many frames the cursor stays on or off.
+#define TYPED_SPACE_WIDTH 6.0f
+#define CURSOR_BLINK_FRAMES 70
+
+// Descriptive name: draws a text to the right of x, around it or to its left. Without a shadow a centred text isn't centred.
 #define DRAW_ALIGNED(align, shadow, scale, x, y, string) \
     { \
         switch (align) { \
@@ -515,7 +518,7 @@ void cTextPrinter::drawTyped(int align, float scale, float x, float y, const uns
     DRAW_ALIGNED(align, shadow, scale, x, y, typed);
     float width = Font->textExtent(typed, 0, scale);
     if (count > 0 && typed[count - 1] == ' ') {
-        width += scale * 6.0f;
+        width += scale * TYPED_SPACE_WIDTH;
     }
     gShapeRenderer.Colour.A *= 0.5f;
     text = next;
@@ -577,12 +580,12 @@ void cCursorTextPrinter::drawTypedWithCursor(int align, float scale, float x, fl
     narrowTextPart(typed, text, count);
     drawTyped(align, scale, x, y, text, count, shadow, 0);
     if (--gTextCursorTimer < 0) {
-        gTextCursorTimer = 70;
+        gTextCursorTimer = CURSOR_BLINK_FRAMES;
         gTextCursorVisible ^= 1;
     }
     float width = Font->textExtent(typed, 0, scale);
     if (count > 0 && count < length && typed[count - 1] == ' ') {
-        width += scale * 6.0f;
+        width += scale * TYPED_SPACE_WIDTH;
     }
     float height = Font->MaxCharHeight * scale;
     cAppMan::TheAppMan->GraphicsMan->SetTexture(-1, 0);
@@ -604,4 +607,4 @@ INCLUDE_ASM("render/font", func_0019E760__FPv);
 INCLUDE_RODATA("render/font", D_0038CA18);
 
 // The unit's .data, at the end of the file (doc/data_sections.md).
-int gTextCursorTimer = 70;
+int gTextCursorTimer = CURSOR_BLINK_FRAMES;

@@ -104,7 +104,7 @@ public:
     /* 0x08 */ // vtable pointer
     // Descriptive name: the number of the pad the overlays listen to.
     /* 0x0C */ int ActivePad;
-    /* 0x10 */ cScreenOverlay* Items[19];
+    /* 0x10 */ cScreenOverlay* Items[kNumOverlays];
 };
 
 // The base of the overlays. Size 0x2C: the data, then a vtable pointer at 0x28. Flags has a bit per kind of
@@ -226,11 +226,13 @@ public:
     /* 0x28 */ // vtable pointer
 };
 
-// Writes a time in hundredths of a second as text, with a minus sign for a negative one.
+// Descriptive names: the time of a rider who didn't finish, and the longest one that is written, 59:59.99.
+enum { kDidNotFinishTime = 50000, kLongestShownTime = 359999 };
+
 // Descriptive name: writes a time in hundredths of a second as text, with a minus sign for a negative one.
 void formatSignedTime(int time, unsigned short* out);
 
-// Writes a time in hundredths of a second as text: a fixed text for 50000, another for a negative time.
+// Writes a time in hundredths of a second as text: "did not finish" for kDidNotFinishTime, "n/a" for a negative one.
 void formatRaceTime(int time, unsigned short* out);
 
 #endif /* UI_OVERLAYMAN_H */

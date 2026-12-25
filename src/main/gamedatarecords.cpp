@@ -102,7 +102,7 @@ void cGameData::setupStatPoints()
             }
             // The stats start from what the rider has. The most is given by the rider's record.
             int total = 0;
-            for (int j = 0; j < 4; j++) {
+            for (int j = 0; j < kNumStats; j++) {
                 MinStats[i][j] = progress->Stats[j];
                 CurrentStats[i][j] = MinStats[i][j];
                 MaxStats[i][j] = static_cast<int>(gRiderRecords[Slots[i].Info->Rider].StatScale[j] * kShownShare + 0.5f);

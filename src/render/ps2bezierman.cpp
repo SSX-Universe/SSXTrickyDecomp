@@ -53,7 +53,7 @@ static inline void setShader(cPS2GraphicsMan* graphics, int shader)
     }
 }
 
-// Descriptive name: the packet that starts a patch's program: a reference to the patch's data (0x15 quads), the light
+// Descriptive name: the packet that starts a patch's program: a reference to the patch's data (21 quadwords), the light
 // map's CLAMP_2 and the program's start.
 static inline void writePatch(unsigned long* packet, int at, const tPatchEntry* entry, const tPatchList* list, int program)
 {
@@ -75,7 +75,7 @@ static inline void writePatch(unsigned long* packet, int at, const tPatchEntry* 
     packet[at + 11] = VIF_CODES(0, VIF_MSCAL(list->Programs[program]));
 }
 
-// Descriptive name: a queued entry's second matrix.
+// Descriptive name: adds a queued entry's UV matrix to a packet.
 static inline void writeQueuedMatrix(unsigned long* packet, int at, const tQueuedEntry* queued)
 {
     packet[at] = reinterpret_cast<const unsigned long*>(&queued->UVMatrix)[0];
@@ -325,7 +325,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
 {
     tPatchEntry* entry;
     tPatchEntry* previous;
-    int hits[8];
+    int hits[MAX_QUEUED_TEXTURES];
     int numHits;
     int i;
     int j;
@@ -355,7 +355,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                 numHits = 0;
                 for (j = 0; j < mNumQueued; j++) {
                     if (gfxMan->ClipBoundBox(t4Vector(entry->Patch->m_fvMin, 1.0f), t4Vector(entry->Patch->m_fvMax, 1.0f),
-                                             mQueued[j].ClipMatrix) != 1) {
+                                             mQueued[j].ClipMatrix) != GM_CLIPCODE_OUTSIDE) {
                         hits[numHits++] = j;
                     }
                 }
@@ -386,7 +386,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                         packet[13] = VIF_CODES(0, VIF_DIRECT(2));
                         packet[14] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
                         packet[15] = GIF_ADDRESS_DATA;
-                        packet[16] = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+                        packet[16] = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0); // the edge of the texture goes on outside it
                         packet[17] = SCE_GS_CLAMP_2;
                         packet[18] = VIF_CODES(0, VIF_MSCALF(list->Programs[second]));
                         packet[19] = 0;
@@ -418,7 +418,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
             numHits = 0;
             for (j = 0; j < mNumQueued; j++) {
                 if (gfxMan->ClipBoundBox(t4Vector(entry->Patch->m_fvMin, 1.0f), t4Vector(entry->Patch->m_fvMax, 1.0f),
-                                         mQueued[j].ClipMatrix) != 1) {
+                                         mQueued[j].ClipMatrix) != GM_CLIPCODE_OUTSIDE) {
                     hits[numHits++] = j;
                 }
             }
@@ -453,7 +453,7 @@ void cPS2BezierMan::drawQueued(cPS2GraphicsMan* gfxMan)
                     packet[15] = VIF_CODES(0, VIF_DIRECT(2));
                     packet[16] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
                     packet[17] = GIF_ADDRESS_DATA;
-                    packet[18] = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+                    packet[18] = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0); // the edge of the texture goes on outside it
                     packet[19] = SCE_GS_CLAMP_2;
                     packet[20] = VIF_CODES(0, VIF_MSCALF(list->Programs[second]));
                     packet[21] = VIF_CODES(0, VIF_FLUSHE);
@@ -488,7 +488,7 @@ INCLUDE_ASM("render/ps2bezierman", InitPatchPool__13cPS2BezierMan);
 #ifdef SKIP_ASM
 void cPS2BezierMan::InitPatchPool()
 {
-    mPatchPool = new ("REND PATCH", 0) tPatchEntry[2048];
+    mPatchPool = new ("REND PATCH", 0) tPatchEntry[MAX_PATCHES];
     ClearPatches();
 }
 #endif
@@ -580,6 +580,21 @@ void cPS2BezierMan::PurgeTables()
 }
 #endif
 
+#ifdef SKIP_ASM
+// Descriptive name: adds t cubed, t squared, t and 1 for count values of t.
+#define FILL_POWERS(next, t, step, i, count) \
+    { \
+        for (i = 0; i < count; i++) { \
+            float t2 = t * t; \
+            *next++ = t2 * t; \
+            *next++ = t2; \
+            *next++ = t; \
+            *next++ = 1.0f; \
+            t += step; \
+        } \
+    }
+#endif
+
 INCLUDE_ASM("render/ps2bezierman", FillBasisTable__13cPS2BezierManRPf);
 #ifdef SKIP_ASM
 void cPS2BezierMan::FillBasisTable(float*& table)
@@ -588,34 +603,13 @@ void cPS2BezierMan::FillBasisTable(float*& table)
     float step = 1.0f / 7.0f;
     float t = 0.0f;
     int i;
-    for (i = 0; i < 8; i++) {
-        float t2 = t * t;
-        *next++ = t2 * t;
-        *next++ = t2;
-        *next++ = t;
-        *next++ = 1.0f;
-        t += step;
-    }
+    FILL_POWERS(next, t, step, i, 8);
     step = 1.0f / 5.0f;
     t = 0.0f;
-    for (i = 0; i < 6; i++) {
-        float t2 = t * t;
-        *next++ = t2 * t;
-        *next++ = t2;
-        *next++ = t;
-        *next++ = 1.0f;
-        t += step;
-    }
+    FILL_POWERS(next, t, step, i, 6);
     step = 1.0f / 3.0f;
     t = 0.0f;
-    for (i = 0; i < 4; i++) {
-        float t2 = t * t;
-        *next++ = t2 * t;
-        *next++ = t2;
-        *next++ = t;
-        *next++ = 1.0f;
-        t += step;
-    }
+    FILL_POWERS(next, t, step, i, 4);
     table += (8 + 6 + 4) * 4;
 }
 #endif

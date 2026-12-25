@@ -95,7 +95,7 @@ INCLUDE_ASM("fe/fe3dwidgets", showPreviousArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::showPreviousArrow()
 {
-    showPulsing(3, 15, 18.0f, 18.0f);
+    showPulsing(kFEPicture_PreviousArrow, 15, 18.0f, 18.0f);
 }
 #endif
 
@@ -103,7 +103,7 @@ INCLUDE_ASM("fe/fe3dwidgets", showNextArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::showNextArrow()
 {
-    showPulsing(4, 15, 18.0f, 18.0f);
+    showPulsing(kFEPicture_NextArrow, 15, 18.0f, 18.0f);
 }
 #endif
 
@@ -111,7 +111,7 @@ INCLUDE_ASM("fe/fe3dwidgets", showUpArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::showUpArrow()
 {
-    showPulsing(3, 15, 18.0f, 18.0f);
+    showPulsing(kFEPicture_PreviousArrow, 15, 18.0f, 18.0f);
     PictureFlags = PICTURE_MIRRORED | PICTURE_ON_SIDE;
 }
 #endif
@@ -120,7 +120,7 @@ INCLUDE_ASM("fe/fe3dwidgets", showDownArrow__9cFE3DIcon);
 #ifdef SKIP_ASM
 void cFE3DIcon::showDownArrow()
 {
-    showPulsing(3, 15, 18.0f, 18.0f);
+    showPulsing(kFEPicture_PreviousArrow, 15, 18.0f, 18.0f);
     PictureFlags = PICTURE_ON_SIDE;
 }
 #endif
@@ -142,6 +142,9 @@ void cFE3DTiledIcon::renderText()
 }
 #endif
 
+// Descriptive name: the most that an icon beside a text may measure.
+#define MAX_LINE_ICON_SIZE 17.0f
+
 INCLUDE_ASM("fe/fe3dwidgets", setLeftIcon__11cFE3DWEntryii);
 #ifdef SKIP_ASM
 void cFE3DWEntry::setLeftIcon(int icon, int text)
@@ -149,11 +152,11 @@ void cFE3DWEntry::setLeftIcon(int icon, int text)
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Entry);
     float width = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Width;
     float height = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Height;
-    if (width > 17.0f) {
-        width = 17.0f;
+    if (width > MAX_LINE_ICON_SIZE) {
+        width = MAX_LINE_ICON_SIZE;
     }
-    if (height > 17.0f) {
-        height = 17.0f;
+    if (height > MAX_LINE_ICON_SIZE) {
+        height = MAX_LINE_ICON_SIZE;
     }
     iconWidget->setIcon(width, height, icon);
     iconWidget->setColour(COLOUR_WHITE);
@@ -179,11 +182,11 @@ void cFE3DWEntry::setRightIcon(int icon, int text)
     cFE3DIcon* iconWidget = static_cast<cFE3DIcon*>(Widget);
     float width = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Width;
     float height = static_cast<tOverlayPicture*>(getOverlayPicture(this, icon))->Height;
-    if (width > 17.0f) {
-        width = 17.0f;
+    if (width > MAX_LINE_ICON_SIZE) {
+        width = MAX_LINE_ICON_SIZE;
     }
-    if (height > 17.0f) {
-        height = 17.0f;
+    if (height > MAX_LINE_ICON_SIZE) {
+        height = MAX_LINE_ICON_SIZE;
     }
     iconWidget->setIcon(width, height, icon);
     iconWidget->setColour(COLOUR_WHITE);
@@ -277,7 +280,7 @@ INCLUDE_ASM("fe/fe3dwidgets", increase__16cFE3DProgressBar);
 float cFE3DProgressBar::increase()
 {
     Value += Step;
-    if (UpperLimit < Value && UpperLimit != -9999.0f) {
+    if (UpperLimit < Value && UpperLimit != NO_BAR_LIMIT) {
         Value = UpperLimit;
     } else if (Value > Maximum) {
         Value = Maximum;
@@ -292,7 +295,7 @@ INCLUDE_ASM("fe/fe3dwidgets", decrease__16cFE3DProgressBar);
 float cFE3DProgressBar::decrease()
 {
     Value -= Step;
-    if (Value < LowerLimit && LowerLimit != -9999.0f) {
+    if (Value < LowerLimit && LowerLimit != NO_BAR_LIMIT) {
         Value = LowerLimit;
     } else if (Value < Minimum) {
         Value = Minimum;
@@ -382,7 +385,7 @@ void cFE3DProgressBar::renderText()
     }
     graphics->SetDrawLayer(saved + DrawLayer + 1);
     // The part between the value and the upper limit (-9999: none), in a colour of its own.
-    if (Value < UpperLimit && UpperLimit != -9999.0f) {
+    if (Value < UpperLimit && UpperLimit != NO_BAR_LIMIT) {
         float part = (UpperLimit - Minimum) / range;
         gShapeRenderer.setColour(LimitColour);
         switch (Direction) {
@@ -724,6 +727,7 @@ void cFE3DWEntry::format()
     }
     target.z() = position.Vector.Z;
     moveWidget(Entry, target);
+    // The second widget starts after the first one and the gap.
     if (Widget) {
         Widget->format();
         if (EntryBox.Vector.X == 0) {
@@ -1279,7 +1283,7 @@ void cFE3DWSingleLineText::getSize(t4Vector* out)
         out->x() = Font->textExtent(static_cast<const char*>(getText()), 0, TextScale);
     }
     out->y() = Font->MaxCharHeight * TextScale;
-    if (Shadow) {
+    if (Shadow) { // drawn 2 pixels off
         out->x() += 2.0f;
         out->y() += 2.0f;
     }
@@ -1551,13 +1555,13 @@ INCLUDE_ASM("fe/fe3dwidgets", addNextLine__18cFE3DScrollingText);
 void cFE3DScrollingText::addNextLine()
 {
     if (countLines() < NumLines && NextString >= FirstString && NextString <= LastString) {
-        int index = NextString;
+        int textId = NextString;
         if (Direction == kScroll_Up) {
-            NextString = index + 1;
-            addLine(index);
+            NextString = textId + 1;
+            addLine(textId);
         } else {
-            NextString = index - 1;
-            addLine(index);
+            NextString = textId - 1;
+            addLine(textId);
         }
     }
     if (countLines() == 0) {
@@ -1676,6 +1680,7 @@ void cFE3DScrollingText::renderText()
 
 INCLUDE_ASM("fe/fe3dwidgets", update__18cFE3DScrollingText);
 #ifdef SKIP_ASM
+// Moves the lines; once they have moved by a whole line, the next one comes in.
 void cFE3DScrollingText::update()
 {
     if (Visible) {
@@ -1705,6 +1710,7 @@ void cFE3DScrollingText::update()
 
 INCLUDE_ASM("fe/fe3dwidgets", onInput__18cFE3DScrollingTextPC10cFE3DInput);
 #ifdef SKIP_ASM
+// Up and down speed the text up if it scrolls that way, else they slow it down.
 int cFE3DScrollingText::onInput(const cFE3DInput* message)
 {
     if (isUpKey(&message->Key)) {

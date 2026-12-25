@@ -29,15 +29,15 @@ cFE3DDialog::cFE3DDialog(cFE3DState* state, cFE3DWidget* parent) : cFE3DWGroup(s
         Pictures[i] = -1;
     }
     setSize(100.0f, 30.0f, 0.0f, 0.0f);
-    FocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
-    UnfocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
-    DisabledColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
-    DisabledFocusedColour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
+    FocusedColour = COLOUR_PANEL;
+    UnfocusedColour = COLOUR_PANEL;
+    DisabledColour = COLOUR_PANEL;
+    DisabledFocusedColour = COLOUR_PANEL;
     Pictures[kDialogPicture_BottomLeft] = kFEPicture_TopDialogBottomLeft;
     Pictures[kDialogPicture_BottomRight] = kFEPicture_TopDialogBottomRight;
     EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_TopDialogBottomLeft))->Height;
     EdgeColour = COLOUR_WHITE;
-    Colour = tARGB(0.88f, 0.1f, 0.1f, 0.1f);
+    Colour = COLOUR_PANEL;
 }
 #endif
 
@@ -112,7 +112,7 @@ void cFE3DDialog::placeInMiddle(float height)
     Pictures[kDialogPicture_TopRight] = kFEPicture_DialogTopRight;
     Pictures[kDialogPicture_BottomLeft] = kFEPicture_DialogBottomLeft;
     Pictures[kDialogPicture_BottomRight] = kFEPicture_DialogBottomRight;
-    setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    setColour(COLOUR_PANEL);
     EdgeColour = COLOUR_WHITE;
     setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
     setPosition(0.0f, (480.0f - height) * 0.5f, 0.0f, 1.0f);
@@ -129,7 +129,7 @@ void cFE3DDialog::placeAtTop(float height)
     Pictures[kDialogPicture_BottomLeft] = kFEPicture_TopDialogBottomLeft;
     Pictures[kDialogPicture_BottomRight] = kFEPicture_TopDialogBottomRight;
     EdgeHeight = static_cast<tOverlayPicture*>(getOverlayPicture(this, kFEPicture_TopDialogBottomLeft))->Height;
-    setColour(tARGB(0.88f, 0.1f, 0.1f, 0.1f));
+    setColour(COLOUR_PANEL);
     EdgeColour = COLOUR_WHITE;
     setSize(t4Vector(640.0f, height, 0.0f, 0.0f));
     setPosition(0.0f, 0.0f, 0.0f, 1.0f);

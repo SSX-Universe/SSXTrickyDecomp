@@ -230,7 +230,7 @@ struct tGS_DIMX {
     unsigned long DM33Reserved : 1;
 };
 
-// descriptive name: a window rectangle in whole pixels, kept in the draw state manager's cache.
+// Descriptive name: a window rectangle in whole pixels, kept in the draw state manager's cache.
 struct tWindowRect {
     /* 0x0 */ unsigned short X;
     /* 0x2 */ unsigned short Y;
@@ -263,8 +263,8 @@ struct tViewportEntry {
     /* 0x20 */ float ZBias; // added to the depth, to draw something in front of what it lies on
     /* 0x24 */ float Left; // what an orthographic view shows
     /* 0x28 */ float Top;
-    /* 0x2C */ float Right; // really the width
-    /* 0x30 */ float Bottom; // and the height
+    /* 0x2C */ float Width;
+    /* 0x30 */ float Height;
 };
 
 // The state of a packet buffer (our names).
@@ -322,9 +322,9 @@ public:
     virtual void UploadTextures() = 0;
     virtual void PurgeTextures() = 0;
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType) = 0;
-    virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height, unsigned int
-                           mipLevels, int texelFormat, int clutFormat, const char* clut, eGMTexLockType lockType) =
-                           0;
+    virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
+                           unsigned int mipLevels, int texelFormat, int clutFormat, const char* clut,
+                           eGMTexLockType lockType) = 0;
     virtual void SetNewTextureData(int textureId, const SHAPE* shape) = 0;
     virtual void SetNewTextureData(int textureId, const char* data, const char* clut) = 0;
     virtual int AddLockedFrameTexture(int width, int height, int texelFormat) = 0;
@@ -370,7 +370,7 @@ public:
     virtual int func_001EA300() { return 0; }
     virtual int func_001EA2F8() { return 0; }
     virtual void RenderModel(const tModelRecord* model, const tMaterialBlockRecord* materials,
-                             const t4Matrix& transform, const t4Matrix* texMats, const t4Matrix* animMats,
+                             const t4Matrix& transform, const t4Matrix* lightMats, const t4Matrix* animMats,
                              const t2Vector* uvOffset) = 0;
     virtual void GetMeshQuad(const tPS2Mesh* mesh, t3Vector* verts, t3Vector* normals, t2Vector* uvs) = 0;
     virtual void SetShinyBoarder(bool) {}
@@ -404,8 +404,8 @@ public:
     virtual void Update(t3Vector* verts, t3Vector* colours) = 0;
     virtual void Update(t3Vector* verts, t3Vector* colours, t2Vector* uvs) = 0;
     virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials,
-                        t4Matrix* textureMatrix) = 0;
-    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix) = 0;
+                        t4Matrix* lightMats) = 0;
+    virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* lightMats) = 0;
 };
 
 // A vertex of a line strip.

@@ -293,7 +293,7 @@ void cWorldCircuit::endRace()
             addRivalPoints(gain);
             // Never more points than the stats can still take; just as many once every medal is gold.
             int pointsToMax = 0;
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < kNumStats; i++) {
                 pointsToMax += gRiderRecords[Slot->Info->Rider].StatScale[i] - Slot->Progress->ScaledStats[i];
             }
             if (pointsToMax < Slot->Progress->ScaledPoints) {

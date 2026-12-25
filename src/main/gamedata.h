@@ -103,6 +103,9 @@ public:
     /* 0x80 */ tEntryValue CheatCharacter;
 };
 
+// Descriptive name: how many stats the player sees of a rider, each an average of some of the abilities.
+enum { kNumStats = 4 };
+
 // An entry of the table at 0x331EA8 (0x38 bytes).
 // Descriptive name: A rider's fixed data: name, abilities and weight.
 class tRiderRecord {
@@ -111,7 +114,7 @@ public:
     /* 0x04 */ const char* Name; // the rider's name
     /* 0x08 */ const char* Prefix;
     /* 0x0C */ unsigned char Stats[kNumAbilities]; // averaged into the four stats (averageStats)
-    /* 0x1C */ unsigned char StatScale[4];
+    /* 0x1C */ unsigned char StatScale[kNumStats];
     /* 0x20 */ unsigned char Weight;
     /* 0x21 */ char Unknown21[3];
     /* 0x24 */ float Scale;
@@ -260,8 +263,8 @@ public:
     /* 0x00 */ int ScaledPoints;
     /* 0x04 */ int RacePoints;
     /* 0x08 */ int ShowoffPoints;
-    /* 0x0C */ unsigned char ScaledStats[4];
-    /* 0x10 */ unsigned char Stats[4];
+    /* 0x0C */ unsigned char ScaledStats[kNumStats];
+    /* 0x10 */ unsigned char Stats[kNumStats];
     /* 0x14 */ tTrickBook TrickBook;
     /* 0x24 */ tCourseProgress Courses[kNumCourses];
     /* 0x58 */ int OpenBoards;
@@ -543,7 +546,7 @@ struct tBoardInfo {
     /* 0x04 */ int Index; // its index among the rider's boards
     /* 0x08 */ tBoardKind Kind; // which of the three tables of kTrickInputs the board uses
     /* 0x0C */ int PointsToOpen;
-    /* 0x10 */ unsigned char Bonuses[4];
+    /* 0x10 */ unsigned char Bonuses[kNumStats]; // for each stat
 };
 
 // descriptive name
@@ -891,9 +894,9 @@ public:
     /* 0x3820 */ int PointScale[kNumPlayerSlots];
     /* 0x3830 */ int AvailablePoints[kNumPlayerSlots];
     /* 0x3840 */ int MaxPoints[kNumPlayerSlots];
-    /* 0x3850 */ int CurrentStats[kNumPlayerSlots][4];
-    /* 0x3890 */ int MaxStats[kNumPlayerSlots][4];
-    /* 0x38D0 */ int MinStats[kNumPlayerSlots][4];
+    /* 0x3850 */ int CurrentStats[kNumPlayerSlots][kNumStats];
+    /* 0x3890 */ int MaxStats[kNumPlayerSlots][kNumStats];
+    /* 0x38D0 */ int MinStats[kNumPlayerSlots][kNumStats];
 };
 // Descriptive name: The game's data: options, roster, player slots and records.
 extern cGameData gGameData;

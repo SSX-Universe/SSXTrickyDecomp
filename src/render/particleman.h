@@ -14,7 +14,7 @@ struct tDynamicParticle {
     /* 0x40 */ int Life; // the ticks it has left
     /* 0x44 */ float Size;
     /* 0x48 */ float SizeStep;
-    /* 0x50 */ t4Vector Colour;
+    /* 0x50 */ t4Vector Colour; // the alpha first
     /* 0x60 */ t4Vector StartColour;
     /* 0x70 */ t4Vector ColourStep;
 };

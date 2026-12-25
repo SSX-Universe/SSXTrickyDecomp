@@ -365,6 +365,9 @@ void cFE3DStateCharacterSelect::showStats(cListNode* cursor)
 }
 #endif
 
+// Descriptive names: how long the character select shows a rider's stats and then their rank.
+enum { STATS_SHOWN_FRAMES = 270, RANK_SHOWN_FRAMES = 120 };
+
 INCLUDE_ASM("fe/fe3dstates_character", onUpdate__25cFE3DStateCharacterSelect);
 #ifdef SKIP_ASM
 // Shows in turn how good the rider is at everything and which rank they have.
@@ -383,7 +386,7 @@ void cFE3DStateCharacterSelect::onUpdate()
                     StatBars[i]->Parent->setVisible(true);
                     StatTexts[i]->setVisible(true);
                 }
-                SwapCountdown = 270; // frames
+                SwapCountdown = STATS_SHOWN_FRAMES;
             } else {
                 RankName->setVisible(true);
                 RankLabel->setVisible(true);
@@ -395,7 +398,7 @@ void cFE3DStateCharacterSelect::onUpdate()
                     StatBars[i]->Parent->setVisible(false);
                     StatTexts[i]->setVisible(false);
                 }
-                SwapCountdown = 120; // frames
+                SwapCountdown = RANK_SHOWN_FRAMES;
             }
         }
         SwapCountdown--;
@@ -424,9 +427,9 @@ void cFE3DStateCharacterSelect::onSelectionChange(cFE3DWidget* previous, cFE3DWi
         previous->setActive(0);
     }
     if (RankName->Visible) {
-        SwapCountdown = 0x78;
+        SwapCountdown = RANK_SHOWN_FRAMES;
     } else {
-        SwapCountdown = 270;
+        SwapCountdown = STATS_SHOWN_FRAMES;
     }
     if (previous) {
         int id = next->ID;
@@ -890,6 +893,7 @@ void cFE3DStateTrickBook::onCreateScreen()
         menu->addEntry(item);
     }
 
+    // Behind everything: the colour, a strip of tiles and the portrait.
     cFE3DIcon* shade = new ("f3icnblackcirc", 0) cFE3DIcon(this, 0);
     shade->setColour(tARGB(1.0f, 1.1137f, 0.8627f, 0.0f));
     shade->setSize(640.0f, 480.0f, 0.0f, 0.0f);
@@ -977,6 +981,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     ADD_FRAME_PIECE(icon, 128.5f, frameHeight, 191.5f, 284.0f, PICTURE_MIRRORED | PICTURE_UPSIDE_DOWN);
     ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 191.5f, 205.0f, PICTURE_MIRRORED | PICTURE_FROM_RIGHT | PICTURE_ON_SIDE);
     ADD_FRAME_PIECE(icon, 79.0f, frameHeight, 191.5f, 126.0f, PICTURE_FROM_RIGHT | PICTURE_ON_SIDE);
+    // The panel with the tricks of the page, on a black bar.
     cFE3DWGroup* group = new ("f3wgrpTricks", 0) cFE3DWGroup(this, 0);
     group->DrawLayer = 3;
     // the black bar behind the list is as high as its picture
@@ -1050,6 +1055,7 @@ void cFE3DStateTrickBook::onCreateScreen()
     slider->setActive(1);
     static_cast<cFE3DWList*>(TrickList)->Cursor = slider;
 
+    // How many of the tricks are done.
     cFE3DWBufferedSingleLineText* count = new ("f3bufsngltxt", 0)
         cFE3DWBufferedSingleLineText(this, group, cAppMan::TheAppMan->TitleFont);
     TotalText = count;
@@ -1087,6 +1093,7 @@ INCLUDE_ASM("fe/fe3dstates_character", onUpdate__19cFE3DStateTrickBook);
 void cFE3DStateTrickBook::onUpdate()
 {
     char slotId = *gGameData.getSlotIdPointer(UserNum);
+    // After the film of a trick its picture is shown again.
     if (Stream >= 0
         && static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->getStreamStatus(Stream)) {
         static_cast<cVideoStreamMan*>(cAppMan::TheAppMan->FE3D->VideoStreams)->releaseStream(Stream);
@@ -1105,6 +1112,7 @@ void cFE3DStateTrickBook::onUpdate()
         if (finishPictureLoad(cAppMan::TheAppMan->Pictures)) {
             tTrickBook* trickBook = gGameData.getTrickBook(slotId);
             int first = Menu->Selected->ID * kTricksPerPage;
+            // The tricks of the page; those the rider has not done yet are disabled.
             for (int i = 0; i < NumTricks; i++) {
                 cFE3DIcon* entry = static_cast<cFE3DIcon*>(TrickList->getByIndex(i));
                 entry->setVisible(true);
@@ -1117,6 +1125,7 @@ void cFE3DStateTrickBook::onUpdate()
                 entry->Texture = kFEPicture_FirstTrick + i;
             }
             TrickList->setSelectedByIndex(0);
+            // Centre the row of tricks, with an arrow at each end.
             float gap = TrickList->Spacing;
             float step = gap + 90.0f;
             float x = (640.0f - NumTricks * step) * 0.5f;
@@ -1141,6 +1150,7 @@ void cFE3DStateTrickBook::onUpdate()
 
 INCLUDE_ASM("fe/fe3dstates_character", onGainFocus__19cFE3DStateTrickBookP10cFE3DState);
 #ifdef SKIP_ASM
+// Loads the rider's portrait and opens the films of their tricks. A page is shown once those before it are complete.
 void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
 {
     cAppMan::TheAppMan->FE3D->Sound->playCharacterMusic();
@@ -1183,9 +1193,9 @@ void cFE3DStateTrickBook::onGainFocus(cFE3DState* other)
     char path[0x100];
     sprintf(path, "data/video/tb/tb_%s.big", riderRecord(rider).Prefix);
     Movies.open(path, MEMF_FROMTOP);
-    int level = gGameData.getTrickBook(slotId)->countCompletePages();
+    int completePages = gGameData.getTrickBook(slotId)->countCompletePages();
     for (int i = 0; i < kNumTrickPages; i++) {
-        if (i <= level) {
+        if (i <= completePages) {
             static_cast<cFE3DWidget*>(Menu->getByIndex(i))->setVisible(true);
         } else {
             static_cast<cFE3DWidget*>(Menu->getByIndex(i))->setVisible(false);
@@ -1310,14 +1320,15 @@ void cFE3DStateTrickBook::onSelectionChange(cFE3DWidget* previous, cFE3DWidget* 
 
 INCLUDE_ASM("fe/fe3dstates_character", onCircle__19cFE3DStateTrickBookP11cFE3DWidget);
 #ifdef SKIP_ASM
+// Leaves for the trick tutorial, with this player alone.
 void cFE3DStateTrickBook::onCircle(cFE3DWidget* widget)
 {
     if (UserNum == 1) {
-        char index = *gGameData.getSlotIdPointer(1);
-        int entry = gGameData.getRiderId(index);
+        char slotId = *gGameData.getSlotIdPointer(1);
+        int rider = gGameData.getRiderId(slotId);
         gGameData.clearSlot(0);
         gGameData.clearSlot(1);
-        gGameData.setupSlot(0, index, entry);
+        gGameData.setupSlot(0, slotId, rider);
     } else {
         gGameData.clearSlot(1);
     }
@@ -1643,9 +1654,9 @@ void cFE3DStateRiderProfile::createInterviewPage()
     char slotId = *gGameData.getSlotIdPointer(UserNum);
     cFE3DScrollingText* text = new ("f3rdrbiotxt", 0)
             cFE3DScrollingText(this, group, cAppMan::TheAppMan->MenuFont);
-    int index = gGameData.getRiderId(slotId);
+    int rider = gGameData.getRiderId(slotId);
     // The IDs of the heading and the last line, for each rider.
-    int ranges[12][2] = {
+    int ranges[RIDER_COUNT][2] = {
         { kInterviewEddieFirst, kInterviewEddie78 }, { kInterviewKaoriFirst, kInterviewKaori131 },
         { kInterviewLutherFirst, kInterviewLuther86 }, { kInterviewMacFirst, kInterviewMac95 },
         { kInterviewMobyFirst, kInterviewMoby90 }, { kInterviewZoeFirst, kInterviewZoe92 },
@@ -1653,8 +1664,8 @@ void cFE3DStateRiderProfile::createInterviewPage()
         { kInterviewPsymonFirst, kInterviewPsymon126 }, { kInterviewSeeiahFirst, kInterviewSeeiah78 },
         { kInterviewBrodiFirst, kInterviewBrodi100 }, { kInterviewMarisolFirst, kInterviewMarisol75 },
     };
-    int first = ranges[index][0];
-    int last = ranges[index][1];
+    int first = ranges[rider][0];
+    int last = ranges[rider][1];
     text->setFirstString(first + 1);
     text->setLastString(last);
     text->setAlign(0);
@@ -1705,10 +1716,10 @@ void cFE3DStateRiderProfile::createBackstoryPage()
     char slotId = *gGameData.getSlotIdPointer(UserNum);
     cFE3DScrollingText* text = new ("f3rdrbiotxt", 0)
             cFE3DScrollingText(this, group, cAppMan::TheAppMan->MenuFont);
-    int index = gGameData.getRiderId(slotId);
+    int rider = gGameData.getRiderId(slotId);
     int first = 0;
     int last = 0;
-    switch (index) {
+    switch (rider) {
     PICK_TEXTS_FOR_RIDER(first, last, RIDER_EDDIE, kBioEddieFirst, kBioEddieLast);
     PICK_TEXTS_FOR_RIDER(first, last, RIDER_KAORI, kBioKaoriFirst, kBioKaoriLast);
     PICK_TEXTS_FOR_RIDER(first, last, RIDER_LUTHER, kBioLutherFirst, kBioLutherLast);
@@ -2290,7 +2301,7 @@ void cFE3DStateCustomBody::onCreateScreen()
     cFE3DCharacter* character = getChosenCharacter(scene, player);
     createScreen(105.0f, kFETitleCustomizeOutfit, kCommand_Select | kCommand_Previous | kCommand_Options);
     cFE3DMenu* menu = Menu;
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < kNumOutfits; i++) {
         cFE3DWSingleLineText* item = new ("f3wsngltxt", 0)
             cFE3DWSingleLineText(this, menu, cAppMan::TheAppMan->TitleFont);
         item->setTextScale(kMenuTextScale);
@@ -2377,12 +2388,12 @@ void cFE3DStateCustomBody::showBodyText(cFE3DWidget* widget)
     if (widget->Enabled) {
         setTextByID(HelpText, kFEHelp_UnlockedOutfit);
     } else {
-        int texts[6] = {
+        int texts[kNumOutfits - 1] = {
             kFEHelp_LockedOutfit1, kFEHelp_LockedOutfit2, kFEHelp_LockedOutfit3, kFEHelp_LockedOutfit4,
             kFEHelp_LockedOutfit5, kFEHelp_LockedOutfit6,
         };
         int id = widget->ID;
-        if (id >= 1 && id <= 6) {
+        if (id >= 1 && id < kNumOutfits) {
             setTextByID(HelpText, texts[id - 1]);
         } else {
             setTextByID(HelpText, kFEHelp_UnlockedOutfit);
