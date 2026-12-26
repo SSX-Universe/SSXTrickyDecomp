@@ -120,6 +120,11 @@ Things the second round (2026-12-24) added to the steps:
 - **A gap can show a border.** This compiler aligns a structure's variable to 4, so an unexplained step to 8 or more between two
   variables is the start of another object.
 
+- **Placed by guess (2026-12-26), for the port:** `kCameraShakeOffsets` (0x337798) is in `camera/camstub`. It lies after all of
+  `camera/camcontrol`'s data, its zeroed variables too, which this compiler writes last, so it isn't camcontrol's. `gSpchPostedParm` and
+  `gSpchPostedMask` (0x348DC0) start `lib/spch/spchdata`. They begin on an 8-byte step after `spchpick`'s data, so they aren't its.
+  Both match, and neither owner is proven.
+
 Not moved yet, and why:
 
 - `.sdata`: the matching build compiles with `-G0`, so a definition lands in `.data`.
@@ -129,8 +134,6 @@ Not moved yet, and why:
   build would add a second copy of that function to the code. They can move when the unit links its compiled
   object (stage B).
 - `libgcc/ctors`: the toolchain's table of the C++ runtime's 7 exception-frame tables (0x348678), which stays assembly.
-- The two words at 0x348DC0, read only by the last three functions of `lib/spch/spchevnt`: they lie behind `spchpick`'s data, with
-  a gap before them, so they could be `spchpick`'s, `spchdata`'s or another file's.
 - Bytes that nothing reads: 0x348904 (12), 0x34F038 (192) and 0x3505F8 (144, not all zero).
 - The Sony SDK's and the C++ runtime's units, whose code stays asm.
 - The unnamed pieces that more than one unit could own.

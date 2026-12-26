@@ -2,6 +2,10 @@
 #include "common.h"
 #include "spch_internal.h"
 
+// Read and written only by lib/spch/spchevnt's last three functions. Which file owns them is a guess: in retail they lie
+// right before the rest of this file's data, behind a gap after lib/spch/spchpick's, so they start a file's data.
+int gSpchPostedParm = 0;
+int gSpchPostedMask = 0;
 int gSPCH_Initialized = 0;
 VOXBANKHDR** gVoxBanks = 0;
 int gNumBanks = 0;

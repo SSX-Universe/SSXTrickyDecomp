@@ -546,7 +546,6 @@ segments:
       - [0x236724, .data, camera/camlook]
       - [0x236730, .data, camera/bxcamera]
       - [0x2376a0, .data, camera/camcontrol]
-      - [0x238798, data]
       - [0x238a90, .data, input/input]
       - [0x238c08, .data, input/ps2pad]
       - [0x238c58, .data, bx/appman]
@@ -618,7 +617,6 @@ segments:
       - [0x2498fc, .data, lib/spch/spchevnt]
       - [0x249904, data]
       - [0x249910, .data, lib/spch/spchpick]
-      - [0x249dc0, data]
       - [0x249dc8, .data, lib/spch/spchdata] # data only (FIFA 2005's spchdata.o)
       - [0x24a528, .data, lib/spch/spchrand]
       - [0x24a5c8, .data, lib/path/pathfinder]
